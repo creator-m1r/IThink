@@ -313,6 +313,9 @@ final class OwnerCircuitBreakerStateService
         }
         $nowUtc = $this->parseUtc($now);
         $state = $this->readState($ownerId);
+        if (in_array($overrideId, $state['processed_request_ids'], true)) {
+            throw new InvalidArgumentException('AL27286_DUPLICATE_MANUAL_OVERRIDE_ID');
+        }
         $saved = $this->appendEvent($ownerId, $state, [
             'event_kind' => 'HUMAN_MANUAL_CLOSE',
             'occurred_at' => $nowUtc->format('Y-m-d\TH:i:s\Z'),
@@ -322,8 +325,11 @@ final class OwnerCircuitBreakerStateService
             'consecutive_failures' => 0,
             'half_open_successes' => 0,
             'probe_claims' => [],
-            'processed_request_ids' => [],
-            'policy' => null,
+            'processed_request_ids' => array_slice(
+                array_merge($state['processed_request_ids'], [$overrideId]),
+                -self::MAX_HISTORY_EVENTS
+            ),
+            'policy' => $state['policy'],
             'opened_at' => null,
             'open_until' => null,
             'open_count' => 0,
