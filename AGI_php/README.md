@@ -1115,3 +1115,12 @@ Added `Analysis/ScientificAssessmentSnapshotPersistenceService.php`. It persists
 The service stores DID references and hashes rather than duplicating external dossier payloads. It uses existing Memory Core APIs only; no new SQL tables, migrations or parallel registries. A verified snapshot is not scientific validation, proof of source publisher authenticity or authorization to execute a review.
 
 Focused test authored: `tests/al272_81_scientific_assessment_snapshot.php` (34 assertions; NOT_RUN). EXP-205 contains 28 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-82 — Scientific assessment snapshot catalog
+
+Added Analysis/ScientificAssessmentSnapshotCatalogService.php. It enumerates exact Memory Core versions for scientific_assessment_snapshot records, checks enumeration metadata and canonical content hashes, and delegates exact envelope verification to ScientificAssessmentSnapshotPersistenceService::readExact. Verified entries expose compact navigation indexes for exact DID revisions, dependency-manifest revisions and algorithm artifact declarations. The catalog preserves explicitly incomplete assessments, distinguishes failed from unprocessed revisions, detects unexpected appended revision history, and applies bounded revision/byte budgets.
+
+This is a read-only projection over existing Memory Core records. It creates no tables, migrations or parallel knowledge registry; it does not resolve external DID owners to latest, select a canonical assessment, change claim truth, approve, dispatch or authorize execution.
+
+Focused test authored: tests/al272_82_scientific_assessment_snapshot_catalog.php (36 assertions; NOT_RUN). EXP-206 contains 36 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
