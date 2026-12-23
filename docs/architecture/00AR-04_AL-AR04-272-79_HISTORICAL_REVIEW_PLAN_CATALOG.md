@@ -74,7 +74,7 @@ Each revision reports its own verification status. Each record summary reports i
 
 - Analysis/ReviewPlanCatalogService.php — bounded metadata enumeration, exact-version reads, canonical hash checks, envelope verification, grouping, and immutable-history findings.
 - ReviewPlanPersistenceService::readExact additionally verifies that plan_id is exactly RRP- plus the embedded plan digest.
-- tests/al272_79_review_plan_catalog.php — 17 authored assertions, NOT_RUN.
+- tests/al272_79_review_plan_catalog.php — 18 authored assertions, NOT_RUN.
 
 ## 8. Acceptance invariants
 
@@ -87,7 +87,7 @@ Each revision reports its own verification status. Each record summary reports i
 7. Canonical body hash is independently recomputed.
 8. Metadata hash and stored content hash must both match.
 9. Full plan envelope verification is delegated to the exact reader.
-10. Deterministic plan ID is re-derived from the embedded plan digest.
+10. Deterministic plan ID is re-derived from the embedded plan digest and a mismatched stable ID is rejected.
 11. Every historical revision remains individually visible.
 12. Unexpected later revisions are surfaced as immutable-policy violations.
 13. A hash-valid unexpected revision does not erase the policy violation.
