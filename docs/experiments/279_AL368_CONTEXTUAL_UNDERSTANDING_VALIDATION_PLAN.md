@@ -4,7 +4,7 @@
 **Date:** 2026-12-23  
 **Status:** test design only; all scenarios NOT_STARTED.  
 **Specification under test:** AL-AR04-368 v1.0  
-**Research basis:** Research 22  
+**Research basis:** Research 67  
 **Execution policy:** no PHP execution, no benchmark execution and no GitHub Actions/CI without explicit owner authorization.
 
 ## 1. Purpose
