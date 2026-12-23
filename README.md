@@ -744,3 +744,7 @@ README roadmap registration
 
 ## AL-AR04-573 — Unified Cognitive Attention and Active Observation
 - [AL-AR04-573 — управление вниманием, активное наблюдение и поиск информации](docs/architecture/00AR-04_AL-AR04-573_UNIFIED_COGNITIVE_ATTENTION_ACTIVE_OBSERVATION_INFORMATION_SEEKING_CONTROL.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-573 (120 сценариев, все NOT_STARTED), Research 161 (28 источников). L1 documentary specification; depends on AL-572.
+
+
+## AL-AR04-574 — Unified Cognitive Planning and Prospective Simulation
+- [AL-AR04-574 — планирование, перспективное моделирование и выбор целенаправленных действий](docs/architecture/00AR-04_AL-AR04-574_UNIFIED_COGNITIVE_PLANNING_PROSPECTIVE_SIMULATION_GOAL_DIRECTED_ACTION_SELECTION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-574 (120 сценариев, все NOT_STARTED), Research 162 (28 источников). L1 documentary specification; depends on AL-573.
