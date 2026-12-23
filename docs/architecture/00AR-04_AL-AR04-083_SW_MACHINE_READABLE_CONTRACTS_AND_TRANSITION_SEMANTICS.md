@@ -44,7 +44,7 @@
 
 ## 3. Состав контракта
 
-Машинно-читаемая схема определяет тринадцать корневых типов:
+Машинно-читаемая схема определяет четырнадцать корневых типов:
 
 1. \`SoftwareChangePackage\` — агрегирующая запись конкретного программного изменения.
 2. \`RepositoryIdentityRecord\` — идентичность репозитория и наблюдения его enforcement-настроек.
@@ -59,6 +59,7 @@
 11. \`BuildProvenanceRecord\` — происхождение конкретных выходов сборки.
 12. \`MigrationSafetyEnvelope\` — условия, backup, совместимость и границы recovery для миграций.
 13. \`ReleaseManifest\` — точный состав пакета выпуска.
+14. \`ValidationAssessmentReceipt\` — неизменяемая оценка результата валидации, фаз, проверок, invalidation, blockers и transition eligibility.
 
 Общие типы \`Digest\`, \`EvidenceRef\`, \`IdentityClaim\`, \`ChangeRecordRef\`, \`RepositoryRef\`, \`RevisionRef\` и \`RecordHeader\` повторно используются через \`$defs\`. Они не являются самостоятельными хранилищами.
 
@@ -308,6 +309,32 @@ Decision scopes:
 \`SEALED\` означает, что точный release candidate был собран и зафиксирован в пределах установленного процесса. Это не означает deployment или acceptance.
 
 SBOM reference должен быть привязан к конкретному package digest. SBOM от предыдущего релиза, даже если версия похожа, не является доказательством состава текущего пакета.
+
+### 4.14. ValidationAssessmentReceipt
+
+ValidationAssessmentReceipt фиксирует результат конкретного запуска AL083-SW-VALIDATOR-001. Это typed assessment, а не approval, merge event, build receipt, release authorization или deployment receipt.
+
+Запись содержит:
+- точный request ID, parent ChangeRecord и SoftwareChangePackage reference;
+- exact candidate binding и context digest;
+- schema, validator specification/implementation, policy и trust-store references;
+- requested transition и execution mode;
+- evaluation time и состояние источника времени;
+- фазовые receipts и индивидуальные CheckResult;
+- dependency graph digest и invalidation state;
+- список stale evidence;
+- eligibility projection;
+- blockers с reason code, canonical owner, required evidence и resolution state;
+- explanation nodes, связывающие conclusion → gate → check → evidence → source;
+- limitations, unresolved questions и superseded assessment reference.
+
+Каждый CheckResult сохраняет typed outcome: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED, CONFLICT или NOT_APPLICABLE_WITH_REASON. Summary не скрывает вектор результатов и не превращает отсутствие доказательств в PASS.
+
+Каждый blocker обязан содержать причину, описание, состояние owner routing и resolution state. WAIVED_BY_AUTHORIZED_OWNER допустим только при наличии отдельного authority-bound evidence и применимой политики; простое текстовое пояснение не является waiver.
+
+ExplanationNodes связываются через parentNodeId; циклы запрещены семантическим validator. Порядок отображения задаётся явно и не меняет фактическую причинную зависимость.
+
+ValidationAssessmentReceipt append-only и supersedable. Изменение candidate, schema, policy, trust store или dependency context требует новой оценки; старая запись сохраняется со статусом STALE/SUPERSEDED. Receipt записывается только в существующую каноническую линию AL-083.
 
 ## 5. Канонизация, digest и подпись
 
