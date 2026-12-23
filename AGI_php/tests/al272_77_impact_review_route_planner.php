@@ -5,7 +5,6 @@ require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\Analysis\CanonicalOwnerResolver;
 use IThink\AgiPhp\Analysis\CompetencyRequirementResolver;
-use IThink\AgiPhp\Analysis\CompetencyRequirementResolver;
 use IThink\AgiPhp\Analysis\ImpactReviewRoutePlanner;
 use IThink\AgiPhp\Analysis\ReviewObligationBuilder;
 use IThink\AgiPhp\Analysis\ReviewRouteConflictAnalyzer;
