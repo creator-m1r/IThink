@@ -1084,3 +1084,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Граница ответственности: AL-247 создаёт и ведёт жизненный цикл исходных прогнозов; AL-328 отвечает за их совместимость, комбинацию и reconciliation; AL-164 — оценка скрытого состояния; AL-166/207 — временные сетки и отношения; AL-327 — причинные механизмы; AL-250 — оценка переносимости estimator; AL-243 — admission в canonical World Model; AL-129/130 — provenance/reconciliation.
 - Research 27: `docs/sources/27_FORECAST_COMBINATION_DEPENDENCE_AND_RECONCILIATION.md`.
 - EXP-239: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-329 — мониторинг надёжности прогнозов и управление деградацией
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-329_FORECAST_RELIABILITY_SURVEILLANCE_DRIFT_EVIDENCE_AGGREGATION_AND_DEGRADATION_GOVERNANCE.md`.
+- 36 алгоритмов AL329.01–AL329.36; 42 инварианта INV329-01–INV329-42; 78 сценариев T240-001–T240-078 в EXP-240; 10 логических структур данных.
+- AL-329 агрегирует межмодельные и межгоризонтные reliability telemetry, контролирует зрелость outcomes, калибровку, coverage, зависимость detector signals, множественные проверки, false-alarm budget, мониторинговые пробелы, локальность деградации и жизненный цикл incident.
+- Граница ответственности: AL-247 — прогнозы и forecast-outcome lifecycle; AL-328 — combination/reconciliation; AL-272-37 — prediction-error learning, calibration and change-point candidates; AL-270 — model-envelope adequacy; AL-86/130 — диагностика причин discrepancy; AL-129 — governed model changes; AL-250 — transferability estimator calibration. AL-329 не дублирует их алгоритмы.
+- Research 28: `docs/sources/28_FORECAST_RELIABILITY_MONITORING_CONCEPT_DRIFT_AND_ONLINE_CALIBRATION.md`.
+- EXP-240: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
