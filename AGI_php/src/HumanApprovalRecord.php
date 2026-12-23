@@ -606,6 +606,19 @@ final class HumanApprovalRecord
             return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_RECORDED_DECISION_CLAIMS_INVALID'];
         }
 
+        $eventPayloadBindings = [
+            'nonce' => $decision['nonce'] ?? null,
+            'request_sha256' => $decision['request_sha256'] ?? null,
+            'admission_report_sha256' => $decision['admission_report_sha256'] ?? null,
+            'target_manifest_sha256' => $decision['target_manifest_sha256'] ?? null,
+            'target_environment_id' => $decision['target_environment_id'] ?? null,
+        ];
+        foreach ($eventPayloadBindings as $field => $expected) {
+            if (!array_key_exists($field, $payload) || $payload[$field] !== $expected) {
+                return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_DECISION_EVENT_PAYLOAD_BINDING_MISMATCH:' . $field];
+            }
+        }
+
         $signature = $this->decodeSignature($record['decision_signature_base64'] ?? null);
         $publicKey = base64_decode((string) ($certificateClaims['public_key_base64'] ?? ''), true);
         try {
