@@ -81,7 +81,7 @@ try {
         'change_reason' => 'AL27303_RECEIPT_CREATED',
     ]);
     unset($memory);
-    $assert(($cas['version_no'] ?? null) === 2, 'CAS must create exact participant revision 2');
+    $assert(($cas['observed_version'] ?? null) === 2, 'CAS must create exact participant revision 2');
 
     $expectedEventPayload = [
         'expected_version' => 1,
