@@ -81,8 +81,15 @@ function al27289Run(int $workerCount): array
             $pipesByWorker[$workerId] = [$pipes[1], $pipes[2], $requestId];
         }
 
-        // All workers are independently running and waiting before the barrier opens.
-        al27289Assert(file_put_contents($barrierPath, "release\n", LOCK_EX) !== false, 'barrier release failed');
+        // Wait until every independent process has reached the barrier.
+        $readyDeadline = microtime(true) + 15.0;
+        while (count(glob($directory . '/*.ready') ?: []) < $workerCount) {
+            if (microtime(true) >= $readyDeadline) {
+                throw new RuntimeException('WORKER_READY_BARRIER_TIMEOUT');
+            }
+            usleep(1000);
+        }
+        al27289Assert(file_put_contents($barrierPath, "release\\n", LOCK_EX) !== false, 'barrier release failed');
 
         $results = [];
         foreach ($processes as $workerId => $process) {
