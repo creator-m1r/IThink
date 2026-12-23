@@ -534,3 +534,6 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 
 
 - [AL-AR04-516 — порядок зависимостей объяснения и прогрессивное раскрытие](docs/architecture/00AR-04_AL-AR04-516_EXPLANATORY_DEPENDENCY_ORDERING_AND_PROGRESSIVE_DISCLOSURE_ASSURANCE.md) — 30 процедур, 100 инвариантов, 8 read-only views, EXP-516 (72 сценария), Research 104 (12 источников); типизированный частичный порядок и многоуровневое представление без смешения причинности, времени, вывода и педагогической последовательности. Документальная спецификация L1; сценарии NOT_STARTED.
+
+
+- [AL-AR04-517 — контекстная адаптация объяснений и уточнение на основе свидетельств понимания](docs/architecture/00AR-04_AL-AR04-517_CONTEXTUAL_EXPLANATION_ADAPTATION_AND_UNDERSTANDING_DRIVEN_REFINEMENT_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-517 (72 сценария), Research 105 (12 источников); task-scoped differential diagnosis and evidence-driven refinement без второго UnderstandingModel, learner scoring engine или изменения канонической истины. L1; сценарии NOT_STARTED.

@@ -367,3 +367,8 @@ All dossiers and receipts are immutable, versioned and superseded rather than si
 ## 16. Downstream presentation-ordering interface — AL-516
 
 AL-515 owns explanatory obligation coverage, adequacy and reconstructibility. It does not choose a reader-facing sequence. AL-516 consumes the revision-pinned Explanation Adequacy Dossier (EAD), its obligation manifest, source lineage, assumptions, alternatives, caveats and unresolved gaps. AL-516 then constructs a typed dependency graph and progressive presentation plan. AL-516 MUST NOT alter AL-515 adequacy verdicts, infer missing explanatory obligations, or treat a presentation ordering as a causal or inferential proof. Missing or stale AL-515 receipts block or qualify the downstream plan. Canonical EAD records remain unchanged and reachable.
+
+
+## AL-517 downstream interface — adaptation does not rewrite adequacy
+
+AL-515 owns explanation obligations, adequacy and reconstructibility. AL-517 consumes its revision-pinned Explanation Adequacy Dossier and may select an alternate supported explanation path for a diagnosed gap. A learner's failure to understand does not invalidate a correct explanation or alter AL-515's adequacy verdict. Conversely, learner success does not prove that the explanation is complete or scientifically valid. Changes to canonical explanation content require the existing owner and assurance process.

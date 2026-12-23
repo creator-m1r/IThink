@@ -279,3 +279,8 @@ AL-436 remains owner of task-conditioned meaning integration, ContextFrame, Inte
 ## AL-516 interface — semantic prerequisites and understanding boundary
 
 AL-516 consumes AL-436-owned contextual meaning and semantic prerequisite receipts to order explanatory nodes. AL-516 does not create an IntegratedSituationModel, infer reader understanding from navigation, or replace AL-436 operational understanding evaluation. A presentation plan is only a structured opportunity for understanding, not evidence that understanding occurred.
+
+
+## AL-517 interface — understanding evidence and refinement
+
+AL-436 remains the sole owner of the unified understanding model and its authorized operational evaluation. AL-517 consumes target-scoped evidence and evaluation receipts, coordinates differential diagnosis and explanatory interventions, and returns new observations for AL-436 to assess. A correct answer, verbal agreement, navigation event or self-reported confidence alone MUST NOT be interpreted as complete understanding. AL-517 does not create a second learner model or infer hidden mental contents.

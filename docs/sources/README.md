@@ -157,3 +157,6 @@
 
 
 - [Research 104 — порядок объяснения, графы зависимостей и прогрессивное раскрытие](104_EXPLANATORY_ORDERING_DEPENDENCY_GRAPHS_AND_PROGRESSIVE_DISCLOSURE.md) — 12 научных и методологических источников о причинных и механистических объяснениях, provenance, cognitive load, адаптации к знаниям аудитории и принципах взаимодействия.
+
+
+- [Research 105 — адаптивные объяснения, диагностика ошибочных представлений и свидетельства понимания](105_ADAPTIVE_EXPLANATIONS_MISCONCEPTION_DIAGNOSIS_AND_UNDERSTANDING_EVIDENCE.md) — 12 научных и методологических источников о formative feedback, tutoring, knowledge tracing, misconception diagnosis, transfer, scaffolding and adaptive instruction.

@@ -279,3 +279,8 @@ AL-437 remains owner of abstraction candidate discovery, invariant identificatio
 ## AL-516 interface — abstraction levels
 
 AL-516 consumes AL-437-owned abstraction hierarchy and transfer constraints to expose overview-to-detail paths. It MUST retain links from each abstraction to source instances, exceptions, disanalogies and validity conditions. Layering does not authorize creation of new abstractions or omission of known counterexamples.
+
+
+## AL-517 interface — abstraction-aware understanding evidence
+
+AL-437 owns abstraction discovery, hierarchical knowledge structures, generalization and transfer constraints. AL-517 consumes AL-437-approved concept levels, prerequisite links, exception sets and validity domains to formulate target-specific diagnostic probes and transfer tasks. An inability to transfer a principle MUST NOT automatically be interpreted as failure to understand its original case; the probe must respect the abstraction's declared scope and domain conditions. AL-517 cannot create or modify generalized rules, erase counterexamples or infer a new abstraction from one learner response.

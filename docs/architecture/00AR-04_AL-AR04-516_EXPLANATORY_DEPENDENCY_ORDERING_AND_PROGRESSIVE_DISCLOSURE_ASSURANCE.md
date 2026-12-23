@@ -267,3 +267,8 @@ AL-516 does not implement natural-language generation, audience profiling from b
 ## 17. Maturity and verification boundary
 
 This is an L1 documentary architecture specification. The presence of procedures, invariants, views or validation scenarios does not establish that they execute. No runtime, SQL, physical, empirical, benchmark, CI or GitHub Actions validation is claimed. Validation scenarios initially remain NOT_STARTED until a separately authorized execution environment and evidence record exist.
+
+
+## AL-517 interface — adaptive layer selection
+
+AL-516 owns typed dependencies, valid ordering, progressive disclosure and re-entry. AL-517 may request a different valid layer, entry point or disclosure route in response to a scoped gap hypothesis. It MUST NOT reorder mandatory dependencies, suppress caveats, or treat a chosen pedagogical sequence as causal or inferential proof. Every delivered route is revision-pinned and reconstructible.
