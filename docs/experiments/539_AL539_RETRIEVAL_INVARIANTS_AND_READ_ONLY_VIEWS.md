@@ -249,3 +249,31 @@
 | retrieval_stop_view | stop_reason, coverage, budget_used, marginal_utility |
 | retrieval_quality_metrics_view | precision, recall, freshness, access_leakage, latency |
 | retrieval_audit_view | request_id, policy_versions, index_versions, outcome, audit_refs |
+
+## Cross-owner integration and operational invariants
+
+- **INV-539-226** [Cross-owner integration and operations] Retrieval never writes lifecycle state in AL-538.
+- **INV-539-227** [Cross-owner integration and operations] Revalidation requests are routed to AL-538 owner contracts.
+- **INV-539-228** [Cross-owner integration and operations] Task completion criteria are obtained from AL-534 rather than inferred from ranking.
+- **INV-539-229** [Cross-owner integration and operations] Attention budget changes are coordinated with AL-536.
+- **INV-539-230** [Cross-owner integration and operations] Working-set insertion is coordinated with AL-537.
+- **INV-539-231** [Cross-owner integration and operations] Metacognitive abstention is coordinated with AL-535.
+- **INV-539-232** [Cross-owner integration and operations] Retrieved learning candidates are routed to AL-528 without automatic acceptance.
+- **INV-539-233** [Cross-owner integration and operations] Retrieved procedures preserve AL-529 preconditions and skill version.
+- **INV-539-234** [Cross-owner integration and operations] Evidence verification follows AL-512/513 contracts.
+- **INV-539-235** [Cross-owner integration and operations] Conflict handling follows AL-520/521 contracts.
+- **INV-539-236** [Cross-owner integration and operations] Entity merges are never performed by retrieval orchestration.
+- **INV-539-237** [Cross-owner integration and operations] World Model updates are never performed by retrieval orchestration.
+- **INV-539-238** [Cross-owner integration and operations] Search index refresh does not imply canonical knowledge revision.
+- **INV-539-239** [Cross-owner integration and operations] Access policy changes invalidate affected derived retrieval caches.
+- **INV-539-240** [Cross-owner integration and operations] Cache invalidation failures remain observable.
+- **INV-539-241** [Cross-owner integration and operations] Concurrent index versions are not silently mixed in one ranking run.
+- **INV-539-242** [Cross-owner integration and operations] Partial channel failure is represented in the result contract.
+- **INV-539-243** [Cross-owner integration and operations] Timeout does not convert an unexecuted channel into a negative result.
+- **INV-539-244** [Cross-owner integration and operations] External search results remain separate from internal canonical memory.
+- **INV-539-245** [Cross-owner integration and operations] External source capture retains license and provenance metadata where available.
+- **INV-539-246** [Cross-owner integration and operations] User corrections to a retrieval result are not accepted as fact without review.
+- **INV-539-247** [Cross-owner integration and operations] Retrieval explanations disclose material uncertainty and channel limitations.
+- **INV-539-248** [Cross-owner integration and operations] Audit records do not unnecessarily retain sensitive query payloads.
+- **INV-539-249** [Cross-owner integration and operations] System performance optimization cannot bypass access or lifecycle checks.
+- **INV-539-250** [Cross-owner integration and operations] All derived representations remain rebuildable from permitted canonical sources.
