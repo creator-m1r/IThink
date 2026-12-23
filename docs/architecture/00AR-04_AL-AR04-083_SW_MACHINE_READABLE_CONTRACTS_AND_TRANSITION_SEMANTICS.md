@@ -319,7 +319,8 @@ ValidationAssessmentReceipt фиксирует результат конкрет
 Запись содержит:
 - точный request ID, parent ChangeRecord и SoftwareChangePackage reference;
 - exact candidate binding и context digest;
-- schema, validator specification/implementation, policy и trust-store references;
+- schema, validator specification/implementation, exact PolicyBundleRecord reference and trust-store references;
+- nested PolicyDecisionReceipt with policy context digest, evaluator identity, per-rule results, precedence trace, exception references, mandatory gate vector and transition eligibility;
 - requested transition и execution mode;
 - evaluation time и состояние источника времени;
 - фазовые receipts и индивидуальные CheckResult;
@@ -329,6 +330,8 @@ ValidationAssessmentReceipt фиксирует результат конкрет
 - blockers с reason code, canonical owner, required evidence и resolution state;
 - explanation nodes, связывающие conclusion → gate → check → evidence → source;
 - limitations, unresolved questions и superseded assessment reference.
+
+PolicyDecisionReceipt обязателен для каждой ValidationAssessmentReceipt, использующей policyRef. Он связывает конкретный policy bundle и frozen policy context digest с evaluator version, applicable rule IDs, typed per-rule results, precedence trace, exception references, mandatory gates, final policy outcome и transition eligibility. ALLOW_ELIGIBILITY не является человеческим approval или разрешением выполнить действие.
 
 Каждый CheckResult сохраняет typed outcome: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED, CONFLICT или NOT_APPLICABLE_WITH_REASON. Summary не скрывает вектор результатов и не превращает отсутствие доказательств в PASS.
 
