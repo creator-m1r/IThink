@@ -132,6 +132,11 @@ final class RecoveryReceiptManifestContract
     public static function verifyObservedEvidence(array $contract, array $snapshot): array
     {
         self::validate($contract);
+        if (($snapshot['consistent'] ?? null) !== true
+            || !is_string($snapshot['snapshot_id'] ?? null) || trim($snapshot['snapshot_id']) === ''
+            || !is_string($snapshot['database_identity'] ?? null) || trim($snapshot['database_identity']) === '') {
+            throw new InvalidArgumentException('RECOVERY_MANIFEST_SNAPSHOT_IDENTITY_OR_CONSISTENCY_INVALID');
+        }
         if (($snapshot['expected_receipt'] ?? null) !== $contract['expected_receipt']) {
             throw new InvalidArgumentException('RECOVERY_MANIFEST_SNAPSHOT_RECEIPT_DESCRIPTOR_MISMATCH');
         }
@@ -274,6 +279,9 @@ final class RecoveryReceiptManifestContract
         if (!is_array($participants) || $participants === [] || count($participants) > self::MAX_PARTICIPANTS) {
             throw new InvalidArgumentException('RECOVERY_MANIFEST_PARTICIPANTS_INVALID');
         }
+        if ($receipt['record_id'] === $origin['record_id']) {
+            throw new InvalidArgumentException('RECOVERY_MANIFEST_ORIGIN_RECEIPT_IDENTITY_OVERLAP');
+        }
         $ids = [
             $receipt['record_id'] => 'receipt',
             $origin['record_id'] => 'origin',
@@ -334,7 +342,11 @@ final class RecoveryReceiptManifestContract
     private static function hashBody(array $contract): string
     {
         unset($contract['contract_hash']);
-        return hash('sha256', MemoryRepository::encodeCanonical($contract));
+        $canonical = MemoryRepository::encodeCanonical($contract);
+        if (strlen($canonical) > 10485760) {
+            throw new InvalidArgumentException('RECOVERY_MANIFEST_CANONICAL_SIZE_LIMIT_EXCEEDED');
+        }
+        return hash('sha256', $canonical);
     }
 
     private static function requireExactKeys(array $value, array $expected, string $error): void
