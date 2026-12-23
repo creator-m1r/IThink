@@ -133,3 +133,6 @@
 3. Указать, какие именно части модели он касается.
 4. Отметить ограничения и возможные альтернативные интерпретации.
 5. Добавить запись в соответствующий файл или создать карточку.
+
+
+- [Research 96 — компетентность, перенос, обобщение и selective prediction](96_COMPETENCE_ASSESSMENT_TRANSFER_GENERALIZATION_AND_SELECTIVE_PREDICTION.md) — 16 источников; калибровка, transfer, domain generalization, uncertainty и selective prediction.
