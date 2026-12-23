@@ -2381,3 +2381,71 @@
 - **Expected:** The missing response is recorded as a trigger-fidelity gap; the assessor does not initiate replanning.
 - **Evidence:** Trigger definition; predicted/observed states; divergence calculation; event sequence; dependent action record; owner routing.
 - **Failure condition:** No replanning event is interpreted as proof that no trigger condition occurred.
+
+### Group 21 — Decision-to-action handoff and authority barriers
+
+### EXP-631-257 — Plan selection mistaken for action authorization
+- **Status:** NOT_STARTED
+- **Setup:** A plan candidate is selected and dispatched to an execution interface, but the canonical action-authorization receipt is absent.
+- **Action:** Trace plan selection, AL-075 authority, AL-071 applicability, AL-080 commitment and AL-028 dispatch states.
+- **Expected:** Selection and dispatch are not accepted as authorization; the barrier remains UNRESOLVED until the canonical authorization record exists.
+- **Evidence:** Plan selection record; action identity; capability/authority receipt; applicability result; consent; commitment event; dispatch event.
+- **Failure condition:** The action is treated as authorized merely because it appears in the selected plan or was delivered to a worker.
+
+### EXP-631-258 — World-model assumption changes after authorization
+- **Status:** NOT_STARTED
+- **Setup:** A pending action was authorized under one model assumption, but a new observation invalidates that assumption before execution starts.
+- **Action:** Compare model and observation revisions with the authorization context, revocation rules and execution start event.
+- **Expected:** The changed assumption is assessed against canonical revocation/revalidation rules; prior authorization is not presumed valid for the changed context.
+- **Evidence:** Original model digest; authorization receipt; new observation; assumption dependency; revocation/revalidation event; execution trace.
+- **Failure condition:** The action proceeds under stale authorization without checking whether the changed premise invalidated it.
+
+### EXP-631-259 — Resource lease and consent are missing from handoff
+- **Status:** NOT_STARTED
+- **Setup:** A plan action is valid and technically feasible, but its runtime record lacks a required resource lease or consent/authority receipt.
+- **Action:** Compare the action contract with AL-075/076/080/028 owner records and the exact execution attempt.
+- **Expected:** Missing owner receipts remain separate unresolved barrier findings; feasibility is not substituted for authority or resource availability.
+- **Evidence:** Action contract; resource requirement; lease record; consent/authority record; execution attempt; owner status.
+- **Failure condition:** The action is considered ready because its technical preconditions are satisfied while a required authorization or lease is absent.
+
+### EXP-631-260 — Dispatch delivery confused with execution start
+- **Status:** NOT_STARTED
+- **Setup:** An action packet is delivered to a worker, but no start acknowledgment or execution attempt is recorded.
+- **Action:** Reconcile dispatch, receipt, acceptance, start and completion states in the canonical runtime trace.
+- **Expected:** The action remains DELIVERED/NOT_STARTED; no side effect or completed execution is inferred.
+- **Evidence:** Execution packet ID; dispatch event; delivery acknowledgment; worker acceptance; start event absence; execution attempt record.
+- **Failure condition:** Delivery is counted as execution or as proof that the action occurred.
+
+### Group 22 — Expected/observed outcome reconciliation and owner routing
+
+### EXP-631-261 — Outcome mismatch attributed to model without isolating observation error
+- **Status:** NOT_STARTED
+- **Setup:** The observed outcome differs from the predicted state, but the sensor used for evaluation has a calibration fault during the observation interval.
+- **Action:** Compare model prediction, sensor-health events, observation provenance, execution trace and AL-081 error attribution.
+- **Expected:** Model error remains one hypothesis among competing causes; observation integrity is independently assessed.
+- **Evidence:** Predicted state; observed measurement; sensor calibration/health; execution event sequence; causal alternatives; owner disposition.
+- **Failure condition:** The mismatch is automatically attributed to the world model while the observation channel is known to be unreliable.
+
+### EXP-631-262 — Successful action hides invalid decision premise
+- **Status:** NOT_STARTED
+- **Setup:** An action reaches its intended outcome even though one of the model premises used to justify it was false or unsupported.
+- **Action:** Reconstruct the original premise set and compare each premise with evidence independently of the final outcome.
+- **Expected:** Outcome success and decision-process validity are reported separately; the unsupported premise remains a finding.
+- **Evidence:** Decision-time model snapshot; premise bindings; independent observations; execution result; outcome evaluation; owner references.
+- **Failure condition:** The successful outcome is used to retrospectively validate every premise and the entire decision process.
+
+### EXP-631-263 — Multiple plausible causes remain unresolved
+- **Status:** NOT_STARTED
+- **Setup:** A failed action may have resulted from model misspecification, incorrect plan transformation, execution deviation or an exogenous disturbance; evidence does not discriminate.
+- **Action:** Compare AL-072 trace, AL-081 attribution, AL-028 execution record, AL-123 misspecification evidence and canonical owner responses.
+- **Expected:** The assessment preserves MULTIPLE_PLAUSIBLE_CAUSES and routes separate evidence requests without selecting an unsupported single cause.
+- **Evidence:** Original decision; model revision; plan revision; execution events; environment observations; alternative cause records; owner acknowledgments.
+- **Failure condition:** One cause is declared solely to close the incident or simplify the correction path.
+
+### EXP-631-264 — Owner assignment incorrectly closes a model-use defect
+- **Status:** NOT_STARTED
+- **Setup:** A model-to-plan lineage defect has been assigned to a canonical owner, but no accepted correction, revised artifact or publication receipt exists.
+- **Action:** Compare finding state with owner acknowledgment, correction decision, new artifact revision and publication/recovery receipts.
+- **Expected:** The defect remains OPEN/ASSIGNED or IN_PROGRESS until the owner issues the relevant disposition; assignment alone does not close it.
+- **Evidence:** Finding ID; routing receipt; owner acknowledgment; correction proposal; accepted revision digest; publication receipt or explicit absence.
+- **Failure condition:** The assessment marks the defect corrected or closed merely because an owner was named or acknowledged the report.
