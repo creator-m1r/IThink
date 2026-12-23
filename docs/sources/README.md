@@ -164,3 +164,8 @@
 - [Research 106 — перенос, аналогическое обобщение и контрфактическое рассуждение](106_TRANSFER_GENERALIZATION_AND_COUNTERFACTUAL_REASONING.md) — 12 sources on transfer taxonomy, analogical encoding, counterfactual reasoning, structural causal models, interventions and causal inference.
 
 Research index registration
+
+
+## Research index registration
+
+- [Research 108 — накопительный синтез свидетельств и консолидация научных знаний](108_CUMULATIVE_EVIDENCE_SYNTHESIS_AND_KNOWLEDGE_CONSOLIDATION.md) — 12 sources on systematic reviews, study/report identity, dependence, heterogeneity, missing evidence, certainty assessment and living evidence updates.
