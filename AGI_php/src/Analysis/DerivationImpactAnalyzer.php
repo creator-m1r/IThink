@@ -204,35 +204,75 @@ final class DerivationImpactAnalyzer
     private function cycleReport(array $nodeIds, array $steps): array
     {
         $adjacency = [];
-        $indegree = array_fill_keys(array_keys($nodeIds), 0);
+        $reverse = [];
         foreach ($steps as $step) {
-            $from = array_values(array_unique($step['premise_node_ids']));
-            $to = $step['output_node_id'];
-            foreach ($from as $source) {
-                $adjacency[$source][$to] = true;
-                $indegree[$to]++;
+            foreach ($step['premise_node_ids'] as $source) {
+                $target = $step['output_node_id'];
+                $adjacency[$source][$target] = true;
+                $reverse[$target][$source] = true;
             }
         }
-        $ready = [];
-        foreach ($indegree as $nodeId => $degree) if ($degree === 0) $ready[] = $nodeId;
-        sort($ready, SORT_STRING);
-        $removed = 0;
-        while ($ready !== []) {
-            $nodeId = array_shift($ready);
-            $removed++;
-            $targets = array_keys($adjacency[$nodeId] ?? []);
-            sort($targets, SORT_STRING);
-            foreach ($targets as $target) {
-                $indegree[$target]--;
-                if ($indegree[$target] === 0) {
-                    $ready[] = $target;
-                    sort($ready, SORT_STRING);
+        foreach ($adjacency as &$targets) ksort($targets, SORT_STRING);
+        unset($targets);
+        foreach ($reverse as &$sources) ksort($sources, SORT_STRING);
+        unset($sources);
+
+        // Iterative Kosaraju traversal: exact strongly connected components without recursion.
+        $visited = [];
+        $finishOrder = [];
+        $allNodeIds = array_keys($nodeIds);
+        sort($allNodeIds, SORT_STRING);
+        foreach ($allNodeIds as $start) {
+            if (isset($visited[$start])) continue;
+            $visited[$start] = true;
+            $stack = [[$start, array_keys($adjacency[$start] ?? []), 0]];
+            while ($stack !== []) {
+                $last = count($stack) - 1;
+                [$nodeId, $targets, $offset] = $stack[$last];
+                if ($offset < count($targets)) {
+                    $target = $targets[$offset];
+                    $stack[$last][2]++;
+                    if (!isset($visited[$target])) {
+                        $visited[$target] = true;
+                        $stack[] = [$target, array_keys($adjacency[$target] ?? []), 0];
+                    }
+                } else {
+                    $finishOrder[] = $nodeId;
+                    array_pop($stack);
                 }
             }
         }
+
+        $assigned = [];
         $cyclic = [];
-        foreach ($indegree as $nodeId => $degree) if ($degree > 0) $cyclic[] = $nodeId;
-        sort($cyclic, SORT_STRING);
-        return ['is_acyclic'=>$cyclic===[],'topological_node_count'=>$removed,'cyclic_node_ids'=>$cyclic];
+        $componentCount = 0;
+        for ($i = count($finishOrder) - 1; $i >= 0; $i--) {
+            $root = $finishOrder[$i];
+            if (isset($assigned[$root])) continue;
+            $componentCount++;
+            $component = [];
+            $stack = [$root];
+            $assigned[$root] = true;
+            while ($stack !== []) {
+                $nodeId = array_pop($stack);
+                $component[] = $nodeId;
+                foreach (array_keys($reverse[$nodeId] ?? []) as $source) {
+                    if (!isset($assigned[$source])) {
+                        $assigned[$source] = true;
+                        $stack[] = $source;
+                    }
+                }
+            }
+            if (count($component) > 1 || isset($adjacency[$root][$root])) {
+                foreach ($component as $nodeId) $cyclic[$nodeId] = true;
+            }
+        }
+        $cyclicIds = array_keys($cyclic);
+        sort($cyclicIds, SORT_STRING);
+        return [
+            'is_acyclic'=>$cyclicIds===[],
+            'component_count'=>$componentCount,
+            'cyclic_node_ids'=>$cyclicIds,
+        ];
     }
 }
