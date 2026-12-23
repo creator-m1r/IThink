@@ -365,3 +365,8 @@ AL-243 задаёт нормативную архитектуру самообу
 ## AL-510 interface adoption — governed knowledge/world-model evolution
 
 AL-243 remains the owner of its specified knowledge acquisition, learning and world-model/memory evolution cycle. AL-510 does not create a competing autonomous learning loop or independently promote extracted algorithms. It coordinates the cross-representation impact and publication handoffs when an AL-243 output is eligible for downstream consideration. Claim status and promotion remain with AL-042; memory consolidation with AL-050; dependency impact with AL-065; transactions with AL-066; model/skill updates with AL-034. AL-243/AL-510 documents do not establish that autonomous self-learning is implemented.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-243 remains owner of its specified knowledge acquisition, learning and world-model/memory evolution cycle. AL-510 does not create a competing autonomous learning loop or independently promote extracted algorithms. It coordinates cross-representation impact and publication handoffs when an AL-243 output is eligible for downstream consideration. Claim status and promotion remain with AL-042; memory consolidation with AL-050; dependency impact with AL-065; transactions with AL-066; model/skill updates with AL-034. These specifications do not establish that autonomous self-learning is implemented.
