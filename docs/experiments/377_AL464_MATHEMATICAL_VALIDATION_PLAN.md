@@ -107,35 +107,20 @@
 83. **T377-083:** Compare developmental and acquired calculation difficulties as distinct research populations. — **Status:** `NOT_STARTED`.
 84. **T377-084:** Do not convert research patterns into clinical diagnosis. — **Status:** `NOT_STARTED`.
 
-## Group H — Neural mechanisms and model comparison
+## Group H — Neural mechanisms, model comparison, architecture and safety
 
-85. **T377-085:** Represent intraparietal magnitude-sensitive activity with task and stimulus controls. — **Status:** `NOT_STARTED`.
-86. **T377-086:** Represent prefrontal contributions to numerical manipulation and control. — **Status:** `NOT_STARTED`.
-87. **T377-087:** Represent temporal/occipitotemporal numeral-form processing as one component. — **Status:** `NOT_STARTED`.
-88. **T377-088:** Compare triple-code predictions with conflicting stimulation evidence. — **Status:** `NOT_STARTED`.
-89. **T377-089:** Represent bilateral network participation and individual lateralization. — **Status:** `NOT_STARTED`.
-90. **T377-090:** Compare symbolic and nonsymbolic neural codes. — **Status:** `NOT_STARTED`.
-91. **T377-091:** Represent lesion findings with lesion extent and disconnection effects. — **Status:** `NOT_STARTED`.
-92. **T377-092:** Represent stimulation findings with protocol and off-target uncertainty. — **Status:** `NOT_STARTED`.
-93. **T377-093:** Compare neural models across development and expertise. — **Status:** `NOT_STARTED`.
-94. **T377-094:** Preserve cross-species task and ecological-validity limits. — **Status:** `NOT_STARTED`.
-95. **T377-095:** Distinguish neural decoding from proof of a unique representation. — **Status:** `NOT_STARTED`.
-96. **T377-096:** Specify competing model predictions and falsification criteria. — **Status:** `NOT_STARTED`.
-
-## Group I — Unified architecture and owner boundaries
-
-97. **T377-097:** Keep one unified cognitive identity under AL-073. — **Status:** `NOT_STARTED`.
-98. **T377-098:** Keep formal digital inference and proof under AL-442. — **Status:** `NOT_STARTED`.
-99. **T377-099:** Keep digital abstraction under AL-437. — **Status:** `NOT_STARTED`.
-100. **T377-100:** Keep digital spatial-temporal representation under AL-449. — **Status:** `NOT_STARTED`.
-101. **T377-101:** Keep digital language and semantic interfaces under AL-463. — **Status:** `NOT_STARTED`.
-102. **T377-102:** Keep digital procedural learning and meta-learning under AL-446/447. — **Status:** `NOT_STARTED`.
-103. **T377-103:** Keep canonical World Model ownership under AL-423. — **Status:** `NOT_STARTED`.
-104. **T377-104:** Keep evidence calibration under AL-421. — **Status:** `NOT_STARTED`.
-105. **T377-105:** Keep scientific experiment design under AL-429. — **Status:** `NOT_STARTED`.
-106. **T377-106:** Keep belief revision under AL-443. — **Status:** `NOT_STARTED`.
-107. **T377-107:** Keep biological neural substrate, memory and attention research under AL-460/461/462. — **Status:** `NOT_STARTED`.
-108. **T377-108:** Keep real-world action authorization under AL-417. — **Status:** `NOT_STARTED`.
+85. **T377-085:** Represent intraparietal, prefrontal and temporal contributions to numerical processing with task and stimulus controls. — **Status:** `NOT_STARTED`.
+86. **T377-086:** Compare triple-code and alternative neural coding models while preserving contradictory stimulation findings. — **Status:** `NOT_STARTED`.
+87. **T377-087:** Represent bilateral network participation and individual lateralization without assuming one universal mathematics center. — **Status:** `NOT_STARTED`.
+88. **T377-088:** Represent lesion and stimulation evidence with lesion extent, protocol, disconnection and off-target uncertainty. — **Status:** `NOT_STARTED`.
+89. **T377-089:** Compare neural models across development, expertise and cross-species tasks while preserving comparability limits. — **Status:** `NOT_STARTED`.
+90. **T377-090:** Distinguish neural decoding, correlation, necessity, sufficiency and unique computational explanation. — **Status:** `NOT_STARTED`.
+91. **T377-091:** Keep one unified cognitive identity under AL-073. — **Status:** `NOT_STARTED`.
+92. **T377-092:** Keep formal digital inference and proof under AL-442 and digital abstraction under AL-437. — **Status:** `NOT_STARTED`.
+93. **T377-093:** Keep digital spatial-temporal representation AL-449, language AL-463 and learning AL-446/447 under existing owners. — **Status:** `NOT_STARTED`.
+94. **T377-094:** Keep canonical World Model AL-423, evidence calibration AL-421, inquiry AL-429 and belief revision AL-443 under existing owners. — **Status:** `NOT_STARTED`.
+95. **T377-095:** Keep biological neural substrate AL-460, memory AL-461, attention AL-462 and real-world action authorization AL-417 under existing owners. — **Status:** `NOT_STARTED`.
+96. **T377-096:** Do not create a second mathematical reasoner or theorem prover; do not claim clinical capability or runtime validation. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
