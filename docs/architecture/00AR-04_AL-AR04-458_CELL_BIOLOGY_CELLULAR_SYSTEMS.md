@@ -247,6 +247,11 @@ Create bounded predictive models of cell-state changes, compare predictions with
 
 Preserve provenance, contradictory observations, model alternatives, context and uncertainty. Route inference to AL-442, belief revision to AL-443, evidence calibration to AL-421, durable promotion to AL-413 and real-world authorization to AL-417.
 
+
+### AL458.36 — Reconcile cellular explanations across scales and evidence modalities
+
+Reconcile molecular, biochemical, organelle, cell and population-level representations through explicit intermediate mechanisms. Detect unsupported scale transitions, preserve modality-specific uncertainty and context, compare competing explanations, and route validated state updates to their canonical owners without creating a duplicate cellular knowledge store.
+
 ## 10. Acceptance boundary
 
 Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until actually executed. Documentation does not establish a working cell simulator, validated biological mechanism, experimental result or clinical capability.
