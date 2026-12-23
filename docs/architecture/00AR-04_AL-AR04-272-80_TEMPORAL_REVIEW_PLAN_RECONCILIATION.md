@@ -144,7 +144,7 @@ A detected difference may recommend human review. It does not create an approval
 - Analysis/ReviewPlanCatalogService.php now exposes the verified exact route plan, exact ObjectRef, complete routing-policy snapshot and version provenance fields needed for comparison.
 - Analysis/ReviewPlanTemporalReconciliationService.php performs bounded, deterministic read-only comparison.
 - tests/al272_80_review_plan_temporal_reconciliation.php contains 29 authored assertions (NOT_RUN).
-- EXP-204 contains 23 planned scenarios (NOT_STARTED).
+- EXP-204 contains 27 planned scenarios (NOT_STARTED).
 
 ## 9. Acceptance invariants
 
