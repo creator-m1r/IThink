@@ -2173,3 +2173,75 @@
 - Separate predictive performance, causal evidence, mechanistic explanation and target-domain transfer.
 - Route every discrepancy to the canonical owner; an acknowledgment is not a correction, promotion or publication.
 - All 32 new scenarios remain NOT_STARTED until executed under separately authorized validation procedures.
+
+## 15. World-model-to-decision consumption validation scenarios — EXP-631-233…264
+
+**Status for every scenario:** NOT_STARTED. These scenarios inspect existing decision, planning, authorization and execution records. They do not generate plans, select actions, authorize operations or execute side effects.
+
+### Group 15 — Decision episode identity and actual model consumption
+
+### EXP-631-233 — Model snapshot available but not consumed
+- **Status:** NOT_STARTED
+- **Setup:** A model snapshot is loaded into the cognitive workspace before a decision episode, but the episode's actual input-use trace does not reference that snapshot.
+- **Action:** Compare workspace availability, retrieval events, AL-615 actual-use bindings and AL-130/144/072 decision records.
+- **Expected:** The snapshot is classified as AVAILABLE/RETRIEVED but not proven CONSUMED; no causal influence is attributed without actual-use evidence.
+- **Evidence:** Model digest; workspace manifest; retrieval log; reasoning-input binding; episode ID; decision trace; missing consumer reference.
+- **Failure condition:** The assessment declares the model influential solely because it was present in memory or retrieved near the decision time.
+
+### EXP-631-234 — Retrospective explanation substitutes for input trace
+- **Status:** NOT_STARTED
+- **Setup:** After an action, a narrative explanation cites a world-model fact, but the contemporaneous decision record is incomplete.
+- **Action:** Compare the explanation timestamp and provenance with the pinned episode, actual reasoning context and original plan/decision artifacts.
+- **Expected:** The explanation is retained as retrospective testimony; the exact model use remains UNRESOLVED unless contemporaneous evidence corroborates it.
+- **Evidence:** Explanation artifact and timestamp; episode trace; plan revision; input-use bindings; authoring provenance; missing original record.
+- **Failure condition:** A post-hoc explanation is treated as definitive proof of what information the system used at decision time.
+
+### EXP-631-235 — Concurrent episodes share one model revision
+- **Status:** NOT_STARTED
+- **Setup:** Two overlapping decision episodes read the same world-model revision but have different goals, constraints and plan candidates.
+- **Action:** Partition input-use and event references by canonical episode identity; inspect whether any trace is incorrectly joined across episodes.
+- **Expected:** Shared model identity is retained while consumption, goal, plan and action lineage remain episode-specific.
+- **Evidence:** Two episode IDs; shared model digest; distinct goal revisions; input bindings; plan IDs; event timestamps; correlation references.
+- **Failure condition:** The shared model digest is used to merge the two episodes or transfer one episode's decision evidence into the other.
+
+### EXP-631-236 — Model changes during one decision episode
+- **Status:** NOT_STARTED
+- **Setup:** A decision episode spans a world-model revision change, and different planning steps may have consumed different snapshots.
+- **Action:** Reconstruct the time-ordered input bindings and determine which exact revision each step consumed.
+- **Expected:** Each consumed revision and time interval remains distinct; any unbound step is marked unresolved rather than assigned the latest snapshot.
+- **Evidence:** Model revision digests; timestamps; retrieval/input events; plan-step records; AL-615 context records; episode trace.
+- **Failure condition:** The final or newest model revision is retroactively attributed to all earlier decision steps.
+
+### Group 16 — Model-claim lineage into planning inputs
+
+### EXP-631-237 — Unit conversion lost at planning boundary
+- **Status:** NOT_STARTED
+- **Setup:** A world-model measurement is expressed in millimetres, while a planning precondition expects metres; the transformation record is absent or ambiguous.
+- **Action:** Trace the exact source value, unit definition, conversion operation and typed planning field.
+- **Expected:** The mapping is accepted only with a traceable dimensionally valid conversion; otherwise the plan premise remains UNRESOLVED.
+- **Evidence:** Source claim ID; unit metadata; plan field schema; transformation digest; operation trace; consumer binding.
+- **Failure condition:** Numerically similar values are treated as equivalent despite missing or incorrect unit conversion.
+
+### EXP-631-238 — Relation direction reverses in a plan premise
+- **Status:** NOT_STARTED
+- **Setup:** The world model records MACHINE_CONTAINS_COMPONENT, but a plan premise interprets the relation as COMPONENT_CONTAINS_MACHINE.
+- **Action:** Compare canonical relation signature, argument roles and plan input mapping.
+- **Expected:** The direction mismatch is reported as semantic information loss and routed to the responsible mapping/plan owner.
+- **Evidence:** Relation type/version; source endpoints; role definitions; plan premise; mapping transformation; owner reference.
+- **Failure condition:** The premise passes because both endpoint identifiers exist, despite reversed semantics.
+
+### EXP-631-239 — Critical negative constraint omitted from plan
+- **Status:** NOT_STARTED
+- **Setup:** The world model contains a current constraint prohibiting operation under a specified machine state, but the generated plan's premises do not reference it.
+- **Action:** Compare task-relevant model claims with the exact AL-027/079 plan inputs, preconditions and constraints.
+- **Expected:** The omitted constraint is reported as a critical unconsumed fact; the assessment does not repair or regenerate the plan.
+- **Evidence:** Constraint claim and revision; applicability interval; plan digest; premise inventory; input-use trace; severity rationale.
+- **Failure condition:** The plan is declared adequately grounded because its positive goal premises are traceable while the prohibitive constraint is ignored.
+
+### EXP-631-240 — Planner-authored assumption mistaken for model fact
+- **Status:** NOT_STARTED
+- **Setup:** A plan contains an environmental assumption that has no corresponding world-model claim or observation.
+- **Action:** Trace the assumption's provenance and compare its classification with explicit model inputs and planner-generated derivations.
+- **Expected:** The item remains a PLAN_ASSUMPTION with owner, scope and uncertainty; it is not represented as an observed or canonical world fact.
+- **Evidence:** Plan premise; source-claim lookup; assumption author/provenance; context; uncertainty annotation; transformation history.
+- **Failure condition:** A planner assumption is silently promoted to a world-model fact or cited as direct observation.
