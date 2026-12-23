@@ -87,7 +87,7 @@ final class OwnerCircuitBreakerStateService
             foreach ($state['probe_claims'] as $claim) {
                 if (($claim['request_id'] ?? null) === $requestId) {
                     $status = ($claim['status'] ?? 'CLAIMED') === 'CLAIMED'
-                        ? 'PERMITTED_HALF_OPEN_PROBE'
+                        ? 'BLOCKED_PROBE_OUTCOME_UNKNOWN'
                         : 'BLOCKED_PROBE_ALREADY_COMPLETED';
                     return $this->authorizationResult($status, $ownerId, $state, $requestId);
                 }
@@ -547,6 +547,7 @@ final class OwnerCircuitBreakerStateService
             'half_open_probe_claims' => count($state['probe_claims']),
             'latest_fallback' => 'FORBIDDEN',
             'automatic_owner_reassignment' => 'FORBIDDEN',
+            'automatic_replay' => $status === 'BLOCKED_PROBE_OUTCOME_UNKNOWN' ? 'FORBIDDEN' : 'NOT_AUTHORIZED_BY_THIS_RESULT',
             'scientific_validation' => 'NOT_PERFORMED',
         ];
     }
