@@ -29,6 +29,17 @@ al27286Check($permit86['status'] === 'PERMITTED_CLOSED', 'CLOSED state permits r
 al27286Check($permit86['latest_fallback'] === 'FORBIDDEN', 'authorization cannot substitute latest revision');
 al27286Check($permit86['automatic_owner_reassignment'] === 'FORBIDDEN', 'owner failure does not reassign another owner');
 
+$unauthorizedOutcomeRejected86 = false;
+try {
+    $breaker86->recordOutcome(
+        'owner-unauthorized', 'never-authorized-request', true, null, 'test-actor',
+        $t086, $policy86
+    );
+} catch (InvalidArgumentException $error) {
+    $unauthorizedOutcomeRejected86 = $error->getMessage() === 'AL27286_REQUEST_NOT_AUTHORIZED';
+}
+al27286Check($unauthorizedOutcomeRejected86, 'CLOSED-state outcome cannot be recorded without a persisted admission permit');
+
 for ($i = 1; $i <= 2; $i++) {
     $breaker86->authorize('owner-alpha', 'failure-' . $i, 'test-actor', '2026-12-22T00:00:0' . $i . 'Z', $policy86);
     $recorded = $breaker86->recordOutcome(
@@ -212,4 +223,4 @@ try {
 }
 al27286Check($badTimeRejected86, 'caller time must be strict UTC timestamp');
 
-echo "AL-272-86 OwnerCircuitBreakerStateService: PASS (41 assertions)\n";
+echo "AL-272-86 OwnerCircuitBreakerStateService: PASS (42 assertions)\n";
