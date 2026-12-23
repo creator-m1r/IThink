@@ -1779,3 +1779,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Distinctions: tolerance limits != acceptance limits; simple acceptance != zero risk; guarded acceptance trades consumer and producer risk; specific item risk != global/process risk; coverage factor != universal coverage probability.
 - Owners: AL-114/186 measurement uncertainty; AL-400 physical measurement applicability; AL-107 uncertainty governance; AL-080 decision principles; AL-386 authority/risk acceptance; AL-340 provenance; AL-343 representation continuity. AL-401 does not calculate uncertainty/risk, select rules, set guard bands, accept risk or release items.
 - EXP-314: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-402 — Manufacturing Process Stability, Capability & Performance Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-402_MANUFACTURING_PROCESS_STABILITY_CAPABILITY_AND_PERFORMANCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL402.01–AL402.36; 44 invariants INV402-01–INV402-44; 10 transient read-only projections; EXP-315 contains 84 scenarios T315-001–T315-084.
+- Research 101: NIST/SEMATECH Engineering Statistics Handbook; ISO 22514-1, ISO 22514-2:2026, ISO 22514-5/-6/-7/-8 and ISO/TR 22514-9.
+- Scope: read-only audit of manufacturing-process stability, capability and performance claims; exact process/characteristic/stratum/time-window, sampling, measurement applicability, distribution/model assumptions, process epochs and authority.
+- Core distinctions: unit conformity != process stability != process capability != process performance; control limits != specification limits; machine performance != complete process capability; statistical stability != dynamical/control-loop stability.
+- Owners: AL-400 measurement applicability; AL-401 conformity decision rules; AL-114/186 measurement-system and uncertainty; AL-064 knowledge drift; AL-204 dynamical stability; AL-272.48 control systems; AL-386 authority. AL-402 does not calculate indices/control limits, change process, stop production or release products.
+- EXP-315: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
