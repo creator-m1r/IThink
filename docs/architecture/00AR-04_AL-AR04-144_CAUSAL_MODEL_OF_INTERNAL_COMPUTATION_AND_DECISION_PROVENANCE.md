@@ -876,3 +876,8 @@ AL-527 records the provenance of deliberation, selection, review and handoff. AL
 ## AL-528 interface — learning and execution provenance
 
 AL-528 records the computation trace, model versions, decision and plan references, authorization links and execution evidence needed to reconstruct an experience. AL-144 retains ownership of internal-computation and execution provenance. A logged proposal is not an executed action; execution is not proof of outcome efficacy.
+
+
+## AL-528 interface — learning and execution provenance
+
+AL-528 records the computation trace, model versions, decision and plan references, authorization links and execution evidence needed to reconstruct an experience. AL-144 retains ownership of internal-computation and execution provenance. A logged proposal is not an executed action; execution is not proof of outcome efficacy.
