@@ -51,7 +51,7 @@ final class MemoryRepository
             $result = $operation($context);
             $this->commitScope();
             return $result;
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($this->transactionScopes !== []) {
                 $this->rollbackScope();
             }
