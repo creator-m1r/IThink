@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 35  
+**Planned scenarios:** 36  
 **Rule:** authored scenarios are not execution evidence.
 
 - EXP207-001 — A valid exact scientific snapshot is required before auditing references.
@@ -45,3 +45,5 @@
 ## Execution record
 
 No scenario has been executed by this plan. Record PHP version, command, exact commit SHA, output digest, environment and reviewer approval only after a real run.
+
+- EXP207-036 — Observation timestamps must be valid timezone-qualified ISO 8601 values.
