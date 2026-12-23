@@ -360,3 +360,8 @@ AL-243 задаёт нормативную архитектуру самообу
 7. повторное обучение по feedback и пересмотр зависимых знаний.
 
 **Текущий статус:** L1. PHP-реализация полного контура AL-243 не заявляется. Экспериментальный план — EXP-98. GitHub Actions не запускать.
+
+
+## AL-510 interface adoption — governed knowledge/world-model evolution
+
+AL-243 remains the owner of its specified knowledge acquisition, learning and world-model/memory evolution cycle. AL-510 does not create a competing autonomous learning loop or independently promote extracted algorithms. It coordinates the cross-representation impact and publication handoffs when an AL-243 output is eligible for downstream consideration. Claim status and promotion remain with AL-042; memory consolidation with AL-050; dependency impact with AL-065; transactions with AL-066; model/skill updates with AL-034. AL-243/AL-510 documents do not establish that autonomous self-learning is implemented.
