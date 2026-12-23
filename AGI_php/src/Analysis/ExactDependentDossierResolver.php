@@ -118,7 +118,8 @@ final class ExactDependentDossierResolver
             || !is_string($routing['canonical_owner_id']??null)
             || trim($routing['canonical_owner_id'])===''
             || !is_array($routing['requirements']??null)
-            || !array_is_list($routing['requirements'])) {
+            || !array_is_list($routing['requirements'])
+            || $routing['requirements']===[]) {
             return ['status'=>'DECLARATION_INVALID','declaration'=>null];
         }
         $requirements=[];
