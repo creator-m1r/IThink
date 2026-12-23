@@ -948,3 +948,8 @@ This specification is ready for implementation experiments when:
 - all acceptance scenarios have executable or manually auditable test plans.
 
 **End of AL-AR04-105.**
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-105 remains canonical operational owner of confidence monitoring, calibration models/profiles and metacognitive control. AL-507 does not create another confidence estimator or calibration engine. AL-105 may receive matched proposition-bound cohorts with confidence as issued, proposition/task scope, outcome definition, horizon, adjudication, evaluator version, source independence, sample size, uncertainty, subgroup and drift. Calibration, discrimination, sensitivity, criterion bias and first-order task accuracy remain separate. AL-105 determines cohort validity, recalibration and independent evaluation. Unbound confidence and unresolved outcomes are not eligible evidence.
