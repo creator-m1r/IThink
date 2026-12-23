@@ -1800,3 +1800,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of manufacturing nonconformance identity, event-backed product/material genealogy, affected vs potentially affected vs unknown population, containment authorization/execution/verification, disposition/concession, correction verification, corrective-action implementation and effectiveness/recurrence evidence.
 - Canonical boundaries: AL-145/327/380 own causal diagnosis and mechanism evidence; AL-382/383/385 own intervention/effect/policy analysis; AL-400/401/402 own measurement/conformity/process-statistics evidence; AL-386 retains decision authority. AL-403 does not operate MES/QMS/ERP, quarantine/release product, classify defects, infer causes, issue recall or close CAPA.
 - EXP-316: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-404 — Manufacturing Engineering Configuration Baseline & Release Concordance Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-404_MANUFACTURING_ENGINEERING_CONFIGURATION_BASELINE_AND_RELEASE_CONCORDANCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL404.01–AL404.36; 44 invariants INV404-01–INV404-44; 10 transient read-only projections; EXP-317 contains 84 scenarios T317-001–T317-084.
+- Research 103: ISO 10007:2017 configuration management; ASME Y14.35-2025 engineering product-definition dataset revision practices; ISO 9001 design/development change-control principles.
+- Scope: read-only audit of approved configuration baselines, artifact revision/fingerprint/effectivity, engineering/manufacturing/service BOM concordance, CAD/drawing/PMI/specification, routing/work instructions, NC/CAM/robot/PLC/firmware, tooling, inspection plans and as-designed through as-maintained lifecycle configuration.
+- Canonical boundaries: AL-330 owns governed change lifecycle; AL-355/065/272-76 own generic dependency impact; AL-066 owns change transactions/consistency; AL-367 owns downstream knowledge exposure; AL-403 owns manufacturing nonconformance lifecycle. AL-404 consumes their receipts and does not approve changes, edit/release artifacts, operate PLM/ERP/MES or authorize production.
+- EXP-317: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
