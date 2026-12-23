@@ -356,3 +356,8 @@ AL-520 retains cumulative evidence synthesis, study identity and dependence mapp
 ## AL-522 interface — causal evidence synthesis
 
 AL-520 retains study identity, evidence dependence, cumulative synthesis and certainty. AL-522 supplies estimand, intervention, outcome, population, context and design metadata so studies are compared only when causal targets are sufficiently aligned. AL-522 does not duplicate meta-analysis or evidence grading.
+
+
+## AL-523 interface — time-indexed evidence synthesis
+
+AL-523 supplies frozen forecast records, target horizons, state/model revisions, temporal alignment and qualified outcomes to AL-520. Evidence synthesis must compare only sufficiently aligned outcomes, horizons, populations/systems, measurement definitions and model versions; repeated time points from one system are not automatically independent studies.
