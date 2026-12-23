@@ -123,3 +123,5 @@
 - [59_DISTRIBUTED_STATE_RECONSTITUTION_AND_COGNITIVE_RECOVERY_READINESS.md](59_DISTRIBUTED_STATE_RECONSTITUTION_AND_COGNITIVE_RECOVERY_READINESS.md) — consistent distributed snapshots, event replay, snapshot reconstruction, projection lag and consumer-specific cognitive re-entry; AL-AR04-360.
 
 - [60_POST_RECOVERY_STREAM_EPOCH_BRIDGING_EVENT_TIME_WATERMARKS_AND_LATE_OBSERVATION_RECONCILIATION.md](60_POST_RECOVERY_STREAM_EPOCH_BRIDGING_EVENT_TIME_WATERMARKS_AND_LATE_OBSERVATION_RECONCILIATION.md) — event/acquisition/ingestion/processing time, source cursors, checkpoint/replay semantics, watermarks and late observations; AL-AR04-361.
+
+- [61_POST_RECOVERY_FORECAST_VALIDITY_PROPER_SCORING_OBSERVATION_QUALITY_AND_PREDICTION_ERROR_INTERPRETATION.md](61_POST_RECOVERY_FORECAST_VALIDITY_PROPER_SCORING_OBSERVATION_QUALITY_AND_PREDICTION_ERROR_INTERPRETATION.md) — forecast issue-time knowledge, proper scoring rules, observation error, predictive-processing evidence limits and post-recovery forecast reuse; AL-AR04-362.
