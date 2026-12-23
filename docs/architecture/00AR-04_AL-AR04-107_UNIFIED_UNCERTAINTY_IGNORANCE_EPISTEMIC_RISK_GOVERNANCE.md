@@ -1297,3 +1297,8 @@ Cross several uncertainty-generation methods with several summary measures. Test
 - AL-AR04-107 v1.1: Algorithms 19–24 and EXP-107-16–21 added as a research extension.
 - The extension is a specification only. No software implementation, independent manual execution, benchmark result or operational deployment is claimed.
 - The maturity level remains the same as the verified predecessor status until the new procedures pass their own tests.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-107 remains canonical owner of uncertainty representations, IgnoranceMap, blind-spot records, epistemic risk and their completeness/coverage limitations. AL-511 consumes version-pinned IgnoranceMap records and the methods/coverage/limitations used to construct them. AL-511 does not create a second ignorance map, calculate a second epistemic-risk model or claim exhaustive unknown-unknown detection. Unknown coverage from AL-107 remains UNKNOWN_COVERAGE in the boundary dossier.
