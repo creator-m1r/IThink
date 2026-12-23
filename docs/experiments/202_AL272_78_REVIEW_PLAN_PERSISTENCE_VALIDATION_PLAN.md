@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 12  
+**Planned scenarios:** 13  
 **Rule:** authored scenarios are not execution evidence.
 
 - EXP202-001 — Complete route plan and both exact registry snapshots persist as one Memory Core record.
@@ -18,6 +18,7 @@
 - EXP202-010 — Embedded plan digest is recomputed and verified on exact read.
 - EXP202-011 — Embedded routing-policy digest is recomputed from the persisted owner and competency snapshots.
 - EXP202-012 — Persistence leaves scientific validation, approval, dispatch, execution and canonical promotion untouched.
+- EXP202-013 — Exact read-back revalidates the full route-plan envelope, embedded plan digest and registry snapshot digest.
 
 ## Execution record
 
