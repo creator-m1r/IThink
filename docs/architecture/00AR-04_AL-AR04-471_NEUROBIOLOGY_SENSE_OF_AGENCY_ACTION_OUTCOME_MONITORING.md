@@ -258,6 +258,10 @@ Implicit and explicit measures могут расходиться. Intentional bi
 
 Свести findings по конструкту, задаче, измерению, population, neural method, causal strength and limitations; передать соответствующим владельцам AL-247/441/417/028/423/435/214. Не создавать новый runtime owner.
 
+### AL471.36 — Research synthesis, confidence limits and architecture handoff
+
+Сопоставить результаты comparator, goal-based/ideomotor, retrospective inference and cue-integration accounts по конкретным задачам и измерениям; сформировать матрицу «claim → source → sample/task → measure → result → causal strength → alternative explanation → limitation → owner». Отдельно указать, какие выводы поддерживаются независимыми линиями данных, какие остаются спорными и какие являются только функциональной аналогией. Передать proposals AL-247/095/100/441/417/028/423/435/214/182/183. Запретить универсальные веса cue integration, автоматическую причинную атрибуцию и утверждения о субъективном опыте ИИ. Output: versioned evidence synthesis with unresolved questions; no runtime mutation.
+
 ## 8. Передача в существующую архитектуру
 
 | Владелец | Evidence handoff | Запрещённое действие AL-471 |
