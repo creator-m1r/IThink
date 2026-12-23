@@ -169,8 +169,11 @@ function al27293MarkerAndWait(string $markerPath, string $phase, string $journal
         'journal_mode' => $journalMode,
         'marker_created_at' => gmdate('Y-m-d\TH:i:s\Z'),
     ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
-    if (file_put_contents($markerPath, $payload, LOCK_EX) === false) {
-        throw new RuntimeException('CRASH_PHASE_MARKER_WRITE_FAILED');
+    $temporaryPath = $markerPath . '.tmp.' . getmypid();
+    if (file_put_contents($temporaryPath, $payload, LOCK_EX) === false
+        || !rename($temporaryPath, $markerPath)) {
+        @unlink($temporaryPath);
+        throw new RuntimeException('CRASH_PHASE_MARKER_ATOMIC_PUBLISH_FAILED');
     }
     while (true) {
         usleep(100000);
@@ -183,6 +186,7 @@ try {
         PDO::ATTR_TIMEOUT => 5,
     ]);
     $pdo->exec('PRAGMA busy_timeout = 5000');
+    $pdo->exec('PRAGMA foreign_keys = ON');
     $pdo->exec('PRAGMA synchronous = FULL');
     $journalMode = strtoupper((string) $pdo->query('PRAGMA journal_mode')->fetchColumn());
     $pdo->beginTransaction();
