@@ -20,6 +20,8 @@ final class ReviewPlanTemporalReconciliationService
     public const MAX_COMPARISONS = 9999;
     public const MAX_OBLIGATIONS = 10000;
     public const MAX_REGISTRY_ENTRIES = 50000;
+    public const DEFAULT_MAX_TOTAL_BYTES = 67108864;
+    public const MAX_TOTAL_BYTES = 536870912;
 
     /**
      * @param array<string,mixed> $catalog
@@ -29,10 +31,14 @@ final class ReviewPlanTemporalReconciliationService
     public function reconcile(
         array $catalog,
         array $currentRoutePlan,
-        int $maxComparisons = self::DEFAULT_MAX_COMPARISONS
+        int $maxComparisons = self::DEFAULT_MAX_COMPARISONS,
+        int $maxTotalBytes = self::DEFAULT_MAX_TOTAL_BYTES
     ): array {
         if ($maxComparisons < 1 || $maxComparisons > self::MAX_COMPARISONS) {
             throw new InvalidArgumentException('AL27280_COMPARISON_LIMIT_INVALID');
+        }
+        if ($maxTotalBytes < 1 || $maxTotalBytes > self::MAX_TOTAL_BYTES) {
+            throw new InvalidArgumentException('AL27280_BYTE_BUDGET_INVALID');
         }
         $this->assertRoutePlan($currentRoutePlan, 'AL27280_CURRENT_ROUTE_PLAN_INVALID');
 
@@ -42,6 +48,7 @@ final class ReviewPlanTemporalReconciliationService
         }
 
         $currentPlanJson = MemoryRepository::encodeCanonical($currentRoutePlan);
+        $currentPlanBytes = strlen($currentPlanJson);
         $currentPlanHash = hash('sha256', $currentPlanJson);
         $currentPolicy = $currentRoutePlan['routing_policy_snapshot'];
         $currentObligations = $this->indexObligations($currentRoutePlan['obligations']);
@@ -49,15 +56,26 @@ final class ReviewPlanTemporalReconciliationService
         $comparisons = [];
         $diagnostics = [];
         $processed = 0;
+        $visited = 0;
         $skipped = 0;
+        $bytesExamined = $currentPlanBytes;
         $truncated = count($revisions) > $maxComparisons
-            || (($catalog['status'] ?? null) === 'REVIEW_PLAN_CATALOG_TRUNCATED');
+            || (($catalog['status'] ?? null) === 'REVIEW_PLAN_CATALOG_TRUNCATED')
+            || $currentPlanBytes > $maxTotalBytes;
+        if ($currentPlanBytes > $maxTotalBytes) {
+            $diagnostics[] = [
+                'code' => 'TEMPORAL_RECONCILIATION_BYTE_BUDGET_EXCEEDED',
+                'current_route_plan_bytes' => $currentPlanBytes,
+                'max_total_bytes' => $maxTotalBytes,
+            ];
+        }
 
         foreach ($revisions as $revision) {
-            if ($processed >= $maxComparisons) {
+            if ($visited >= $maxComparisons || $truncated) {
                 $truncated = true;
                 break;
             }
+            $visited++;
             if (!is_array($revision)
                 || ($revision['verification'] ?? null) !== 'VERIFIED'
                 || !is_array($revision['route_plan'] ?? null)
@@ -74,6 +92,20 @@ final class ReviewPlanTemporalReconciliationService
             }
 
             $historicalPlan = $revision['route_plan'];
+            $historicalPlanBytes = strlen(MemoryRepository::encodeCanonical($historicalPlan));
+            if ($bytesExamined + $historicalPlanBytes > $maxTotalBytes) {
+                $truncated = true;
+                $diagnostics[] = [
+                    'code' => 'TEMPORAL_RECONCILIATION_BYTE_BUDGET_EXCEEDED',
+                    'record_id' => $revision['record_id'] ?? null,
+                    'revision_id' => $revision['revision_id'] ?? null,
+                    'bytes_examined' => $bytesExamined,
+                    'next_plan_bytes' => $historicalPlanBytes,
+                    'max_total_bytes' => $maxTotalBytes,
+                ];
+                break;
+            }
+            $bytesExamined += $historicalPlanBytes;
             try {
                 $this->assertRoutePlan($historicalPlan, 'AL27280_HISTORICAL_ROUTE_PLAN_INVALID');
                 $historicalObligations = $this->indexObligations($historicalPlan['obligations']);
@@ -132,6 +164,8 @@ final class ReviewPlanTemporalReconciliationService
             'comparison_scope' => [
                 'historical_catalog_status' => $catalog['status'] ?? 'UNKNOWN',
                 'max_comparisons' => $maxComparisons,
+                'max_total_bytes' => $maxTotalBytes,
+                'bytes_examined' => $bytesExamined,
                 'truncated' => $truncated,
                 'catalog_complete' => $catalogComplete,
             ],
@@ -142,6 +176,7 @@ final class ReviewPlanTemporalReconciliationService
                 'route_plan_status' => $currentRoutePlan['status'],
             ],
             'counts' => [
+                'historical_revisions_examined' => $visited,
                 'historical_revisions_compared' => $processed,
                 'historical_revisions_skipped' => $skipped,
                 'changed' => $changed,
