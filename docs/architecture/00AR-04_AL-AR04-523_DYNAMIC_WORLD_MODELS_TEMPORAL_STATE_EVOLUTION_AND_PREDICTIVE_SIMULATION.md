@@ -481,3 +481,8 @@ AL-526 plans against time-stamped AL-523 state/belief snapshots, dynamic models 
 ## AL-527 interface — temporal decision validity
 
 AL-527 records time-aligned world-state snapshots, forecast issue times, target horizons and validity windows from AL-523. Later observations cannot be attributed to the original decision-time knowledge state. Dynamic drift may trigger reconsideration without rewriting history.
+
+
+## AL-528 interface — forecast error and environment drift
+
+AL-528 compares forecasts and observations using AL-523 temporal alignment, forecast issue time, target horizon and model revision. It distinguishes forecast error from state-estimation error, stochastic variation and distribution shift. Simulated correction results remain in isolated hypothetical branches.
