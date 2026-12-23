@@ -695,8 +695,8 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 ## AL-272-79 — Исторический каталог маршрутов перепроверки
 
 - [Архитектура AL-AR04-272-79](docs/architecture/00AR-04_AL-AR04-272-79_HISTORICAL_REVIEW_PLAN_CATALOG.md) — ограниченное перечисление всех сохранённых маршрутов, точная проверка каждой ревизии и выявление нарушения неизменяемости.
-- [EXP-203 — проверка каталога](docs/experiments/203_AL272_79_REVIEW_PLAN_CATALOG_VALIDATION_PLAN.md) — 18 сценариев; NOT_STARTED.
-- `AGI_php/tests/al272_79_review_plan_catalog.php` — 18 утверждений теста, NOT_RUN.
+- [EXP-203 — проверка каталога](docs/experiments/203_AL272_79_REVIEW_PLAN_CATALOG_VALIDATION_PLAN.md) — 20 сценариев; NOT_STARTED.
+- `AGI_php/tests/al272_79_review_plan_catalog.php` — 20 утверждений теста, NOT_RUN.
 
 Каталог использует только существующие API Memory Core. Он не выбирает каноническую версию, не исправляет историю автоматически, не запускает перепроверку и не изменяет научную истинность. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
 
