@@ -1,6 +1,6 @@
 # AL-608 — Semantic interpretation revision continuity invariants and read-only projections
 
-**Parent:** AL-AR04-608. **Procedures:** 38. **Invariants:** 380. **Read-only projections:** 38. **Maturity:** L1 documentary specification.
+**Parent:** AL-AR04-608. **Procedures:** 39. **Invariants:** 390. **Read-only projections:** 39. **Maturity:** L1 documentary specification.
 
 - **INV-608-001 — AL608.01 / owner authority:** Open bounded semantic continuity case MUST preserve the exact case-local source references, owner receipt, consumer revision and unresolved-state representation. Only the canonical owner may change the referenced semantic interpretation, concept, grounding, World Model object or consumer artifact.
 - **INV-608-002 — AL608.01 / revision pinning:** Open bounded semantic continuity case MUST preserve the exact case-local source references, owner receipt, consumer revision and unresolved-state representation. Every comparison MUST bind exact old/new owner revisions and MUST reject mutable aliases or stale snapshots.
@@ -709,4 +709,4 @@
 
 ## Invariant interpretation
 
-The 380 records are normative design constraints. They are not test results and do not imply runtime compliance. The 38 projections are diagnostic views over canonical owner records and case-local coordination metadata.
+The 390 records are normative design constraints. They are not test results and do not imply runtime compliance. The 39 projections are diagnostic views over canonical owner records and case-local coordination metadata.
