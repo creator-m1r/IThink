@@ -36,6 +36,7 @@ PASS means the specified representation, evidence, scope or governance property 
 - **T336-024:** Coordinate geometry omits reference system → `SPATIAL_REFERENCE_MISSING`.
 
 ## C. Time, space and causal semantics
+- **T336-036:** A valid-time interval is updated while record-time history remains intact → `PASS`.
 - **T336-025:** Valid time and record time are separately stored → `PASS`.
 - **T336-026:** Two intervals have unknown relation due coarse granularity → `TIME_ORDER_UNSUPPORTED`.
 - **T336-027:** Temporal ordering is inferred from incomparable timestamps → `TIME_ORDER_UNSUPPORTED`.
@@ -49,6 +50,7 @@ PASS means the specified representation, evidence, scope or governance property 
 - **T336-035:** Rule applies only within declared historical interval → `PASS`.
 
 ## D. Knowledge integration, conflict and alternatives
+- **T336-048:** Competing models remain separately versioned until evidence supports a merge → `PASS`.
 - **T336-037:** Two source assertions agree within same scope → `PASS`.
 - **T336-038:** Sources conflict but refer to different time periods → `SCOPE_NONOVERLAP`.
 - **T336-039:** Two claims conflict for same entity and interval → `CONTRADICTION_CONFIRMED`.
@@ -62,6 +64,7 @@ PASS means the specified representation, evidence, scope or governance property 
 - **T336-047:** Duplicate facts are fused but provenance links are lost → `PROVENANCE_CHAIN_BROKEN`.
 
 ## E. Inference, uncertainty and absence
+- **T336-060:** A query reports an unknown result when open-world evidence is insufficient → `PASS`.
 - **T336-049:** Derived fact stores rule and premise lineage → `PASS`.
 - **T336-050:** Inference engine reaches declared resource limit → `INFERENCE_LIMIT_REACHED`.
 - **T336-051:** Rule application creates unbounded recursive assertions → `INFERENCE_LIMIT_REACHED`.

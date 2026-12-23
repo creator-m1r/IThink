@@ -233,7 +233,7 @@ Submit model candidates, diffs, evidence, validation and impact analysis to AL-4
 ### AL423.36 — Replay and audit world-model construction
 Reconstruct ingestion, identity decisions, integration, inference, conflict handling, revisions and explanations from exact source and rule versions.
 
-## 14. Invariants INV423-01–INV423-53
+## 14. Invariants INV423-01–INV423-54
 
 1. **INV423-01:** Every world model has a declared domain, purpose, scope, version and excluded areas.
 2. **INV423-02:** Assertions preserve epistemic type; observation, fact, hypothesis, rule and inference are not interchangeable.

@@ -2005,7 +2005,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-423 — World Model Construction, Knowledge Integration & Semantic-Causal Understanding
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-423_WORLD_MODEL_CONSTRUCTION_KNOWLEDGE_INTEGRATION_AND_SEMANTIC_CAUSAL_UNDERSTANDING.md`.
-- 36 algorithms AL423.01–AL423.36; 53 invariants INV423-01–INV423-53; 10 transient read-only projections; EXP-336 contains 84 authored scenarios T336-001–T336-084.
+- 36 algorithms AL423.01–AL423.36; 54 invariants INV423-01–INV423-54; 10 transient read-only projections; EXP-336 contains 84 authored scenarios T336-001–T336-084.
 - Research dossier 122: knowledge graph reasoning, uncertainty-aware graph construction, temporal and multimodal knowledge models, W3C SHACL, SHACL 1.2 Rules (Working Draft) and PROV-O.
 - Scope: typed assertions, entity identity, semantic relations, state/event/process representation, temporal/spatial context, causal model candidates, conflict preservation, bounded inference, uncertainty, explanations and governed world-model revisions.
 - Non-duplication: AL-423 owns the structured world model; AL-418 retains episodic records; AL-415 performs specialist causal/logical reasoning; AL-421 evaluates reasoning quality; AL-413 governs durable promotion; AL-386 retains operational risk authority.
