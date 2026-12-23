@@ -102,147 +102,219 @@ Intervention type is not intervention instance; a set of labels is not a version
 
 ### AL383.01 — Pin the joint causal question
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Bind target population/system, unit, joint treatment strategy, comparator, outcomes, contrast, scale, time origin and horizon; reject an unpinned causal question.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.02 — Resolve canonical intervention members
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Resolve each intervention instance from its canonical owner by immutable identifier and version; do not infer membership from names, proximity or shared labels.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.03 — Construct a version-pinned strategy identity
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Construct a transient identity from member multiset, versions, targets, protocols, temporal relation, policy and provenance; keep it separate from canonical registries.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.04 — Preserve member multiplicity
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Compare member identifiers while preserving repeated administrations, distinct episodes, retries and repeated exposures; never deduplicate by intervention type.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.05 — Classify jointness semantics
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Classify the declared relationship as simultaneous, overlapping, sequential, recurrent, adaptive, conditional, nested, bundled, mixed or unknown using source records.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.06 — Pin the comparator strategy
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Resolve the complete comparator strategy and explicit omissions; keep unavailable or unspecified comparator members as unknown rather than absent.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.07 — Validate common target and unit scope
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Check whether members target the same unit, nested units, separate populations, shared resources or connected systems; preserve the unit-of-analysis contract.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.08 — Align time origins and horizons
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Bind event, decision, observation and processing clocks; check time origin, sampling grid, lag and horizon compatibility without fabricating precision.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.09 — Preserve sequence and partial order
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Consume precedence and concurrency constraints as a partial order; preserve incomparable events and unresolved ordering.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.10 — Audit order-sensitive strategy identity
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Check whether alternative orders are separately versioned strategies and retain noncommutativity/state dependence evidence from AL-214 without recomputation.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.11 — Bind adaptive decision rules
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Pin adaptive policy version, decision points, eligibility rules, history inputs and action mapping; distinguish dynamic regimes from static bundles.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.12 — Preserve treatment history at each decision point
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+At each decision point, bind only information available then; flag retrospective reconstruction, late-arriving observations and future-data leakage.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.13 — Separate assignment from joint exposure
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Trace assignment, offer, dispatch, delivery, execution, exposure, uptake and adherence as separate member/bundle states using AL-382 receipts.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.14 — Audit member-level fidelity continuity
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Verify that member-level fidelity receipts retain exact protocol, target, time, dose, content and source version; defer fidelity verdicts to AL-382.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.15 — Audit bundle-level fidelity continuity
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Check that the bundle's exact member set, timing, synchronization and target coverage match member receipts; never infer bundle fidelity from isolated member fidelity.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.16 — Preserve cumulative exposure semantics
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Verify the declared cumulative-exposure functional, units, window, weighting/decay, missingness and source lineage; do not calculate it or assume linearity.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.17 — Preserve carryover and washout semantics
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Bind persistence, carryover, residual effects and washout assumptions to the strategy version and outcome horizon; distinguish assumed from measured washout.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.18 — Detect shared and competing pathways
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Link shared, competing, mediated, moderated and feedback pathways only from canonical owner records; preserve their epistemic status and unresolved alternatives.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.19 — Preserve pairwise and higher-order owner outputs
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Bind AL-211 pairwise/higher-order interaction candidates, validation receipts, model class, search coverage and version to the exact member set.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.20 — Check scale-specific interaction meaning
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Preserve the exact interaction scale and contrast; prevent additive, multiplicative, risk, rate, information and mechanistic meanings from being substituted.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.21 — Audit bundle decomposition assumptions
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Check whether owners justified additivity or decomposition for this estimand and model class; absence of a detected interaction is not an additivity proof.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.22 — Preserve time-varying confounding dependencies
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Bind time-indexed covariates that influence later treatment decisions and outcomes; route treatment-confounder feedback and identification questions to AL-327.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.23 — Audit post-treatment variable roles
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Check owner-assigned roles of mediators, treatment-induced confounders, colliders and decision covariates at each time; do not reclassify or adjust them.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.24 — Preserve interference and spillover exposure mapping
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Verify the unit/network/cluster exposure mapping and other-unit treatment histories; do not silently assume SUTVA or no interference.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.25 — Audit positivity and strategy support
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Consume positivity/support results for the exact joint strategy and relevant histories; member-wise marginal support does not establish joint support.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.26 — Preserve consistency and treatment-version assumptions
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Check treatment consistency and version compatibility for each member and the complete bundle; keep materially distinct protocols separate.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.27 — Audit missing-member and contamination states
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Preserve not-assigned, not-offered, unavailable, not-delivered, not-executed, not-received, comparator contamination and unknown as distinct states.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.28 — Audit concurrent external interventions
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Bind concurrent policies, maintenance, environmental changes and external treatments that overlap the strategy window; do not absorb them into the bundle.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.29 — Preserve competing-event and truncation semantics
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Retain competing events, shutdown, failure, censoring and truncation that prevent later members or outcomes; do not recode them as ordinary non-adherence.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.30 — Audit outcome vector and multiplicity
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Bind every outcome separately to variable, unit, instrument, measurement version, time, horizon and analysis plan; retain component-level results for composites.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.31 — Preserve joint estimand identity
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Compare estimand types and exact target strategy; prevent total, joint, direct, indirect, controlled, dynamic-regime, per-protocol and assignment effects from being conflated.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.32 — Audit scale, contrast and reference strategy
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Verify comparator, contrast, marginal/conditional target, effect scale and population; equal numeric estimates do not establish equal estimands.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.33 — Audit cross-owner evidence dependency
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Trace each claim to its owner sources and classify shared, reused, derived and independent evidence; prevent repeated projections of one dataset from multiplying support.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.34 — Check temporal and version freshness
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Check compatibility and freshness of strategy, mechanism, mapping, execution, outcome and estimand snapshots at the requested historical cutoff.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.35 — Bound downstream joint-effect claims
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Compare downstream claim wording and structured fields with exact strategy identity, exposure history, identification status, scale and unresolved assumptions; emit only a bounded claim ceiling.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ### AL383.36 — Emit deterministic joint-strategy continuity receipt
 
-Consume canonical owner records, pin exact strategy/member/estimand identity, preserve version, temporal semantics, provenance and uncertainty, compare the handoff with the pinned contract, and emit a bounded read-only finding. Do not compute an interaction or causal effect.
+Serialize a deterministic read-only receipt containing identity, member histories, order, temporal semantics, owner refs, estimand continuity, uncertainty and non-mutation proof.
+
+**Output contract:** emit exact source references, identity/version checks, scope, evidence status, uncertainty and unresolved owner dependencies. This procedure is read-only and must not calculate an interaction or causal effect.
 
 ## 9. Invariants INV383-01–INV383-44
 
