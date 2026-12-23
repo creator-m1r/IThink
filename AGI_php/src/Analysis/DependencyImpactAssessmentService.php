@@ -56,6 +56,7 @@ final class DependencyImpactAssessmentService
             ]);
             if(($result['status']??null)==='EXACT_REVISION_VERIFIED') {
                 $result['canonical_content_bytes']=strlen(\IThink\AgiPhp\Memory\MemoryRepository::encodeCanonical($result['content']));
+                $result['review_routing_declaration']=$result['review_routing_declaration']??['status'=>'NOT_DECLARED','declaration'=>null];
                 unset($result['content']);
                 $verified[]=$result;
             }
