@@ -895,3 +895,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Returns `consistent=true` only after successful read-transaction closure; derives a deterministic SHA-256 snapshot ID from canonical evidence and runtime/schema identity.
 - Tightened AL-272-94: COMMIT_NOT_OBSERVED now requires the observed event candidate list to be completely empty, not merely to have zero exact payload matches.
 - Added in-memory SQLite integration fixtures and EXP-219. Runtime NOT_RUN; CI NOT_INVOKED. File-backed DELETE/WAL contention, crash, and busy tests remain pending.
+
+
+### AL-272-96 — Recovery Receipt Manifest Contract
+
+- Added `RecoveryReceiptManifestContract`, a strict versioned 1.0.0 envelope for pre-execution intent: immutable origin record/version/hash, AL-257 human-approval ledger reference, exact receipt identity/hash, participant before/after versions with precommitted expected content hashes, and complete expected event descriptors.
+- Contract SHA-256 uses the existing `MemoryRepository::encodeCanonical()`; unknown fields/versions, malformed IDs/hashes/timestamps, overlapping origin/receipt/participant IDs, duplicate participants/events, non-adjacent transitions, unapproved or execution-authorized approval references, and oversized manifests are rejected.
+- Added exact AL-272-95 reader-manifest projection, observed-evidence verification independent of participant ordering, and a receipt-binding structure that the future receipt writer must persist before hashing.
+- Explicit trust boundary: the contract digest is not a signature. This stage records AL-257 and origin references but does not independently authenticate the AL-182 ledger, verify Ed25519 signatures, or read the origin record. Receipt-writer/reconciler integration remains pending.
+- Added `AGI_php/tests/al272_96_recovery_receipt_manifest_contract.php` with 29 authored assertions, architecture contract, and EXP-220. Runtime NOT_RUN; CI NOT_INVOKED.
