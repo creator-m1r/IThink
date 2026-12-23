@@ -237,6 +237,11 @@ Version microscopic conclusions and dependent macroscopic claims; contradictions
 
 Coordinate state-level, spectroscopic, chemical and material descriptions through explicit scale-bridging contracts. Preserve coarse-graining assumptions, discarded degrees of freedom, domain limits and unresolved micro-to-macro explanations.
 
+
+### AL455.36 — Represent entanglement and nonclassical correlations
+
+Represent composite-system states, subsystem partitions, tensor-product structure, entanglement witnesses or declared entanglement measures, and correlations that cannot be reproduced by the selected separable-state model. Preserve basis, partition, mixedness, measurement context and evidence; distinguish entanglement from ordinary statistical correlation and do not infer it from correlation alone.
+
 ## 11. Acceptance boundary
 
 Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until actually executed. No quantum-chemistry accuracy, spectroscopy traceability, chemical identification or experimental certification is implied.
