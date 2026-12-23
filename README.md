@@ -796,3 +796,7 @@ README roadmap registration
 
 ## AL-AR04-586 — Unified Cognitive Action Governance
 - [AL-AR04-586 — intention management, permission verification and safe execution lifecycle](docs/architecture/00AR-04_AL-AR04-586_UNIFIED_COGNITIVE_ACTION_GOVERNANCE_INTENTION_MANAGEMENT_PERMISSION_VERIFICATION_SAFE_EXECUTION_LIFECYCLE.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-586 (120 сценариев, все NOT_STARTED), Research 174 (28 источников). L1 documentary specification; depends on AL-585. Reasoning, authorization, enforcement and safety planes remain independent.
+
+
+## AL-AR04-587 — Unified Cognitive Self-Monitoring
+- [AL-AR04-587 — metacognition, error detection, confidence calibration and cognitive integrity](docs/architecture/00AR-04_AL-AR04-587_UNIFIED_COGNITIVE_SELF_MONITORING_METACOGNITION_ERROR_DETECTION_CONFIDENCE_CALIBRATION_COGNITIVE_INTEGRITY.md) — 40 процедур, 275 уникальных последовательных инвариантов, 15 read-only views, EXP-587 (120 сценариев, все NOT_STARTED), Research 175 (28 источников). L1 documentary specification; monitoring and authorization remain independent.
