@@ -1,7 +1,7 @@
 # EXP-389 — План исследовательской проверки AL-476
 
 **Статус:** NOT_STARTED. **Тип:** документальный обзор и архитектурная проверка.  
-**Пакет:** AL-AR04-476; 36 evidence-analysis algorithms, 80 invariants, 10 read-only evidence views.
+**Пакет:** AL-AR04-476; 36 evidence-analysis algorithms, 86 invariants, 10 read-only evidence views.
 
 ## Цель
 
