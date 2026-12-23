@@ -75,7 +75,12 @@ $makePlan = static function (
                 'stable_id' => 'DID-TEST-001',
                 'revision_id' => 1,
             ],
-            'target_object_ref_key' => 'memory_core|derived_insight_dossier|DID-TEST-001|1',
+            'target_object_ref_key' => hash('sha256', MemoryRepository::encodeCanonical([
+                'owner_id' => 'memory_core',
+                'object_type' => 'derived_insight_dossier',
+                'stable_id' => 'DID-TEST-001',
+                'revision_id' => 1,
+            ])),
             'target_content_hash' => $targetHash,
             'assessment_digest' => $assessmentDigest,
             'routing_policy_digest' => $routingDigest,
