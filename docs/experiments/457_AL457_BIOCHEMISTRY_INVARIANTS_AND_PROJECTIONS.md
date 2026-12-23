@@ -65,6 +65,8 @@
 61. All validation scenarios remain NOT_STARTED until actually executed.
 62. No CI or GitHub Actions run is required or implied.
 
+63. Biochemical explanations preserve explicit bridges between molecular, enzyme, pathway and cellular scales; no scale transition is treated as self-evident.
+
 ## 10 read-only projections
 
 ### IM457-P01 — Biomolecule identity and provenance
