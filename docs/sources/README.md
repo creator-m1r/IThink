@@ -89,6 +89,7 @@
 | [69_NEUROSCIENCE_CONTINUAL_LEARNING_STABILITY_PLASTICITY.md](69_NEUROSCIENCE_CONTINUAL_LEARNING_STABILITY_PLASTICITY.md) | Continual learning, stability–plasticity dilemma, metaplasticity, forgetting, replay, relearning, transfer and lifelong neuroplasticity; AL-AR04-481 |
 | [70_NEUROSCIENCE_PROCEDURAL_SKILL_AUTOMATICITY.md](70_NEUROSCIENCE_PROCEDURAL_SKILL_AUTOMATICITY.md) | Procedural learning, skill acquisition, action sequences, chunking, automaticity, habit distinction, context-sensitive control and transfer; AL-AR04-482 |
 | [71_NEUROSCIENCE_ERROR_LEARNING_FEEDBACK.md](71_NEUROSCIENCE_ERROR_LEARNING_FEEDBACK.md) | Prediction errors, feedback processing, error monitoring, causal diagnosis, correction and independent verification; AL-AR04-483 |
+| [72_NEUROSCIENCE_ERROR_ATTENTION_RESOURCE_ALLOCATION.md](72_NEUROSCIENCE_ERROR_ATTENTION_RESOURCE_ALLOCATION.md) | Error salience, attentional capture, task focus/switching, interruption recovery, prospective memory and resource allocation; AL-AR04-484 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
