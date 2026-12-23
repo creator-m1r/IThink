@@ -1204,3 +1204,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-341 является read-only аудитором: не создаёт канонический Intent State, не меняет память, не планирует, не исполняет действия и не генерирует ответы. AL-274 остаётся владельцем ответа; AL-339 — контекстного разрешения; AL-340 — непрерывности доказательных связей.
 - Research 40: `docs/sources/40_INTENT_PRESERVATION_INSTRUCTION_FOLLOWING_AND_MULTITURN_DIALOGUE_COVERAGE.md`.
 - EXP-253: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-342 — Cognitive Load Estimation & Workload State Observation
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-342_COGNITIVE_LOAD_ESTIMATION_AND_WORKLOAD_STATE_OBSERVATION.md`.
+- 36 алгоритмов AL342.01–AL342.36; 44 инварианта INV342-01–INV342-44; 10 transient read-only projections; EXP-254 содержит 84 сценария T254-001–T254-084.
+- AL-342 формирует многомерный workload vector: активная элементная интерактивность, структурная/координационная/репрезентационная/интеграционная нагрузка, working set, context switching, uncertainty, conflicts, concurrency contention, recovery cost, computational cost и наблюдаемый прогресс.
+- AL-342 строго разделяет когнитивную структуру нагрузки, CPU/RAM/tokens/time и фактическое качество. Scalar score запрещён без валидированной task-family модели и независимой проверки.
+- AL-342 read-only; не планирует, не распределяет бюджеты, не меняет приоритеты, не прерывает процессы и не создаёт вторую память/очередь. AL-322 остаётся владельцем управляющих решений; AL-321 — workspace; AL-272-35 — metareasoning/VOC и allocation policies.
+- Research 41: `docs/sources/41_COGNITIVE_LOAD_ELEMENT_INTERACTIVITY_AND_WORKLOAD_MEASUREMENT.md`.
+- EXP-254: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, metric calibration, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
