@@ -241,6 +241,11 @@ Compare structural, kinetic, thermodynamic, spectroscopic, mutational, isotope-t
 
 Version biomolecule and condition-specific claims, evidence, models and dependencies. Route inference to AL-442, contradiction to AL-443, evidence calibration to AL-421, durable promotion to AL-413, scientific tests to AL-429 and physical/biomedical interventions to qualified human authority and AL-417.
 
+
+### AL457.36 — Reconcile biochemical model layers and condition-specific explanations
+
+Reconcile sequence, structure, conformational ensemble, ligand binding, catalytic cycle, kinetic model, pathway context and observed phenotype without collapsing their distinct evidence levels. Detect when an inference crosses biological scales without a justified bridge; preserve condition-specific model versions, dependency links, uncertainty and unresolved causal alternatives.
+
 ## 10. Acceptance boundary
 
 Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until actually executed. Documentation does not establish a working biochemical model, validated prediction, clinical capability or experimental result.
