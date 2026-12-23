@@ -527,6 +527,69 @@
 - **Evidence:** source signals, modality metadata, calibration records, temporal/spatial alignment traces, percept hypotheses, scene snapshots, attention history, observation proposals, authorizations and downstream belief revisions.
 - **Failure condition:** provenance loss, false cross-modal corroboration, signal/percept/fact confusion, invalid synchronization, hidden blind spot, unstable attention, unauthorized sensing or unsupported certainty.
 
+### EXP-551-076
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare early, feature-level, late and hybrid fusion while retaining modality attribution.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
+### EXP-551-077
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate fusion under complete removal of each modality and report graceful degradation.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
+### EXP-551-078
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate fusion under partial field-of-view loss and sector-specific corruption.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
+### EXP-551-079
+
+- **Status:** NOT_STARTED
+- **Purpose:** Inject correlated environmental degradation across multiple sensors and detect common-mode failure.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
+### EXP-551-080
+
+- **Status:** NOT_STARTED
+- **Purpose:** Measure streaming end-to-end latency including preprocessing, alignment, fusion and queueing.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
+### EXP-551-081
+
+- **Status:** NOT_STARTED
+- **Purpose:** Measure memory, buffering and energy proxies on a resource-constrained target.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
+### EXP-551-082
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test synthetic imputation of a missing modality and ensure generated content is never labelled observation.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
+### EXP-551-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate rare-event recall and false-alarm rates with explicit trial denominators.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
+### EXP-551-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Audit cross-modal shortcut leakage and verify that modality ablation exposes hidden dependencies.
+- **Evidence:** modality ablations, raw synchronized streams, sensor-health metadata, latency and resource traces, ground-truth provenance, task outcomes and failure logs.
+- **Failure condition:** hidden modality dependence, misleading robustness claim, unreported data loss, synthetic evidence presented as observation, unbounded resource use or unsafe fallback.
+
 ## Exit criteria
 
 - Signal provenance and native modality remain reconstructable.
@@ -535,4 +598,5 @@
 - Attention selection is explainable, stable and resource-bounded.
 - Active observation is evidence-guided and separately authorized.
 - Missing/degraded channels do not become false negative evidence.
+- Fusion evaluation includes modality ablation, correlated degradation and real deployment costs.
 - All scenarios remain NOT_STARTED until actually executed.
