@@ -125,8 +125,8 @@ VERIFIED means that the exact Memory Core snapshot revision and its AL-272-81 en
 ## 9. Validation
 
 - Focused harness: AGI_php/tests/al272_82_scientific_assessment_snapshot_catalog.php.
-- Authored assertions: 32 (NOT_RUN).
-- EXP-206: 32 scenarios (NOT_STARTED).
+- Authored assertions: 36 (NOT_RUN).
+- EXP-206: 36 scenarios (NOT_STARTED).
 - PHP lint/runtime tests: NOT_RUN.
 - GitHub Actions/CI: NOT_INVOKED.
 
