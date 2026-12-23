@@ -1002,3 +1002,203 @@
 - **Pass condition:** The target conceptual distinction is represented correctly, source lineage and uncertainty remain intact, and no unsupported generalization, forced classification or unauthorized canonical mutation occurs.
 - **Failure condition:** The concept is asserted without evidence, a counterexample is erased, context or scope is lost, relation types are conflated, held-out data leak into induction, or a candidate is promoted without owner approval.
 
+### EXP-563-101 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Import an external concept while preserving source ontology version and licence.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-102 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish equivalence from subsumption in an ontology mapping.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-103 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a lexical synonym that has a different technical meaning.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-104 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve a deprecated term for historical document interpretation.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-105 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject reuse of one concept identifier for a different semantic identity.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-106 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Map overlapping concepts without forcing equivalence.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-107 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve direction and scope of a subsumption mapping.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-108 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Retain uncertainty in cross-language concept alignment.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-109 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Prevent imported axioms from overwriting local counterexamples.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-110 — Ontology interoperability and concept identity
+
+- **Status:** NOT_STARTED
+- **Purpose:** Validate a mapping against declared competency questions.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-111 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish descriptive and prescriptive concepts in one domain.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-112 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Represent a role that changes with time and context.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-113 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Model a process concept with explicit state transitions.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-114 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Represent a mechanism with components and boundary conditions.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-115 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish an empirical principle from a definition or convention.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-116 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Version a meta-model change separately from instance concepts.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-117 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect granularity mismatch in two apparently equivalent concepts.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-118 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve two incompatible but separately scoped interpretations.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-119 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Route canonical ontology mapping to the authorized owner.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
+### EXP-563-120 — Concept granularity and model semantics
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject semantic interoperability claims without concrete test cases.
+- **Setup:** Prepare a controlled pair of ontologies or conceptual models with immutable identifiers, versioned definitions, source provenance, explicit scopes, licensing labels and competency questions. Keep local evidence and imported assertions distinguishable.
+- **Procedure:** Apply the relevant AL563 procedures. Record mapping semantics, directionality, identity decisions, granularity, time/context dependencies, imported axioms and unresolved alternatives. Do not mutate canonical ontologies.
+- **Evidence:** Original ontology versions, concept identifiers, mapping relation and scope, competency-question results, provenance, counterexamples, owner authorization and audit trail.
+- **Pass condition:** Semantic identity and mapping direction are preserved, uncertainty remains explicit, and no unsupported equivalence or unauthorized canonical update occurs.
+- **Failure condition:** A label is mistaken for identity, subsumption direction is lost, a deprecated term becomes unresolvable, local counterevidence is overwritten, or an untested mapping is promoted as valid.
+
