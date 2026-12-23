@@ -18,7 +18,7 @@
 13. Sprevak & Smith (2023). An Introduction to Predictive Processing Models of Perception and Decision-Making. https://doi.org/10.1111/tops.12704.
 14. Active inference and artificial reasoning (2026). https://doi.org/10.1038/s41467-026-77209-5.
 15. Bennett et al. (2016). Intrinsic valuation of information in decision making under uncertainty. https://doi.org/10.1371/journal.pcbi.1005020.
-16. Yang, Wolpert & Lengyel (2016). Theoretical perspectives on active sensing. https://doi.org/10.1016/j.cobeha.2016.06.009.
+16. Kidd, C., & Hayden, B. Y. (2015). The Psychology and Neuroscience of Curiosity. Neuron, 88(3), 449–460. https://doi.org/10.1016/j.neuron.2015.09.010.
 
 ## Синтезирующие записи
 17. **A — information seeking не сводится к attention или decision.** Это самостоятельная функциональная задача, но не новый runtime-владелец; внимание, мотивация, контроль и решение остаются у действующих владельцев.
