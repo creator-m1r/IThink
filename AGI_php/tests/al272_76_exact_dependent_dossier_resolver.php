@@ -20,7 +20,21 @@ function al27276ResolverCheck(bool $condition,string $message): void
 }
 
 $ref=['owner_id'=>'memory_core','object_type'=>'derived_insight_dossier','stable_id'=>'DID-42','revision_id'=>3];
-$contentBody=['dossier_id'=>'DID-42','dossier_revision'=>3,'claims'=>[['claim_id'=>'C-1','text'=>'Example claim']]];
+$contentBody=[
+    'dossier_id'=>'DID-42',
+    'dossier_revision'=>3,
+    'claims'=>[['claim_id'=>'C-1','text'=>'Example claim']],
+    'review_routing'=>[
+        'schema_version'=>'1.0.0',
+        'canonical_owner_id'=>'owner-42',
+        'requirements'=>[[
+            'requirement_id'=>'REQ-42',
+            'review_type'=>'DOMAIN_REVIEW',
+            'competency_ids'=>['domain-method'],
+            'reason_code'=>'DECLARED_VALIDATION_REQUIREMENT',
+        ]],
+    ],
+];
 $hash=hash('sha256',MemoryRepository::encodeCanonical($contentBody));
 $validRead=[
     'status'=>'EXACT_REVISION_READ',
@@ -35,6 +49,8 @@ $resolver=new ExactDependentDossierResolver(['memory_core'=>new AL27276FakeExact
 $verified=$resolver->resolve(['object_ref'=>$ref,'content_hash'=>$hash]);
 al27276ResolverCheck($verified['status']==='EXACT_REVISION_VERIFIED','exact owner revision and both canonical hashes verify');
 al27276ResolverCheck($verified['content']===$contentBody && $verified['claim_truth_changed']===false,'verified content is returned without truth mutation');
+al27276ResolverCheck($verified['review_routing_declaration']['status']==='DECLARED','versioned routing declaration is extracted only from verified exact dossier content');
+al27276ResolverCheck($verified['review_routing_declaration']['declaration']['canonical_owner_id']==='owner-42','canonical owner declaration is preserved in the bounded projection');
 
 $missing=(new ExactDependentDossierResolver([]))->resolve(['object_ref'=>$ref,'content_hash'=>$hash]);
 al27276ResolverCheck($missing['status']==='EXACT_REVISION_UNRESOLVED' && $missing['diagnostics'][0]['code']==='OWNER_READER_NOT_REGISTERED','unknown owner is unresolved without fallback');
@@ -71,4 +87,4 @@ try {
 }
 al27276ResolverCheck($invalidHashRejected,'manifest hash format is required');
 
-echo "AL-272-76 ExactDependentDossierResolver: PASS (8 assertions)\\n";
+echo "AL-272-76 ExactDependentDossierResolver: PASS (10 assertions)\\n";
