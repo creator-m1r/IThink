@@ -94,6 +94,7 @@
 | [74_NEUROSCIENCE_SLEEP_MEMORY_CONSOLIDATION.md](74_NEUROSCIENCE_SLEEP_MEMORY_CONSOLIDATION.md) | Sleep-dependent memory consolidation, replay, reconsolidation, interference and offline integration; AL-AR04-486 |
 | [75_NEUROSCIENCE_MEMORY_RETRIEVAL_RECONSTRUCTION.md](75_NEUROSCIENCE_MEMORY_RETRIEVAL_RECONSTRUCTION.md) | Memory retrieval, context reinstatement, source monitoring and reconstructive remembering; AL-AR04-487 |
 | [76_NEUROSCIENCE_PROSPECTIVE_MEMORY_INTENTION.md](76_NEUROSCIENCE_PROSPECTIVE_MEMORY_INTENTION.md) | Prospective memory, intention maintenance, cue-triggered retrieval and action authorization boundaries; AL-AR04-488 |
+| [77_NEUROSCIENCE_EPISODIC_FUTURE_SIMULATION.md](77_NEUROSCIENCE_EPISODIC_FUTURE_SIMULATION.md) | Episodic future thinking, constructive simulation, counterfactual cognition and provenance; AL-AR04-489 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
