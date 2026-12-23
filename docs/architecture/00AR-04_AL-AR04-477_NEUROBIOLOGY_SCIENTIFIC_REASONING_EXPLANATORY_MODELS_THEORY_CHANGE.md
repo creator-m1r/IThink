@@ -467,3 +467,8 @@ AL-524 uses scientific model uncertainty, mechanism-specific gaps and evidence n
 ## AL-525 interface — scientific memory and model abstraction
 
 AL-525 may consolidate episodes into candidate concepts, rules and procedures with full lineage, counterexamples and scope. AL-477 retains scientific/mechanistic model validity and theory review. Biological memory research informs functional distinctions but does not establish that IThink reproduces neural mechanisms.
+
+
+## AL-526 interface — scientific and mechanistic review of plans
+
+AL-526 may use scientific models to evaluate plan feasibility and consequences. AL-477 retains scientific/mechanistic validity and theory review. A coherent plan or brain-inspired control analogy is not proof of biological equivalence, scientific correctness or operational safety.
