@@ -15,9 +15,6 @@ Dynamic treatment regimes are sequences of decision rules mapping evolving histo
 **Limit:** optimality depends on the specified objective, data, assumptions, candidate action set and target population. The paper does not authorize automatic policy changes.
 
 ### 1.2 Lavori & Dawson (2000) — Sequential causal inference for adaptive strategies
-Lavori, P. W., & Dawson, R. (2000). *A design for testing clinical strategies: biased adaptive within-subject allocation*. Journal of the Royal Statistical Society: Series A, 163(1), 29–38.
-- https://doi.org/10.1111/1467-985X.001ಿಗಾಗಿ
-
 Lavori, P. W., & Dawson, R. (2008). *Sequential causal inference: Application to randomized trials of adaptive treatment strategies*. Clinical Trials, 5(4), 348–361.
 - https://doi.org/10.1177/1740774508095133
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC2723128/
