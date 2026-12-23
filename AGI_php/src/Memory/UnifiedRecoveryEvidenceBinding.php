@@ -51,7 +51,52 @@ final class UnifiedRecoveryEvidenceBinding
         $intent = self::verifyRegisteredIntent($registration);
 
         $manifest = RecoveryReceiptManifestContract::toReaderManifest($contract);
-        $snapshot = RecoveryReceiptSnapshotReader::read($snapshotPdo, $databaseIdentity, $manifest);
+        try {
+            $snapshot = RecoveryReceiptSnapshotReader::read($snapshotPdo, $databaseIdentity, $manifest);
+        } catch (\\Throwable) {
+            // A failed read is not evidence that the operation did or did not
+            // commit. Preserve uncertainty rather than leaking SQL details or
+            // upgrading an unavailable snapshot into a negative observation.
+            $reconciliation = [
+                'status' => 'COMMIT_UNKNOWN',
+                'snapshot_id' => null,
+                'database_identity' => $databaseIdentity,
+                'receipt_state' => 'UNAVAILABLE',
+                'participant_state' => 'UNAVAILABLE',
+                'event_state' => 'UNAVAILABLE',
+                'reasons' => ['RECOVERY_SNAPSHOT_READ_FAILED'],
+                'verified_participants' => [],
+                'verified_event_count' => 0,
+                'automatic_replay' => 'FORBIDDEN',
+                'release_authority' => 'NONE',
+            ];
+            return [
+                'schema_id' => self::SCHEMA_ID,
+                'schema_version' => self::SCHEMA_VERSION,
+                'status' => 'COMMIT_UNKNOWN',
+                'orchestration_status' => 'AL27300_UNIFIED_EVIDENCE_RECONCILED',
+                'evidence_binding_status' => 'SNAPSHOT_READ_FAILED',
+                'registration' => [
+                    'ledger_id' => $registration['ledger_id'],
+                    'event_id' => $registration['registration_event_id'],
+                    'event_hash' => $registration['registration_event_hash'],
+                    'sequence' => $registration['registration_sequence'],
+                    'contract_id' => $registration['contract_id'],
+                    'contract_hash' => $registration['contract_hash'],
+                    'operation_id' => $registration['operation_id'],
+                    'intent_hash' => $intent['intent_hash'],
+                ],
+                'snapshot_id' => null,
+                'database_identity' => $databaseIdentity,
+                'reconciliation' => $reconciliation,
+                'contract_evidence' => null,
+                'receipt_evidence' => null,
+                'execution_authorized' => false,
+                'automatic_replay' => 'FORBIDDEN',
+                'release_authority' => 'NONE',
+                'writes_performed' => false,
+            ];
+        }
         $reconciliation = RecoveryReceiptReconciler::reconcile($snapshot);
 
         $bindingStatus = 'RECONCILIATION_NOT_CONFIRMED';
