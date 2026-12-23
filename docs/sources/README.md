@@ -48,7 +48,8 @@
 | [31_BELIEF_REVISION_TRUTH_MAINTENANCE_DEPENDENCY_COHERENCE.md](31_BELIEF_REVISION_TRUTH_MAINTENANCE_DEPENDENCY_COHERENCE.md) | AGM belief revision, truth maintenance systems, assumption-based TMS, dependency-directed reconsideration, resource-bounded revision and knowledge-state coherence; AL-AR04-443 |## Преобразование исторического опыта
 
 | [32_CROSS_DOMAIN_KNOWLEDGE_INTEGRATION_ONTOLOGY_ALIGNMENT_PROVENANCE.md](32_CROSS_DOMAIN_KNOWLEDGE_INTEGRATION_ONTOLOGY_ALIGNMENT_PROVENANCE.md) | ontology/schema matching, cross-domain synthesis, heterogeneous knowledge graph alignment, provenance-aware integration, RDF/PROV-O and interdisciplinary knowledge integration; AL-AR04-444 |
-- [Граф происхождения исторических знаний](../principles/HISTORICAL_KNOWLEDGE_LINEAGE_GRAPH_SPEC.md) — обязательная структура связей от источника до гражданского применения и проверки.
+
+| [33_PROCEDURAL_KNOWLEDGE_EXTRACTION_SEMANTIC_PARSING_PROVENANCE.md](33_PROCEDURAL_KNOWLEDGE_EXTRACTION_SEMANTIC_PARSING_PROVENANCE.md) | procedural knowledge extraction, instructional semantic parsing, algorithm reconstruction, procedural graphs, provenance and validation; AL-AR04-445 |- [Граф происхождения исторических знаний](../principles/HISTORICAL_KNOWLEDGE_LINEAGE_GRAPH_SPEC.md) — обязательная структура связей от источника до гражданского применения и проверки.
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
