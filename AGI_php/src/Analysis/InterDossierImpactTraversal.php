@@ -64,14 +64,12 @@ final class InterDossierImpactTraversal
             if (!isset($seedKeys[$key])) {
                 $seedKeys[$key] = true;
                 $knownNodes[$key] = ['object_ref'=>$ref,'content_hash'=>$hash,'depth'=>0,'seed'=>true];
-                $queue[] = ['key'=>$key,'depth'=>0,'path'=>[]];
+                $queue[] = ['key'=>$key,'depth'=>0];
             }
         }
 
         $expanded = [];
         $edges = [];
-        $paths = [];
-        $pathSeen = [];
         $truncated = false;
         $cursor = 0;
         $edgeCount = 0;
@@ -145,31 +143,60 @@ final class InterDossierImpactTraversal
                     $edgeCount++;
                 }
 
-                $nextPath = $item['path'];
-                $nextPath[] = $edgeIdentity;
-                $pathKey = hash('sha256', $sourceKey . "\0" . $targetKey . "\0" . implode("\0", $nextPath));
-                if (!isset($pathSeen[$pathKey])) {
-                    if ($pathCount >= $maxPaths) {
-                        $diagnostics[] = ['code'=>'MAX_PATH_BUDGET_REACHED'];
-                        $truncated = true;
-                        break 2;
-                    }
-                    $pathSeen[$pathKey] = true;
-                    $paths[] = [
-                        'seed_object_ref'=>$item['path'] === [] ? $sourceRef : ($item['seed_ref'] ?? null),
-                        'from_object_ref'=>$sourceRef,
-                        'to_object_ref'=>$targetRef,
-                        'edge_ids'=>$nextPath,
-                    ];
-                    $pathCount++;
-                }
-
                 if (!isset($expanded[$targetKey])) {
-                    $queue[] = [
-                        'key'=>$targetKey,
-                        'depth'=>$depth+1,
-                        'path'=>$nextPath,
-                        'seed_ref'=>$item['seed_ref'] ?? $sourceRef,
+                    $queue[] = ['key'=>$targetKey,'depth'=>$depth+1];
+                }
+            }
+        }
+
+        // Enumerate all simple seed-to-dependent paths after graph discovery.
+        // Node-simple paths prevent cycles from generating infinite path families.
+        $adjacencyByKey = [];
+        foreach ($edges as $edgeId=>$edge) {
+            $fromKey = ExactDependencyIndex::objectRefKey($edge['from_object_ref']);
+            $toKey = ExactDependencyIndex::objectRefKey($edge['to_object_ref']);
+            $adjacencyByKey[$fromKey][] = ['edge_id'=>$edgeId,'to_key'=>$toKey];
+        }
+        foreach ($adjacencyByKey as &$outgoing) {
+            usort($outgoing, static fn(array $a,array $b): int => [$a['to_key'],$a['edge_id']] <=> [$b['to_key'],$b['edge_id']]);
+        }
+        unset($outgoing);
+        $paths = [];
+        $pathSeen = [];
+        $pathCount = 0;
+        foreach (array_keys($seedKeys) as $seedKey) {
+            $stack = [[
+                'node_key'=>$seedKey,
+                'node_path'=>[$seedKey=>true],
+                'edge_path'=>[],
+            ]];
+            while ($stack !== []) {
+                $state = array_pop($stack);
+                foreach (array_reverse($adjacencyByKey[$state['node_key']] ?? []) as $next) {
+                    if (isset($state['node_path'][$next['to_key']])) continue;
+                    $edgePath = $state['edge_path'];
+                    $edgePath[] = $next['edge_id'];
+                    $pathIdentity = hash('sha256', $seedKey . "\0" . implode("\0", $edgePath));
+                    if (!isset($pathSeen[$pathIdentity])) {
+                        if ($pathCount >= $maxPaths) {
+                            $diagnostics[] = ['code'=>'MAX_PATH_BUDGET_REACHED'];
+                            $truncated = true;
+                            break 2;
+                        }
+                        $pathSeen[$pathIdentity] = true;
+                        $paths[] = [
+                            'seed_object_ref'=>$knownNodes[$seedKey]['object_ref'],
+                            'dependent_object_ref'=>$knownNodes[$next['to_key']]['object_ref'],
+                            'edge_ids'=>$edgePath,
+                        ];
+                        $pathCount++;
+                    }
+                    $nodePath = $state['node_path'];
+                    $nodePath[$next['to_key']] = true;
+                    $stack[] = [
+                        'node_key'=>$next['to_key'],
+                        'node_path'=>$nodePath,
+                        'edge_path'=>$edgePath,
                     ];
                 }
             }
@@ -191,7 +218,7 @@ final class InterDossierImpactTraversal
                 $b['binding_node_id'] ?? '',
             ];
         });
-        usort($paths, static fn(array $a,array $b): int => [$a['edge_ids'],$a['from_object_ref'],$a['to_object_ref']] <=> [$b['edge_ids'],$b['from_object_ref'],$b['to_object_ref']]);
+        usort($paths, static fn(array $a,array $b): int => [$a['edge_ids'],$a['seed_object_ref'],$a['dependent_object_ref']] <=> [$b['edge_ids'],$b['seed_object_ref'],$b['dependent_object_ref']]);
         $cycleReport = $this->cycleReport($knownNodes, $edgeList);
         if ($cycleReport['cyclic_object_ref_keys'] !== []) {
             $diagnostics[] = ['code'=>'INTER_DOSSIER_CYCLE_DETECTED'];
