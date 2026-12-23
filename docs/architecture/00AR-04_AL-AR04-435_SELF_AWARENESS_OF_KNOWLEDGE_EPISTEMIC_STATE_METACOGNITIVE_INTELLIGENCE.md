@@ -342,3 +342,8 @@ AL-528 exposes uncertainty about error existence, localization, causal attributi
 ## AL-528 interface — metacognitive error awareness
 
 AL-528 exposes uncertainty about error existence, localization, causal attribution, generalization, regression risk and learning status to AL-435. The unified mind must be able to report 'cause unknown', 'lesson unvalidated' and 'insufficient evidence' without fabricating closure.
+
+
+## AL-529 interface — competence self-assessment
+
+AL-529 supplies AL-435 with competence evidence by task family, context, independence, assistance, correctness, robustness, recency, retention and transfer distance. AL-435 exposes what the system can and cannot do, including unassessed domains and uncertainty. No single global mastery score is assumed.
