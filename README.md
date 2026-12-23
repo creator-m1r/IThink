@@ -1028,3 +1028,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Сохранено разделение ответственности с AL105, AL-AR04-272-35, 00AN, AL321, вниманием, планированием, арбитражем и владельцами внешних действий.
 - Научные основания: Expected Value of Control (Shenhav et al., 2013), rational metareasoning (Russell & Wefald, 1991), Learned Value of Control (Lieder et al., 2018), anytime/interruptible algorithms (Dean & Boddy, 1988; Russell & Zilberstein, 1991), confidence and information seeking (Desender et al., 2018).
 - Статус L1: EXP-233 NOT_STARTED. Код, тесты, benchmark и фактическая производительность не заявляются. CI не запускался.
+
+## AL-AR04-323 — распределённая локальная обработка и межмасштабная координация
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-323_DISTRIBUTED_LOCAL_COGNITION_CROSS_SCALE_COORDINATION.md`.
+- 36 алгоритмов AL323.01–AL323.36; 42 инварианта INV323-01–INV323-42; 64 сценария T234-001–T234-064 в EXP-234; 6 семейств структур данных.
+- Формализованы source/entity/task/domain-local scopes, Local Process Contracts, Local Result Envelope, разделение похожих паттернов, локальная обратная связь, навигационные представления, деградация при потере канала, cross-scale mapping, resource-aware local/central/hybrid execution и передача конфликтов владельцам AL-129/130/321/322.
+- Научные основания: распределённое управление конечностями осьминога; локальная сенсомоторная координация; птичья пространственная память и комплементарные каналы навигации; ассоциативное обучение и pattern separation у насекомых; сравнение гиппокампальной и центрально-комплексной навигации.
+- Research 22: `docs/sources/22_DISTRIBUTED_LOCAL_PROCESSING_CROSS_SCALE_COORDINATION_AND_NAVIGATION.md`.
+- EXP-234: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
