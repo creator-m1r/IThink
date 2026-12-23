@@ -232,6 +232,11 @@ Connect molecular pathway, kinetics and selectivity to AL-451 material changes a
 
 Version hypotheses, evidence, assumptions, calculations and dependent claims. Route contradiction to AL-443, evidence quality to AL-421, durable promotion to AL-413, scientific test design to AL-429 and all physical interventions to AL-417.
 
+
+### AL456.36 — Evaluate mechanism robustness across condition changes
+
+Evaluate whether a proposed mechanism remains consistent when temperature, pressure, solvent, concentration, isotope composition, catalyst state or phase changes within a declared domain. Detect pathway switching, parameter drift and model breakdown; preserve condition-specific mechanism versions rather than extrapolating one pathway universally.
+
 ## 10. Acceptance boundary
 
 Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until actually executed. No mechanism, reaction prediction, process-safety or experimental validation is implied by documentation alone.
