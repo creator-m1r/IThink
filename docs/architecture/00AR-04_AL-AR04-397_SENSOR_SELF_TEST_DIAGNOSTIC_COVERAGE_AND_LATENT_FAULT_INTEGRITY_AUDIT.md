@@ -388,6 +388,13 @@ All projections are transient and read-only. They do not create a second failure
 - `NOT_ASSESSABLE`
 - `ABSTAIN_REQUIRED`
 
+Additional scenario outcome tokens used in EXP-310:
+- `PASS`
+- `FAIL`
+- `FAIL_AUTHORITY_BOUNDARY`
+
+These are scenario-local conformance labels, not global accuracy or truth scores.
+
 Verdicts are evidence classifications for one declared device/application/failure-mode scope. They are not functional-safety certification, SIL/PL claims, device-health scores or permissions to continue operation.
 
 ## 11. Mandatory abstention conditions
