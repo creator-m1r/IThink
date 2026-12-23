@@ -91,6 +91,7 @@
 | [71_NEUROSCIENCE_ERROR_LEARNING_FEEDBACK.md](71_NEUROSCIENCE_ERROR_LEARNING_FEEDBACK.md) | Prediction errors, feedback processing, error monitoring, causal diagnosis, correction and independent verification; AL-AR04-483 |
 | [72_NEUROSCIENCE_ERROR_ATTENTION_RESOURCE_ALLOCATION.md](72_NEUROSCIENCE_ERROR_ATTENTION_RESOURCE_ALLOCATION.md) | Error salience, attentional capture, task focus/switching, interruption recovery, prospective memory and resource allocation; AL-AR04-484 |
 | [73_NEUROSCIENCE_COGNITIVE_EFFORT_FATIGUE_RECOVERY.md](73_NEUROSCIENCE_COGNITIVE_EFFORT_FATIGUE_RECOVERY.md) | Cognitive work vs subjective effort, effort valuation, fatigue, performance, recovery and resource constraints; AL-AR04-485 |
+| [74_NEUROSCIENCE_SLEEP_MEMORY_CONSOLIDATION.md](74_NEUROSCIENCE_SLEEP_MEMORY_CONSOLIDATION.md) | Sleep-dependent memory consolidation, replay, reconsolidation, interference and offline integration; AL-AR04-486 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
