@@ -17,7 +17,9 @@ The test checks:
 6. Re-registering the identical contract is idempotent and preserves the original event hash.
 7. A second contract cannot reuse the same operation ID.
 8. Executor resolution rejects a substituted contract hash.
-9. The inherited AL-272-97 negative cases still reject a substituted approval event hash and origin content hash.
+9. AL-182 triggers reject UPDATE and DELETE of the registration event.
+10. A different operation cannot reuse the same contract ID.
+11. The inherited AL-272-97 negative cases still reject a substituted approval event hash and origin content hash.
 
 ## Command
 
