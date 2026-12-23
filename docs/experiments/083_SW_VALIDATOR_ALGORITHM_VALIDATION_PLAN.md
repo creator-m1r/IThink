@@ -6,7 +6,7 @@
 **Date:** 2026-12-23  
 **Status:** VALIDATION_PLAN / NOT_EXECUTED  
 **Maturity:** L1 documentary plan  
-**Scenarios:** 42, VAL-001…VAL-042  
+**Scenarios:** 46, VAL-001…VAL-046  
 **Rule:** ITHINK_NO_SIMPLIFICATION = TRUE  
 **CI boundary:** GitHub Actions/CI requires separate explicit owner authorization.
 
@@ -274,9 +274,34 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED
 - **Evidence:** fixture digest, validator/policy/schema versions, execution log, typed result, explanation tree and reviewer receipt.
 - **Status:** NOT_STARTED.
 
+
+### VAL-043 — ValidationAssessmentReceipt structural closure
+- **Action:** validate a receipt with all required context, schema/policy/validator bindings, phase receipts, check vector, invalidation state and eligibility fields; then omit each required field in separate fixtures.
+- **Expected:** complete receipt shape passes; each omission fails; unsupported result/eligibility enum fails.
+- **Evidence:** fixture digests, pinned schema digest, structural validator output and reviewer receipt.
+- **Status:** NOT_STARTED.
+
+### VAL-044 — CheckResult and PhaseReceipt consistency
+- **Action:** compare phase check IDs with actual CheckResult IDs; test duplicate IDs, missing check results and contradictory phase outcomes.
+- **Expected:** duplicate/unresolved references and contradictions remain explicit semantic errors; no automatic PASS projection.
+- **Evidence:** check graph, fixture digests and semantic discrepancy report.
+- **Status:** NOT_STARTED.
+
+### VAL-045 — Explanation graph integrity
+- **Action:** validate parentNodeId references, unique node IDs, display ordering and forbidden cycles in explanation nodes.
+- **Expected:** missing parents, duplicate IDs and cycles fail semantic validation; a valid acyclic graph remains traceable from conclusion to evidence.
+- **Evidence:** graph fixtures, cycle report and explanation traversal.
+- **Status:** NOT_STARTED.
+
+### VAL-046 — Blocker ownership and waiver authority
+- **Action:** evaluate blockers with identified/unknown owner, required evidence and WAIVED_BY_AUTHORIZED_OWNER state with/without a valid authority-bound waiver.
+- **Expected:** text-only waiver cannot resolve a blocker; missing owner or invalid waiver remains OPEN/UNKNOWN/BLOCKED.
+- **Evidence:** authority grant reference, waiver receipt, blocker state and owner review.
+- **Status:** NOT_STARTED.
+
 ## 4. Acceptance criteria
 
-1. All 42 scenarios have unique IDs and independently reviewable evidence.
+1. All 46 scenarios have unique IDs and independently reviewable evidence.
 2. The result vector preserves every individual check state; summary never hides a blocker.
 3. Structural, semantic, identity, authorization, cryptographic and transition checks remain separate.
 4. Unknown, stale, revoked, inaccessible, partial and not-run evidence never silently becomes PASS.
@@ -288,7 +313,7 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED
 
 ## 5. Execution status
 
-- Scenarios: 42 / 42 NOT_STARTED.
+- Scenarios: 46 / 46 NOT_STARTED.
 - Validator implementation: NOT_IMPLEMENTED.
 - Fixtures: NOT_CREATED.
 - Structural validation run: NOT_RUN.
