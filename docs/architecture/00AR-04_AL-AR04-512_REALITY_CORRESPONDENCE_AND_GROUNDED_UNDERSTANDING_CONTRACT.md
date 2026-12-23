@@ -530,3 +530,8 @@ AL-527 links material factual premises and observed consequences to AL-512 reali
 ## AL-527 interface — grounded decision premises and outcomes
 
 AL-527 links material factual premises and observed consequences to AL-512 reality-correspondence qualification. Preferences and values are not empirical truth claims. A decision rationale must distinguish evidence-backed facts, model-based predictions, assumptions and normative judgments.
+
+
+## AL-528 interface — reality-grounded experience and lesson qualification
+
+AL-528 links experience claims to AL-512 qualified observations and source provenance. A generated explanation, reconstructed episode, simulated result or candidate lesson cannot be represented as a directly observed fact. Approved lessons preserve the boundary between evidence, inference and hypothesis.
