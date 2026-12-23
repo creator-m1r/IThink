@@ -224,6 +224,78 @@ try {
 }
 al27281Check($statusRejected, 'assessment cannot overstate scientific validation');
 
+$disconnected = $assessment;
+$disconnected['graph']['edges'][0]['from_object_ref'] = $ref2;
+$disconnectedRejected = false;
+try {
+    $service->persist($disconnected, $provenance, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $disconnectedRejected = $error->getMessage() === 'AL27281_GRAPH_PATH_DISCONNECTED';
+}
+al27281Check($disconnectedRejected, 'disconnected graph path is rejected');
+
+$wrongEndpoint = $assessment;
+$wrongEndpoint['graph']['paths'][0]['dependent_object_ref'] = $ref;
+$endpointRejected = false;
+try {
+    $service->persist($wrongEndpoint, $provenance, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $endpointRejected = $error->getMessage() === 'AL27281_GRAPH_PATH_ENDPOINT_MISMATCH';
+}
+al27281Check($endpointRejected, 'path endpoint mismatch is rejected');
+
+$duplicateEdge = $assessment;
+$duplicateEdge['graph']['edges'][] = $duplicateEdge['graph']['edges'][0];
+$duplicateEdge['graph']['counts']['edges'] = 2;
+$duplicateEdge['counts']['dependency_edges'] = 2;
+$duplicateEdgeRejected = false;
+try {
+    $service->persist($duplicateEdge, $provenance, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $duplicateEdgeRejected = $error->getMessage() === 'AL27281_GRAPH_EDGE_INVALID';
+}
+al27281Check($duplicateEdgeRejected, 'duplicate graph edge IDs are rejected');
+
+$wrongCompleteness = $assessment;
+$wrongCompleteness['graph']['status'] = 'TRAVERSAL_INCOMPLETE';
+$completenessRejected = false;
+try {
+    $service->persist($wrongCompleteness, $provenance, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $completenessRejected = $error->getMessage() === 'AL27281_ASSESSMENT_COMPLETENESS_STATUS_MISMATCH';
+}
+al27281Check($completenessRejected, 'assessment completeness cannot contradict traversal status');
+
+$wrongManifestHash = $provenance;
+$wrongManifestHash['dependency_manifests'][0]['content_hash'] = str_repeat('9', 64);
+$manifestHashRejected = false;
+try {
+    $service->persist($assessment, $wrongManifestHash, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $manifestHashRejected = $error->getMessage() === 'AL27281_DEPENDENCY_MANIFEST_HASH_MISMATCH';
+}
+al27281Check($manifestHashRejected, 'manifest provenance hash must match the graph edge');
+
+$missingManifest = $provenance;
+$missingManifest['dependency_manifests'] = [];
+$missingManifestRejected = false;
+try {
+    $service->persist($assessment, $missingManifest, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $missingManifestRejected = $error->getMessage() === 'AL27281_DEPENDENCY_MANIFEST_PROVENANCE_INCOMPLETE';
+}
+al27281Check($missingManifestRejected, 'every graph manifest revision must be pinned in provenance');
+
+$duplicateManifest = $provenance;
+$duplicateManifest['dependency_manifests'][] = $duplicateManifest['dependency_manifests'][0];
+$duplicateManifestRejected = false;
+try {
+    $service->persist($assessment, $duplicateManifest, 'al27281-test');
+} catch (InvalidArgumentException $error) {
+    $duplicateManifestRejected = $error->getMessage() === 'AL27281_DEPENDENCY_MANIFEST_DUPLICATE';
+}
+al27281Check($duplicateManifestRejected, 'duplicate manifest provenance revisions are rejected');
+
 $changedProvenance = $provenance;
 $changedProvenance['parameters']['max_depth'] = 32;
 $changed = $service->persist($assessment, $changedProvenance, 'al27281-test');
@@ -233,4 +305,4 @@ al27281Check($changed['record_id'] !== $first['record_id'], 'snapshot identity i
 $record = $memory->getRecord($first['record_id']);
 al27281Check((int) $record['current_version'] === 1, 'identical retry never appends a revision');
 
-echo "AL-272-81 ScientificAssessmentSnapshotPersistenceService: PASS (24 assertions)\n";
+echo "AL-272-81 ScientificAssessmentSnapshotPersistenceService: PASS (31 assertions)\n";
