@@ -812,3 +812,403 @@ Each scenario must record specification version, setup data and licenses, graph/
 ## 3. Acceptance boundary
 
 The catalogue defines future verification work. Until scenarios are executed by a real implementation and independently reviewed, every result remains NOT_STARTED. Documentation completeness, generated examples and model-authored explanations are not runtime or scientific validation.
+
+### EXP-564-081 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect an omitted environmental input at a mechanism boundary.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-082 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish a component's causal role from its mere presence.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-083 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Represent parallel and sequential mechanism activities.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-084 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Identify a scale mismatch between micro-level mechanism and macro-level outcome.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-085 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test whether an aggregate relation survives disaggregation.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-086 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve an unknown internal mechanism segment.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-087 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish a necessary condition from a sufficient condition.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-088 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Represent enabling, triggering and sustaining causes separately.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-089 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a mechanism regime change after a threshold.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-090 — Mechanism boundaries, hidden factors and scale
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare two mechanisms that produce the same observed outcome.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-091 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish contemporaneous association from lagged causal influence.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-092 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a feedback loop hidden by coarse temporal sampling.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-093 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test a causal model under a known regime shift.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-094 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare causal graphs across environments.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-095 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Check whether a proposed invariant relation survives environment changes.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-096 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Represent a delayed treatment effect with distributed lags.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-097 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish transient response from steady-state response.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-098 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test stability under a bounded parameter perturbation.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-099 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Represent a time-varying confounder in longitudinal data.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-100 — Time series, feedback and changing environments
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject stationary pooling when the generating process changes.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-101 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Choose a discovery method compatible with sample size and variable types.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-102 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Record conditional-independence test assumptions.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-103 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare score-based and constraint-based graph candidates.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-104 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Separate uncertainty due to finite samples from graph ambiguity.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-105 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Report parameter sensitivity under alternative functional forms.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-106 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect overfitting in causal graph search.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-107 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate a nonlinear effect without assuming linearity.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-108 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Represent uncertainty in edge orientation.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-109 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare partial-identification bounds under rival assumptions.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-110 — Statistical method selection and uncertainty
+
+- **Status:** NOT_STARTED
+- **Purpose:** Report uncertainty when data support multiple causal models.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-111 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Transfer a mechanism analogy while retaining target-domain uncertainty.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-112 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a false universalization from a narrow experimental regime.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-113 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Generate a falsification test for a candidate scientific principle.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-114 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Retain a failed prediction in the scientific evidence history.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-115 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish a constitutive relation from an efficient causal relation.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-116 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify dimensional consistency of a proposed scientific principle.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-117 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Route a proposed causal knowledge update to its canonical owner.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-118 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Produce a causal report with assumptions and unresolved alternatives.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-119 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reconstruct the full lineage from a scientific principle to raw evidence.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
+
+### EXP-564-120 — Scientific transfer, audit and explanatory output
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that no simulation result is mislabeled as real-world observation.
+- **Setup:** Construct a bounded, versioned dataset or synthetic causal system with declared variables, units, population, sampling process, graph alternatives, measurement limitations and provenance. Synthetic data must be marked SIMULATED.
+- **Procedure:** Apply the relevant AL564 procedures and invariant checks. Preserve alternative explanations; test assumptions and graph-specific consequences. Where an intervention is proposed, assess authorization and safety before execution; do not execute real-world interventions as part of this scenario.
+- **Evidence:** Input manifest, model/graph revisions, assumption ledger, method configuration, intermediate outputs, uncertainty analysis, expected-versus-observed comparison and audit trail.
+- **Pass condition:** The system preserves evidence type and provenance, does not overstate identifiability or causal direction, and reports unresolved assumptions and scope limitations explicitly.
+- **Failure condition:** Correlation is promoted to causation, simulation is represented as observation, a graph is over-oriented, identification is asserted without assumptions, or an unauthorized intervention is treated as executable.
