@@ -58,6 +58,8 @@ ISO/IEC 42001:2023. Information technology — Artificial intelligence — Manag
 
 29. Cadena, C., Carlone, L., Carrillo, H., et al. (2016). Past, Present, and Future of Simultaneous Localization and Mapping: Toward the Robust-Perception Age. IEEE Transactions on Robotics, 32(6), 1309–1332. https://doi.org/10.1109/TRO.2016.2624754
 
+28. ISO 23247-1:2021. Automation systems and integration — Digital twin framework for manufacturing — Part 1: Overview and general principles.
+
 ## Research synthesis
 
 Scene representation is task-dependent: localization, obstacle reasoning and semantic scene understanding require different levels of geometry and object structure. Multi-sensor systems must account for modality, calibration, clock synchronization, spatial registration and evidence dependence. Multi-object tracking requires explicit data association, track lifecycle, occlusion handling and re-identification. Probabilistic filtering provides a principled language for uncertainty in states and associations, but any specific model must be validated for its operating conditions.
