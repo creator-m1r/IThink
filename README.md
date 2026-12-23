@@ -79,6 +79,7 @@ IThink — не утверждение, что мозг работает как 
 - [Research 17 — внимание, приоритетный отбор и когнитивный контроль](docs/sources/17_ATTENTION_PRIORITY_SELECTION_AND_COGNITIVE_CONTROL.md) — распределённый контроль внимания, priority maps, переориентация, история выбора и локальная обработка.
 - [Research 18 — внутренние модели, предсказание и контрфактическое рассуждение](docs/sources/18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md) — forward/inverse models, hippocampal replay и planning, prediction error, причинные вмешательства и сценарии будущего.
 - [Research 19 — причинное активное экспериментирование и различение гипотез](docs/sources/19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md) — адаптивный выбор вмешательств, различимость моделей, причинные временные ряды и value of information.
+- [Research 23 — hippocampal replay и последовательная реактивация опыта](docs/sources/23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md) — forward/reverse replay, композиционное связывание, приоритетное офлайн-обучение, temporal credit candidates и защита от ложной причинности.
 
 ## Документация
 
@@ -1037,3 +1038,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Научные основания: распределённое управление конечностями осьминога; локальная сенсомоторная координация; птичья пространственная память и комплементарные каналы навигации; ассоциативное обучение и pattern separation у насекомых; сравнение гиппокампальной и центрально-комплексной навигации.
 - Research 22: `docs/sources/22_DISTRIBUTED_LOCAL_PROCESSING_CROSS_SCALE_COORDINATION_AND_NAVIGATION.md`.
 - EXP-234: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
+
+## AL-AR04-324 — оркестрация воспроизведения опыта и последовательное извлечение
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-324_EXPERIENCE_REPLAY_ORCHESTRATION_SEQUENTIAL_RECALL_AND_TEMPORAL_CREDIT.md`.
+- 32 алгоритма AL324.01–AL324.32; 32 инварианта INV324-01–INV324-32; 70 сценариев T235-001–T235-070 в EXP-235; 6 семейств структур данных.
+- AL-324 не дублирует память и консолидацию AL-177/178/245: он управляет replay-сеансами, forward/reverse/query-guided/compositional цепочками, continuity/gap detection, prediction-error triggers, temporal credit candidates, lineage-aware evidence accounting, checkpoints и typed handoff.
+- Научные основания: hippocampal replay и системная консолидация (Brodt et al., 2023); forward/reverse replay (Gillespie, 2025); осторожная трактовка awake replay как приоритетного офлайн-обучения (Gillespie et al., 2025); генеративная реконструкция (Spens & Burgess, 2024).
+- Research 23: `docs/sources/23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md`.
+- EXP-235: NOT_STARTED. Реализация, fixtures, тесты, benchmark и независимая валидация не заявляются. GitHub Actions/CI не запускались.
