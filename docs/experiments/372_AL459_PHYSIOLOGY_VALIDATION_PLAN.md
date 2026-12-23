@@ -108,7 +108,7 @@
 83. **T372-083:** Represent life-course transitions with uncertainty and temporal evidence. — **Status:** `NOT_STARTED`.
 84. **T372-084:** Compare juvenile and adult physiology without assuming parameter invariance. — **Status:** `NOT_STARTED`.
 
-## Group H — Stress, adaptation and multi-organ coupling
+## Group H — Stress, evidence, integrated models and governance
 
 85. **T372-085:** Represent acute stress response across neural, endocrine and immune pathways. — **Status:** `NOT_STARTED`.
 86. **T372-086:** Distinguish acclimation from evolutionary adaptation. — **Status:** `NOT_STARTED`.
@@ -118,25 +118,10 @@
 90. **T372-090:** Represent thermal stress with behavior and heat exchange. — **Status:** `NOT_STARTED`.
 91. **T372-091:** Detect cascading effects across two or more organ systems. — **Status:** `NOT_STARTED`.
 92. **T372-092:** Preserve reserve capacity and compensatory redundancy. — **Status:** `NOT_STARTED`.
-93. **T372-093:** Distinguish a single abnormal variable from multi-organ failure evidence. — **Status:** `NOT_STARTED`.
-94. **T372-094:** Compare competing mechanisms for an observed physiological response. — **Status:** `NOT_STARTED`.
-95. **T372-095:** Represent recovery and decompensation as distinct trajectories. — **Status:** `NOT_STARTED`.
-96. **T372-096:** Preserve environmental and nutritional confounders in cross-study inference. — **Status:** `NOT_STARTED`.
-
-## Group I — Evidence, integrated models and governance
-
-97. **T372-097:** Represent calibration and sampling site for a physiological measurement. — **Status:** `NOT_STARTED`.
-98. **T372-098:** Distinguish reference interval from diagnostic threshold and treatment target. — **Status:** `NOT_STARTED`.
-99. **T372-099:** Preserve units and measurement method across multi-study comparisons. — **Status:** `NOT_STARTED`.
-100. **T372-100:** Compare time series without erasing sampling frequency differences. — **Status:** `NOT_STARTED`.
-101. **T372-101:** Represent missing data and assay detection limits. — **Status:** `NOT_STARTED`.
-102. **T372-102:** Distinguish direct measurement from latent physiological-state inference. — **Status:** `NOT_STARTED`.
-103. **T372-103:** Validate an integrated model with held-out observations. — **Status:** `NOT_STARTED`.
-104. **T372-104:** Preserve parameter non-identifiability and alternative model structures. — **Status:** `NOT_STARTED`.
-105. **T372-105:** Generate a discriminating prediction between competing inter-organ models. — **Status:** `NOT_STARTED`.
-106. **T372-106:** Trace an organism-level explanation to molecular, cellular and organ evidence. — **Status:** `NOT_STARTED`.
-107. **T372-107:** Route belief revision and evidence quality to their canonical owners. — **Status:** `NOT_STARTED`.
-108. **T372-108:** Keep real-world intervention authorization outside AL-459. — **Status:** `NOT_STARTED`.
+93. **T372-093:** Represent calibration, sampling site and units for a physiological measurement. — **Status:** `NOT_STARTED`.
+94. **T372-094:** Distinguish reference interval from diagnostic threshold and treatment target. — **Status:** `NOT_STARTED`.
+95. **T372-095:** Validate an integrated model with held-out observations and preserve non-identifiability. — **Status:** `NOT_STARTED`.
+96. **T372-096:** Trace a cross-scale explanation to evidence and keep intervention authorization under AL-417. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
