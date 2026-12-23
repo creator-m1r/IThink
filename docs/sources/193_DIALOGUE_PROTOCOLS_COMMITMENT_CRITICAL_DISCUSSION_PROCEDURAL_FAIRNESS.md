@@ -20,8 +20,8 @@
 1. Walton, D. N. & Krabbe, E. C. W. (1995). *Commitment in Dialogue: Basic Concepts of Interpersonal Reasoning*. SUNY Press. https://books.google.com/books?id=6nU8TpVmW08C
 2. van Eemeren, F. H. & Grootendorst, R. (2004). *A Systematic Theory of Argumentation: The Pragma-Dialectical Approach*. Cambridge University Press. https://doi.org/10.1017/CBO9780511616389
 3. Prakken, H. (2005). Coherence and flexibility in dialogue games for argumentation. *Journal of Logic and Computation*, 15(6), 1009–1040. https://doi.org/10.1093/logcom/exi046
-4. McBurney, P. & Parsons, S. (2009). Dialogue games for agent argumentation. In *Argumentation in Artificial Intelligence*. Springer. https://doi.org/10.1007/978-0-387-98197-0_10
-5. McBurney, P., Hitchcock, D. & Parsons, S. (2007). The eightfold way of deliberation dialogue. *International Journal of Intelligent Systems*, 22(1), 95–132. https://doi.org/10.1002/int.201ರಾಜ
+4. McBurney, P. & Parsons, S. (2009). Dialogue games for agent argumentation. In *Argumentation in Artificial Intelligence*. Springer. https://doi.org/10.1007/978-0-387-98197-0_13
+5. McBurney, P., Hitchcock, D. & Parsons, S. (2007). The eightfold way of deliberation dialogue. *International Journal of Intelligent Systems*, 22(1), 95–132. https://doi.org/10.1002/int.20191
 6. Hamblin, C. L. (1970). *Fallacies*. Methuen.
 7. van Eemeren, F. H. & Houtlosser, P. (2002). Strategic maneuvering: maintaining a delicate balance. In *Dialectic and Rhetoric: The Warp and Woof of Argumentation*. Kluwer.
 8. Prakken, H. (2010). An abstract framework for argumentation with structured arguments. *Argument & Computation*, 1(2), 93–124. https://doi.org/10.1080/19462166.2010.486124
