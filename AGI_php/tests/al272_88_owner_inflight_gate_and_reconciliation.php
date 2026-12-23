@@ -52,6 +52,7 @@ $circuitPhase88 = $gate88->transition(
     'owner-alpha', $reqA88, 1, 'CIRCUIT_AUTHORIZATION_STARTED', 'CIRCUIT_AUTHORIZED', [], 'al27288-test', $now88
 );
 al27288Check($circuitPhase88['status'] === 'GATE_PHASE_RECORDED', 'CAS transition records circuit admission phase');
+$circuits88->authorize('owner-alpha', $reqA88, 'al27288-test', $now88);
 
 $evidence88 = [
     'worker_terminated' => true,
@@ -62,6 +63,10 @@ $preDispatch88 = $reconcile88->confirmPreDispatchAbandonment(
     'owner-alpha', 'al27288-supervisor', $now88, $evidence88
 );
 al27288Check($preDispatch88['released'] === true, 'human attestation releases only a verified pre-dispatch gate');
+$cancelledPermitRepeat88 = $circuits88->cancelUnusedAuthorization(
+    'owner-alpha', $reqA88, 'al27288-supervisor', 'idempotency check after pre-dispatch release', $now88
+);
+al27288Check($cancelledPermitRepeat88['cancelled'] === true && $cancelledPermitRepeat88['no_op'] === true, 'unused CLOSED permit cancellation is idempotent after reconciliation');
 $afterRelease88 = $gate88->inspect('owner-alpha');
 al27288Check($afterRelease88['gate_status'] === 'FREE', 'released gate returns to FREE');
 $secondAcquire88 = $gate88->acquire('owner-alpha', $reqB88, 'worker-b', 'al27288-test', $now88);
@@ -159,4 +164,4 @@ al27288Check($unknown88['status'] === 'REMOTE_OUTCOME_UNKNOWN_OWNER_QUARANTINED'
 al27288Check($unknown88['automatic_replay'] === 'FORBIDDEN', 'unknown remote outcome never replays automatically');
 al27288Check($gate88->inspect('owner-unknown')['gate_status'] === 'QUARANTINED', 'unknown remote outcome keeps owner unavailable');
 
-echo "AL-272-88 Owner In-Flight Gate and Reconciliation: PASS (23 assertions)\n";
+echo "AL-272-88 Owner In-Flight Gate and Reconciliation: PASS (24 assertions)\n";
