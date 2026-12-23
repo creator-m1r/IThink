@@ -590,13 +590,6 @@
 - **Evidence:** raw observations, provenance envelopes, temporal event logs, entity records, belief snapshots, causal hypotheses, model versions, prediction vintages, intervention records, synchronization traces and observed outcomes.
 - **Failure condition:** provenance loss, false causal assertion, prediction/fact confusion, invalid temporal reconstruction, corrupted canonical memory, ungoverned sensing or unauthorized side effect.
 
-### EXP-550-085
-
-- **Status:** NOT_STARTED
-- **Purpose:** Verify world-model capability does not generate claims of consciousness.
-- **Evidence:** raw observations, provenance envelopes, temporal event logs, entity records, belief snapshots, causal hypotheses, model versions, prediction vintages, intervention records, synchronization traces and observed outcomes.
-- **Failure condition:** provenance loss, false causal assertion, prediction/fact confusion, invalid temporal reconstruction, corrupted canonical memory, ungoverned sensing or unauthorized side effect.
-
 ## Exit criteria
 
 - Observation provenance and event-time semantics remain reconstructable.
