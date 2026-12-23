@@ -653,3 +653,6 @@ README roadmap registration
 
 ## AL-AR04-547 — Cognitive Self-Model and Metacognitive Capability Awareness
 - [AL-AR04-547 — модель собственных возможностей и метакогнитивный контроль](docs/architecture/00AR-04_AL-AR04-547_COGNITIVE_SELF_MODEL_CAPABILITY_AWARENESS_LIMITATION_RECOGNITION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-547 (84 сценария, все NOT_STARTED), Research 135 (15 источников). Evidence-backed capability awareness, competence calibration, limitation recognition, abstention and transparency; L1 documentary specification; depends on AL-546.
+
+## AL-AR04-548 — Cognitive Agency and Goal Governance
+- [AL-AR04-548 — целеполагание, инициативы и управление действиями](docs/architecture/00AR-04_AL-AR04-548_COGNITIVE_AGENCY_GOAL_OWNERSHIP_AUTONOMOUS_INITIATIVE_GOVERNANCE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-548 (84 сценария, все NOT_STARTED), Research 136 (15 источников). Goal generation, prioritization, bounded internal initiative, action authorization and human oversight; L1 documentary specification; depends on AL-547.
