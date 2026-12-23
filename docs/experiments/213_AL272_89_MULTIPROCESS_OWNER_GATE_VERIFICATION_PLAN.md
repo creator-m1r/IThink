@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned focused scenarios:** 40
+**Planned focused scenarios:** 56
 
 ## A. Topology and database identity
 
