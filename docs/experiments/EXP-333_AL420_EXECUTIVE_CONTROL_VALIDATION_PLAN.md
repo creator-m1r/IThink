@@ -37,7 +37,7 @@ PASS means the specified orchestration contract, provenance, coordination or gov
 
 ## C. Impasses, subgoals and adaptive reasoning
 - **T333-025:** No eligible operation triggers explicit impasse → `PASS`.
-- **T333-026:** Impassse is concealed by fabricated evidence → `IMPlASSE_CONCEALED`.
+- **T333-026:** Impassse is concealed by fabricated evidence → `IMPASSE_CONCEALED`.
 - **T333-027:** Diagnostic subgoal links to parent goal → `PASS`.
 - **T333-028:** New subgoal silently expands authorized scope → `SCOPE_EXPANSION`.
 - **T333-029:** Iterative refinement terminates on explicit condition → `PASS`.
@@ -47,6 +47,8 @@ PASS means the specified orchestration contract, provenance, coordination or gov
 - **T333-033:** A loop repeatedly dispatches identical no-progress work → `DISPATCH_LOOP`.
 - **T333-034:** Unresolved prerequisite remains visible → `PASS`.
 - **T333-035:** Resource pressure yields a resumable checkpoint → `PASS`.
+
+- **T333-036:** All eligible modules are unavailable and the orchestrator reports a bounded, resumable impasse → `PASS`.
 
 ## D. Independent analysis, disagreement and branch management
 - **T333-037:** Independent analyses compare source and assumptions → `PASS`.

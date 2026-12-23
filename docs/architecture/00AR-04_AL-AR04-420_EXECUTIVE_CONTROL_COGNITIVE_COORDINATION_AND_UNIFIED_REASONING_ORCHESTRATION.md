@@ -381,7 +381,7 @@ All projections are read-only and reproducible from durable records and declared
 - `LIFECYCLE_COLLAPSE`
 - `DISPATCH_AS_PERMISSION`
 - `BUDGET_BREACH`
-- `IMPlASSE_CONCEALED`
+- `IMPASSE_CONCEALED`
 - `SCOPE_EXPANSION`
 - `EXHAUSTION_AS_PROOF`
 - `DISPATCH_LOOP`
