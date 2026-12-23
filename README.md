@@ -3058,3 +3058,11 @@ README roadmap registration
 - Non-duplication: AL-248 owns adaptation and behavior-policy change; AL-249 owns nested learning evaluation and leakage; AL-327 owns causal identification and positivity; AL-329 owns drift surveillance; AL-330 owns governed policy revision; AL-337/351/370 own outcome/feedback integrity; AL-383 owns joint strategy identity. AL-384 only audits sequential policy-evaluation support and evidence continuity.
 - Research 83: `docs/sources/83_DYNAMIC_POLICIES_SEQUENTIAL_SUPPORT_PROPENSITY_PROVENANCE_AND_OFF_POLICY_EVALUATION_LIMITS.md`.
 - EXP-297: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation not performed. GitHub Actions/CI not run.
+## AL-AR04-409 — Manufacturing Structural Load-Path, Connection-Behavior & Strength-Claim Evidence Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-409_MANUFACTURING_STRUCTURAL_LOAD_PATH_CONNECTION_BEHAVIOR_AND_STRENGTH_CLAIM_EVIDENCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL409.01–AL409.36; 44 invariants INV409-01–INV409-44; 10 transient read-only projections; EXP-322 contains 84 scenarios T322-001–T322-084.
+- Research 108: ASME V&V 10-2019 (R2025); NASA-STD-5001B w/Change 3; NASA FEM/load-path lessons; JSC 65829 Rev B; NASA-HDBK-5026; NASA FEM verification example; NIST FEM verification/uncertainty research.
+- Scope: read-only audit of structural intended use, released/as-built configuration, load derivation and combinations, physical load-path continuity, joints and boundary conditions, model idealizations, numerical verification/convergence, test/model commensurability and evidence behind strength/stiffness/stability claims.
+- Non-duplication: AL-140/136 own physical reasoning and model principles; AL-200/AL-272-44 own simulation and general V&V; AL-406 owns manufacturing model applicability; AL-404/405 own configuration/process plan; AL-407/408 own material and inspection evidence; AL-386 retains authority. AL-409 does not solve FEA, calculate stress/strength/margins, select factors or certify designs.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
