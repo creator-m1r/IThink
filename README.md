@@ -1715,3 +1715,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of action-to-sensation correspondence: actor/action identity, command versus realized movement, preregistered sensory prediction, actual observation, self-generated/external/mixed/passive/other-actor/unknown origin, attenuation lineage and downstream claim exposure.
 - Canonical owners remain AL-173/185/181/182/183, AL-141, AL-114/115/116, AL-394, AL-377 and AL-382. AL-395 does not control action, generate forward models, calculate residuals, filter sensory input, update body schema or claim subjective agency.
 - EXP-308: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-396 — Sensor Acquisition Scheduling, Temporal Coverage & Sampling Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-396_SENSOR_ACQUISITION_SCHEDULING_TEMPORAL_COVERAGE_AND_SAMPLING_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL396.01–AL396.36; 44 invariants INV396-01–INV396-44; 10 transient read-only projections; EXP-309 contains 84 scenarios T309-001–T309-084.
+- Research 95: active perception, active SLAM, periodic/event-triggered sampling, asynchronous multi-rate sensing, clock synchronization and sampling/aliasing assumptions.
+- Scope: read-only audit from declared sensor acquisition contract through reservation, applied device configuration, realized sampling/event behavior, timestamped acquisition, delivery, consumption and temporal coverage.
+- Canonical owners remain AL-172/069/096/364, AL-111/128/272-35, AL-114, AL-149/207, AL-361, AL-394 and AL-395. AL-396 does not choose, schedule, configure, acquire, process, synchronize or fuse sensor data.
+- EXP-309: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
