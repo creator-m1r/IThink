@@ -59,6 +59,7 @@
 | [40_ENERGY_THERMODYNAMICS_HEAT_TRANSFER_EXERGY.md](40_ENERGY_THERMODYNAMICS_HEAT_TRANSFER_EXERGY.md) | thermodynamics, first/second laws, system boundaries, heat transfer, entropy, exergy, energy balances and sign conventions; AL-AR04-452 |
 | [41_ELECTROMAGNETIC_FIELDS_MATERIALS_MEASUREMENT.md](41_ELECTROMAGNETIC_FIELDS_MATERIALS_MEASUREMENT.md) | Maxwell equations, charge continuity, induction, electromagnetic energy, waves, radiation, dielectric metrology and material response; AL-AR04-453 |
 | [42_OPTICS_PHOTONS_PHOTOMETRY_METROLOGY.md](42_OPTICS_PHOTONS_PHOTOMETRY_METROLOGY.md) | TU Delft Interactive Optics, NIST photometry and optical radiation metrology, coherence, polarization, diffraction, imaging and photodetection; AL-AR04-454 |
+| [43_ATOMIC_MOLECULAR_QUANTUM_REFERENCE_DATA.md](43_ATOMIC_MOLECULAR_QUANTUM_REFERENCE_DATA.md) | NIST Atomic Spectra Database, atomic state/selection-rule compendium, NIST Chemistry WebBook and molecular microwave spectra, open-access atomic physics text; AL-AR04-455 |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
