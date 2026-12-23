@@ -627,3 +627,128 @@ These invariants assess whether a decision process can be faithfully reconstruct
 6. Missing history remains missing. No event, goal, candidate, internal state or reason is fabricated to make a narrative coherent.
 7. AL-631 is read-only and cannot mutate beliefs, working state, memory, plans, runtime execution, candidate skills, owner records or publication state.
 8. The reconstruction is a temporary assessment over canonical owner references, not a new event stream, decision graph, timeline database, replay engine or explanation store.
+
+
+## 10. Knowledge-gap-to-research-cycle assurance invariants
+
+These invariants assess the quality and evidential integrity of a bounded research/acquisition cycle using canonical AL-435, AL-588 and related owner records. They do not define a new discovery controller, experiment selector, uncertainty estimator, source retriever or knowledge-promotion mechanism.
+
+### Knowledge-gap identity and epistemic status
+- **INV-631-421:** A reported gap resolves to an exact task requirement, claim, prerequisite or competence boundary; topical relevance alone is insufficient.
+- **INV-631-422:** Known, unknown, unassessed, stale, unavailable, disputed and out-of-scope states remain semantically distinct.
+- **INV-631-423:** An empty retrieval result is not evidence of absence unless the search scope, method, cutoff and coverage are recorded.
+- **INV-631-424:** Low confidence alone does not establish a knowledge gap; the missing proposition, evidence or capability must be identified.
+- **INV-631-425:** Every gap assessment preserves the canonical AL-435 gap identity and owner revision.
+- **INV-631-426:** An unsearched region is UNASSESSED and cannot be reported as a verified absence.
+- **INV-631-427:** Search coverage is bounded by the indexed sources, access rights, query, method and temporal cutoff.
+- **INV-631-428:** Unknown-unknown limitations remain visible when the search space is not demonstrably exhaustive.
+- **INV-631-429:** Gap closure requires a canonical owner disposition or evidence that the task requirement no longer applies.
+- **INV-631-430:** Gap priority is not inferred from uncertainty magnitude without task consequence and policy context.
+
+### Research-question formulation and discrimination
+- **INV-631-431:** Every research question identifies the exact gap, target claim or decision it is intended to inform.
+- **INV-631-432:** The question declares relevant entities, variables, population, domain, conditions, temporal scope and expected answer form.
+- **INV-631-433:** Exploratory questions are distinguished from confirmatory hypotheses and operational requests.
+- **INV-631-434:** Competing live explanations are preserved before choosing a discriminating question.
+- **INV-631-435:** Expected possible outcomes are mapped to how they would update or constrain the relevant alternatives.
+- **INV-631-436:** A question that cannot distinguish among live alternatives is not described as discriminating.
+- **INV-631-437:** Question wording is checked for circularity, leading assumptions and leakage of a preferred answer.
+- **INV-631-438:** Changes to question scope or operationalization retain their prior versions and rationale.
+- **INV-631-439:** Ambiguous or multiply interpretable questions remain unresolved rather than being silently normalized.
+- **INV-631-440:** Question quality is assessed against declared task relevance and does not create an independent question-generation authority.
+
+### Acquisition method suitability and source quality
+- **INV-631-441:** Every acquisition method is linked to the question variables or observations it can actually measure.
+- **INV-631-442:** Method identity, version, operating envelope and capability claims resolve to canonical owner records.
+- **INV-631-443:** Literature retrieval, simulation, tool output, physical measurement and human observation remain distinct acquisition modes.
+- **INV-631-444:** Measurement calibration, sampling, instrument limits and method error are recorded where relevant to the conclusion.
+- **INV-631-445:** Source quality and applicability are assessed independently from source popularity, novelty or retrieval rank.
+- **INV-631-446:** Selection bias, confounding, nuisance variables and measurement artifacts are assessed within the declared design.
+- **INV-631-447:** Source independence is not inferred from the number of documents when provenance reveals common origin.
+- **INV-631-448:** Licensing, privacy, access and purpose constraints are checked before reuse or external acquisition.
+- **INV-631-449:** External experiment or tool execution requires the relevant AL-586 governance and AL-075 authority evidence.
+- **INV-631-450:** An unsuitable or unauthorized method cannot be silently replaced by an apparently similar method without a new assessment.
+
+### Information value and exploration-policy justification
+- **INV-631-451:** Every exploration choice declares the epistemic or decision objective it is intended to optimize.
+- **INV-631-452:** Expected information gain, uncertainty reduction, diversity, representativeness, model change, novelty and decision value remain distinct criteria.
+- **INV-631-453:** An uncertainty estimator identifies its method, calibration, reference distribution and applicability boundary.
+- **INV-631-454:** High predictive uncertainty is not assumed to imply high expected information gain or high practical value.
+- **INV-631-455:** Information-value estimates retain model assumptions and the exact candidate/experiment context.
+- **INV-631-456:** Cost, delay, resource consumption, risk and opportunity cost are represented alongside expected value.
+- **INV-631-457:** Multiple objectives and trade-offs remain explicit when no authorized scalarization policy exists.
+- **INV-631-458:** Claims of superiority require a comparable baseline, such as random, uniform, existing policy or expert selection, under a declared budget.
+- **INV-631-459:** An uncalibrated heuristic is labeled as a heuristic and cannot be reported as a calibrated probability or guaranteed gain.
+- **INV-631-460:** AL-631 assesses value-policy evidence but does not calculate the acquisition score or choose the next experiment.
+
+### Acquisition execution and observation integrity
+- **INV-631-461:** Planned acquisition is distinguished from dispatched, accepted, executed, observed and successfully processed acquisition.
+- **INV-631-462:** Every observation is bound to the exact sample/object, method, instrument/tool, environment and time where applicable.
+- **INV-631-463:** Calibration, units, coordinate frames, time bases and measurement uncertainty are preserved through transformations.
+- **INV-631-464:** Raw observations remain distinguishable from filtered, normalized, aggregated or inferred derived values.
+- **INV-631-465:** Every exclusion, failed run, retry, censoring event and partial result has an explicit provenance record.
+- **INV-631-466:** Deviations from the intended protocol are preserved and evaluated for their effect on interpretation.
+- **INV-631-467:** An observation cannot be attributed to an experiment solely because it appears in the same report or dataset.
+- **INV-631-468:** Data transformation lineage preserves enough information to identify lossy steps and affected downstream claims.
+- **INV-631-469:** Missing or corrupted raw measurements remain missing or corrupted; synthetic replacement is not presented as observed data.
+- **INV-631-470:** Acquisition integrity is scoped to the recorded method, calibration, sample and environment; it does not certify universal measurement validity.
+
+### Prediction-observation comparison and hypothesis discrimination
+- **INV-631-471:** Predictions are pinned to the model, hypothesis, inputs, outcome criterion and context that existed before observation.
+- **INV-631-472:** Observed outcomes are distinguished from simulations, counterfactuals, estimates and later interpretations.
+- **INV-631-473:** Outcome criteria and thresholds cannot be silently moved after results are seen.
+- **INV-631-474:** Uncertainty intervals, measurement error, nuisance variables and missing outcomes are considered before classifying a result.
+- **INV-631-475:** Support, contradiction, inconclusive result, failed test, non-replication and scope mismatch remain distinct dispositions.
+- **INV-631-476:** Null and negative results are retained and cannot be omitted solely because they do not support the preferred hypothesis.
+- **INV-631-477:** Multiple comparisons, selection effects and post-hoc analysis choices remain visible when they affect evidential strength.
+- **INV-631-478:** A result confirms only the proposition and scope actually tested; it does not automatically validate a broader mechanism.
+- **INV-631-479:** Correlation or predictive fit is not upgraded to causal explanation without the canonical causal evidence and design.
+- **INV-631-480:** A hypothesis is not promoted because an experiment completed or because one result was consistent with its prediction.
+
+### Model revision and independent confirmation
+- **INV-631-481:** Every model-change candidate is linked to exact prior and proposed model revisions and the observations motivating the change.
+- **INV-631-482:** Competing models and historical versions remain recoverable after a candidate is proposed or accepted.
+- **INV-631-483:** Counterexamples and falsification attempts are preserved, including unsuccessful and inconclusive searches.
+- **INV-631-484:** Predictive performance, mechanistic explanation, causal validity and transfer/generalization are assessed separately.
+- **INV-631-485:** Independent confirmation identifies producer/verifier, data, method, environment and oracle independence dimensions.
+- **INV-631-486:** Repeated use of the same source, dataset, instrument or model lineage is not counted as independent replication.
+- **INV-631-487:** Holdout and target-domain tests retain their sampling and leakage boundaries.
+- **INV-631-488:** Formal proof admission remains with AL-599 and cannot be substituted by empirical fit or narrative plausibility.
+- **INV-631-489:** Knowledge or skill promotion requires the canonical AL-588 owner decision and applicable authorization receipt.
+- **INV-631-490:** AL-631 cannot revise beliefs, publish a world-model change, activate a skill or authorize deployment.
+
+### Research-cycle closure and residual unknowns
+- **INV-631-491:** Every investigation has a declared stopping rule or an explicit reason why none could be applied.
+- **INV-631-492:** Actual termination is compared with the declared criterion, budget, safety stop and remaining expected value.
+- **INV-631-493:** Answered, partially answered, contradicted, unassessed and unresolved questions remain separately accounted.
+- **INV-631-494:** Failed acquisition methods and abandoned branches remain visible in the historical research trajectory.
+- **INV-631-495:** Resource exhaustion, blocked access, inconclusive evidence and diminishing value are not described as scientific confirmation.
+- **INV-631-496:** Every material residual obligation has a canonical owner or is explicitly marked unowned/unresolved.
+- **INV-631-497:** Learning proposals and candidate models are distinguished from accepted and published knowledge changes.
+- **INV-631-498:** Closure records preserve review triggers, restart conditions and relevant validity/expiry boundaries.
+- **INV-631-499:** An investigation report cannot imply complete coverage when search, experiment or domain boundaries were partial.
+- **INV-631-500:** Closing an assessment does not close or mutate the canonical AL-435/AL-588 learning episode unless the owner issues its own receipt.
+
+## 11. Additional read-only research-cycle projections
+
+- **PROJ-631-043: Task-relevant knowledge-gap assessment.** Canonical AL-435 gap, task requirement, epistemic state, search/assessment coverage, cutoff and unresolved boundary. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-044: Research-question discrimination assessment.** Gap/question lineage, target variables, live alternatives, expected discriminating outcomes and ambiguity. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-045: Acquisition-method suitability and authority.** Question-to-observable mapping, source/method version, calibration, independence, access, licensing and authorization. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-046: Information-value and exploration-policy justification.** Declared objective, estimator provenance, candidate comparison, cost/risk trade-offs, baseline and sensitivity limits. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-047: Observation/acquisition integrity.** Planned versus actual execution, sample, method, environment, calibration, raw-to-derived lineage and deviations. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-048: Prediction-observation and hypothesis-discrimination assessment.** Pre-observation predictions and criteria, measured outcomes, uncertainty, negative/null results and alternative discrimination. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-049: Model-change and independent-confirmation assurance.** Candidate/prior versions, counterexamples, holdout/replication evidence, producer-verifier independence and owner decision. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-050: Research-cycle closure and residual-unknowns handoff.** Stopping rationale, question disposition vector, failed paths, residual unknowns, owner handoffs and restart triggers. Read-only assessment projection; canonical records remain with their existing owners.
+
+## 12. Research-cycle conclusion constraints
+
+1. A knowledge gap is task-relative; absence of a retrieved document is not a universal absence claim.
+2. A research question is useful only relative to the uncertainty or decision it is meant to discriminate.
+3. Uncertainty, novelty, information gain, diversity, model change and decision value are different objectives and cannot be silently collapsed.
+4. A planned experiment is not an executed experiment; an executed experiment is not automatically a valid observation.
+5. A result consistent with a hypothesis is not sufficient by itself to establish the hypothesis, its mechanism or its generality.
+6. Negative, null, failed and inconclusive results are first-class historical outcomes and cannot be discarded to improve a narrative.
+7. Candidate model revision, belief change, learning promotion and world-model publication remain with their canonical owners and authorities.
+8. The assessment does not operate instruments, acquire data, execute simulations, select experiments, schedule learning or mutate canonical knowledge.
+9. Research-cycle closure reports only bounded outcomes and explicit residual unknowns; it does not certify discovery, scientific truth or autonomy.
+10. No new canonical research episode, evidence store, experiment graph, uncertainty engine, active-learning controller or global scheduler is introduced.
