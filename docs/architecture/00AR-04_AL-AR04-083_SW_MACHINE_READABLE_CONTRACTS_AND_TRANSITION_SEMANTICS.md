@@ -604,3 +604,11 @@ Invalidation не удаляет исходное свидетельство. О
 10. отдельное разрешение на любой runtime implementation and test execution.
 
 До закрытия этих вопросов статус остаётся L1 / PROPOSED / OWNER_REVIEW_REQUIRED.
+
+
+## 17. Алгоритм проверки
+
+Машинно-читаемые контракты и правила переходов проверяются подчинённым алгоритмическим профилем [AL083-SW-VALIDATOR-001](00AR-04_AL-AR04-083_SW_VALIDATOR_ALGORITHM.md). Он задаёт порядок admission, structural validation, record/reference resolution, source/artifact binding, impact closure, contribution provenance, verification, human authority, build/release evidence, invalidation, temporal consistency and transition explanation.
+
+Алгоритм не создаёт новый AL-владелец и не получает полномочий выполнять переходы. Его ValidationAssessmentReceipt является read-only оценкой в существующей линии AL-083. План будущей проверки: [EXP-083-SW-VALIDATOR](../experiments/083_SW_VALIDATOR_ALGORITHM_VALIDATION_PLAN.md), 42 сценария VAL-001…VAL-042, все NOT_STARTED.
+
