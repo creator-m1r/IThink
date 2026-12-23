@@ -2065,7 +2065,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-429 — Scientific Discovery, Hypothesis Testing & Evidence Synthesis
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-429_SCIENTIFIC_DISCOVERY_HYPOTHESIS_TESTING_AND_EVIDENCE_SYNTHESIS.md`.
-- 36 algorithms AL429.01–AL429.36; 57 invariants INV429-01–INV429-57; 10 transient read-only projections; EXP-342 contains 96 authored scenarios T342-001–T342-096 (8 groups × 12).
+- 36 algorithms AL429.01–AL429.36; 58 invariants INV429-01–INV429-58; 10 transient read-only projections; EXP-342 contains 96 authored scenarios T342-001–T342-096 (8 groups × 12).
 - Research dossier 128: NOAA scientific research standards, National Academies reproducibility/replicability report, NIST Research Data Framework, preregistration guidance, NASA verification/validation and scientific integrity principles.
 - Scope: epistemic gap detection, question formulation, hypothesis competition, prediction derivation, study design, causal identification, controls, sampling, measurement uncertainty, preregistration, data custody, analysis, falsification, negative results, reproduction, replication and evidence synthesis.
 - Ownership: AL-428 frames and generates concepts; AL-429 conducts the scientific inquiry lifecycle; AL-421 assesses claim quality; AL-413 governs durable knowledge; AL-417 verifies real-world observations; AL-416/AL-386 retain operational authorization and risk authority.

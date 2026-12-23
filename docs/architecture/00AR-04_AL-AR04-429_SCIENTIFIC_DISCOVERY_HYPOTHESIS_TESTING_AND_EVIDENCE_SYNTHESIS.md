@@ -254,7 +254,7 @@ Use residual uncertainty, anomalous observations, model disagreement and evidenc
 ### AL429.36 — Audit research integrity and lifecycle completion
 Check ethics, permissions, source rights, conflicts, preregistration deviations, provenance, reproducibility artifacts, resource budgets and explicit stopping status.
 
-## 14. Invariants INV429-01–INV429-57
+## 14. Invariants INV429-01–INV429-58
 
 1. **INV429-01:** Every research episode has a stable identifier, version and explicit mandate or exploratory designation.
 2. **INV429-02:** Research question states phenomenon, scope, system/population and intended answer type.
