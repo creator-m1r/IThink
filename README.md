@@ -1028,3 +1028,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Сохранено разделение ответственности с AL105, AL-AR04-272-35, 00AN, AL321, вниманием, планированием, арбитражем и владельцами внешних действий.
 - Научные основания: Expected Value of Control (Shenhav et al., 2013), rational metareasoning (Russell & Wefald, 1991), Learned Value of Control (Lieder et al., 2018), anytime/interruptible algorithms (Dean & Boddy, 1988; Russell & Zilberstein, 1991), confidence and information seeking (Desender et al., 2018).
 - Статус L1: EXP-233 NOT_STARTED. Код, тесты, benchmark и фактическая производительность не заявляются. CI не запускался.
+
+
+## AL-AR04-322 L2 — deterministic control decision engine
+
+- Реализация: `AGI_php/src/CognitiveControlDecisionEngine.php`.
+- Адресный тест: `AGI_php/tests/al322_l2_cognitive_control_decision_engine.php`.
+- Контракт: `docs/implementation/AL-AR04-322_L2_IMPLEMENTATION_CONTRACT.md`.
+- Добавлен чистый детерминированный decision engine: hard-constraint filtering до ранжирования, явные статусы UNKNOWN, раздельные urgency/importance, resource-specific budgets, защищённый резерв, approval/permit checks, независимая проверка critical-risk вариантов, deadline checks, детерминированный digest и маршрутизация внешних эффектов только к AL-309 execution gate.
+- Существующие BudgetAllocator (AL-109), ResourceEnvelopeManager (AL-139), ControlledReplayExecutor (AL-258), AL-309 и AL-321 не заменяются и не дублируются.
+- Важное ограничение: реализация только выбирает допустимую опцию. Она не исполняет процедуру, не меняет workspace, не пишет долговременный журнал и не выдаёт разрешения. Поле `journal_persisted` всегда false до отдельного persistence adapter.
+- L2 source/test artifacts added. Repository-hosted fixture has not been run from a checkout; no integrated runtime, SQLite journal, benchmark or CI result is claimed. GitHub Actions remain prohibited without separate explicit approval.
