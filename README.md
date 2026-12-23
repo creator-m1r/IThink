@@ -840,3 +840,7 @@ README roadmap registration
 
 ## AL-AR04-597 — Unified Cognitive Semantic Interpretation
 - [AL-AR04-597 — semantic interpretation, lexical meaning, contextual composition and concept-to-language mapping](docs/architecture/00AR-04_AL-AR04-597_UNIFIED_COGNITIVE_SEMANTIC_INTERPRETATION_LEXICAL_MEANING_CONTEXTUAL_COMPOSITION.md) — 42 procedures, 420 unique contiguous invariants, 43 read-only views, EXP-597 (168 scenarios, all NOT_STARTED), Research 185 (36 sources). L1 documentary specification; extends 00G/00R contracts without duplicating 00T-9 concept formation, 00T-10 grounding or AL-113 World Model.
+
+
+## AL-AR04-598 — Unified Cognitive Formalization Assurance
+- [AL-AR04-598 — formalization assurance, semantic-to-logic translation and model adequacy](docs/architecture/00AR-04_AL-AR04-598_UNIFIED_COGNITIVE_FORMALIZATION_ASSURANCE_SEMANTIC_LOGIC_TRANSLATION_MODEL_ADEQUACY.md) — 41 procedures, 410 unique contiguous invariants, 42 read-only views, EXP-598 (164 scenarios, all NOT_STARTED), Research 186 (35 sources). L1 documentary specification; extends AL-597/00G and AL-584/00I boundaries without creating a second reasoning engine, proof checker or concept/grounding lifecycle.
