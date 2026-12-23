@@ -760,3 +760,7 @@ README roadmap registration
 
 ## AL-AR04-577 — Unified Cognitive Self-Model and Metacognitive Monitoring
 - [AL-AR04-577 — внутренняя модель разума, метакогнитивный мониторинг и осознание возможностей](docs/architecture/00AR-04_AL-AR04-577_UNIFIED_COGNITIVE_SELF_MODEL_METACOGNITIVE_MONITORING_CAPABILITY_AWARENESS.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-577 (120 сценариев, все NOT_STARTED), Research 165 (28 источников). L1 documentary specification; depends on AL-576.
+
+
+## AL-AR04-578 — Unified Cognitive Identity and Autobiographical Continuity
+- [AL-AR04-578 — идентичность, автобиографическая непрерывность и продольная согласованность](docs/architecture/00AR-04_AL-AR04-578_UNIFIED_COGNITIVE_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY_LONGITUDINAL_SELF_CONSISTENCY.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-578 (120 сценариев, все NOT_STARTED), Research 166 (28 источников). L1 documentary specification; depends on AL-577.
