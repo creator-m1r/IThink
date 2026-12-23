@@ -593,3 +593,9 @@
 - Evidence provenance and uncertainty survive knowledge updates.
 - External experiments and sensitive data access require separate authorization.
 - All scenarios remain NOT_STARTED until actually executed.
+### EXP-554-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that adaptive sequential hypothesis testing preserves declared error-control assumptions when experiment selection depends on prior outcomes.
+- **Evidence:** preregistered sequential protocol, filtration/history records, conditional validity assumptions, test statistics, stopping time, and independent statistical review.
+- **Failure condition:** invalid optional stopping, data leakage into design selection, violated conditional validity or unsupported claim of controlled error rate.
