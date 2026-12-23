@@ -1434,3 +1434,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт второй knowledge graph, registry, analogy retrieval/mapping engine, abstraction learner, transfer-learning trainer, causal engine, evidence store, belief updater, skill executor или approval gate. Только read-only audit; неизвестные схемы направляются владельцам подсистем.
 - Research 64: `docs/sources/64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md`.
 - EXP-278: 84 scenarios, NOT_STARTED. Owner review, implementation, fixtures, tests and independent validation не выполнены. Runtime API/schema inspection PARTIAL. GitHub Actions/CI не запускались.
+
+## AL-AR04-366 — Invariant Claim Evidence Coverage & Counterexample Disposition Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-366_INVARIANT_CLAIM_EVIDENCE_COVERAGE_AND_COUNTEREXAMPLE_DISPOSITION_AUDIT.md`.
+- 36 алгоритмов AL366.01–AL366.36; 44 инварианта INV366-01–INV366-44; 10 transient read-only projections; EXP-279 содержит 84 сценария T279-001–T279-084.
+- AL-366 — узкий read-only audit соответствия между invariant/generalization claim, его warrant, evidence coverage, diversity of environments, transformation coverage, counterexample disposition, predeclared scope, validation leakage и downstream use.
+- Строго не дублирует AL-133 (обнаружение абстракций/инвариантов/обобщений), AL-326 (иерархическая abstraction governance и applicability), AL-350 (интеграционный transfer-claim audit), AL-272-32/33/38/39/40/41/42/46 и AL-130/131. Не создаёт generator, abstraction learner, counterexample generator, theorem prover, experiment runner, evidence store или belief updater.
+- Research 65: `docs/sources/65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md`.
+- EXP-279: 84 сценария, NOT_STARTED. Owner review, implementation, fixtures, tests and independent validation не выполнены. Runtime API/schema inspection PARTIAL. GitHub Actions/CI не запускались.
