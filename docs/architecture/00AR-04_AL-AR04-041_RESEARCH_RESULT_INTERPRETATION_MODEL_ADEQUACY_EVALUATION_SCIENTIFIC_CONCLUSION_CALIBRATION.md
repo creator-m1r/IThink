@@ -1372,3 +1372,8 @@ AL-522 formalizes causal questions, estimands, identification, competing causal 
 ## AL-523 interface — temporal model adequacy
 
 AL-041 retains model adequacy, scientific interpretation and calibrated conclusions. AL-523 supplies horizon-specific forecast performance, uncertainty calibration, regime-specific diagnostics and failure analysis. No single score replaces domain-specific adequacy review.
+
+
+## AL-524 interface — metacognitive acquisition value
+
+AL-524 supplies predicted versus actual information value, source reliability, gap-resolution outcomes, missed signals and acquisition-policy calibration. AL-041 retains scientific interpretation and model adequacy. Attention-policy metrics are not a substitute for epistemic or scientific validation.

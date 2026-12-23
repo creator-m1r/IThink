@@ -567,3 +567,8 @@ README roadmap registration
 - Assurance: 36 operational procedures, 160 invariants, 8 read-only views, 72 validation scenarios (all NOT_STARTED), Research 111 (12 sources).
 - Scope: unified temporal world model; revisioned state and belief-state records; event/process history; asynchronous state estimation; dynamic transitions; immutable forecasts; isolated scenario branches; forecast verification; prediction-error learning and as-of-time queries.
 - Dependency: AL-AR04-522 branch `al-ar04-522-causal-knowledge-mechanism-discovery-intervention-reasoning`; documentary L1; scenarios NOT_STARTED.
+
+
+## AL-AR04-524 — Active Perception, Attention and Information Acquisition
+
+- [AL-AR04-524 — активное восприятие, внимание и получение информации](docs/architecture/00AR-04_AL-AR04-524_ACTIVE_PERCEPTION_ATTENTION_AND_INFORMATION_ACQUISITION.md) — 36 процедур, 180 инвариантов, 8 read-only views, EXP-524 (72 сценария), Research 112 (12 источников); one global attention controller for the unified mind, information-gap detection, constrained value-of-information, source-dependence analysis, acquisition budgets, bias resistance and auditable stopping. L1; scenarios NOT_STARTED; depends on unmerged AL-523.

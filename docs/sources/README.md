@@ -184,3 +184,8 @@ Research index registration
 ## Research 111 — Dynamic World Models, Temporal State Evolution and Predictive Simulation
 
 - [111_DYNAMIC_WORLD_MODELS_TEMPORAL_STATE_EVOLUTION_AND_PREDICTIVE_SIMULATION.md](111_DYNAMIC_WORLD_MODELS_TEMPORAL_STATE_EVOLUTION_AND_PREDICTIVE_SIMULATION.md) — 12 references on state estimation, system identification, dynamic forecasting, temporal knowledge, event processes, uncertainty and predictive validation.
+
+
+## Research 112 — Active Perception, Attention and Information Acquisition
+
+- [Research 112 — Active Perception, Attention and Information Acquisition](112_ACTIVE_PERCEPTION_ATTENTION_AND_INFORMATION_ACQUISITION.md) — 12 references on active sensing, information seeking, attention, active learning, expected information gain, source selection, experimental design and acquisition policy.
