@@ -85,6 +85,20 @@ $limited = $catalog->catalog(1);
 al27279Check($limited['status'] === 'REVIEW_PLAN_CATALOG_TRUNCATED', 'one-extra-row probe detects bounded truncation');
 al27279Check($limited['scope']['truncated'] === true, 'truncation is explicit in the scope');
 
+$byteLimited = $catalog->catalog(10, 1);
+al27279Check(
+    $byteLimited['status'] === 'REVIEW_PLAN_CATALOG_TRUNCATED'
+        && $byteLimited['scope']['bytes_examined'] === 0,
+    'canonical byte budget prevents processing a revision beyond the configured bound'
+);
+$invalidByteLimitRejected = false;
+try {
+    $catalog->catalog(10, 0);
+} catch (InvalidArgumentException $error) {
+    $invalidByteLimitRejected = $error->getMessage() === 'AL27279_CATALOG_BYTE_BUDGET_INVALID';
+}
+al27279Check($invalidByteLimitRejected, 'invalid catalog byte budget is rejected');
+
 $memory->reviseRecord(
     $firstStored['record_id'],
     $memory->getRecord($firstStored['record_id'])['content'],
@@ -136,4 +150,4 @@ al27279Check(
     'catalog rejects a body whose stable record ID is not derived from its plan digest'
 );
 
-echo "AL-272-79 ReviewPlanCatalogService: PASS (18 assertions)\n";
+echo "AL-272-79 ReviewPlanCatalogService: PASS (20 assertions)\n";
