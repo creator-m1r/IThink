@@ -460,3 +460,8 @@ Research index registration
 ## Research 217 — Cross-Owner Causal Lineage Propagation and Dependency-Closed Visibility
 
 - [Research 217](217_CROSS_OWNER_CAUSAL_LINEAGE_PROPAGATION_AND_VISIBILITY.md) — 10 sources on cross-service causal consistency, causal lineage, distributed operation histories, happens-before, provenance and tracing boundaries; AL-AR04-629.
+
+
+## Research 218 — Cross-Owner Contract Composition and End-to-End Guarantee Derivation
+
+- [Research 218](218_CROSS_OWNER_CONTRACT_COMPOSITION_AND_GUARANTEE_DERIVATION.md) — 10 sources on assume-guarantee reasoning, contract refinement, interface compatibility, compositional verification and hierarchical contract systems; AL-AR04-630.
