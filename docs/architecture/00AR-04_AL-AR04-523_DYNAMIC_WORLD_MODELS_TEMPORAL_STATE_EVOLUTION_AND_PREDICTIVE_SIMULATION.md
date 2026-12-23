@@ -466,3 +466,8 @@ AL-524 consumes temporal freshness, state uncertainty, forecast residuals, event
 ## AL-525 interface — episodic memory and temporal world history
 
 AL-525 episode records reference AL-523 event, state and temporal identities, including interval and partial-order semantics. AL-523 remains authoritative for dynamic world-state and forecast semantics; AL-525 preserves experience traces and historical knowledge revisions. A reconstructed episode or forecast is not a new observation.
+
+
+## AL-526 interface — planning against dynamic world states
+
+AL-526 plans against time-stamped AL-523 state/belief snapshots, dynamic models and forecast horizons. Predicted effects remain forecasts; they are not observations or guarantees. Plan validity is bounded by model applicability, temporal horizon and state changes. Execution monitoring refreshes state through AL-523 and does not mutate canonical world facts.
