@@ -1235,3 +1235,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-344 не выбирает лучшую модель, не решает истинность, не объединяет evidence и не создаёт второй canonical model registry. Интеграция требует явных bridge assumptions; completeness требует candidate universe и cutoff.
 - Research 43: `docs/sources/43_SCIENTIFIC_MODEL_PLURALISM_AND_EXPLANATORY_COMPLEMENTARITY.md`.
 - EXP-256: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-345 — Cross-Model Degradation Attribution & Shared-Cause Diagnosis
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-345_CROSS_MODEL_DEGRADATION_ATTRIBUTION_AND_SHARED_CAUSE_DIAGNOSIS.md`.
+- 36 алгоритмов AL345.01–AL345.36; 44 инварианта INV345-01–INV345-44; 10 transient read-only projections; EXP-257 содержит 84 сценария T257-001–T257-084.
+- AL-345 диагностирует совместную деградацию нескольких моделей и строит evidence-grounded гипотезы общих причин: source/sensor/measurement fault, preprocessing, environment/data/target/concept shift, shared assumption, label/evaluation pipeline, model-specific failure или multiple causes.
+- Не дублирует AL-095 (prediction-error decomposition), AL-147 (belief state), AL-176 (change-point detection), AL-217 (causal mechanism change), AL-329 (forecast reliability), AL-330 (governed model revision lifecycle), AL-065 (dependency graph), AL-340 (provenance), AL-344 (model portfolio map).
+- Correlation/synchrony не доказывают common cause; residual не является fault identity; input shift не равен concept drift; INDETERMINATE — корректный исход при неидентифицируемости.
+- AL-345 не обновляет модели, не запускает retraining, не меняет confidence/epistemic status и не пишет canonical state. Revision evidence передаётся в AL-330.
+- Research 44: `docs/sources/44_CROSS_MODEL_DEGRADATION_CORRELATED_FAILURE_AND_FAULT_ATTRIBUTION.md`.
+- EXP-257: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
