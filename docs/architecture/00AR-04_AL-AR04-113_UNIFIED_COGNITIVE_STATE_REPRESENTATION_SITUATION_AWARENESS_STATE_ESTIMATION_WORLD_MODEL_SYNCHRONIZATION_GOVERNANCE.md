@@ -1208,3 +1208,8 @@ World Model является общей структурой единой ког
 ## AL-510 interface adoption — governed world-model semantic change handoff
 
 AL-113 remains owner of its defined cognitive-state, situation-awareness, state-estimation and world-model synchronization mechanisms. AL-510 does not build a second world model or replace AL-113's state estimation. It delivers approved, versioned semantic change references and cross-representation obligations to the relevant AL-113 owner interface; AL-113 determines the representation-specific state transition and synchronization semantics. A discovery package or AL-510 dossier alone is not an authoritative world-state observation.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-113 remains owner of its defined cognitive-state, situation-awareness, state-estimation and world-model synchronization mechanisms. AL-510 does not build a second world model or replace AL-113 state estimation. It delivers approved, versioned semantic change references and cross-representation obligations to the relevant AL-113 owner interface; AL-113 determines representation-specific state transition and synchronization semantics. A discovery package or AL-510 dossier alone is not an authoritative world-state observation.
