@@ -871,3 +871,8 @@ OCR, парсер, распознавание речи, сегментация, 
 **Статус:** L1 — подробная архитектурная спецификация.  
 **Не заявляется:** реализация, прохождение CI, измеренная производительность, формальная верификация runtime или независимая предметная валидация.  
 **Обязательное правило:** ошибку необходимо локализовать по доказательствам; историю знания нельзя стирать; предложенная ревизия не меняет активное знание без governance approval.
+
+
+## AL-509 interface adoption — knowledge-error correction handoff
+
+AL-131 remains canonical owner of knowledge-claim audit, contradiction localization and governed belief revision. AL-509 routes a knowledge-level diagnostic case to AL-131 with claim/evidence references, source lineage, competing explanations, scope and acceptance obligations. AL-509 cannot rewrite claims, resolve contradictions by preference, delete historical versions or promote a proposed correction. AL-131 alone decides claim revision under its evidence and governance rules; AL-435 integrates resulting changes into the epistemic self-model.
