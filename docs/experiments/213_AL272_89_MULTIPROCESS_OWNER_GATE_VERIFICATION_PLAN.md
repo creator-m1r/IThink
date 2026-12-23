@@ -47,7 +47,7 @@
 ## D. Crash and recovery
 
 - EXP213-031 — Worker termination before acquisition creates no owner claim.
-- EXP213-032 — Worker termination after acquisition leaves a durable held/quarantined gate.
+- EXP213-032 — Worker termination after acquisition leaves a durable held/quarantined gate; SIGKILL test is authored in `AGI_php/tests/al272_89_crash_after_gate_acquire.php` (NOT_RUN).
 - EXP213-033 — Process restart does not automatically release a held gate.
 - EXP213-034 — Termination after attempt intent but before outcome preserves quarantine.
 - EXP213-035 — Termination after dispatch-start but before remote response preserves unknown outcome.
@@ -87,8 +87,8 @@ Implemented, but NOT_RUN:
 - `AGI_php/src/Analysis/SupervisorTerminationEvidenceVerifier.php` — HMAC evidence validation bound to supervisor trust key, host/boot/worker/process-start identity, termination scope, absent dispatch/intent and exact gate journal revision.
 - `AGI_php/tests/al272_89_supervisor_evidence_verifier.php` — 10 authored assertions for valid evidence, tampering, signature, PID-only identity, child process, dispatch checkpoint, attempt intent, freshness, host mismatch and unknown supervisor.
 
-Not yet implemented: WAL-mode process race, forced crash injection at all lifecycle checkpoints, real supervisor adapter, production key lifecycle, remote fencing capability negotiation, cross-host coordination.
+Not yet implemented: forced crash injection at every lifecycle checkpoint beyond the post-acquisition SIGKILL case, real supervisor adapter, production key lifecycle, remote fencing capability negotiation, cross-host coordination.
 
 ## G. Execution note
 
-The focused plan currently contains 56 named scenarios. The initial code covers the same-host/same-file acquisition race in selectable DELETE or WAL mode and the supervisor-evidence verifier contract. WAL execution remains NOT_RUN and must be classified unsupported rather than passed if SQLite cannot activate WAL on the test filesystem. The remaining scenarios are planned, not implemented. No scenario has been executed by this plan. Record exact commit, command, PHP/SQLite versions, environment, stdout/stderr, database topology, worker count and reviewer approval only after a real run.
+The focused plan currently contains 56 named scenarios. The initial code covers the same-host/same-file acquisition race in selectable DELETE or WAL mode, a post-acquisition SIGKILL recovery test, and the supervisor-evidence verifier contract. WAL execution remains NOT_RUN and must be classified unsupported rather than passed if SQLite cannot activate WAL on the test filesystem. The remaining scenarios are planned, not implemented. No scenario has been executed by this plan. Record exact commit, command, PHP/SQLite versions, environment, stdout/stderr, database topology, worker count and reviewer approval only after a real run.
