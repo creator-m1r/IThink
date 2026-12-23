@@ -727,3 +727,13 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 - Проверочный набор: AGI_php/tests/al272_82_scientific_assessment_snapshot_catalog.php — 36 авторских утверждений, NOT_RUN.
 
 Каталог выполняет точное перечисление ревизий Memory Core, независимую проверку хешей и снимков AL-272-81, формирует компактный индекс DID/манифестов/алгоритмических артефактов и явно отмечает нарушения истории неизменяемости. Не выбирает каноническую научную оценку, не разрешает внешние DID на latest и не изменяет научную истину. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-83 — Аудит точных внешних ссылок
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-83_EXACT_EXTERNAL_REFERENCE_RESOLUTION_AUDIT.md
+- EXP-207: docs/experiments/207_AL272_83_EXTERNAL_REFERENCE_RESOLUTION_AUDIT_VALIDATION_PLAN.md — 35 сценариев, NOT_STARTED.
+- Сервис: AGI_php/src/Analysis/ExactExternalReferenceResolutionAuditService.php
+- Проверочный набор: AGI_php/tests/al272_83_exact_external_reference_resolution_audit.php — 35 авторских утверждений, NOT_RUN.
+
+Аудит сверяет точные DID и dependency-manifest ObjectRef из проверенного снимка AL-272-81. Раздельно фиксирует доступность, идентичность ревизии, совпадение хеша и свидетельства происхождения владельца. Отсутствующие наблюдения остаются NOT_ATTEMPTED; latest не подставляется. Сервис потребляет наблюдения owner-specific адаптера и не выполняет сетевые запросы. Не изменяет научную истину, не подтверждает происхождение без отдельной криптографической проверки и не выдаёт полномочий на исполнение. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
