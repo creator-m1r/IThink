@@ -148,6 +148,7 @@ final class InterDossierImpactTraversal
                         break 2;
                     }
                     $edges[$edgeIdentity] = [
+                        'edge_id'=>$edgeIdentity,
                         'from_object_ref'=>$sourceRef,
                         'to_object_ref'=>$targetRef,
                         'manifest_record_id'=>$binding['manifest_record_id'] ?? null,
