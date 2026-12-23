@@ -82,15 +82,13 @@ final class MemoryRepository
         $reason = $record['change_reason'] ?? 'initial_record';
         $contentJson = self::encodeCanonical($record['content']);
         $contentHash = hash('sha256', $contentJson);
-        $namespaceId = $this->ensureNamespace($record['namespace'], (string) ($record['namespace_description'] ?? ''), $now);
-
         $this->begin();
         try {
+            $namespaceId = $this->ensureNamespace($record['namespace'], (string) ($record['namespace_description'] ?? ''), $now);
             $existing = $this->pdo->prepare('SELECT record_id,current_version FROM memory_records WHERE record_id=:id');
             $existing->execute([':id' => $record['record_id']]);
             $current = $existing->fetch();
             if ($current) {
-                $this->commitScope();
                 throw new InvalidArgumentException('Memory record_id already exists: ' . $record['record_id']);
             }
             $insert = $this->pdo->prepare(
