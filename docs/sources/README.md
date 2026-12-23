@@ -99,3 +99,5 @@
 - [47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md](47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md) — dependency concentration, change propagation, temporal impact graphs, traceability and path-specific test coverage; AL-AR04-348.
 
 - [48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md](48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md) — assessment validity, task decomposition, construct coverage, prerequisite uncertainty and self-directed learning assessment; AL-AR04-349.
+
+- [49_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_EVIDENCE_RECONCILIATION_AND_SAFE_DOMAIN_ADAPTATION.md](49_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_EVIDENCE_RECONCILIATION_AND_SAFE_DOMAIN_ADAPTATION.md) — negative transfer, structural analogy, domain adaptation validation, target holdout leakage and transfer regime boundaries; AL-AR04-350.
