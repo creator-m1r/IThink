@@ -257,3 +257,5 @@ Research index registration
 | [151_CONCEPT_FORMATION_ONTOLOGY_LEARNING_ABSTRACTION.md](151_CONCEPT_FORMATION_ONTOLOGY_LEARNING_ABSTRACTION.md) | Concept formation, conceptual clustering, prototypes and exemplars, analogy, ontology learning, description logics, knowledge graphs, RDF/SKOS and provenance; AL-AR04-563 |
 
 | [152_CAUSAL_DISCOVERY_STRUCTURAL_MODELS_MECHANISMS.md](152_CAUSAL_DISCOVERY_STRUCTURAL_MODELS_MECHANISMS.md) | Причинное открытие, структурные причинные модели, графовые методы, интервенции, контрфактические запросы, идентифицируемость, инвариантное предсказание, механистические объяснения и научные принципы; AL-AR04-564 |
+
+| [153_SCIENTIFIC_EXPERIMENT_PLANNING_ACTIVE_INQUIRY.md](153_SCIENTIFIC_EXPERIMENT_PLANNING_ACTIVE_INQUIRY.md) | Bayesian и классическое планирование экспериментов, active learning, expected information gain, адаптивные исследования, preregistration, воспроизводимость и интерпретация отрицательных результатов; AL-AR04-565 |
