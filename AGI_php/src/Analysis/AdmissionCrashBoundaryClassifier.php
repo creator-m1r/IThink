@@ -223,7 +223,8 @@ final class AdmissionCrashBoundaryClassifier
         }
 
         if ($snapshot['circuit_state'] === 'HALF_OPEN'
-            || $snapshot['phase'] === 'CIRCUIT_AUTHORIZED' && $snapshot['circuit_state'] !== 'CLOSED') {
+            || in_array($snapshot['phase'], ['CIRCUIT_AUTHORIZATION_STARTED', 'CIRCUIT_AUTHORIZED'], true)
+                && $snapshot['circuit_state'] !== 'CLOSED') {
             return $base + [
                 'decision' => 'HOLD_FOR_CIRCUIT_RECONCILIATION',
                 'status' => 'HALF_OPEN_OR_UNCERTAIN_CIRCUIT_AUTHORIZATION',
