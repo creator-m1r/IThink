@@ -592,3 +592,10 @@
 - Prediction errors and competence estimates retain context and uncertainty.
 - Retention, privacy, correction and deletion are governed and auditable.
 - All scenarios remain NOT_STARTED until actually executed.
+
+### EXP-557-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that memory lifecycle auditing distinguishes retrieval failure, access denial, missing source data, expired records and genuine absence while preserving privacy.
+- **Evidence:** query contract, access decision, source registry snapshot, retention-policy version, retrieval trace and audit manifest.
+- **Failure condition:** any of the distinct states is collapsed into a generic empty result or restricted information is disclosed.
