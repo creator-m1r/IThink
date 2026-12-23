@@ -88,7 +88,7 @@ The receipt is not a scientific validation result and does not independently aut
 
 ## 7. Authored test
 
-AGI_php/tests/al272_92_memory_core_atomic_transaction.php contains 22 authored assertions covering:
+AGI_php/tests/al272_92_memory_core_atomic_transaction.php contains 24 authored assertions covering:
 - multi-record CAS and receipt commit;
 - rollback of two record revisions, receipt, events, and namespace creation;
 - CAS conflict aborting an earlier successful CAS;
