@@ -66,6 +66,8 @@
 
 62. Cross-scale cellular explanations declare intermediate mechanisms and preserve modality-specific uncertainty; no scale transition is treated as self-evident.
 
+63. Cell-state transitions preserve reversibility, transition timing and the evidence required to classify a state as terminal.
+
 ## 10 read-only projections
 
 ### IM458-P01 — Cell identity and context
