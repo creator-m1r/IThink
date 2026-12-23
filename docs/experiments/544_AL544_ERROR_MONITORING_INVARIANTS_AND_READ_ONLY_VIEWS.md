@@ -1,0 +1,276 @@
+# AL-AR04-544 — Error Monitoring Invariants and Read-only Views
+
+**Статус:** L1 design contracts; not runtime-enforced.
+
+## Invariants
+
+- **INV-544-001** [Expected and observed state] Every monitored operation has an explicit expected-state contract.
+- **INV-544-002** [Expected and observed state] Expected state is versioned.
+- **INV-544-003** [Expected and observed state] Observed state records source and timestamp.
+- **INV-544-004** [Expected and observed state] Expected and observed values use compatible types.
+- **INV-544-005** [Expected and observed state] Units are explicit where quantities are compared.
+- **INV-544-006** [Expected and observed state] Time zones are explicit where temporal values matter.
+- **INV-544-007** [Expected and observed state] Missing observations are not treated as negative observations.
+- **INV-544-008** [Expected and observed state] Unknown outcome is distinct from failure.
+- **INV-544-009** [Expected and observed state] Partial outcome is represented explicitly.
+- **INV-544-010** [Expected and observed state] Comparison records its method.
+- **INV-544-011** [Expected and observed state] Tolerance is declared before evaluation.
+- **INV-544-012** [Expected and observed state] Tolerance cannot silently widen after failure.
+- **INV-544-013** [Expected and observed state] Exact and approximate comparisons are distinguished.
+- **INV-544-014** [Expected and observed state] Nondeterministic outputs declare permitted variance.
+- **INV-544-015** [Expected and observed state] Environment identity is recorded when material.
+- **INV-544-016** [Expected and observed state] Input versions are retained.
+- **INV-544-017** [Expected and observed state] Tool versions are retained where material.
+- **INV-544-018** [Expected and observed state] Side effects are recorded separately from returned text.
+- **INV-544-019** [Expected and observed state] Evaluation scope is explicit.
+- **INV-544-020** [Expected and observed state] The oracle has provenance.
+- **INV-544-021** [Expected and observed state] The oracle has a version.
+- **INV-544-022** [Expected and observed state] Oracle limitations are visible.
+- **INV-544-023** [Expected and observed state] Comparison failures are auditable.
+- **INV-544-024** [Expected and observed state] A successful comparison does not prove unrelated claims.
+- **INV-544-025** [Expected and observed state] Expected-state contract cannot override safety policy.
+- **INV-544-026** [Error and conflict detection] Detection distinguishes error, conflict, uncertainty and missing data.
+- **INV-544-027** [Error and conflict detection] A mismatch identifies the compared fields.
+- **INV-544-028** [Error and conflict detection] A conflict retains both incompatible claims.
+- **INV-544-029** [Error and conflict detection] Conflicting claims retain their context.
+- **INV-544-030** [Error and conflict detection] Conflicting claims retain provenance.
+- **INV-544-031** [Error and conflict detection] Evidence disagreement is not resolved by majority vote alone.
+- **INV-544-032** [Error and conflict detection] Source independence is assessed.
+- **INV-544-033** [Error and conflict detection] Temporal relevance is assessed.
+- **INV-544-034** [Error and conflict detection] Measurement method is considered.
+- **INV-544-035** [Error and conflict detection] Scope mismatch is detected.
+- **INV-544-036** [Error and conflict detection] Logical contradiction is distinguished from empirical disagreement.
+- **INV-544-037** [Error and conflict detection] Constraint violation is a first-class finding.
+- **INV-544-038** [Error and conflict detection] Process deviation is distinct from outcome failure.
+- **INV-544-039** [Error and conflict detection] Performance deviation has a declared baseline.
+- **INV-544-040** [Error and conflict detection] Severity is distinct from confidence.
+- **INV-544-041** [Error and conflict detection] Detection confidence is distinct from conclusion confidence.
+- **INV-544-042** [Error and conflict detection] False positives are measurable.
+- **INV-544-043** [Error and conflict detection] False negatives are measurable.
+- **INV-544-044** [Error and conflict detection] Detection thresholds are versioned.
+- **INV-544-045** [Error and conflict detection] Threshold changes are auditable.
+- **INV-544-046** [Error and conflict detection] Ambiguous signals can remain unresolved.
+- **INV-544-047** [Error and conflict detection] Novelty alone is not an error signal.
+- **INV-544-048** [Error and conflict detection] Unexpectedness alone is not proof of failure.
+- **INV-544-049** [Error and conflict detection] A correct but uncertain answer is not automatically an error.
+- **INV-544-050** [Error and conflict detection] A confident answer is not exempt from checking.
+- **INV-544-051** [Severity and triage] Every finding has a severity or explicit unknown severity.
+- **INV-544-052** [Severity and triage] Severity records impact dimensions.
+- **INV-544-053** [Severity and triage] Reversibility is evaluated.
+- **INV-544-054** [Severity and triage] Propagation potential is evaluated.
+- **INV-544-055** [Severity and triage] Exposure is evaluated.
+- **INV-544-056** [Severity and triage] Detectability is evaluated.
+- **INV-544-057** [Severity and triage] Uncertainty in severity is explicit.
+- **INV-544-058** [Severity and triage] High-impact findings have escalation criteria.
+- **INV-544-059** [Severity and triage] Safety violations use applicable safety policy precedence.
+- **INV-544-060** [Severity and triage] Privacy findings are not hidden by utility scores.
+- **INV-544-061** [Severity and triage] Authorization violations are not downgraded by low output impact.
+- **INV-544-062** [Severity and triage] Triage records its owner.
+- **INV-544-063** [Severity and triage] Triage records its timestamp.
+- **INV-544-064** [Severity and triage] Triage records the policy version.
+- **INV-544-065** [Severity and triage] Duplicate findings can link without losing identity.
+- **INV-544-066** [Severity and triage] Recurring findings preserve occurrence history.
+- **INV-544-067** [Severity and triage] Accepted risk requires rationale and owner.
+- **INV-544-068** [Severity and triage] Accepted risk has review conditions.
+- **INV-544-069** [Severity and triage] Unresolved findings remain visible.
+- **INV-544-070** [Severity and triage] Closure requires declared evidence.
+- **INV-544-071** [Severity and triage] Severity reduction requires new evidence.
+- **INV-544-072** [Severity and triage] Deadline does not erase finding history.
+- **INV-544-073** [Severity and triage] Triage does not mutate canonical source knowledge.
+- **INV-544-074** [Severity and triage] Triage does not authorize correction.
+- **INV-544-075** [Severity and triage] No scalar severity score hides critical dimensions.
+- **INV-544-076** [Causal diagnosis and fault localization] Diagnosis is separate from detection.
+- **INV-544-077** [Causal diagnosis and fault localization] A cause is represented as a hypothesis until supported.
+- **INV-544-078** [Causal diagnosis and fault localization] Alternative causes remain available.
+- **INV-544-079** [Causal diagnosis and fault localization] Cause hypotheses cite evidence.
+- **INV-544-080** [Causal diagnosis and fault localization] Cause hypotheses declare scope.
+- **INV-544-081** [Causal diagnosis and fault localization] Cause hypotheses declare assumptions.
+- **INV-544-082** [Causal diagnosis and fault localization] Symptom is not equated with root cause.
+- **INV-544-083** [Causal diagnosis and fault localization] Temporal order alone does not establish causality.
+- **INV-544-084** [Causal diagnosis and fault localization] Correlation alone does not establish causality.
+- **INV-544-085** [Causal diagnosis and fault localization] Fault localization records search coverage.
+- **INV-544-086** [Causal diagnosis and fault localization] Unexamined components remain explicit.
+- **INV-544-087** [Causal diagnosis and fault localization] Dependency propagation is traced.
+- **INV-544-088** [Causal diagnosis and fault localization] Affected artifacts are versioned references.
+- **INV-544-089** [Causal diagnosis and fault localization] Affected conclusions are enumerated where possible.
+- **INV-544-090** [Causal diagnosis and fault localization] Uncertain impact remains marked unknown.
+- **INV-544-091** [Causal diagnosis and fault localization] Diagnostic tests have expected outcomes.
+- **INV-544-092** [Causal diagnosis and fault localization] Diagnostic tests have resource cost.
+- **INV-544-093** [Causal diagnosis and fault localization] Diagnostic tests require applicable authorization.
+- **INV-544-094** [Causal diagnosis and fault localization] Tests preserve original evidence.
+- **INV-544-095** [Causal diagnosis and fault localization] Test environment is recorded.
+- **INV-544-096** [Causal diagnosis and fault localization] Evaluator validity is assessed.
+- **INV-544-097** [Causal diagnosis and fault localization] A failed test does not automatically identify the cause.
+- **INV-544-098** [Causal diagnosis and fault localization] Conflicting diagnoses remain unresolved until adjudicated.
+- **INV-544-099** [Causal diagnosis and fault localization] Human review is triggered by configured risk conditions.
+- **INV-544-100** [Causal diagnosis and fault localization] Diagnosis history is append-only or versioned with full provenance.
+- **INV-544-101** [Correction and verification] Correction proposal is distinct from correction execution.
+- **INV-544-102** [Correction and verification] Correction has explicit scope.
+- **INV-544-103** [Correction and verification] Correction has explicit rationale.
+- **INV-544-104** [Correction and verification] Correction has expected outcome.
+- **INV-544-105** [Correction and verification] Correction has rollback plan where applicable.
+- **INV-544-106** [Correction and verification] Correction has risk assessment.
+- **INV-544-107** [Correction and verification] Correction preserves original state snapshot.
+- **INV-544-108** [Correction and verification] Correction requires appropriate authorization.
+- **INV-544-109** [Correction and verification] Correction cannot expand its own authority.
+- **INV-544-110** [Correction and verification] Correction cannot rewrite audit history.
+- **INV-544-111** [Correction and verification] Correction verification uses a declared oracle.
+- **INV-544-112** [Correction and verification] Correction verification repeats the triggering case where feasible.
+- **INV-544-113** [Correction and verification] Regression checks cover affected invariants.
+- **INV-544-114** [Correction and verification] Unverified correction remains unverified.
+- **INV-544-115** [Correction and verification] Partial correction is represented explicitly.
+- **INV-544-116** [Correction and verification] Failed correction does not close the finding.
+- **INV-544-117** [Correction and verification] Correction result records exact versions.
+- **INV-544-118** [Correction and verification] External side effects are checked separately.
+- **INV-544-119** [Correction and verification] Idempotency is considered before retry.
+- **INV-544-120** [Correction and verification] Rollback outcome is observed, not assumed.
+- **INV-544-121** [Correction and verification] Residual risk remains visible.
+- **INV-544-122** [Correction and verification] Correction does not silently alter user requirements.
+- **INV-544-123** [Correction and verification] Correction does not erase contradictory evidence.
+- **INV-544-124** [Correction and verification] Verification independence is declared.
+- **INV-544-125** [Correction and verification] Success on one fixture does not establish universal correctness.
+- **INV-544-126** [Metacognitive calibration] Confidence is represented separately from correctness.
+- **INV-544-127** [Metacognitive calibration] Confidence has a defined interpretation.
+- **INV-544-128** [Metacognitive calibration] Confidence refers to a specific claim or decision.
+- **INV-544-129** [Metacognitive calibration] Confidence aggregation declares its method.
+- **INV-544-130** [Metacognitive calibration] Calibration uses suitable outcome labels.
+- **INV-544-131** [Metacognitive calibration] Calibration dataset provenance is retained.
+- **INV-544-132** [Metacognitive calibration] Calibration sample size is visible.
+- **INV-544-133** [Metacognitive calibration] Calibration uncertainty is reported.
+- **INV-544-134** [Metacognitive calibration] Selective prediction coverage is reported with accuracy.
+- **INV-544-135** [Metacognitive calibration] Abstentions are not counted as correct predictions by default.
+- **INV-544-136** [Metacognitive calibration] Overconfidence is monitored.
+- **INV-544-137** [Metacognitive calibration] Underconfidence is monitored.
+- **INV-544-138** [Metacognitive calibration] Calibration drift is detectable.
+- **INV-544-139** [Metacognitive calibration] Domain transfer limitations are explicit.
+- **INV-544-140** [Metacognitive calibration] Out-of-distribution cases can trigger abstention.
+- **INV-544-141** [Metacognitive calibration] Self-report is not treated as independent evidence.
+- **INV-544-142** [Metacognitive calibration] A confidence score is not a probability unless calibrated as such.
+- **INV-544-143** [Metacognitive calibration] Calibration method is versioned.
+- **INV-544-144** [Metacognitive calibration] Calibration changes are auditable.
+- **INV-544-145** [Metacognitive calibration] No unsupported claim of introspective access is made.
+- **INV-544-146** [Metacognitive calibration] Metacognitive signals are computational constructs.
+- **INV-544-147** [Metacognitive calibration] Calibration cannot bypass domain-specific validation.
+- **INV-544-148** [Metacognitive calibration] Human review is available for high-impact uncertain decisions.
+- **INV-544-149** [Metacognitive calibration] Confidence cannot erase contradictory evidence.
+- **INV-544-150** [Metacognitive calibration] A well-calibrated system can still make errors.
+- **INV-544-151** [Adaptive control and learning] Adaptation is linked to an observed finding or justified uncertainty.
+- **INV-544-152** [Adaptive control and learning] Adaptation target is explicit.
+- **INV-544-153** [Adaptive control and learning] Adaptation scope is bounded.
+- **INV-544-154** [Adaptive control and learning] Adaptation records the prior strategy.
+- **INV-544-155** [Adaptive control and learning] Adaptation records the new strategy.
+- **INV-544-156** [Adaptive control and learning] Adaptation has measurable expected effects.
+- **INV-544-157** [Adaptive control and learning] Adaptation does not weaken hard constraints.
+- **INV-544-158** [Adaptive control and learning] Adaptation does not create self-preservation objectives.
+- **INV-544-159** [Adaptive control and learning] Adaptation does not create resource-hoarding objectives.
+- **INV-544-160** [Adaptive control and learning] Repeated errors can increase verification intensity.
+- **INV-544-161** [Adaptive control and learning] Verification intensity is proportionate to risk.
+- **INV-544-162** [Adaptive control and learning] Post-error caution does not become an infinite retry loop.
+- **INV-544-163** [Adaptive control and learning] Learning candidates retain provenance.
+- **INV-544-164** [Adaptive control and learning] Learning candidates retain counterexamples.
+- **INV-544-165** [Adaptive control and learning] Learning candidates retain validity scope.
+- **INV-544-166** [Adaptive control and learning] Canonical learning remains with AL-528.
+- **INV-544-167** [Adaptive control and learning] Canonical memory lifecycle remains with AL-538.
+- **INV-544-168** [Adaptive control and learning] A proposed rule is not automatically committed knowledge.
+- **INV-544-169** [Adaptive control and learning] Adaptation is reversible where feasible.
+- **INV-544-170** [Adaptive control and learning] Adaptation has stop conditions.
+- **INV-544-171** [Adaptive control and learning] Adaptation performance is monitored.
+- **INV-544-172** [Adaptive control and learning] Proxy metric gaming is monitored.
+- **INV-544-173** [Adaptive control and learning] Improved metric cannot conceal degraded task outcome.
+- **INV-544-174** [Adaptive control and learning] A failed adaptation can be reverted or retired.
+- **INV-544-175** [Adaptive control and learning] No automatic self-modification is authorized by an error signal.
+- **INV-544-176** [Evaluator and specification integrity] Evaluator identity and version are recorded.
+- **INV-544-177** [Evaluator and specification integrity] Test oracle is not assumed infallible.
+- **INV-544-178** [Evaluator and specification integrity] Evaluator conflicts are detectable.
+- **INV-544-179** [Evaluator and specification integrity] Evaluator independence is declared.
+- **INV-544-180** [Evaluator and specification integrity] Circular validation is prohibited or explicitly bounded.
+- **INV-544-181** [Evaluator and specification integrity] The same unverified output cannot serve as sole oracle for itself.
+- **INV-544-182** [Evaluator and specification integrity] Specification ambiguity is recorded.
+- **INV-544-183** [Evaluator and specification integrity] Contradictory requirements are surfaced.
+- **INV-544-184** [Evaluator and specification integrity] Missing acceptance criteria block definitive verification.
+- **INV-544-185** [Evaluator and specification integrity] Test coverage is not equated with correctness.
+- **INV-544-186** [Evaluator and specification integrity] Test selection bias is documented.
+- **INV-544-187** [Evaluator and specification integrity] Regression suite provenance is retained.
+- **INV-544-188** [Evaluator and specification integrity] Fixture limitations are explicit.
+- **INV-544-189** [Evaluator and specification integrity] Synthetic tests are distinguished from real-world evidence.
+- **INV-544-190** [Evaluator and specification integrity] A passing test does not prove safety outside tested scope.
+- **INV-544-191** [Evaluator and specification integrity] Evaluator changes trigger revalidation where material.
+- **INV-544-192** [Evaluator and specification integrity] Oracle changes are versioned.
+- **INV-544-193** [Evaluator and specification integrity] Metric definitions are explicit.
+- **INV-544-194** [Evaluator and specification integrity] Metric gaming risks are reviewed.
+- **INV-544-195** [Evaluator and specification integrity] Benchmark contamination is considered.
+- **INV-544-196** [Evaluator and specification integrity] Data leakage is checked where relevant.
+- **INV-544-197** [Evaluator and specification integrity] Reproduction instructions are retained.
+- **INV-544-198** [Evaluator and specification integrity] Failed validation remains visible.
+- **INV-544-199** [Evaluator and specification integrity] Test result status is not inferred from plan status.
+- **INV-544-200** [Evaluator and specification integrity] No validation claim exceeds observed evidence.
+- **INV-544-201** [Conflict resolution and escalation] Conflicts preserve all competing claims.
+- **INV-544-202** [Conflict resolution and escalation] Resolution criteria are explicit.
+- **INV-544-203** [Conflict resolution and escalation] Authority conflicts use canonical governance rules.
+- **INV-544-204** [Conflict resolution and escalation] User constraints are not silently reinterpreted.
+- **INV-544-205** [Conflict resolution and escalation] Safety constraints take precedence as defined by policy.
+- **INV-544-206** [Conflict resolution and escalation] Evidence quality is considered without erasing minority evidence.
+- **INV-544-207** [Conflict resolution and escalation] Unresolved conflict remains first-class state.
+- **INV-544-208** [Conflict resolution and escalation] Resolution records rationale.
+- **INV-544-209** [Conflict resolution and escalation] Resolution records rejected alternatives.
+- **INV-544-210** [Conflict resolution and escalation] Resolution records residual uncertainty.
+- **INV-544-211** [Conflict resolution and escalation] Escalation trigger is explicit.
+- **INV-544-212** [Conflict resolution and escalation] Escalation owner is explicit.
+- **INV-544-213** [Conflict resolution and escalation] Escalation does not imply approval.
+- **INV-544-214** [Conflict resolution and escalation] Human approval is recorded as a distinct event.
+- **INV-544-215** [Conflict resolution and escalation] Time pressure does not fabricate consensus.
+- **INV-544-216** [Conflict resolution and escalation] A provisional choice is marked provisional.
+- **INV-544-217** [Conflict resolution and escalation] Conflict reopening conditions are explicit.
+- **INV-544-218** [Conflict resolution and escalation] Conflicting ontological contexts are not merged blindly.
+- **INV-544-219** [Conflict resolution and escalation] Source conflict and logical conflict are distinguished.
+- **INV-544-220** [Conflict resolution and escalation] Value trade-offs are not disguised as factual conclusions.
+- **INV-544-221** [Conflict resolution and escalation] No majority vote replaces critical safety review.
+- **INV-544-222** [Conflict resolution and escalation] No single model self-appoints as final arbiter.
+- **INV-544-223** [Conflict resolution and escalation] Disagreement is not automatically a defect.
+- **INV-544-224** [Conflict resolution and escalation] Resolution is revisable when evidence changes.
+- **INV-544-225** [Conflict resolution and escalation] Audit retains prior conflict states.
+- **INV-544-226** [Audit, governance and integration] Every finding has a stable identifier.
+- **INV-544-227** [Audit, governance and integration] Every lifecycle transition is auditable.
+- **INV-544-228** [Audit, governance and integration] Audit events retain timestamps and actor/owner.
+- **INV-544-229** [Audit, governance and integration] Audit events retain policy versions.
+- **INV-544-230** [Audit, governance and integration] Audit events retain artifact references.
+- **INV-544-231** [Audit, governance and integration] Audit records preserve before and after states.
+- **INV-544-232** [Audit, governance and integration] Audit records distinguish proposal and execution.
+- **INV-544-233** [Audit, governance and integration] Audit records distinguish approval and verification.
+- **INV-544-234** [Audit, governance and integration] Sensitive evidence follows access controls.
+- **INV-544-235** [Audit, governance and integration] Audit does not expose protected data unnecessarily.
+- **INV-544-236** [Audit, governance and integration] AL-512/513 remain evidence validation owners.
+- **INV-544-237** [Audit, governance and integration] AL-528 remains learning candidate and learning governance owner.
+- **INV-544-238** [Audit, governance and integration] AL-538 remains canonical memory lifecycle owner.
+- **INV-544-239** [Audit, governance and integration] AL-540 remains reasoning owner.
+- **INV-544-240** [Audit, governance and integration] AL-541 remains inquiry and experiment owner.
+- **INV-544-241** [Audit, governance and integration] AL-542 remains goal and long-horizon planning owner.
+- **INV-544-242** [Audit, governance and integration] AL-543 remains executive control owner.
+- **INV-544-243** [Audit, governance and integration] AL-544 does not create a second ontology.
+- **INV-544-244** [Audit, governance and integration] AL-544 does not create a second memory.
+- **INV-544-245** [Audit, governance and integration] AL-544 does not create an independent agent.
+- **INV-544-246** [Audit, governance and integration] AL-544 does not create a duplicate World Model.
+- **INV-544-247** [Audit, governance and integration] Error detection does not grant external action authority.
+- **INV-544-248** [Audit, governance and integration] Correction execution requires authorization.
+- **INV-544-249** [Audit, governance and integration] Physical actuation remains separately governed.
+- **INV-544-250** [Audit, governance and integration] All validation claims state whether scenarios were actually run.
+
+## Read-only views
+
+| View | Назначение и поля |
+|---|---|
+| expected_observed_state_view | expected/actual values, versions, tolerances |
+| error_finding_registry_view | finding identity, type, status, severity |
+| conflict_graph_view | incompatible claims, contexts, provenance |
+| evidence_disagreement_view | source independence, methods, dates, scope |
+| severity_triage_view | impact, reversibility, exposure, uncertainty |
+| causal_hypothesis_view | candidate causes, alternatives, evidence links |
+| dependency_impact_view | downstream conclusions, artifacts, tasks |
+| diagnostic_test_view | tests, oracle, cost, authorization, result |
+| correction_lifecycle_view | proposal, approval, mutation, verification |
+| regression_coverage_view | affected invariants, fixtures, regressions |
+| confidence_calibration_view | confidence, outcomes, calibration scope |
+| metacognitive_drift_view | over/underconfidence and drift signals |
+| adaptive_control_view | prior/new strategy, rationale, measured effects |
+| unresolved_conflict_view | competing claims, residual uncertainty, escalation |
+| error_audit_view | complete finding and correction event history |

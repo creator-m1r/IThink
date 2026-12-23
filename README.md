@@ -641,3 +641,6 @@ README roadmap registration
 
 ## AL-AR04-543 — Executive Control, Attention Allocation, Cognitive Inhibition and Task Switching
 - [AL-AR04-543 — исполнительный контроль, внимание и переключение задач](docs/architecture/00AR-04_AL-AR04-543_EXECUTIVE_CONTROL_ATTENTION_ALLOCATION_COGNITIVE_INHIBITION_TASK_SWITCHING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-543 (84 сценария, все NOT_STARTED), Research 131 (15 источников). Фокус отделён от приоритета; переключение требует checkpoint и revalidation; L1 documentary specification; depends on AL-542.
+
+## AL-AR04-544 — Cognitive Error Monitoring, Conflict Detection, Self-Evaluation and Adaptive Control
+- [AL-AR04-544 — мониторинг ошибок, конфликты и адаптивный контроль](docs/architecture/00AR-04_AL-AR04-544_COGNITIVE_ERROR_MONITORING_CONFLICT_DETECTION_SELF_EVALUATION_ADAPTIVE_CONTROL.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-544 (84 сценария, все NOT_STARTED), Research 132 (15 источников). Detection, diagnosis, correction and verification разделены; L1 documentary specification; depends on AL-543.
