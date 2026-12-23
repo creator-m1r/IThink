@@ -382,3 +382,8 @@ AL-522 is not an automatic causal truth detector, universal causal discovery eng
 ## 20. Maturity and verification boundary
 
 AL-522 is an L1 documentary architecture specification. Invariants and scenarios are proposed assurance obligations, not runtime evidence. No causal discovery algorithm, statistical estimator, physical intervention, clinical trial, simulation run, database migration, runtime integration, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-523 interface — temporalization of causal models
+
+AL-523 consumes AL-522 causal models and intervention semantics to construct time-indexed state transitions, trajectories and forecast scenarios. AL-522 retains causal graph/SCM semantics and causal identification; AL-523 does not infer a causal edge merely from temporal precedence or forecast correlation. A simulated trajectory under do(X=x) remains a model-conditional scenario, not an observed intervention.
