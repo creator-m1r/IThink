@@ -400,3 +400,8 @@ Research index registration
 ## Research 205 — Recovery checkpoints, provenance constraints and distributed-state reconciliation
 
 - [Research 205](205_RECOVERY_CHECKPOINTS_PROVENANCE_DISTRIBUTED_STATE_RECONCILIATION.md) — 10 sources on workflow checkpoint recovery, provenance constraints, partial-order validation, lineage, attestation evidence/appraisal and idempotent retry safety; AL-AR04-617.
+
+
+## Research 206 — Social commitments, goal lifecycle and verifiable interaction protocols
+
+- [Research 206](206_SOCIAL_COMMITMENTS_GOAL_LIFECYCLE_VERIFIABLE_PROTOCOLS.md) — 10 sources on debtor/creditor semantics, conditional commitments, observable lifecycle transitions, delegation, discharge and the distinction between internal goal lifecycle and external social commitments; AL-AR04-618.
