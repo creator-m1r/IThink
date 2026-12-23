@@ -629,3 +629,6 @@ README roadmap registration
 
 ## AL-AR04-539 — Knowledge Retrieval, Associative Search and Contextual Recall
 - [AL-AR04-539 — поиск знаний, ассоциативный поиск и контекстное воспоминание](docs/architecture/00AR-04_AL-AR04-539_KNOWLEDGE_RETRIEVAL_ASSOCIATIVE_SEARCH_CONTEXTUAL_RECALL.md) — 40 процедур, 250 инвариантов в 10 группах, 15 read-only views, EXP-539 (84 сценария, все NOT_STARTED), Research 127 (12 источников). Определяет многоканальный lexical/semantic/entity/relational/temporal/causal/episodic/procedural/analogical retrieval, ограниченное ассоциативное расширение, контекстную и evidence-проверку. L1 documentary specification; depends on AL-538.
+
+## AL-AR04-540 — Evidence-Grounded Reasoning, Knowledge Synthesis and Inference
+- [AL-AR04-540 — доказательное рассуждение, синтез знаний и вывод](docs/architecture/00AR-04_AL-AR04-540_EVIDENCE_GROUNDED_REASONING_KNOWLEDGE_SYNTHESIS_INFERENCE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-540 (84 сценария, все NOT_STARTED), Research 128 (12 источников). Определяет типизированный argument graph, дедукцию, индукцию, абдукцию, причинный и контрфактический вывод, аналогии, оценку неопределённости, поиск опровержений и версионированный пересмотр. L1 documentary specification; depends on AL-539.
