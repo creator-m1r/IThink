@@ -65,7 +65,8 @@ Companion to [AL-AR04-447](../architecture/00AR-04_AL-AR04-447_META_LEARNING_SEL
 59. Every transfer claim is bounded by tested target conditions.
 60. Support-assisted performance is distinct from independent performance.
 61. All validation scenarios start NOT_STARTED until executed.
-62. CI and GitHub Actions are not required or implied by this specification.
+62. Strategy-effectiveness estimates cannot be reused outside their tested applicability envelope without new evidence.
+63. CI and GitHub Actions are not required or implied by this specification.
 
 ## 10 read-only projections
 
