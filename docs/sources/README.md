@@ -138,3 +138,5 @@
 - [Research 96 — компетентность, перенос, обобщение и selective prediction](96_COMPETENCE_ASSESSMENT_TRANSFER_GENERALIZATION_AND_SELECTIVE_PREDICTION.md) — 16 источников; калибровка, transfer, domain generalization, uncertainty и selective prediction.
 
 - [Research 97 — диагностика когнитивных отказов, причинная атрибуция и проверка исправлений](97_COGNITIVE_FAILURE_DIAGNOSIS_CAUSAL_ATTRIBUTION_AND_REPAIR.md) — 13 источников; root-cause localization, causal inference, диагностические траектории, fault injection и независимая проверка исправлений.
+
+- [Research 98 — эволюция модели мира, семантические изменения и пересмотр знаний](98_WORLD_MODEL_EVOLUTION_SEMANTIC_CHANGE_AND_BELIEF_REVISION.md) — 8 источников; ontology evolution, consistent change propagation, belief revision/update и совместимость версий.
