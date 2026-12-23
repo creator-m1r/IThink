@@ -1,6 +1,6 @@
 # AL-605 — Argument challenge session invariants and read-only views
 
-**Parent:** AL-AR04-605. **Procedures:** 40. **Invariants:** 400. **Read-only views:** 40. **Maturity:** L1 documentary specification.
+**Parent:** AL-AR04-605. **Procedures:** 46. **Invariants:** 460. **Read-only views:** 40. **Maturity:** L1 documentary specification.
 
 Every invariant constrains a session-local procedural transition. It does not grant AL-605 authority over canonical propositions, evidence, proof, belief or action.
 
