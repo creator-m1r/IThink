@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 18  
+**Planned scenarios:** 20  
 **Rule:** authored scenarios are not execution evidence.
 
 - EXP203-001 — Enumerate only governed_review_route_plan records in analysis/review_routes.
@@ -24,6 +24,9 @@
 - EXP203-016 — Cataloging does not select a canonical head, mutate scientific truth, dispatch review or request approval.
 - EXP203-017 — Empty catalog is deterministic and does not invent plan records.
 - EXP203-018 — A record whose stable ID does not equal RRP- plus the embedded plan digest is rejected even when its stored body hash is internally consistent.
+
+- EXP203-019 — A canonical payload byte budget prevents processing a revision beyond the configured bound.
+- EXP203-020 — Invalid catalog byte budgets are rejected.
 
 ## Execution record
 
