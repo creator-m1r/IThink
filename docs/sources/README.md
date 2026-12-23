@@ -146,3 +146,7 @@
 - [Research 100 — типы заземления, соответствие утверждений реальности и операциональная проверка понимания](100_REALITY_CORRESPONDENCE_SYMBOL_GROUNDING_AND_OPERATIONAL_UNDERSTANDING.md) — 10 источников; symbol grounding, grounded cognition, robotic language grounding, semantic constructs и scene understanding.
 
 - [Research 101 — тождество представлений, provenance и жизненный цикл изделия](101_CROSS_REPRESENTATION_IDENTITY_PROVENANCE_AND_PRODUCT_LIFECYCLE.md) — 10 источников; PROV-O, derivation, artifact/version identity, product lifecycle, configuration management и representation lineage.
+
+
+
+- [Research 102 — контекстно-зависимые свойства, функциональная релевантность и значимость изделия](102_CONTEXT_DEPENDENT_PROPERTIES_FUNCTIONAL_RELEVANCE_AND_PRODUCT_SIGNIFICANCE.md) — 10 источников; ISO 13584-24, ISO 10303-235, characteristics-properties modelling, contextual requirements, functional properties, affordances and lifecycle relevance.
