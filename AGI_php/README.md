@@ -1144,3 +1144,14 @@ The existing `ExactDependentDossierResolver` can consume the registry as an exac
 Important boundary: this is not an HTTP/DNS client. Network-backed adapters must independently implement strict endpoint allow-lists, DNS/IP validation and connection pinning, TLS hostname verification, redirect denial, bounded connect/handshake/first-byte/total timeouts, streaming byte limits, read-only operations and credential isolation. The PHP registry cannot pre-empt synchronous adapter code; its byte limit applies after adapter return.
 
 Focused harness: `tests/al272_84_owner_resolution_adapter_registry.php` (24 assertions; NOT_RUN). EXP-208 has 24 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-85 — Bounded Resolution Attempt Controller
+
+Added `Analysis/BoundedResolutionAttemptController.php`. It performs at most one exact read per invocation and returns a due timestamp instead of sleeping. Retryable diagnostic codes are an explicit allow-list: `OWNER_UNREACHABLE`, `TIMEOUT`, `TEMPORARILY_UNAVAILABLE`. Access denial, not-found/gone, unsupported resolver, malformed response, exact identity mismatch, hash mismatch and unknown failures are terminal.
+
+Each attempt is represented by two immutable Memory Core records in the existing `analysis/owner_resolution_attempts` namespace: an `owner_resolution_attempt_intent` (`ORAI-`) persisted before the adapter call and an `owner_resolution_attempt_outcome` (`ORAO-`) persisted after it. The campaign key binds exact ObjectRef, expected SHA-256, explicit resolution run ID and normalized policy. Backoff uses bounded exponential caps and deterministic hash-derived jitter. The total deadline is anchored to the first intent; late attempts are refused. An intent without an outcome is ambiguous and requires human review; it is never automatically replayed.
+
+No scheduler, sleep, HTTP client, background worker, Retry-After header parsing, SQL table or migration was added. The scheduler/authorized operator must call the controller again when `next_attempt_not_before` is due. The adapter must reapply network policy on each actual read.
+
+Focused harness: `tests/al272_85_bounded_resolution_attempt_controller.php` (39 assertions; NOT_RUN). EXP-209 has 39 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
