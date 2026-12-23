@@ -237,3 +237,8 @@ This document is an L1 architecture specification. It does not claim a new gener
 ## 18. Change governance
 
 AL-529 depends on AL-528 and must not be merged before it. No SQL migration, CI/GitHub Actions workflow, automatic self-modification or unapproved physical/external action mechanism is introduced in this phase.
+
+
+## AL-530 interface — compositional language and symbolic skills
+
+AL-529 owns acquisition, validation and transfer of language, formalization, mathematics and programming skills. AL-530 provides representation contracts and composition test families that those skills must satisfy. Competence in one notation or domain does not establish general compositional competence. Skill assessments must distinguish familiar pattern recall, novel recombination, formal correctness, grounding, pragmatic adequacy and task-level performance.
