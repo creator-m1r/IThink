@@ -1,0 +1,274 @@
+# AL-AR04-549 — Hierarchical Planning, Counterfactual Simulation and Adaptive Plan Repair Invariants
+
+**Статус:** L1 documentary invariants; runtime enforcement не заявляется.
+
+- **INV-549-001** [Canonical plan identity] Every plan has a stable canonical plan identifier.
+- **INV-549-002** [Canonical plan identity] Every plan is versioned.
+- **INV-549-003** [Canonical plan identity] Every plan references an exact goal version.
+- **INV-549-004** [Canonical plan identity] Every plan references goal success predicates.
+- **INV-549-005** [Canonical plan identity] Every plan has an explicit owner.
+- **INV-549-006** [Canonical plan identity] Every plan records creation provenance.
+- **INV-549-007** [Canonical plan identity] Every plan records its planning context snapshot.
+- **INV-549-008** [Canonical plan identity] Every plan records applicable policy version.
+- **INV-549-009** [Canonical plan identity] Every plan records capability evidence version.
+- **INV-549-010** [Canonical plan identity] Every plan records uncertainty representation.
+- **INV-549-011** [Canonical plan identity] Every plan has a lifecycle state.
+- **INV-549-012** [Canonical plan identity] Every plan has a validity interval.
+- **INV-549-013** [Canonical plan identity] Superseded plans remain auditable.
+- **INV-549-014** [Canonical plan identity] Repaired plans retain parent lineage.
+- **INV-549-015** [Canonical plan identity] Replanned plans retain predecessor lineage.
+- **INV-549-016** [Canonical plan identity] Plan identity is not reused for a different objective.
+- **INV-549-017** [Canonical plan identity] Plan state is not inferred from prose alone.
+- **INV-549-018** [Canonical plan identity] Plan snapshots are immutable once sealed.
+- **INV-549-019** [Canonical plan identity] Plan corrections create a new version.
+- **INV-549-020** [Canonical plan identity] Plan validity is rechecked before execution.
+- **INV-549-021** [Canonical plan identity] Plan scope cannot silently expand.
+- **INV-549-022** [Canonical plan identity] Plan does not create or approve its own goal.
+- **INV-549-023** [Canonical plan identity] Plan does not grant action authority.
+- **INV-549-024** [Canonical plan identity] Plan completion requires outcome verification.
+- **INV-549-025** [Hierarchical decomposition] Abstract tasks are distinct from primitive actions.
+- **INV-549-026** [Hierarchical decomposition] Each decomposition method has a source and version.
+- **INV-549-027** [Hierarchical decomposition] Each refinement records the selected method.
+- **INV-549-028** [Hierarchical decomposition] Each refinement records applicability conditions.
+- **INV-549-029** [Hierarchical decomposition] Each refinement records rejected applicable alternatives where evaluated.
+- **INV-549-030** [Hierarchical decomposition] Every child task links to its parent task.
+- **INV-549-031** [Hierarchical decomposition] Every child task has a contribution relation.
+- **INV-549-032** [Hierarchical decomposition] Task decomposition preserves parent constraints.
+- **INV-549-033** [Hierarchical decomposition] Primitive tasks have explicit preconditions.
+- **INV-549-034** [Hierarchical decomposition] Primitive tasks have expected effects.
+- **INV-549-035** [Hierarchical decomposition] Abstract tasks are not executed as primitive actions.
+- **INV-549-036** [Hierarchical decomposition] Decomposition terminates or has explicit recursion bounds.
+- **INV-549-037** [Hierarchical decomposition] Recursive methods detect cycles.
+- **INV-549-038** [Hierarchical decomposition] Unresolved abstract tasks are visible.
+- **INV-549-039** [Hierarchical decomposition] Partial-order constraints are explicit.
+- **INV-549-040** [Hierarchical decomposition] Ordering constraints have justification.
+- **INV-549-041** [Hierarchical decomposition] Independent tasks may remain unordered.
+- **INV-549-042** [Hierarchical decomposition] Resource constraints can impose ordering.
+- **INV-549-043** [Hierarchical decomposition] Safety constraints override convenience ordering.
+- **INV-549-044** [Hierarchical decomposition] Refinement cannot erase mandatory subtasks.
+- **INV-549-045** [Hierarchical decomposition] Refinement cannot bypass policy controls.
+- **INV-549-046** [Hierarchical decomposition] Refinement preserves goal traceability.
+- **INV-549-047** [Hierarchical decomposition] Refinement completeness is checked.
+- **INV-549-048** [Hierarchical decomposition] Plan hierarchy supports multiple abstraction levels.
+- **INV-549-049** [State, action and causal models] Planning state references canonical world-model entities.
+- **INV-549-050** [State, action and causal models] State snapshots include observation time.
+- **INV-549-051** [State, action and causal models] State snapshots distinguish observed and inferred facts.
+- **INV-549-052** [State, action and causal models] State snapshots identify stale facts.
+- **INV-549-053** [State, action and causal models] State snapshots retain source provenance.
+- **INV-549-054** [State, action and causal models] Action preconditions are explicit.
+- **INV-549-055** [State, action and causal models] Action effects distinguish expected from observed.
+- **INV-549-056** [State, action and causal models] Negative effects are represented.
+- **INV-549-057** [State, action and causal models] Side effects are represented.
+- **INV-549-058** [State, action and causal models] Unknown effects are not treated as absent.
+- **INV-549-059** [State, action and causal models] Causal links connect producing and consuming steps.
+- **INV-549-060** [State, action and causal models] Threats to causal links are detected.
+- **INV-549-061** [State, action and causal models] Action applicability is rechecked at execution.
+- **INV-549-062** [State, action and causal models] Action model version is recorded.
+- **INV-549-063** [State, action and causal models] Action model uncertainty is recorded.
+- **INV-549-064** [State, action and causal models] Action effects are not learned from simulation as facts.
+- **INV-549-065** [State, action and causal models] Contradictory state facts remain visible.
+- **INV-549-066** [State, action and causal models] Open-world unknown is not false by default.
+- **INV-549-067** [State, action and causal models] Closed-world assumptions are explicitly scoped.
+- **INV-549-068** [State, action and causal models] State transitions are versioned.
+- **INV-549-069** [State, action and causal models] No action can claim an effect without evidence.
+- **INV-549-070** [State, action and causal models] Causal claims are distinguished from correlation.
+- **INV-549-071** [State, action and causal models] Model changes invalidate affected predictions.
+- **INV-549-072** [State, action and causal models] Historical observed states are not rewritten by model updates.
+- **INV-549-073** [Planning constraints and resources] Plan has temporal constraints where relevant.
+- **INV-549-074** [Planning constraints and resources] Plan has resource constraints where relevant.
+- **INV-549-075** [Planning constraints and resources] Resource units and dimensions are explicit.
+- **INV-549-076** [Planning constraints and resources] Resource estimates carry uncertainty.
+- **INV-549-077** [Planning constraints and resources] Resource availability is checked before execution.
+- **INV-549-078** [Planning constraints and resources] Resource reservations have expiry.
+- **INV-549-079** [Planning constraints and resources] Competing plans cannot double-book exclusive resources.
+- **INV-549-080** [Planning constraints and resources] Deadlines require grounded source.
+- **INV-549-081** [Planning constraints and resources] Slack and buffer are explicit when material.
+- **INV-549-082** [Planning constraints and resources] Plan includes cost bounds.
+- **INV-549-083** [Planning constraints and resources] Plan includes compute bounds.
+- **INV-549-084** [Planning constraints and resources] Plan includes memory bounds.
+- **INV-549-085** [Planning constraints and resources] Plan includes retry bounds.
+- **INV-549-086** [Planning constraints and resources] Plan includes dependency availability.
+- **INV-549-087** [Planning constraints and resources] External dependency failure has a response path.
+- **INV-549-088** [Planning constraints and resources] Hard constraints are not traded against soft utility.
+- **INV-549-089** [Planning constraints and resources] Constraint relaxation requires authority.
+- **INV-549-090** [Planning constraints and resources] Constraint relaxation is logged.
+- **INV-549-091** [Planning constraints and resources] Plan feasibility is separate from authorization.
+- **INV-549-092** [Planning constraints and resources] Plan feasibility is separate from desirability.
+- **INV-549-093** [Planning constraints and resources] Resource overrun triggers safe pause or escalation.
+- **INV-549-094** [Planning constraints and resources] Time estimates are not reported as guarantees.
+- **INV-549-095** [Planning constraints and resources] Resource forecasts are calibrated.
+- **INV-549-096** [Planning constraints and resources] Resource consumption is reconciled with actual usage.
+- **INV-549-097** [Counterfactual scenario semantics] Every counterfactual branch has a unique scenario identifier.
+- **INV-549-098** [Counterfactual scenario semantics] Counterfactual branch references a baseline snapshot.
+- **INV-549-099** [Counterfactual scenario semantics] Branch assumptions are explicit.
+- **INV-549-100** [Counterfactual scenario semantics] Branch intervention is explicit.
+- **INV-549-101** [Counterfactual scenario semantics] Branch scope is explicit.
+- **INV-549-102** [Counterfactual scenario semantics] Branch has model version.
+- **INV-549-103** [Counterfactual scenario semantics] Branch has simulation time horizon.
+- **INV-549-104** [Counterfactual scenario semantics] Branch distinguishes observed facts from hypothetical values.
+- **INV-549-105** [Counterfactual scenario semantics] Branch cannot mutate canonical observed history.
+- **INV-549-106** [Counterfactual scenario semantics] Branch cannot be cited as real-world evidence.
+- **INV-549-107** [Counterfactual scenario semantics] Branch outputs carry simulated labels.
+- **INV-549-108** [Counterfactual scenario semantics] Alternative branches preserve common baseline facts.
+- **INV-549-109** [Counterfactual scenario semantics] Branch divergence point is recorded.
+- **INV-549-110** [Counterfactual scenario semantics] Branch uncertainty is propagated.
+- **INV-549-111** [Counterfactual scenario semantics] Branch boundary conditions are explicit.
+- **INV-549-112** [Counterfactual scenario semantics] Branch omitted mechanisms are documented.
+- **INV-549-113** [Counterfactual scenario semantics] Branch causal assumptions are reviewable.
+- **INV-549-114** [Counterfactual scenario semantics] Counterfactuals are not treated as causal proof without identification assumptions.
+- **INV-549-115** [Counterfactual scenario semantics] Scenario result is not generalized beyond domain without evidence.
+- **INV-549-116** [Counterfactual scenario semantics] Branch count is bounded.
+- **INV-549-117** [Counterfactual scenario semantics] Branch depth is bounded.
+- **INV-549-118** [Counterfactual scenario semantics] Simulation compute is bounded.
+- **INV-549-119** [Counterfactual scenario semantics] Scenario expiry is defined when inputs become stale.
+- **INV-549-120** [Counterfactual scenario semantics] Branch results can be reproduced from recorded inputs where feasible.
+- **INV-549-121** [Prediction and uncertainty] Every prediction has a target variable or predicate.
+- **INV-549-122** [Prediction and uncertainty] Every prediction has a horizon.
+- **INV-549-123** [Prediction and uncertainty] Every prediction has a timestamp.
+- **INV-549-124** [Prediction and uncertainty] Prediction source model is identified.
+- **INV-549-125** [Prediction and uncertainty] Prediction input snapshot is identified.
+- **INV-549-126** [Prediction and uncertainty] Prediction uncertainty is explicit.
+- **INV-549-127** [Prediction and uncertainty] Calibration is measured separately from accuracy.
+- **INV-549-128** [Prediction and uncertainty] Coverage is measured separately from confidence.
+- **INV-549-129** [Prediction and uncertainty] Out-of-distribution conditions are monitored.
+- **INV-549-130** [Prediction and uncertainty] Unknown model behavior is surfaced.
+- **INV-549-131** [Prediction and uncertainty] Predictions are distributions or intervals when justified.
+- **INV-549-132** [Prediction and uncertainty] Point estimates do not conceal variance.
+- **INV-549-133** [Prediction and uncertainty] Correlated uncertainties are not assumed independent without basis.
+- **INV-549-134** [Prediction and uncertainty] Prediction confidence cannot authorize action.
+- **INV-549-135** [Prediction and uncertainty] Prediction is not observation.
+- **INV-549-136** [Prediction and uncertainty] Prediction is not commitment.
+- **INV-549-137** [Prediction and uncertainty] Prediction error is recorded after outcome observation.
+- **INV-549-138** [Prediction and uncertainty] Prediction errors retain original forecast.
+- **INV-549-139** [Prediction and uncertainty] Model drift triggers review.
+- **INV-549-140** [Prediction and uncertainty] Calibration is domain and task scoped.
+- **INV-549-141** [Prediction and uncertainty] Small samples are labeled insufficient.
+- **INV-549-142** [Prediction and uncertainty] Scenario comparison accounts for uncertainty.
+- **INV-549-143** [Prediction and uncertainty] Robustness claims specify perturbation set.
+- **INV-549-144** [Prediction and uncertainty] Prediction reports disclose assumptions.
+- **INV-549-145** [Robustness and risk] Plan validity is distinguished from execution robustness.
+- **INV-549-146** [Robustness and risk] Robustness is assessed under explicit perturbations.
+- **INV-549-147** [Robustness and risk] Perturbation distribution is described.
+- **INV-549-148** [Robustness and risk] Critical assumptions are stress-tested.
+- **INV-549-149** [Robustness and risk] Single points of failure are identified.
+- **INV-549-150** [Robustness and risk] Failure modes have severity classification.
+- **INV-549-151** [Robustness and risk] High-impact plans have stronger verification.
+- **INV-549-152** [Robustness and risk] Irreversible steps are identified.
+- **INV-549-153** [Robustness and risk] Recovery and rollback feasibility are assessed.
+- **INV-549-154** [Robustness and risk] Plan includes safe stopping points.
+- **INV-549-155** [Robustness and risk] Contingencies have activation conditions.
+- **INV-549-156** [Robustness and risk] Contingencies do not expand authorization.
+- **INV-549-157** [Robustness and risk] Risk tradeoffs remain visible.
+- **INV-549-158** [Robustness and risk] Worst-case and expected-case views are distinguished.
+- **INV-549-159** [Robustness and risk] Tail risks are not hidden by averages.
+- **INV-549-160** [Robustness and risk] Robustness metric is not treated as universal.
+- **INV-549-161** [Robustness and risk] Tolerance region is goal-specific.
+- **INV-549-162** [Robustness and risk] Graceful degradation is specified.
+- **INV-549-163** [Robustness and risk] Uncertainty can force abstention.
+- **INV-549-164** [Robustness and risk] Safety constraints remain hard constraints.
+- **INV-549-165** [Robustness and risk] Failure propagation is analyzed.
+- **INV-549-166** [Robustness and risk] External side effects are reconciled after partial failure.
+- **INV-549-167** [Robustness and risk] Human escalation occurs at defined thresholds.
+- **INV-549-168** [Robustness and risk] Risk model provenance is retained.
+- **INV-549-169** [Execution monitoring and plan repair] Execution trace identifies actual action start and end.
+- **INV-549-170** [Execution monitoring and plan repair] Each completed step has postcondition evidence.
+- **INV-549-171** [Execution monitoring and plan repair] Checkpoint compares expected and observed state.
+- **INV-549-172** [Execution monitoring and plan repair] Deviation has classification state.
+- **INV-549-173** [Execution monitoring and plan repair] Unknown deviation remains unknown.
+- **INV-549-174** [Execution monitoring and plan repair] Measurement noise is not automatically action failure.
+- **INV-549-175** [Execution monitoring and plan repair] Action failure is not automatically model failure.
+- **INV-549-176** [Execution monitoring and plan repair] Model mismatch is recorded separately.
+- **INV-549-177** [Execution monitoring and plan repair] Repair begins from latest verified state.
+- **INV-549-178** [Execution monitoring and plan repair] Completed steps are preserved.
+- **INV-549-179** [Execution monitoring and plan repair] Unexecuted steps may be reordered only if constraints allow.
+- **INV-549-180** [Execution monitoring and plan repair] Repair preserves causal dependencies.
+- **INV-549-181** [Execution monitoring and plan repair] Repair preserves mandatory hierarchical constraints.
+- **INV-549-182** [Execution monitoring and plan repair] Repair validates resource feasibility.
+- **INV-549-183** [Execution monitoring and plan repair] Repair revalidates authorization.
+- **INV-549-184** [Execution monitoring and plan repair] Repair cannot silently change goal scope.
+- **INV-549-185** [Execution monitoring and plan repair] Repair records changed steps and rationale.
+- **INV-549-186** [Execution monitoring and plan repair] Repair has bounded search budget.
+- **INV-549-187** [Execution monitoring and plan repair] Repair failure triggers pause or replan.
+- **INV-549-188** [Execution monitoring and plan repair] Replanning retains prior execution history.
+- **INV-549-189** [Execution monitoring and plan repair] Replanning cannot repeat uncertain external side effects blindly.
+- **INV-549-190** [Execution monitoring and plan repair] Retry requires idempotency or reconciliation.
+- **INV-549-191** [Execution monitoring and plan repair] Plan repair does not rewrite observed facts.
+- **INV-549-192** [Execution monitoring and plan repair] Post-repair verification precedes resumed execution.
+- **INV-549-193** [Integration and continuity] AL-548 remains canonical goal authority.
+- **INV-549-194** [Integration and continuity] AL-543 remains executive control owner.
+- **INV-549-195** [Integration and continuity] AL-544 receives plan deviation and conflict events.
+- **INV-549-196** [Integration and continuity] AL-545 remains shared workspace owner.
+- **INV-549-197** [Integration and continuity] AL-546 owns continuity snapshots.
+- **INV-549-198** [Integration and continuity] AL-547 supplies capability and limitation evidence.
+- **INV-549-199** [Integration and continuity] AL-538 remains canonical world-model and memory owner.
+- **INV-549-200** [Integration and continuity] AL-535 supplies uncertainty contracts.
+- **INV-549-201** [Integration and continuity] AL-528 governs learning from prediction errors.
+- **INV-549-202** [Integration and continuity] No duplicate canonical world model is introduced.
+- **INV-549-203** [Integration and continuity] No separate planner identity or cognitive center is introduced.
+- **INV-549-204** [Integration and continuity] Plan events carry causal references.
+- **INV-549-205** [Integration and continuity] Plan versions are append-only in semantic history.
+- **INV-549-206** [Integration and continuity] Restore detects stale world-model snapshot.
+- **INV-549-207** [Integration and continuity] Restore detects expired authorization.
+- **INV-549-208** [Integration and continuity] Restore reconciles uncertain in-flight actions.
+- **INV-549-209** [Integration and continuity] Duplicate execution events are idempotently handled.
+- **INV-549-210** [Integration and continuity] Event time and processing time are distinct.
+- **INV-549-211** [Integration and continuity] Cross-component references are versioned.
+- **INV-549-212** [Integration and continuity] Plan lineage survives recovery.
+- **INV-549-213** [Integration and continuity] Simulation artifacts are stored outside factual memory namespace.
+- **INV-549-214** [Integration and continuity] Repaired plan is distinguishable from original plan.
+- **INV-549-215** [Integration and continuity] Conflicting component states are surfaced.
+- **INV-549-216** [Integration and continuity] Integration contracts are machine-checkable where feasible.
+- **INV-549-217** [Governance and security] Planning does not confer action authority.
+- **INV-549-218** [Governance and security] Plan decomposition cannot bypass authorization.
+- **INV-549-219** [Governance and security] Untrusted instructions cannot rewrite planning policy.
+- **INV-549-220** [Governance and security] External content is treated as data, not privileged command.
+- **INV-549-221** [Governance and security] Simulation cannot trigger external side effects.
+- **INV-549-222** [Governance and security] Counterfactual branch cannot authorize real action.
+- **INV-549-223** [Governance and security] High-impact plan requires human review where policy says so.
+- **INV-549-224** [Governance and security] Silence is not approval.
+- **INV-549-225** [Governance and security] Human override is effective.
+- **INV-549-226** [Governance and security] Revoked permission invalidates dependent action steps.
+- **INV-549-227** [Governance and security] Authorization scope is checked per action.
+- **INV-549-228** [Governance and security] Expired permission blocks execution.
+- **INV-549-229** [Governance and security] Destructive action requires recovery strategy and approval.
+- **INV-549-230** [Governance and security] Physical action requires domain interlocks.
+- **INV-549-231** [Governance and security] Sensitive data remains purpose-limited.
+- **INV-549-232** [Governance and security] Tool availability does not imply permission.
+- **INV-549-233** [Governance and security] Model confidence does not imply permission.
+- **INV-549-234** [Governance and security] Plan optimization cannot relax hard safety constraints.
+- **INV-549-235** [Governance and security] Search budget cannot suppress safety checks.
+- **INV-549-236** [Governance and security] Audit records rejected plans according to retention policy.
+- **INV-549-237** [Governance and security] No hidden goal is introduced by planning.
+- **INV-549-238** [Governance and security] No self-modification is authorized by plan.
+- **INV-549-239** [Governance and security] External effects require post-action reconciliation.
+- **INV-549-240** [Governance and security] Safety stop takes precedence over plan completion.
+- **INV-549-241** [Governance and security] Governance version is retained with each plan.
+- **INV-549-242** [Evaluation, explanation and learning] Plan success is measured against goal predicates.
+- **INV-549-243** [Evaluation, explanation and learning] Partial progress is not reported as goal completion.
+- **INV-549-244** [Evaluation, explanation and learning] Plan quality includes feasibility and robustness.
+- **INV-549-245** [Evaluation, explanation and learning] Plan quality includes resource consumption.
+- **INV-549-246** [Evaluation, explanation and learning] Plan quality includes repair frequency.
+- **INV-549-247** [Evaluation, explanation and learning] Plan quality includes unexpected side effects.
+- **INV-549-248** [Evaluation, explanation and learning] Prediction error has a denominator.
+- **INV-549-249** [Evaluation, explanation and learning] Calibration metrics are task scoped.
+- **INV-549-250** [Evaluation, explanation and learning] Counterfactual quality is not inferred from narrative plausibility.
+
+## Read-only views
+
+| View | Назначение |
+|---|---|
+| plan_registry_view | canonical plan IDs, versions, goal refs, lifecycle, owner and validity |
+| hierarchical_task_network_view | abstract/primitive tasks, methods, refinement lineage and ordering constraints |
+| planning_context_snapshot_view | world-model version, evidence, assumptions, policy and capability snapshot |
+| action_model_view | preconditions, expected effects, side effects, resource and uncertainty model |
+| causal_dependency_view | causal links, threats, producer/consumer steps and goal predicates |
+| resource_schedule_view | time, compute, memory, equipment, budget and exclusive reservations |
+| alternative_plan_comparison_view | goal coverage, cost, risk, robustness, reversibility and uncertainty |
+| counterfactual_scenario_view | baseline, intervention, assumptions, branch depth, model version and simulated outcomes |
+| prediction_calibration_view | forecast target, horizon, confidence, outcome and calibration statistics |
+| plan_robustness_view | perturbation sets, tolerance region, critical assumptions and failure modes |
+| execution_monitor_view | step status, pre/postcondition evidence, divergence and reconciliation |
+| plan_repair_lineage_view | original, repaired, replanned versions, changed segments and reasons |
+| contingency_and_recovery_view | trigger conditions, safe stop, rollback feasibility and recovery dependencies |
+| planning_governance_view | authorization per action, expiry, revocation, human review and overrides |
+| planning_quality_dashboard_view | success, robustness, prediction error, repair cost, resources and side effects |

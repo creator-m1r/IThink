@@ -656,3 +656,6 @@ README roadmap registration
 
 ## AL-AR04-548 — Cognitive Agency and Goal Governance
 - [AL-AR04-548 — целеполагание, инициативы и управление действиями](docs/architecture/00AR-04_AL-AR04-548_COGNITIVE_AGENCY_GOAL_OWNERSHIP_AUTONOMOUS_INITIATIVE_GOVERNANCE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-548 (84 сценария, все NOT_STARTED), Research 136 (15 источников). Goal generation, prioritization, bounded internal initiative, action authorization and human oversight; L1 documentary specification; depends on AL-547.
+
+## AL-AR04-549 — Hierarchical Planning and Adaptive Plan Repair
+- [AL-AR04-549 — иерархическое планирование, контрфактическая симуляция и адаптивный ремонт планов](docs/architecture/00AR-04_AL-AR04-549_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_ADAPTIVE_PLAN_REPAIR.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-549 (84 сценария, все NOT_STARTED), Research 137 (15 источников). Hierarchical decomposition, counterfactual branches, prediction uncertainty, robustness, execution monitoring and plan repair/replanning; L1 documentary specification; depends on AL-548.
