@@ -20,7 +20,7 @@ Curated references for AL-AR04-585. The collection covers value-focused thinking
 
 9. Deb, K. (2001). Multi-Objective Optimization Using Evolutionary Algorithms. Wiley.
 
-10. Miettinen, K. (1999). Nonlinear Multiobjective Optimization. Springer. https://doi.org/10.1007/978-1- fruits
+10. Miettinen, K. (1999). Nonlinear Multiobjective Optimization. Springer. https://doi.org/10.1007/978-1-4615-5563-6
 
 11. Simon, H. A. (1955). A Behavioral Model of Rational Choice. Quarterly Journal of Economics, 69(1), 99–118. https://doi.org/10.2307/1884852
 
@@ -40,7 +40,7 @@ Curated references for AL-AR04-585. The collection covers value-focused thinking
 
 19. Mutlu, K., Javadpour, N., Sha, Z., & Bayrak, A. E. (2025). A Quantitative Analysis of Rational Decisions Under Uncertainty in Engineering Systems Design. Proceedings of the Design Society. https://doi.org/10.1017/pds.2025.10039
 
-20. Shavazipour, B., et al. (2024). Multiobjective robust decision making under deep uncertainty: methods and applications. See framework review and related literature.
+20. Keeney, R. L., & Raiffa, H. (1976). Decisions with Multiple Objectives: Preferences and Value Tradeoffs. Wiley.
 
 21. ISO 31000:2018. Risk management — Guidelines.
 
