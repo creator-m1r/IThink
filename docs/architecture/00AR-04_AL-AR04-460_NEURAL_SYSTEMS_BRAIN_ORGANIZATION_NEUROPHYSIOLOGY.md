@@ -19,7 +19,7 @@ AL-460 is a capability of the one unified cognitive identity (AL-073), not a sec
 **Critical separation:**
 - AL-460 describes biological neural structures, processes, measurements and candidate mechanisms.
 - AL-439–AL-448 specify digital cognitive operations: attention, working memory, executive control, reasoning, belief revision, cross-domain integration, knowledge acquisition, procedural learning, meta-learning and predictive simulation.
-- AL-103/436 specify language grounding and semantic integration.
+- AL-103 owns language grounding; AL-436 owns semantic integration and meaning construction.
 - AL-423 remains the sole canonical World Model.
 - AL-418 owns episodic memory governance; AL-413 owns durable knowledge governance.
 - AL-459 owns organism-level physiology and inter-organ integration; AL-460 models neural systems and neural mechanisms without duplicating whole-organism physiology.
