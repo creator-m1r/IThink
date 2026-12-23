@@ -202,4 +202,4 @@ try {
 }
 al27280Check($duplicateRejected, 'duplicate semantic obligation key is rejected');
 
-echo "AL-272-80 ReviewPlanTemporalReconciliationService: PASS (21 assertions)\n";
+echo "AL-272-80 ReviewPlanTemporalReconciliationService: PASS (23 assertions)\n";
