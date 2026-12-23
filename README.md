@@ -1725,3 +1725,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit from declared sensor acquisition contract through reservation, applied device configuration, realized sampling/event behavior, timestamped acquisition, delivery, consumption and temporal coverage.
 - Canonical owners remain AL-172/069/096/364, AL-111/128/272-35, AL-114, AL-149/207, AL-361, AL-394 and AL-395. AL-396 does not choose, schedule, configure, acquire, process, synchronize or fuse sensor data.
 - EXP-309: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-397 — Sensor Self-Test, Diagnostic Coverage & Latent-Fault Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-397_SENSOR_SELF_TEST_DIAGNOSTIC_COVERAGE_AND_LATENT_FAULT_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL397.01–AL397.36; 44 invariants INV397-01–INV397-44; 10 transient read-only projections; EXP-310 contains 84 scenarios T310-001–T310-084.
+- Research 96: IEC 61508 diagnostic coverage concepts, ISO 13849 diagnostic coverage, latent-fault detection, proof testing, BIST limitations, redundancy and common-cause failure.
+- Scope: read-only audit of whether sensor self-test and diagnostic coverage claims map to explicit failure modes, test stimulus/observation paths, valid preconditions, execution evidence, test intervals, latent-fault limitations and fault-reaction lineage.
+- Canonical owners retain sensor qualification/calibration (AL-114/173), perceptual admission (AL-394), acquisition coverage (AL-396), general fault diagnosis/repair (AL-145), authority and safety decisions. AL-397 does not execute tests, inject faults, calibrate, repair, certify or grant operational permission.
+- EXP-310: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
