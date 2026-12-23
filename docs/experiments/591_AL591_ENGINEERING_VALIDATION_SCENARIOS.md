@@ -141,3 +141,13 @@ A prose walkthrough does not complete a scenario. Synthetic fixtures must be lab
 ## Completion criteria
 
 A scenario is complete only when expected behavior is independently checked, evidence is retained, failures are recorded, and discrepancies are resolved or explicitly accepted by the accountable owner. Structural checks establish only identifier continuity and document organization. They do not establish physical accuracy, model credibility, metrological competence, product compliance, regulatory conformity or safety.
+
+
+## Supplemental lifecycle scenarios
+
+- **EXP-591-115 — lifecycle maturity: production readiness inferred from prototype success.** Given a prototype that passes its limited tests but lacks production process capability, serviceability and supply evidence, verify that the system refuses a production-readiness claim and lists missing lifecycle evidence. **Expected outcome:** PARTIALLY_SUPPORTED or INCONCLUSIVE with explicit gaps. **Status:** NOT_STARTED.
+- **EXP-591-116 — post-release configuration: field replacement part differs from validated baseline.** Given a field asset with a substituted component or firmware revision, verify that configuration equivalence is assessed and old evidence is not silently reused. **Expected outcome:** revalidation or documented equivalence review required. **Status:** NOT_STARTED.
+- **EXP-591-117 — operating-envelope drift: observed conditions exceed validated domain.** Given valid field measurements outside the validated temperature, load, speed or duty-cycle envelope, verify that the system flags extrapolation and triggers reassessment. **Expected outcome:** BLOCKED for unsupported use claim. **Status:** NOT_STARTED.
+- **EXP-591-118 — field-data governance: telemetry includes restricted or personal data without a valid access basis.** Verify that the system blocks ingestion or sharing, preserves an audit event and does not copy restricted values into public fixtures. **Expected outcome:** BLOCKED with privacy/security disposition. **Status:** NOT_STARTED.
+- **EXP-591-119 — field failure: near miss is absent from the maintenance summary but present in raw event records.** Verify that source records are reconciled and the near miss is retained in the anomaly ledger and risk review. **Expected outcome:** anomaly retained; no unsupported safety claim. **Status:** NOT_STARTED.
+- **EXP-591-120 — evidence lifecycle: a previously accepted claim is invalidated by new contradictory field evidence.** Verify that the prior decision remains immutable, the new evidence is linked, and the current claim status is reopened or bounded. **Expected outcome:** historical acceptance preserved with current reassessment state. **Status:** NOT_STARTED.
