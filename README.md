@@ -662,3 +662,6 @@ README roadmap registration
 
 ## AL-AR04-550 — Predictive World Modeling and Reality Synchronization
 - [AL-AR04-550 — предиктивная модель мира, причинное открытие и синхронизация с реальностью](docs/architecture/00AR-04_AL-AR04-550_PREDICTIVE_WORLD_MODELING_CAUSAL_DISCOVERY_REALITY_SYNCHRONIZATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-550 (84 сценария, все NOT_STARTED), Research 138 (15 источников). Evidence provenance, temporal belief states, causal identifiability, predictive dynamics, drift detection and governed reality synchronization; L1 documentary specification; depends on AL-549.
+
+## AL-AR04-551 — Multimodal Perception and Evidence-Guided Attention
+- [AL-AR04-551 — мультимодальное восприятие, внимание и активное получение свидетельств](docs/architecture/00AR-04_AL-AR04-551_MULTIMODAL_PERCEPTION_ATTENTION_ACTIVE_OBSERVATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-551 (84 сценария, все NOT_STARTED), Research 139 (20 источников). Modality provenance, temporal/spatial alignment, scene hypotheses, attention control, active observation and graceful degradation; L1 documentary specification; depends on AL-550.
