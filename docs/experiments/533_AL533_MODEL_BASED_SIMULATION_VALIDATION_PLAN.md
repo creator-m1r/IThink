@@ -1,6 +1,6 @@
 # AL-AR04-533 — Model-Based Simulation Validation Plan
 
-**Статус:** proposed documentary test plan. Все 80 сценариев NOT_STARTED. Исполнение не заявляется.
+**Статус:** proposed documentary test plan. Все 81 сценарий NOT_STARTED. Исполнение не заявляется.
 
 Каждый сценарий должен фиксировать модель, входные данные, параметры, solver, версии, ресурсы, seed, предпосылки, критерии приемки, результат и uncertainty. При отсутствии доказательств статус остаётся NOT_STARTED.
 
