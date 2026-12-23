@@ -49,6 +49,12 @@ IThink — не утверждение, что мозг работает как 
 
 - [Стандарт спецификации компетенций и навыков](docs/architecture/00_SKILL_AND_COMPETENCY_SPECIFICATION_STANDARD.md) — обязательная структура компетенций, навыков, предметных алгоритмов, контрактов, тестов и уровней зрелости.
 - [Границы авторства и передача задач агентам](docs/architecture/00_SKILL_AUTHORING_BOUNDARY_AND_AGENT_HANDOFF.md) — как делегировать предметные области внешним агентам без дублирования алгоритмов единого разума.
+
+## Перенос алгоритмических знаний между предметными областями
+
+- [AL-AR04-272-32 — обобщение алгоритмов, перенос знаний и обнаружение применимости](docs/architecture/00AR-04_AL-AR04-272-32_ALGORITHM_GENERALIZATION_TRANSFER_AND_APPLICABILITY_DISCOVERY.md) — типизированное сопоставление структур, причинных механизмов, математических отношений и процедур; адаптация алгоритмов к новым областям; выявление отрицательного переноса и границ применимости.
+- [EXP-156 — проверка междоменного переноса](docs/experiments/156_AL272_32_CROSS_DOMAIN_TRANSFER_VALIDATION_PLAN.md) — 140 сценариев, NOT_STARTED.
+
 - [Аудит покрытия архитектуры AGI на 2026-12-17](docs/experiments/23_AGI_SPECIFICATION_COVERAGE_AUDIT_2026-12-17.md) — предварительная оценка документального покрытия, пробелы и план дальнейшей проверки.
 
 
@@ -397,11 +403,29 @@ IThink — не утверждение, что мозг работает как 
 - **AL-AR04-267 — Experiment Candidate Space:** [спецификация](docs/architecture/AL-AR04-267/00AR-04_AL-AR04-267_EXPERIMENT_CANDIDATE_SPACE.md) — компилирует явно описанные варианты наблюдений, измерений, симуляций, репликаций и вмешательств; сохраняет недоступные и неизвестные варианты, не выбирая эксперимент.
 - [EXP-143 — испытания AL-267](docs/experiments/143_AL267_EXPERIMENT_CANDIDATE_SPACE_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 29 assertions authored, NOT RUN.
 - **AL-AR04-268 — Conditional Discriminability Assessment:** [спецификация](docs/architecture/AL-AR04-268/00AR-04_AL-AR04-268_DISCRIMINABILITY_ASSESSMENT.md) — оценивает разделимость типизированных числовых прогнозов только при явно заданных условиях измерения, погрешности и разрешении прибора; неизвестные механизмы отбора и причинные ограничения блокируют вывод.
-- [EXP-144 — испытания AL-268](docs/experiments/144_AL268_DISCRIMINABILITY_ASSESSMENT_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 32 assertions authored, NOT RUN.
+- [EXP-144 — испытания AL-268](docs/experiments/144_AL268_DISCRIMINABILITY_ASSESSMENT_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 33 assertions authored, NOT RUN.
 - **AL-AR04-269 — Diagnostic Utility Profile:** [спецификация](docs/architecture/AL-AR04-269/00AR-04_AL-AR04-269_DIAGNOSTIC_UTILITY_PROFILE.md) — вычисляет взвешенную долю пар гипотез, различимых по AL-268, на основе явно заданной значимости пар; не подменяет её вероятностями или ожидаемым приростом информации.
 - [EXP-145 — испытания AL-269](docs/experiments/145_AL269_DIAGNOSTIC_UTILITY_PROFILE_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 44 assertions authored, NOT RUN.
 - **AL-AR04-270 — Model Adequacy Assessment:** [спецификация](docs/architecture/AL-AR04-270/00AR-04_AL-AR04-270_MODEL_ADEQUACY_ASSESSMENT.md) — проверяет совместимость наблюдений с версиями прогнозных моделей, выявляет пробелы покрытия при открытом мире и направляет диагностику в AL-041/AL-86/AL-122/AL-129.
 - [EXP-146 — испытания AL-270](docs/experiments/146_AL270_MODEL_ADEQUACY_ASSESSMENT_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 54 assertions authored, NOT RUN.
+- **AL-AR04-271 — Latent-Factor Research Intake:** [спецификация](docs/architecture/AL-AR04-271/00AR-04_AL-AR04-271_LATENT_FACTOR_RESEARCH_INTAKE.md) — проверяет происхождение AL-270, группирует необъяснённые наблюдения по точному контексту и передаёт их на AL-122-07/08 после аудита альтернатив и holdout; AL-164 отвечает за динамическую реконструкцию, AL-210 — за валидность измерительного конструкта.
+- **AL-AR04-272 — Algorithm Ownership and Routing Integrity:** [спецификация](docs/architecture/00AR-04_AL-AR04-272_ALGORITHM_OWNERSHIP_AND_ROUTING_INTEGRITY.md) — проверка канонических владельцев, области компетенции, версий контрактов, жизненного цикла, исторических/отменённых ссылок, межслойной согласованности и графа маршрутов; 24 процедуры и 40 инвариантов; L1/S2, реализация и enforcement не заявлены.
+- [EXP-148 — проверка AL-272](docs/experiments/148_AL272_ALGORITHM_OWNERSHIP_ROUTING_INTEGRITY_VALIDATION_PLAN.md) — 60 сценариев, NOT_STARTED; PHP и CI не запускались.
+- **AL-AR04-272-25 — Canonical Competency Ownership Registry Projection:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-25_CANONICAL_COMPETENCY_OWNERSHIP_REGISTRY_PROJECTION.md) — read-only представление владения компетенциями поверх существующего AL-073 Skill Registry; не создаёт второй реестр и не меняет runtime authority.
+- [EXP-149 — проверка AL-272-25](docs/experiments/149_AL272_25_CANONICAL_OWNERSHIP_REGISTRY_PROJECTION_VALIDATION_PLAN.md) — 36 сценариев, NOT_STARTED.
+- **AL-AR04-272-26 — Competency Scope Decomposition and Operation Identity:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-26_COMPETENCY_SCOPE_DECOMPOSITION_AND_OPERATION_IDENTITY.md) — разделяет операцию, навык, процедуру, задачу и композицию; задаёт устойчивую идентичность операций, декомпозицию и границы владения.
+- [EXP-150 — проверка AL-272-26](docs/experiments/150_AL272_26_COMPETENCY_SCOPE_AND_OPERATION_IDENTITY_VALIDATION_PLAN.md) — 56 сценариев, NOT_STARTED.
+- **AL-AR04-272-27 — Competency Coverage and Capability Gap Detection:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-27_COMPETENCY_COVERAGE_AND_CAPABILITY_GAP_DETECTION.md) — многомерная проверка покрытия требований навыками и выявление пробелов реализации, тестирования, доказательств, применимости, полномочий и доступности runtime.
+- [EXP-151 — проверка AL-272-27](docs/experiments/151_AL272_27_COMPETENCY_COVERAGE_AND_CAPABILITY_GAP_VALIDATION_PLAN.md) — 80 сценариев, NOT_STARTED.
+- **AL-AR04-272-28 — Competency Acquisition Planning and Verified Learning Path:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-28_COMPETENCY_ACQUISITION_PLANNING_AND_VERIFIED_LEARNING_PATH.md) — построение проверяемого пути приобретения компетенций из пробелов AL-272-27; разделяет изучение источников, извлечение алгоритмов, формализацию, реализацию, испытания и подтверждение применимости.
+- [EXP-152 — проверка AL-272-28](docs/experiments/152_AL272_28_COMPETENCY_ACQUISITION_AND_VERIFIED_LEARNING_VALIDATION_PLAN.md) — 80 сценариев, NOT_STARTED.
+- **AL-AR04-272-29 — Knowledge-to-Algorithm Compilation and Semantic Preservation:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-29_KNOWLEDGE_TO_ALGORITHM_COMPILATION_AND_SEMANTIC_PRESERVATION.md) — преобразование source-grounded семантических данных в типизированный алгоритмический IR и candidate graph с проверкой сохранения смысла, происхождения, условий, исключений, неопределённости и структуры управления; использует SELFLEARN-SQL-001 и дополняет EXP-98, не создавая параллельное хранилище.
+- [EXP-153 — проверка AL-272-29](docs/experiments/153_AL272_29_KNOWLEDGE_TO_ALGORITHM_COMPILATION_VALIDATION_PLAN.md) — 140 сценариев, NOT_STARTED.
+- **AL-AR04-272-30 — Algorithm Verification, Counterexample Generation and Independent Reconstruction:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-30_ALGORITHM_VERIFICATION_COUNTEREXAMPLE_GENERATION_AND_INDEPENDENT_RECONSTRUCTION.md) — проверка свойств и контрактов, поиск и подтверждение контрпримеров, минимизация свидетелей, анализ ложных абстрактных трасс, аудит тестового стенда и независимое восстановление алгоритмов.
+- [EXP-154 — проверка AL-272-30](docs/experiments/154_AL272_30_ALGORITHM_VERIFICATION_AND_COUNTEREXAMPLE_VALIDATION_PLAN.md) — 150 сценариев, NOT_STARTED.
+- **AL-AR04-272-31 — Counterexample-Driven Algorithm Revision and Regression Memory:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-31_COUNTEREXAMPLE_DRIVEN_REVISION_AND_REGRESSION_MEMORY.md) — управляемая диагностика причин, генерация кандидатов исправления, проверка сохранения контрактов и семантики, регрессионная память, контроль переобучения и запрос на утверждение новой версии.
+- [EXP-155 — проверка AL-272-31](docs/experiments/155_AL272_31_COUNTEREXAMPLE_DRIVEN_REVISION_VALIDATION_PLAN.md) — 136 сценариев, NOT_STARTED.
+- [EXP-147 — испытания AL-271](docs/experiments/147_AL271_LATENT_FACTOR_RESEARCH_INTAKE_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 54 assertions authored, NOT RUN.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
@@ -424,3 +448,350 @@ A source-preserving transfer package from the private `creator-m1r/mir_web` repo
 - [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 124 сценария ручной валидации; все NOT_STARTED.
 
 AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator, ReproducibilityEvidenceVerifier, ReproducibilityReportBuilder, AcceptanceCriteriaEvaluator) опубликованы; девять harness содержат 302 написанных assertions, но не запускались. Acceptance criteria теперь извлекаются из digest-проверенных output artifacts; ReplayPlan schema 1.1.0 требует sealed measurement bindings. Тесты не запускались, независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
+
+
+## Индукция обобщённых схем и композиционный синтез алгоритмов
+
+- [AL-AR04-272-33 — Generalized Algorithm Schema Induction and Compositional Synthesis](docs/architecture/00AR-04_AL-AR04-272-33_GENERALIZED_ALGORITHM_SCHEMA_INDUCTION_AND_COMPOSITIONAL_SYNTHESIS.md) — вывод типизированных схем из проверенных экземпляров, заполнение параметризованных слотов, композиция компонентов по контрактам, сквозная верификация и контроль переобучения.
+- [EXP-157 — проверка индукции схем и композиционного синтеза](docs/experiments/157_AL272_33_SCHEMA_INDUCTION_AND_COMPOSITIONAL_SYNTHESIS_VALIDATION_PLAN.md) — 150 сценариев, NOT_STARTED.
+
+
+## Рекурсивная декомпозиция задач и целевое планирование
+
+- [AL-AR04-272-34 — Recursive Problem Decomposition, Hierarchical Planning and Goal-Directed Reasoning](docs/architecture/00AR-04_AL-AR04-272-34_RECURSIVE_PROBLEM_DECOMPOSITION_HIERARCHICAL_PLANNING_AND_GOAL_DIRECTED_REASONING.md) — формализация целей, рекурсивное разложение задач, AND/OR-сети, частичный порядок, проверка зависимостей, обнаружение пробелов компетенций и выборочная перестройка планов.
+- [EXP-158 — проверка рекурсивной декомпозиции и целевого планирования](docs/experiments/158_AL272_34_RECURSIVE_DECOMPOSITION_AND_GOAL_PLANNING_VALIDATION_PLAN.md) — 156 сценариев, NOT_STARTED.
+
+
+## Метарассуждение и распределение вычислительных ресурсов
+
+- [AL-AR04-272-35 — Metareasoning, Cognitive Control and Computational Resource Allocation](docs/architecture/00AR-04_AL-AR04-272-35_METAREASONING_COGNITIVE_CONTROL_AND_COMPUTATIONAL_RESOURCE_ALLOCATION.md) — оценка ценности вычислений, распределение CPU/RAM/GPU/времени/токенов, управление anytime-алгоритмами, остановка, продолжение и переключение методов.
+- [EXP-159 — проверка метарассуждения и распределения ресурсов](docs/experiments/159_AL272_35_METAREASONING_AND_RESOURCE_ALLOCATION_VALIDATION_PLAN.md) — 160 сценариев, NOT_STARTED.
+
+
+## Управление вниманием и динамическая рабочая память
+
+- [AL-AR04-272-36 — Attention Allocation, Salience Detection and Dynamic Working Memory Management](docs/architecture/00AR-04_AL-AR04-272-36_ATTENTION_ALLOCATION_SALIENCE_DETECTION_AND_DYNAMIC_WORKING_MEMORY.md) — раздельная оценка целевой релевантности, стимульной заметности и истории отбора; управление рабочим набором, фокусом, прерываниями и возвращением к задачам.
+- [EXP-160 — проверка внимания и рабочей памяти](docs/experiments/160_AL272_36_ATTENTION_AND_WORKING_MEMORY_VALIDATION_PLAN.md) — 146 сценариев, NOT_STARTED.
+
+
+## Прогнозирование состояния мира и обучение на ошибках предсказания
+
+- [AL-AR04-272-37 — Predictive Processing, World-State Prediction and Prediction Error Learning](docs/architecture/00AR-04_AL-AR04-272-37_PREDICTIVE_PROCESSING_WORLD_STATE_PREDICTION_AND_PREDICTION_ERROR_LEARNING.md) — версионируемые прогнозы по объектам, отношениям и процессам; сопоставление наблюдений; диагностика расхождений; калибровка и управляемые предложения по обновлению модели мира.
+- [EXP-161 — проверка прогнозирования состояния мира и обучения на ошибках](docs/experiments/161_AL272_37_WORLD_STATE_PREDICTION_AND_ERROR_LEARNING_VALIDATION_PLAN.md) — 176 сценариев, NOT_STARTED.
+
+
+## Причинное рассуждение, анализ вмешательств и открытие механизмов
+
+- [AL-AR04-272-38 — Causal Reasoning, Intervention Analysis and Mechanism Discovery](docs/architecture/00AR-04_AL-AR04-272-38_CAUSAL_REASONING_INTERVENTION_ANALYSIS_AND_MECHANISM_DISCOVERY.md) — структурные причинные модели, различение ассоциаций и причинности, анализ смешения и посредничества, идентифицируемость, контрфактические запросы, проверка механизмов и безопасное проектирование экспериментов.
+- [EXP-162 — проверка причинного рассуждения и анализа вмешательств](docs/experiments/162_AL272_38_CAUSAL_REASONING_AND_INTERVENTION_VALIDATION_PLAN.md) — 168 сценариев, NOT_STARTED.
+
+
+## Научный метод и проектирование экспериментов
+
+- [AL-AR04-272-39 — Scientific Method, Experimental Design and Governed Hypothesis Testing](docs/architecture/00AR-04_AL-AR04-272-39_SCIENTIFIC_METHOD_EXPERIMENTAL_DESIGN_AND_GOVERNED_HYPOTHESIS_TESTING.md) — цикл научного исследования от пробела знаний и конкурирующих гипотез до фальсифицируемых предсказаний, проектирования, пререгистрации, анализа, репликации и управляемого предложения обновления знаний.
+- [EXP-163 — проверка научного метода и проектирования экспериментов](docs/experiments/163_AL272_39_SCIENTIFIC_METHOD_AND_EXPERIMENTAL_DESIGN_VALIDATION_PLAN.md) — 180 сценариев, NOT_STARTED.
+
+
+## Научный синтез знаний и метаанализ
+
+- [AL-AR04-272-40 — Scientific Knowledge Synthesis, Meta-Analysis and Evidence Integration](docs/architecture/00AR-04_AL-AR04-272-40_SCIENTIFIC_KNOWLEDGE_SYNTHESIS_META_ANALYSIS_AND_EVIDENCE_INTEGRATION.md) — систематический поиск и сопоставление исследований, разрешение идентичности публикаций/исследований/когорт, проверка зависимости выборок, сравнимости конструктов и оценка риска смещения, неоднородности и достоверности совокупности свидетельств.
+- [EXP-164 — проверка синтеза свидетельств и метаанализа](docs/experiments/164_AL272_40_EVIDENCE_SYNTHESIS_AND_META_ANALYSIS_VALIDATION_PLAN.md) — 170 сценариев, NOT_STARTED.
+- **AL-AR04-272-67 — Evidence-Grounded Explanatory Integration and Derived Insight Governance:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-67_EVIDENCE_GROUNDED_EXPLANATORY_INTEGRATION_AND_DERIVED_INSIGHT_GOVERNANCE.md) — координирует существующие компетенции AL-272-40/63/64, AL-224, AL-239, причинный и формальный анализ; формирует проверяемые Derived Insight Dossiers с типизированными цепочками вывода, альтернативами, остаточными явлениями, границами применимости, предсказаниями и контролируемой передачей на проверку без параллельного синтеза и автоматического продвижения знаний.
+- **AL-AR04-272-68 — Derived Insight Persistence Adapter and First Vertical Slice:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-68_DERIVED_INSIGHT_PERSISTENCE_ADAPTER_AND_FIRST_VERTICAL_SLICE.md) — аудит существующих SQL Memory Core и HistoricalKnowledgeRepository; определяет атомарное сохранение версионируемого Derived Insight Dossier и его exact input-reference projections без новой миграции, отдельного хранилища или автоматического продвижения. Первый примитив `MemoryRepository::storeRecordWithRelations()` и отдельный тестовый сценарий добавлены в `AGI_php/src/Memory/MemoryRepository.php` и `AGI_php/tests/al272_68_atomic_did_persistence.php`; выполнение ещё не подтверждено. AL-272-68 now requires a pre-provisioned namespace and expected-version compare-and-swap for revisions; it distinguishes concurrent conflicts, ambiguous commits and post-commit read-back failures. The architecture records 94 invariants and EXP-192 now defines 73 scenarios. Focused test source contains 28 assertions (NOT RUN).
+- [EXP-192 — проверка сохранения Derived Insight Dossier и первого сквозного контура](docs/experiments/192_AL272_68_DERIVED_INSIGHT_PERSISTENCE_AND_VERTICAL_SLICE_VALIDATION_PLAN.md) — 73 индивидуальных сценария; NOT_STARTED.
+- [EXP-191 — проверка интеграции объяснений и производных научных выводов](docs/experiments/191_AL272_67_EXPLANATORY_INTEGRATION_AND_DERIVED_INSIGHT_VALIDATION_PLAN.md) — 64 индивидуальных сценария в восьми группах; NOT_STARTED.
+- **AL-AR04-272-69 — Derived Insight Dossier Validation:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-69_DERIVED_INSIGHT_DOSSIER_VALIDATION.md) — детерминированная проверка схемы DID, точных ObjectRef, происхождения и эпистемических типов узлов, целостности рёбер, шагов вывода, циклов зависимостей, полноты обязательств и ресурсных бюджетов; не подтверждает истинность и не продвигает знания. Реализация `DerivedInsightDossierValidator` и тестовый источник с 67 утверждениями добавлены; выполнение и PHP lint не подтверждены.
+- [EXP-193 — проверка валидатора Derived Insight Dossier](docs/experiments/193_AL272_69_DERIVED_INSIGHT_DOSSIER_VALIDATOR_VALIDATION_PLAN.md) — 75 сценариев в девяти группах; NOT_STARTED.
+- **AL-AR04-272-70 — Derived Insight Dossier Assembly Service:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-70_DERIVED_INSIGHT_DOSSIER_ASSEMBLY_SERVICE.md) — координация AL-272-69 и AL-272-68, точная привязка входных ObjectRef к единственным узлам, owner partition, детерминированные relation ID, preflight ревизий и запрет revision drift. Реализация и тестовый источник с 53 утверждениями добавлены; выполнение не подтверждено.
+- [EXP-194 — проверка сборщика Derived Insight Dossier](docs/experiments/194_AL272_70_DERIVED_INSIGHT_DOSSIER_ASSEMBLY_VALIDATION_PLAN.md) — 77 индивидуальных сценариев в восьми группах; NOT_STARTED.
+- **AL-AR04-272-71 — Owner Adapter Contracts:** [архитектура](docs/architecture/00AR-04_AL-AR04-272-71_OWNER_ADAPTER_CONTRACTS_AND_EXACT_OBJECT_RESOLUTION.md) — единый read-only контракт точного разрешения ObjectRef, реестр владельцев и адаптер Memory Core; [EXP-195](docs/experiments/195_AL272_71_OWNER_ADAPTER_CONTRACTS_VALIDATION_PLAN.md) — 90 сценариев. Код адаптеров и тестовый источник добавлены; исполнение NOT_RUN.
+- **AL-AR04-272-72 — Multi-owner Resolution Batch:** [архитектура](docs/architecture/00AR-04_AL-AR04-272-72_MULTI_OWNER_RESOLUTION_BATCH.md) — детерминированная пакетная маршрутизация точных ObjectRef, дедупликация, required/optional полнота, контроль ожидаемых хешей и снимок с явным отказом от гарантии атомарной межсистемной согласованности; [EXP-196](docs/experiments/196_AL272_72_MULTI_OWNER_RESOLUTION_BATCH_VALIDATION_PLAN.md) — 114 сценариев. Реализация и тестовый источник добавлены; 43 утверждения, NOT_RUN.
+- **AL-AR04-272-73 — Evidence Snapshot Verification and DID Input Binding:** [архитектура](docs/architecture/00AR-04_AL-AR04-272-73_EVIDENCE_SNAPSHOT_VERIFICATION_AND_DID_INPUT_BINDING.md) — независимая проверка SHA-256 снимка AL-272-72, точное сопоставление ObjectRef/хешей/результатов владельцев и взаимно-однозначная привязка входов DID к узлам графа; [EXP-197](docs/experiments/197_AL272_73_EVIDENCE_SNAPSHOT_INTEGRATION_VALIDATION_PLAN.md) — 146 сценариев. Реализация и тестовый источник добавлены; 50 утверждений, NOT_RUN.
+- **AL-AR04-272-74 — Cross-owner DID Persistence and Provenance Manifest:** [архитектура](docs/architecture/00AR-04_AL-AR04-272-74_CROSS_OWNER_DID_PERSISTENCE_AND_PROVENANCE_MANIFEST.md) — атомарное сохранение DID, межсистемного манифеста точных ObjectRef, локальных проекций и аудита в существующем Memory Core без копирования внешних payload; [EXP-198](docs/experiments/198_AL272_74_CROSS_OWNER_DID_PERSISTENCE_VALIDATION_PLAN.md) — 120 сценариев. Реализованы [атомарный репозиторный путь](AGI_php/src/Memory/MemoryRepository.php), [сервис](AGI_php/src/Analysis/CrossOwnerDossierPersistenceService.php) и [тестовый источник](AGI_php/tests/al272_74_cross_owner_did_persistence.php): 67 утверждений, NOT_RUN; EXP-198 — 120 сценариев.
+- **AL-AR04-272-75 — Source Provenance Revalidation and Change Assessment:** [архитектура](docs/architecture/00AR-04_AL-AR04-272-75_SOURCE_PROVENANCE_REVALIDATION_AND_CHANGE_ASSESSMENT.md) — повторное разрешение точных ObjectRef, независимый пересчёт хешей, обнаружение superseded/revoked/access-revoked состояний и создание неизменяемой оценки в существующем Memory Core; [EXP-199](docs/experiments/199_AL272_75_SOURCE_PROVENANCE_REVALIDATION_VALIDATION_PLAN.md) — 145 сценариев. Реализация: [сервис](AGI_php/src/Analysis/ProvenanceRevalidationService.php), [метаданные Memory Core адаптера](AGI_php/src/Ownership/MemoryCoreOwnerObjectAdapter.php), [тестовый источник](AGI_php/tests/al272_75_source_provenance_revalidation.php): 44 утверждения, NOT_RUN.
+
+
+## Построение графа знаний и семантическая интеграция
+
+- [AL-AR04-272-41 — Knowledge Graph Construction, Semantic Integration and Scientific Concept Discovery](docs/architecture/00AR-04_AL-AR04-272-41_KNOWLEDGE_GRAPH_CONSTRUCTION_SEMANTIC_INTEGRATION_AND_SCIENTIFIC_CONCEPT_DISCOVERY.md) — извлечение и разрешение сущностей и понятий, контекстные и n-арные отношения, процессы и состояния, единицы измерения, временная семантика, происхождение, неопределённость, противоречия, онтологическое выравнивание и обнаружение новых научных структур.
+- [EXP-165 — проверка графа знаний и семантической интеграции](docs/experiments/165_AL272_41_KNOWLEDGE_GRAPH_AND_SEMANTIC_INTEGRATION_VALIDATION_PLAN.md) — 160 сценариев, NOT_STARTED.
+
+
+## Формальное рассуждение и проверка согласованности знаний
+
+- [AL-AR04-272-42 — Scientific Knowledge Reasoning, Rule-Based Inference and Formal Consistency Checking](docs/architecture/00AR-04_AL-AR04-272-42_SCIENTIFIC_KNOWLEDGE_REASONING_RULE_BASED_INFERENCE_AND_FORMAL_CONSISTENCY_CHECKING.md) — типизированные правила, явные семантические профили, прямой и обратный вывод, доказательные цепочки, распространение происхождения, локализация противоречий, контрпримеры и ограничение вычислительных ресурсов.
+- [EXP-166 — проверка рассуждений и формальной согласованности](docs/experiments/166_AL272_42_KNOWLEDGE_REASONING_AND_FORMAL_CONSISTENCY_VALIDATION_PLAN.md) — 135 сценариев, NOT_STARTED.
+
+
+## Научное выдвижение гипотез и абдуктивное рассуждение
+
+- [AL-AR04-272-43 — Scientific Hypothesis Generation, Abductive Reasoning and Alternative Explanation Discovery](docs/architecture/00AR-04_AL-AR04-272-43_SCIENTIFIC_HYPOTHESIS_GENERATION_ABDUCTIVE_REASONING_AND_ALTERNATIVE_EXPLANATION_DISCOVERY.md) — обнаружение пробелов в объяснении, генерация альтернативных механизмов, формализация допущений, вывод проверяемых предсказаний, сравнение конкурирующих гипотез и поиск различающих свидетельств.
+- [EXP-167 — проверка абдуктивного рассуждения и поиска гипотез](docs/experiments/167_AL272_43_ABDUCTIVE_REASONING_AND_HYPOTHESIS_DISCOVERY_VALIDATION_PLAN.md) — 140 сценариев, NOT_STARTED.
+
+
+## Научное моделирование, симуляция и рассуждение на основе механизмов
+
+- [AL-AR04-272-44 — Scientific Model Construction, Simulation and Mechanism-Based Reasoning](docs/architecture/00AR-04_AL-AR04-272-44_SCIENTIFIC_MODEL_CONSTRUCTION_SIMULATION_AND_MECHANISM_BASED_REASONING.md) — формализация механизмов, переменных, параметров, уравнений, начальных/граничных условий, моделирование, проверка численных решений, независимая валидация, анализ неопределённости и сравнение конкурирующих моделей.
+- [EXP-168 — проверка построения моделей и симуляции](docs/experiments/168_AL272_44_MODEL_CONSTRUCTION_SIMULATION_AND_MECHANISM_VALIDATION_PLAN.md) — 142 сценария, NOT_STARTED.
+
+
+## Обучение научных моделей и адаптивное уточнение
+
+- [AL-AR04-272-45 — Scientific Model Learning, Parameter Estimation and Adaptive Model Refinement](docs/architecture/00AR-04_AL-AR04-272-45_SCIENTIFIC_MODEL_LEARNING_PARAMETER_ESTIMATION_AND_ADAPTIVE_MODEL_REFINEMENT.md) — идентифицируемость параметров и состояний, оценивание, диагностика остатков, обнаружение структурной неполноты, генерация альтернативных моделей, адаптивный выбор измерений, контролируемое последовательное обучение и проверка пересмотренных моделей.
+- [EXP-169 — проверка обучения моделей и адаптивного уточнения](docs/experiments/169_AL272_45_MODEL_LEARNING_AND_ADAPTIVE_REFINEMENT_VALIDATION_PLAN.md) — 166 сценариев, NOT_STARTED.
+
+
+## Научное открытие уравнений и символьная регрессия
+
+- [AL-AR04-272-46 — Scientific Model Discovery, Symbolic Regression and Equation Structure Induction](docs/architecture/00AR-04_AL-AR04-272-46_SCIENTIFIC_MODEL_DISCOVERY_SYMBOLIC_REGRESSION_AND_EQUATION_STRUCTURE_INDUCTION.md) — поиск математической структуры уравнений, типизированные символьные выражения, размерностный анализ, sparse regression, symbolic regression, обнаружение ODE/PDE, симметрий и инвариантов, проверка эквивалентности, неопределённости и применимости.
+- [EXP-170 — проверка символьной регрессии и открытия уравнений](docs/experiments/170_AL272_46_SYMBOLIC_REGRESSION_AND_EQUATION_DISCOVERY_VALIDATION_PLAN.md) — 180 сценариев, NOT_STARTED.
+
+
+## Многомасштабное моделирование и композиция связанных систем
+
+- [AL-AR04-272-47 — Multiscale Scientific Modeling, Coupled Equations and Hierarchical System Composition](docs/architecture/00AR-04_AL-AR04-272-47_MULTISCALE_SCIENTIFIC_MODELING_COUPLED_EQUATIONS_AND_HIERARCHICAL_SYSTEM_COMPOSITION.md) — композиция иерархических моделей, типизированные порты, графы связей, обратные связи, алгебраические циклы, согласованная инициализация, временные и пространственные масштабы, co-simulation, сохранение балансов, распространение неопределённости и анализ возникающего поведения.
+- [EXP-171 — проверка многомасштабной композиции и связанных моделей](docs/experiments/171_AL272_47_MULTISCALE_MODEL_COMPOSITION_AND_COUPLING_VALIDATION_PLAN.md) — 255 сценариев, NOT_STARTED.
+
+
+## Динамика систем, обратные связи и анализ устойчивости
+
+- [AL-AR04-272-48 — System Dynamics, Feedback Control, Stability Analysis and Self-Regulating Systems](docs/architecture/00AR-04_AL-AR04-272-48_SYSTEM_DYNAMICS_FEEDBACK_CONTROL_STABILITY_ANALYSIS_AND_SELF_REGULATING_SYSTEMS.md) — динамические системы, обратные связи, накопления и задержки, равновесия, устойчивость Ляпунова, линеаризация, робастность, задержанные/гибридные системы, бифуркации, саморегуляция и анализ предложений регуляторов.
+- [EXP-172 — проверка динамики, устойчивости и обратных связей](docs/experiments/172_AL272_48_SYSTEM_DYNAMICS_STABILITY_AND_FEEDBACK_VALIDATION_PLAN.md) — 275 сценариев, NOT_STARTED.
+
+
+## Теория информации и оптимальное получение знаний
+
+- [AL-AR04-272-49 — Information Theory, Entropy, Information Gain and Optimal Information Acquisition](docs/architecture/00AR-04_AL-AR04-272-49_INFORMATION_THEORY_ENTROPY_INFORMATION_GAIN_AND_OPTIMAL_INFORMATION_ACQUISITION.md) — энтропия, условная энтропия, KL-дивергенция, взаимная информация, ожидаемый прирост информации, ценность информации для решений, активное получение данных, избыточность источников, последовательный выбор исследований и критерии остановки.
+- [EXP-173 — проверка прироста информации и приобретения знаний](docs/experiments/173_AL272_49_INFORMATION_GAIN_AND_INFORMATION_ACQUISITION_VALIDATION_PLAN.md) — 250 сценариев, NOT_STARTED.
+
+
+## Системы памяти и консолидация знаний
+
+- [AL-AR04-272-50 — Memory Systems: Episodic, Semantic, Procedural Memory and Governed Consolidation](docs/architecture/00AR-04_AL-AR04-272-50_MEMORY_SYSTEMS_EPISODIC_SEMANTIC_PROCEDURAL_MEMORY_AND_CONSOLIDATION.md) — эпизодические следы, семантические утверждения, процедурные записи, рабочий контекст, история действий системы, реконструкция воспоминаний, консолидация, извлечение, временная валидность и управляемое забывание.
+- [EXP-174 — проверка систем памяти и консолидации](docs/experiments/174_AL272_50_MEMORY_SYSTEMS_AND_CONSOLIDATION_VALIDATION_PLAN.md) — 250 сценариев, NOT_STARTED.
+
+
+## Пространственная память и когнитивные карты
+
+- [AL-AR04-272-51 — Spatial Memory, Cognitive Maps, Topological Reasoning and Spatial World Models](docs/architecture/00AR-04_AL-AR04-272-51_SPATIAL_MEMORY_COGNITIVE_MAPS_TOPOLOGICAL_REASONING_AND_SPATIAL_WORLD_MODELS.md) — топологические, метрические, геометрические, семантические и динамические карты; системы координат и преобразования; локализация, регистрация, навигация, пространственное воображение и временные изменения.
+- [EXP-175 — проверка пространственной памяти и когнитивных карт](docs/experiments/175_AL272_51_SPATIAL_MEMORY_AND_COGNITIVE_MAP_VALIDATION_PLAN.md) — 200 сценариев, NOT_STARTED.
+
+
+## Сенсомоторная интеграция и взаимодействие с окружающим миром
+
+- [AL-AR04-272-52 — Embodied Cognition, Sensorimotor Integration, Perception–Action Loops and Grounded World Interaction](docs/architecture/00AR-04_AL-AR04-272-52_EMBODIED_COGNITION_SENSORIMOTOR_INTEGRATION_PERCEPTION_ACTION_LOOPS_AND_GROUNDED_WORLD_INTERACTION.md) — мультимодальное восприятие, синхронизация датчиков, оценка состояния, модели последствий действий, авторизация, исполнение, проверка результата и управляемое обучение на обратной связи.
+- [EXP-176 — проверка сенсомоторной интеграции и взаимодействия](docs/experiments/176_AL272_52_SENSORIMOTOR_INTEGRATION_AND_GROUNDED_INTERACTION_VALIDATION_PLAN.md) — 325 сценариев, NOT_STARTED.
+
+
+## Постоянство объектов, отслеживание и непрерывность идентичности
+
+- [AL-AR04-272-53 — Object Permanence, Object Tracking, Identity Continuity and Occlusion Reasoning](docs/architecture/00AR-04_AL-AR04-272-53_OBJECT_PERMANENCE_TRACKING_IDENTITY_CONTINUITY_AND_OCCLUSION_REASONING.md) — гипотезы идентичности экземпляров, временные траектории, окклюзия, вложенные контейнеры, скрытые состояния, повторная идентификация, мультикамерное наблюдение и события преобразования объектов.
+- [EXP-177 — проверка постоянства объектов и рассуждения об окклюзии](docs/experiments/177_AL272_53_OBJECT_PERMANENCE_AND_OCCLUSION_REASONING_VALIDATION_PLAN.md) — 350 сценариев, NOT_STARTED.
+
+
+## Сегментация событий и непрерывное моделирование ситуаций
+
+- [AL-AR04-272-54 — Event Segmentation, Temporal Structure, Event Understanding and Continuous Situation Modeling](docs/architecture/00AR-04_AL-AR04-272-54_EVENT_SEGMENTATION_TEMPORAL_STRUCTURE_EVENT_UNDERSTANDING_AND_CONTINUOUS_SITUATION_MODELING.md) — обнаружение границ событий, экземпляры и жизненные циклы событий, временные интервалы и частичный порядок, вложенные и параллельные процессы, модели текущей ситуации и проверка завершения.
+- [EXP-178 — проверка сегментации событий и моделей ситуаций](docs/experiments/178_AL272_54_EVENT_SEGMENTATION_AND_SITUATION_MODEL_VALIDATION_PLAN.md) — 360 сценариев, NOT_STARTED.
+
+
+## Понимание действий, распознавание целей и моделирование поведения агентов
+
+- [AL-AR04-272-55 — Action Understanding, Goal Recognition, Intention Inference and Agent Behavior Modeling](docs/architecture/00AR-04_AL-AR04-272-55_ACTION_UNDERSTANDING_GOAL_RECOGNITION_INTENTION_INFERENCE_AND_AGENT_BEHAVIOR_MODELING.md) — раздельное моделирование наблюдаемых действий, планов, целей, гипотез намерений, агентных убеждений, предпочтений и ограничений; конкурирующие модели поведения и распознавание целей при неполных наблюдениях.
+- [EXP-179 — проверка распознавания целей и поведения агентов](docs/experiments/179_AL272_55_GOAL_RECOGNITION_AND_AGENT_BEHAVIOR_VALIDATION_PLAN.md) — 300 сценариев, NOT_STARTED.
+
+
+## Самомоделирование, метакогниция и мониторинг внутреннего состояния
+
+- [AL-AR04-272-56 — Self-Modeling, Metacognition, Self-Knowledge and Internal State Monitoring](docs/architecture/00AR-04_AL-AR04-272-56_SELF_MODELING_METACOGNITION_SELF_KNOWLEDGE_AND_INTERNAL_STATE_MONITORING.md) — проверяемая модель архитектуры, знаний, алгоритмов, доступности памяти, возможностей, ресурсов, ошибок, калибровки и результатов собственной работы; мониторинг отделён от управления, а самоизменение запрещено.
+- [EXP-180 — проверка самомоделирования и метакогнитивного мониторинга](docs/experiments/180_AL272_56_SELF_MODELING_AND_METACOGNITIVE_MONITORING_VALIDATION_PLAN.md) — 300 сценариев, NOT_STARTED.
+
+
+## Внимание, рабочая память и динамическое интегрирование информации
+
+- [AL-AR04-272-57 — Attention, Working Memory, Cognitive Workspace and Dynamic Information Integration](docs/architecture/00AR-04_AL-AR04-272-57_ATTENTION_WORKING_MEMORY_COGNITIVE_WORKSPACE_AND_DYNAMIC_INFORMATION_INTEGRATION.md) — ограниченное рабочее пространство задачи, селективный допуск информации, приоритеты, типизированные указатели, сохранение связей, защита ограничений, переключение задач, восстановление контекста и проверяемое сжатие.
+- [EXP-181 — проверка внимания и рабочей памяти](docs/experiments/181_AL272_57_ATTENTION_AND_WORKING_MEMORY_VALIDATION_PLAN.md) — 328 сценариев, NOT_STARTED.
+
+
+## Глобальная координация когнитивных компетенций
+
+- [AL-AR04-272-58 — Global Workspace Coordination, Information Broadcasting and Cross-Competency Integration](docs/architecture/00AR-04_AL-AR04-272-58_GLOBAL_WORKSPACE_COORDINATION_INFORMATION_BROADCASTING_AND_CROSS_COMPETENCY_INTEGRATION.md) — типизированный обмен сообщениями, подписки, селективная маршрутизация, сохранение происхождения, согласование противоречий, ограничение циклов и интеграция результатов компетенций единого IThink.
+- [EXP-182 — проверка глобальной координации](docs/experiments/182_AL272_58_GLOBAL_WORKSPACE_COORDINATION_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+
+
+## Разрешение когнитивных конфликтов и арбитраж доказательств
+
+- [AL-AR04-272-59 — Cognitive Conflict Resolution, Evidence Arbitration and Coherence Maintenance](docs/architecture/00AR-04_AL-AR04-272-59_COGNITIVE_CONFLICT_RESOLUTION_EVIDENCE_ARBITRATION_AND_COHERENCE_MAINTENANCE.md) — нормализация утверждений, классификация противоречий, анализ происхождения и независимости доказательств, аргументные графы, параконсистентные запросы, минимальный пересмотр производных представлений и управляемое воздержание от решения.
+- [EXP-183 — проверка арбитража доказательств](docs/experiments/183_AL272_59_CONFLICT_RESOLUTION_AND_EVIDENCE_ARBITRATION_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+
+
+## Контрфактическое рассуждение и альтернативные миры
+
+- [AL-AR04-272-60 — Counterfactual Reasoning, Alternative Worlds and Scenario Simulation](docs/architecture/00AR-04_AL-AR04-272-60_COUNTERFACTUAL_REASONING_ALTERNATIVE_WORLDS_AND_SCENARIO_SIMULATION.md) — изолированные альтернативные состояния мира, явные вмешательства, причинное распространение последствий, симуляция, неопределённость, сравнение сценариев и проверка достоверности моделей.
+- [EXP-184 — проверка контрфактического рассуждения](docs/experiments/184_AL272_60_COUNTERFACTUAL_REASONING_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+
+
+## Причинное планирование и оптимизация достижения целей
+
+- [AL-AR04-272-61 — Causal Planning, Goal-Directed Intervention and Consequence Optimization](docs/architecture/00AR-04_AL-AR04-272-61_CAUSAL_PLANNING_GOAL_DIRECTED_INTERVENTION_AND_CONSEQUENCE_OPTIMIZATION.md) — формализация целей, контракты действий, обратное регрессионное планирование, прямое причинное распространение последствий, временные и ресурсные ограничения, риск, неопределённость, многокритериальное сравнение и управляемая передача плана.
+- [EXP-185 — проверка причинного планирования](docs/experiments/185_AL272_61_CAUSAL_PLANNING_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+
+
+## Адаптивное управление и замкнутое поддержание целей
+
+- [AL-AR04-272-62 — Adaptive Control, Feedback Regulation and Closed-Loop Goal Maintenance](docs/architecture/00AR-04_AL-AR04-272-62_ADAPTIVE_CONTROL_FEEDBACK_REGULATION_AND_CLOSED_LOOP_GOAL_MAINTENANCE.md) — наблюдения и оценка состояния, диагностика отклонений, обратная связь, PID/anti-windup, MPC, устойчивость, безопасные ограничения, адаптация под управлением человека и изолированное моделирование.
+- [EXP-186 — проверка адаптивного управления](docs/experiments/186_AL272_62_ADAPTIVE_CONTROL_AND_CLOSED_LOOP_VALIDATION_PLAN.md) — 320 сценариев, NOT_STARTED.
+
+
+## Научное открытие и исследовательское любопытство
+
+- [AL-AR04-272-63 — Autonomous Scientific Discovery, Curiosity-Driven Exploration and Knowledge Acquisition](docs/architecture/00AR-04_AL-AR04-272-63_AUTONOMOUS_SCIENTIFIC_DISCOVERY_CURIOSITY_DRIVEN_EXPLORATION_AND_KNOWLEDGE_ACQUISITION.md) — обнаружение пробелов в знаниях, генерация вопросов и конкурирующих гипотез, активный выбор доказательств, оценка новизны и информационной ценности, фальсификация, репликация и управляемое человеком пополнение знаний.
+- [EXP-187 — проверка научного открытия](docs/experiments/187_AL272_63_SCIENTIFIC_DISCOVERY_AND_CURIOSITY_VALIDATION_PLAN.md) — 320 сценариев в десяти группах; NOT_STARTED.
+
+
+## Формирование научных понятий и построение теорий
+
+- [AL-AR04-272-64 — Scientific Concept Formation, Novel Knowledge Representation and Theory Construction](docs/architecture/00AR-04_AL-AR04-272-64_SCIENTIFIC_CONCEPT_FORMATION_NOVEL_KNOWLEDGE_REPRESENTATION_AND_THEORY_CONSTRUCTION.md) — построение формальных понятий, определений, классификаций, отношений, закономерностей и научных теорий с сохранением доказательств, контекста и истории изменений.
+- [EXP-188 — проверка формирования понятий и теорий](docs/experiments/188_AL272_64_CONCEPT_FORMATION_AND_THEORY_CONSTRUCTION_VALIDATION_PLAN.md) — 320 сценариев в десяти группах; NOT_STARTED.
+- **AL-AR04-272-65 — Scientific Knowledge Memory Binding and Versioned Concept/Theory Integration:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-65_SCIENTIFIC_KNOWLEDGE_MEMORY_BINDING_AND_VERSIONED_CONCEPT_THEORY_INTEGRATION.md) — связывает версии научных понятий, определений и теорий AL-272-64 с памятью AL-272-50 и каноническими владельцами AL-050/107/113/131/272-41/42; задаёт неизменяемые снимки знаний, точные revision references, происхождение выводов, временной контекст, граф зависимостей и контролируемую маршрутизацию обновлений без создания параллельного хранилища.
+- [EXP-189 — проверка связывания научных знаний и памяти](docs/experiments/189_AL272_65_SCIENTIFIC_KNOWLEDGE_MEMORY_BINDING_VALIDATION_PLAN.md) — 64 индивидуальных сценария в восьми группах; NOT_STARTED.
+- **AL-AR04-272-66 — Scientific Knowledge Retrieval, Query Planning and Evidence-Aware Recall:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-66_SCIENTIFIC_KNOWLEDGE_RETRIEVAL_QUERY_PLANNING_AND_EVIDENCE_AWARE_RECALL.md) — специализированное научное расширение существующего retrieval AL-272-50: типизированные запросы, декомпозиция, multi-channel retrieval, multi-hop evidence paths, сопоставление доказательств с атомарными утверждениями, оценка достаточности, адаптивное уточнение и обоснованный отказ от ответа.
+- [EXP-190 — проверка научного поиска и evidence-aware recall](docs/experiments/190_AL272_66_SCIENTIFIC_KNOWLEDGE_RETRIEVAL_AND_EVIDENCE_AWARE_RECALL_VALIDATION_PLAN.md) — 64 индивидуальных сценария в восьми группах; NOT_STARTED.
+
+
+## Анализ влияния изменений происхождения научных знаний
+
+- [AL-AR04-272-76 — Dependency Impact Analysis and Governed Revalidation Routing](docs/architecture/00AR-04_AL-AR04-272-76_DEPENDENCY_IMPACT_ANALYSIS_AND_GOVERNED_REVALIDATION_ROUTING.md) — точное обнаружение прямых и транзитивных зависимостей между версиями DID, распространение затронутости по графу выводов, сохранение независимых путей влияния и маршрутизация на проверку владельцам научных компетенций без автоматического изменения знаний.
+- [EXP-200 — проверка анализа влияния и маршрутизации повторной оценки](docs/experiments/200_AL272_76_DEPENDENCY_IMPACT_VALIDATION_PLAN.md) — 128 индивидуальных сценариев; NOT_STARTED.
+
+
+AL-272-76 implementation progress: in addition to bounded historical manifest enumeration, `AGI_php/src/Analysis/ExactDependencyIndex.php` now builds a deterministic exact four-field ObjectRef index from hash-verified manifest revisions. Hash mismatches are excluded with explicit diagnostics; duplicate revision keys and malformed references fail closed. Focused test files are authored but NOT_RUN.
+
+AL-272-76 now also includes a bounded intra-DID derivation impact analyzer. It tracks independent affected input origins through premise/output links, preserves alternate affected premises, detects exact cyclic components, and never changes scientific truth status. Its focused test file is authored but NOT_RUN.
+
+AL-272-76 now includes bounded inter-DID traversal over exact four-field DID ObjectRefs. It preserves alternate dependency paths, distinguishes revisions, detects cycles, and reports incomplete closure when traversal budgets are reached. Exact dependent dossier body read-back/hash verification and impact-assessment orchestration remain pending. The focused traversal test is authored but NOT_RUN.
+
+AL-272-76 now has an owner-reader contract, a Memory Core exact-revision adapter, an exact dependent-DID body/hash resolver, and a read-only DependencyImpactAssessmentService. The aggregate assessment is complete only when the dependency closure is complete and every discovered DID revision is verified against its exact manifest hash. Persistence and automatic manifest enumeration remain pending. Governed review-route proposals and immutable review-plan persistence are partially implemented. Persisted plans retain complete owner-directory and competency-taxonomy snapshots in Memory Core and support deterministic idempotent writes and exact-revision hash-verified read-back. Signed human-decision verification and real review dispatch remain pending. New focused tests are authored but NOT_RUN.
+
+The AL-272-76 EXP-200 validation plan now contains 128 scenarios, including exact owner-revision read-back, hash verification, no-fallback behavior and aggregate assessment completeness. All remain NOT_STARTED; CI was not invoked.
+
+## AL-272-77 — Управляемая маршрутизация научной перепроверки
+
+- [Архитектура AL-AR04-272-77](docs/architecture/00AR-04_AL-AR04-272-77_GOVERNED_IMPACT_REVIEW_ROUTING.md) — канонические владельцы, компетенции, детерминированные обязательства, конфликты маршрутов и отдельная граница человеческого одобрения.
+- [EXP-201 — проверка маршрутизации](docs/experiments/201_AL272_77_GOVERNED_REVIEW_ROUTING_VALIDATION_PLAN.md) — 72 сценария; NOT_STARTED.
+
+AL-272-77 partially implements proposal-only review routing from exact, hash-verified DID declarations. Unknown owners and competencies remain unresolved; conflicts are reported rather than silently resolved. No messages or tasks are dispatched. Human approval is a separate fail-closed boundary; the current verifier is an interface contract only. Tests are authored but NOT_RUN.
+
+
+## AL-272-78 — Неизменяемое сохранение маршрутов научной перепроверки
+
+- [Архитектура AL-AR04-272-78](docs/architecture/00AR-04_AL-AR04-272-78_IMMUTABLE_REVIEW_PLAN_PERSISTENCE.md) — сохранение полного маршрута и точных снимков реестров в существующем Memory Core.
+- [EXP-202 — проверка сохранения маршрутов](docs/experiments/202_AL272_78_REVIEW_PLAN_PERSISTENCE_VALIDATION_PLAN.md) — 14 сценариев; NOT_STARTED.
+- `AGI_php/tests/al272_78_review_plan_persistence.php` — 14 утверждений теста, NOT_RUN.
+
+Новые SQL-таблицы и миграции не добавлялись. Запись маршрута не запускает проверку, не запрашивает одобрение и не меняет научную истинность.
+
+
+## AL-272-79 — Исторический каталог маршрутов перепроверки
+
+- [Архитектура AL-AR04-272-79](docs/architecture/00AR-04_AL-AR04-272-79_HISTORICAL_REVIEW_PLAN_CATALOG.md) — ограниченное перечисление всех сохранённых маршрутов, точная проверка каждой ревизии и выявление нарушения неизменяемости.
+- [EXP-203 — проверка каталога](docs/experiments/203_AL272_79_REVIEW_PLAN_CATALOG_VALIDATION_PLAN.md) — 20 сценариев; NOT_STARTED.
+- `AGI_php/tests/al272_79_review_plan_catalog.php` — 20 утверждений теста, NOT_RUN.
+
+Каталог использует только существующие API Memory Core. Он не выбирает каноническую версию, не исправляет историю автоматически, не запускает перепроверку и не изменяет научную истинность. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-80 — Временное сопоставление маршрутов научной перепроверки
+
+- [Архитектура AL-AR04-272-80](docs/architecture/00AR-04_AL-AR04-272-80_TEMPORAL_REVIEW_PLAN_RECONCILIATION.md) — сравнение точных исторических маршрутов с новым состоянием оценки, политики владельцев/компетенций и обязательств.
+- [EXP-204 — проверка временного сопоставления](docs/experiments/204_AL272_80_TEMPORAL_RECONCILIATION_VALIDATION_PLAN.md) — 27 сценариев; NOT_STARTED.
+- `AGI_php/tests/al272_80_review_plan_temporal_reconciliation.php` — 29 утверждений теста, NOT_RUN.
+
+Реализация read-only: без миграций, новых таблиц, изменения истории, научной истинности, одобрения или диспетчеризации. Установлены лимиты числа сравнений и канонического объёма данных. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-81 — Неизменяемый снимок научной оценки
+
+- [Архитектура AL-AR04-272-81](docs/architecture/00AR-04_AL-AR04-272-81_IMMUTABLE_SCIENTIFIC_ASSESSMENT_SNAPSHOT.md) — сохранение полного графа оценки, точных DID-ревизий, происхождения dependency manifests, алгоритмических артефактов и параметров выполнения.
+- [EXP-205 — проверка снимка научной оценки](docs/experiments/205_AL272_81_SCIENTIFIC_ASSESSMENT_SNAPSHOT_VALIDATION_PLAN.md) — 28 сценариев; NOT_STARTED.
+- `AGI_php/tests/al272_81_scientific_assessment_snapshot.php` — 34 авторских утверждения, NOT_RUN.
+
+Реализация использует существующий Memory Core без новых таблиц и миграций. Сохраняются ObjectRef и хеши DID, а не дублируются тела внешних досье. Точная историческая ревизия читается без fallback на latest. Верификация снимка не означает научную валидацию или аутентификацию издателя. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-82 — Каталог снимков научных оценок
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-82_SCIENTIFIC_ASSESSMENT_SNAPSHOT_CATALOG.md
+- EXP-206: docs/experiments/206_AL272_82_SCIENTIFIC_ASSESSMENT_SNAPSHOT_CATALOG_VALIDATION_PLAN.md — 36 сценариев, NOT_STARTED.
+- Каталог: AGI_php/src/Analysis/ScientificAssessmentSnapshotCatalogService.php
+- Проверочный набор: AGI_php/tests/al272_82_scientific_assessment_snapshot_catalog.php — 36 авторских утверждений, NOT_RUN.
+
+Каталог выполняет точное перечисление ревизий Memory Core, независимую проверку хешей и снимков AL-272-81, формирует компактный индекс DID/манифестов/алгоритмических артефактов и явно отмечает нарушения истории неизменяемости. Не выбирает каноническую научную оценку, не разрешает внешние DID на latest и не изменяет научную истину. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-83 — Аудит точных внешних ссылок
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-83_EXACT_EXTERNAL_REFERENCE_RESOLUTION_AUDIT.md
+- EXP-207: docs/experiments/207_AL272_83_EXTERNAL_REFERENCE_RESOLUTION_AUDIT_VALIDATION_PLAN.md — 35 сценариев, NOT_STARTED.
+- Сервис: AGI_php/src/Analysis/ExactExternalReferenceResolutionAuditService.php
+- Проверочный набор: AGI_php/tests/al272_83_exact_external_reference_resolution_audit.php — 36 авторских утверждений, NOT_RUN.
+
+Аудит сверяет точные DID и dependency-manifest ObjectRef из проверенного снимка AL-272-81. Раздельно фиксирует доступность, идентичность ревизии, совпадение хеша и свидетельства происхождения владельца. Отсутствующие наблюдения остаются NOT_ATTEMPTED; latest не подставляется. Сервис потребляет наблюдения owner-specific адаптера и не выполняет сетевые запросы. Не изменяет научную истину, не подтверждает происхождение без отдельной криптографической проверки и не выдаёт полномочий на исполнение. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-84 — Контракт адаптеров владельцев
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-84_OWNER_RESOLUTION_ADAPTER_CONTRACT.md
+- EXP-208: docs/experiments/208_AL272_84_OWNER_RESOLUTION_ADAPTER_REGISTRY_VALIDATION_PLAN.md — 24 сценария, NOT_STARTED.
+- Контракт: AGI_php/src/Analysis/ExactObjectRevisionReader.php.
+- Реестр: AGI_php/src/Analysis/OwnerResolutionAdapterRegistry.php.
+- Проверки: AGI_php/tests/al272_84_owner_resolution_adapter_registry.php — 24 авторских утверждения, NOT_RUN.
+
+Добавлен allow-list реестр owner-specific адаптеров, который принимает только точный четырёхпольный ObjectRef, не принимает URL/endpoint/redirect-поля, сверяет ID/тип/ревизию, канонизирует ответ, проверяет SHA-256 и ограничивает размер канонического содержимого 8 МиБ. Существующий ExactDependentDossierResolver может использовать этот реестр без изменения протокола. Сетевой транспорт, SSRF-защита, DNS/IP pinning, TLS, запрет redirect, тайм-ауты и streaming byte limit остаются обязательствами конкретного сетевого адаптера и не объявляются реализованными этим реестром. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-85 — Контроллер ограниченных попыток восстановления ссылок
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-85_BOUNDED_RESOLUTION_ATTEMPT_CONTROLLER.md
+- EXP-209: docs/experiments/209_AL272_85_BOUNDED_RESOLUTION_ATTEMPT_CONTROLLER_VALIDATION_PLAN.md — 42 сценария, NOT_STARTED.
+- Контроллер: AGI_php/src/Analysis/BoundedResolutionAttemptController.php.
+- Проверки: AGI_php/tests/al272_85_bounded_resolution_attempt_controller.php — 42 авторских утверждения, NOT_RUN.
+
+Контроллер выполняет максимум одну попытку чтения за вызов. Для каждой попытки сначала создаёт неизменяемое намерение ORAI-, затем неизменяемый результат ORAO- в существующем Memory Core. Повторяемыми считаются только OWNER_UNREACHABLE, TIMEOUT и TEMPORARILY_UNAVAILABLE. Применяются детерминированный exponential backoff с jitter, лимит попыток и единый срок кампании, отсчитываемый от первого намерения. До наступления срока повторного обращения контроллер не вызывает адаптер. При намерении без результата автоматическое воспроизведение запрещено и требуется человеческая проверка. Никаких sleep, фоновых задач, сетевого клиента или новых SQL-таблиц не добавлено. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-86 — изоляция отказов владельцев знаний
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-86_OWNER_CIRCUIT_BREAKER_AND_RECOVERY_ISOLATION.md
+- EXP-210: docs/experiments/210_AL272_86_OWNER_CIRCUIT_BREAKER_VALIDATION_PLAN.md — 42 сценария, NOT_STARTED.
+- Реализация: AGI_php/src/Analysis/OwnerCircuitBreakerStateService.php.
+- Проверки: AGI_php/tests/al272_86_owner_circuit_breaker_state_service.php — 42 авторских утверждения, NOT_RUN.
+
+Для каждого владельца используется отдельное пространство существующего Memory Core. Реализованы CLOSED / OPEN / HALF_OPEN, экспоненциальное увеличение cooldown, ограниченные уникальные recovery probes, проверка SHA-256 и цепочки событий, фиксация ручного вмешательства. Отказ одного владельца не переключает источник автоматически. Новые SQL-таблицы не добавлялись. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-87 — координация допуска к владельцам знаний
+
+- Архитектура: docs/architecture/00AR-04_AL-AR04-272-87_OWNER_RESOLUTION_ADMISSION_AND_RETRY_BUDGET_COORDINATOR.md
+- EXP-211: docs/experiments/211_AL272_87_OWNER_RESOLUTION_ADMISSION_VALIDATION_PLAN.md — 25 сценариев, NOT_STARTED.
+- Координатор: AGI_php/src/Analysis/OwnerResolutionAdmissionCoordinator.php.
+- Бюджеты: AGI_php/src/Analysis/OwnerResolutionAdmissionBudgetService.php.
+- Обновление AL-272-85: read-only inspectNext() и явный признак attempt_executed.
+- Проверки: AGI_php/tests/al272_87_owner_resolution_admission_coordinator.php — 25 утверждений, NOT_RUN.
+
+AL-272-87 объединяет preflight AL-272-85, circuit breaker AL-272-86 и общие бюджеты владельца INITIAL / RETRY / RECOVERY_PROBE. Резервы неизменяемо хранятся в существующем Memory Core; новые SQL-таблицы не добавлялись. Только AL-272-85 выполняет повторы; один вызов координатора допускает не более одного точного чтения. PHP lint/runtime NOT_RUN; CI NOT_INVOKED.
+
+
+## AL-272-88 — Owner In-Flight Gate and Reconciliation
+
+- Architecture: docs/architecture/00AR-04_AL-AR04-272-88_OWNER_INFLIGHT_GATE_AND_ADMISSION_RECONCILIATION.md
+- EXP-212: docs/experiments/212_AL272_88_OWNER_INFLIGHT_GATE_VALIDATION_PLAN.md — 26 scenarios, NOT_STARTED.
+- Gate: AGI_php/src/Analysis/OwnerInFlightConcurrencyGateService.php.
+- Reconciliation: AGI_php/src/Analysis/OwnerResolutionAdmissionReconciliationService.php.
+- Coordinator: AGI_php/src/Analysis/OwnerResolutionAdmissionCoordinator.php.
+- Memory Core: MemoryRepository::compareAndSwapRecord() adds atomic expected-version append without new tables.
+- Attempt lifecycle: AL-272-85 emits durable intent/dispatch/outcome checkpoints.
+- Circuit integrity: CLOSED permits are persisted and required before recording outcomes.
+- Focused harness: AGI_php/tests/al272_88_owner_inflight_gate_and_reconciliation.php — 26 assertions, NOT_RUN.
+
+AL-272-88 serializes one in-flight resolution per owner for workers sharing the same SQLite Memory Core file. It uses a monotonic local fencing generation and a hash-chained CAS gate journal. There is no automatic TTL takeover: unknown remote outcomes quarantine the owner. Reconciliation may complete local bookkeeping from an exact verified outcome but never repeats network I/O. Pre-dispatch release requires human supervisor evidence. Cross-host coordination across independent SQLite files and remote enforcement of fencing tokens are NOT_IMPLEMENTED. PHP lint/runtime NOT_RUN; CI NOT_INVOKED.
