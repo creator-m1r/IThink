@@ -143,7 +143,7 @@ A detected difference may recommend human review. It does not create an approval
 
 - Analysis/ReviewPlanCatalogService.php now exposes the verified exact route plan, exact ObjectRef, complete routing-policy snapshot and version provenance fields needed for comparison.
 - Analysis/ReviewPlanTemporalReconciliationService.php performs bounded, deterministic read-only comparison.
-- tests/al272_80_review_plan_temporal_reconciliation.php contains 28 authored assertions (NOT_RUN).
+- tests/al272_80_review_plan_temporal_reconciliation.php contains 29 authored assertions (NOT_RUN).
 - EXP-204 contains 23 planned scenarios (NOT_STARTED).
 
 ## 9. Acceptance invariants
@@ -164,7 +164,7 @@ A detected difference may recommend human review. It does not create an approval
 14. Target content changes are distinguished from route assignment changes.
 15. Dependency path changes are distinguished from readiness changes.
 16. Added and removed obligations remain explicit.
-17. Unroutable dossier additions, removals and changed reasons are independently reported.
+17. Unroutable dossier additions, removals and changed reasons are independently reported; duplicate ObjectRefs are rejected.
 18. Route completeness changes are independently reported.
 19. Every comparison ID is deterministic.
 20. Comparison count and canonical byte budgets are enforced.
