@@ -97,6 +97,14 @@ Every claim retains source, configuration, timestamp, method, units, uncertainty
 - AL-591: engineering verification, validation, metrology, model credibility and uncertainty.
 - AL-592: manufacturing route, assembly, resource capability, maintenance and production genealogy.
 - AL-589: active research and controlled experiments for model identification and hypothesis discrimination.
+- AL-028: runtime dispatch, execution sessions, resource orchestration, event handling, retry, checkpoint and executor coordination. AL-593 supplies domain-specific robotics contracts; it does not implement a second dispatcher.
+- AL-050: evidence provenance, lifecycle, candidate knowledge and governed promotion. AL-593 does not promote its own models or skills.
+- AL-071: applicability, runtime guardrails, privilege and safety monitoring. Robotics-specific limits are supplied as typed constraints; global authorization policy is not duplicated.
+- AL-101: global goal decomposition, plan construction, comparison and action selection. AL-593 returns feasible/infeasible robotics plans and evidence; it does not own global goals.
+- AL-107: uncertainty, risk, abstention and unknown-state handling. Robotics-specific uncertainty sources are exposed to the common mechanism.
+- AL-113: unified World Model and state synchronization. Embodiment and environment entities are registered in the shared model; AL-593 does not create a competing world model.
+- AL-121: skill composition and preservation of preconditions, invariants, postconditions, cancellation, failure and recovery contracts.
+- AL-AR04-073 and the Constitution: one Cognitive Identity, one Working State and one logical long-term memory. Local limb/controller state is bounded subsystem state, not independent cognition.
 - AL-588: candidate knowledge, algorithms, models and skill methods; promotion remains separately governed.
 - AL-575: sole authorization boundary for physical/external actions.
 - AL-586: execution governance, operational monitoring and execution record.
