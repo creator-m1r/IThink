@@ -16,7 +16,7 @@ use IThink\AgiPhp\Memory\MemoryRepository;
 final class ReviewPlanPersistenceService
 {
     public const RECORD_TYPE = 'governed_review_route_plan';
-    public const NAMESPACE = 'analysis/review_routes';
+    public const MEMORY_NAMESPACE = 'analysis/review_routes';
     public const SCHEMA_VERSION = '1.0.0';
     public const MAX_PLAN_BYTES = 8388608;
     public const MAX_OBLIGATIONS = 10000;
@@ -60,7 +60,7 @@ final class ReviewPlanPersistenceService
         try {
             $stored = $this->memory->storeRecord([
                 'record_id' => $recordId,
-                'namespace' => self::NAMESPACE,
+                'namespace' => self::MEMORY_NAMESPACE,
                 'record_type' => self::RECORD_TYPE,
                 'logical_key' => $recordId,
                 'title' => 'Governed review plan ' . substr($planHash, 0, 16),
@@ -120,7 +120,7 @@ final class ReviewPlanPersistenceService
         $record = $this->memory->getRecord($objectRef['stable_id'], $objectRef['revision_id']);
         if ($record === null
             || ($record['record_type'] ?? null) !== self::RECORD_TYPE
-            || ($record['namespace_key'] ?? null) !== self::NAMESPACE
+            || ($record['namespace_key'] ?? null) !== self::MEMORY_NAMESPACE
             || (int) ($record['version_no'] ?? 0) !== $objectRef['revision_id']) {
             return ['status' => 'REVIEW_PLAN_EXACT_REVISION_NOT_FOUND'];
         }
@@ -218,7 +218,7 @@ final class ReviewPlanPersistenceService
         $actual = hash('sha256', MemoryRepository::encodeCanonical($record['content'] ?? []));
         if (($record['record_id'] ?? null) !== $recordId
             || ($record['record_type'] ?? null) !== self::RECORD_TYPE
-            || ($record['namespace_key'] ?? null) !== self::NAMESPACE
+            || ($record['namespace_key'] ?? null) !== self::MEMORY_NAMESPACE
             || (int) ($record['version_no'] ?? 0) !== 1
             || (int) ($record['current_version'] ?? 0) !== 1
             || !hash_equals($expectedHash, $actual)
