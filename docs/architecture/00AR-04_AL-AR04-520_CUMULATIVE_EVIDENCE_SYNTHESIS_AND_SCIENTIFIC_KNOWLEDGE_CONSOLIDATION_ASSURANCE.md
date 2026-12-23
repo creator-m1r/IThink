@@ -396,3 +396,8 @@ AL-527 uses AL-520 evidence synthesis, independence and source-dependence analys
 ## AL-528 interface — evidence synthesis for lessons
 
 AL-528 relies on AL-520 for cumulative evidence synthesis, source dependence and cross-study support. Repeated incidents sharing one source or failure mechanism are not independent replications. A lesson's evidence snapshot, contradictory cases and replication status remain linked to the proposal.
+
+
+## AL-529 interface — evidence synthesis for competence
+
+AL-529 relies on AL-520 for cumulative evidence, source dependence and replication analysis. Repeated trials from one narrow task family do not prove broad transfer. Competence evidence must retain denominator, selection frame, context, independence and contradictory results.
