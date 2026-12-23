@@ -110,7 +110,7 @@ final class DerivationImpactAnalyzer
         $propagatedPairs = [];
         $affectedSteps = [];
         $affectedStepOrigins = [];
-        $paths = [];
+        $affectedStepPremises = [];
         $nodeVisits = 0;
         $stepVisits = 0;
         $truncated = false;
@@ -125,6 +125,7 @@ final class DerivationImpactAnalyzer
                 break;
             }
             foreach ($consumers[$nodeId] ?? [] as $stepId) {
+                $affectedStepPremises[$stepId][$originId][$nodeId] = true;
                 $pairKey = $stepId . "\0" . $originId;
                 if (isset($propagatedPairs[$pairKey])) continue;
                 $stepVisits++;
@@ -138,11 +139,6 @@ final class DerivationImpactAnalyzer
                 $outputId = $step['output_node_id'];
                 $affectedSteps[$stepId] = $step;
                 $affectedStepOrigins[$stepId][$originId] = true;
-                $paths[$originId][$stepId] = [
-                    'step_id'=>$stepId,
-                    'affected_premise_node_id'=>$nodeId,
-                    'output_node_id'=>$outputId,
-                ];
                 if (!isset($originsByNode[$outputId][$originId])) {
                     $originsByNode[$outputId][$originId] = true;
                     $queue[] = [$outputId, $originId];
@@ -161,11 +157,21 @@ final class DerivationImpactAnalyzer
         }
 
         $pathResults = [];
-        ksort($paths, SORT_STRING);
-        foreach ($paths as $originId => $originPaths) {
-            ksort($originPaths, SORT_STRING);
-            $pathResults[] = ['input_node_id'=>$originId,'steps'=>array_values($originPaths)];
+        ksort($affectedStepPremises, SORT_STRING);
+        foreach ($affectedStepPremises as $stepId => $originGroups) {
+            ksort($originGroups, SORT_STRING);
+            foreach ($originGroups as $originId => $premiseSet) {
+                $premiseIds = array_keys($premiseSet);
+                sort($premiseIds, SORT_STRING);
+                $pathResults[] = [
+                    'input_node_id'=>$originId,
+                    'step_id'=>$stepId,
+                    'affected_premise_node_ids'=>$premiseIds,
+                    'output_node_id'=>$steps[$stepId]['output_node_id'],
+                ];
+            }
         }
+        usort($pathResults, static fn(array $a,array $b): int => [$a['input_node_id'],$a['step_id']] <=> [$b['input_node_id'],$b['step_id']]);
 
         $cycleReport = $this->cycleReport($nodeIds, $steps);
         if ($cycleReport['cyclic_node_ids'] !== []) {
