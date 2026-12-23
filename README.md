@@ -1443,3 +1443,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Строго не дублирует AL-133 (обнаружение абстракций/инвариантов/обобщений), AL-326 (иерархическая abstraction governance и applicability), AL-350 (интеграционный transfer-claim audit), AL-272-32/33/38/39/40/41/42/46 и AL-130/131. Не создаёт generator, abstraction learner, counterexample generator, theorem prover, experiment runner, evidence store или belief updater.
 - Research 65: `docs/sources/65_INVARIANT_PREDICTION_ABSTRACTION_SOUNDNESS_AND_COUNTEREXAMPLE_GUIDED_REFINEMENT.md`.
 - EXP-279: 84 сценария, NOT_STARTED. Owner review, implementation, fixtures, tests and independent validation не выполнены. Runtime API/schema inspection PARTIAL. GitHub Actions/CI не запускались.
+
+## AL-AR04-367 — Knowledge Revision Downstream Exposure & Correction Obligation Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-367_KNOWLEDGE_REVISION_DOWNSTREAM_EXPOSURE_AND_CORRECTION_OBLIGATION_AUDIT.md`.
+- 36 алгоритмов AL367.01–AL367.36; 44 инварианта INV367-01–INV367-44; 10 transient read-only projections; EXP-280 содержит 84 сценария T280-001–T280-084.
+- AL-367 проверяет исторические outputs, уже externalized/consumed до последующей knowledge revision: exact claim/output/recipient binding, временной порядок, delivery vs display/open/acknowledgement/reliance/action, историческую поддержку, текущую применимость и owner-issued correction/mitigation obligations.
+- Не дублирует AL-065/AL-272-76/77/AL-355 (dependency closure and impact routing), AL-131 (belief revision), AL-330 (governed revision lifecycle), AL-335 (consumer compatibility), AL-340 (claim/status handoff continuity), AL-336 (historical decision explanation), AL-274 (response generation/correction), AL-356 (execution semantics), AL-359 (goal/action/outcome trace) и AL-348 (skill impact). AL-367 не строит dependency graph, не меняет claims, не генерирует/не отправляет corrections, не контактирует recipients и не отменяет/не обращает actions.
+- Research 66: `docs/sources/66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md`.
+- EXP-280: 84 сценария, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
