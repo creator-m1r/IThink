@@ -225,8 +225,8 @@ AL-272-88 does not:
 ## 12. Validation status
 
 - Focused harness: AGI_php/tests/al272_88_owner_inflight_gate_and_reconciliation.php.
-- Authored assertions: 23 (NOT_RUN).
-- EXP-212: 23 scenarios (NOT_STARTED).
+- Authored assertions: 24 (NOT_RUN).
+- EXP-212: 24 scenarios (NOT_STARTED).
 - PHP lint/runtime: NOT_RUN.
 - Multi-process SQLite race tests: NOT_RUN.
 - Cross-host coordination: NOT_IMPLEMENTED.
