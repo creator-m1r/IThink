@@ -113,7 +113,7 @@ PASS means the bounded knowledge-process integrity obligation is met. It does no
 - T326-037–048: knowledge revision, versioning and applicability; INV413-24–28, INV413-35–38, INV413-47.
 - T326-049–060: cross-domain transfer and generalization; INV413-29–33, INV413-42.
 - T326-061–072: feedback, dependency and reproducibility; INV413-03, INV413-22, INV413-34–39, INV413-43–44.
-- T326-073–084: governance, review and audit integrity; INV413-25–27, INV413-40–47.
+- T326-073–084: governance, review and audit integrity; INV413-25–27, INV413-40–48.
 
 ## Validation record
 
