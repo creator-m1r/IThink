@@ -51,6 +51,7 @@
 
 | [33_PROCEDURAL_KNOWLEDGE_EXTRACTION_SEMANTIC_PARSING_PROVENANCE.md](33_PROCEDURAL_KNOWLEDGE_EXTRACTION_SEMANTIC_PARSING_PROVENANCE.md) | procedural knowledge extraction, instructional semantic parsing, algorithm reconstruction, procedural graphs, provenance and validation; AL-AR04-445 |- [Граф происхождения исторических знаний](../principles/HISTORICAL_KNOWLEDGE_LINEAGE_GRAPH_SPEC.md) — обязательная структура связей от источника до гражданского применения и проверки.
 | [34_COGNITIVE_SKILL_ACQUISITION_PROCEDURAL_LEARNING_TRANSFER.md](34_COGNITIVE_SKILL_ACQUISITION_PROCEDURAL_LEARNING_TRANSFER.md) | cognitive skill acquisition, declarative-to-procedural learning, worked examples, action-model induction, demonstration learning, transfer and competence calibration; AL-AR04-446 |
+| [35_META_LEARNING_SELF_REGULATED_LEARNING_STRATEGY_ADAPTATION.md](35_META_LEARNING_SELF_REGULATED_LEARNING_STRATEGY_ADAPTATION.md) | self-regulated learning, meta-learning, strategy selection/adaptation, monitoring, causal attribution and transfer; AL-AR04-447 |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
