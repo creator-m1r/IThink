@@ -1,0 +1,565 @@
+# AL083-SW-DATA — Машинно-читаемые контракты программных изменений и семантика переходов
+
+**Профиль:** AL083-SW-PROFILE-001  
+**Идентификатор спецификации:** AL083-SW-DATA-001  
+**Владелец:** AL-AR04-083  
+**Версия:** 1.0.0-draft  
+**Дата:** 2026-12-23  
+**Статус:** L1 / PROPOSED / OWNER_REVIEW_REQUIRED  
+**Схема:** \`schemas/change-control/al083-sw-contracts.schema.json\`  
+**Основание:** AL083-SW, Research 236, JSON Schema Draft 2020-12  
+**Нормативное правило:** \`ITHINK_NO_SIMPLIFICATION = TRUE\`
+
+---
+
+## 1. Назначение
+
+Документ определяет типизированную модель данных, связи, семантические ограничения и правила переходов для программного профиля AL083-SW. Цель — сделать программное изменение машиночитаемым и проверяемым без смешивания независимых фактов:
+
+- какое требование инициировало изменение;
+- какой AL-083 ChangeRecord владеет им;
+- какой репозиторий и какие исходные ревизии затронуты;
+- какие файлы и объекты фактически изменены;
+- какие требования и архитектурные владельцы затронуты;
+- кто и каким инструментом внёс вклад;
+- какие проверки реально выполнены;
+- кто одобрил точный кандидат и в пределах каких полномочий;
+- из какого source revision, build definition и dependency closure получен артефакт;
+- какой пакет запечатан для выпуска;
+- куда он был направлен, что реально установлено и что наблюдалось после установки;
+- какое восстановление фактически состоялось.
+
+Эта спецификация является контрактом данных и семантики. Она не реализует validator, database, event store, signature service, build service, deployment controller или approval service.
+
+## 2. Архитектурная граница
+
+1. **AL-083 остаётся единственным владельцем жизненного цикла изменений.** Все записи этого документа — дочерние артефакты и свидетельства одного родительского ChangeRecord.
+2. **Нет второго реестра.** \`SoftwareChangePackage\` — агрегирующий документ/представление, не отдельная система заявок, approvals или состояний.
+3. **Нет собственной истории событий.** Источники событий и история остаются у канонических владельцев AL-130/182 и соответствующих доменных процедур. Здесь определены только ссылки и необходимые семантические условия.
+4. **Нет нового права на изменение.** Наличие валидного JSON не даёт разрешения на commit, merge, build, release, migration, deployment или rollback.
+5. **Нет автоматической самомодификации.** Внутренний исполнитель может подготовить candidate и доказательства, но не расширяет собственные полномочия и не утверждает собственное изменение.
+6. **Один разум.** Модели, инструменты, workers, репозитории и сборщики являются средствами и источниками данных одной Cognitive Identity, а не самостоятельными субъектами разума.
+7. **Канонические владельцы сохраняются.** AL-129 владеет branch merge/reconciliation; AL-390 — read-only архитектурной непрерывностью; AL-330 — только заявленным жизненным циклом знаний/моделей; AL-083 — change governance.
+8. **Внешние форматы не переизобретаются.** Для attestation и build provenance используются совместимые внешние структуры там, где они подходят; локальная обёртка не объявляется заменой in-toto/SLSA.
+
+## 3. Состав контракта
+
+Машинно-читаемая схема определяет восемь корневых типов:
+
+1. \`SoftwareChangePackage\` — агрегирующая запись конкретного программного изменения.
+2. \`RepositoryIdentityRecord\` — идентичность репозитория и наблюдения его enforcement-настроек.
+3. \`SourceRevisionBinding\` — точная привязка baseline и candidate source revisions.
+4. \`ChangedArtifactManifest\` — полный состав изменённых исходных объектов.
+5. \`VerificationEvidenceBundle\` — результаты фактически исполненных проверок.
+6. \`HumanDecisionBinding\` — решение человека, привязанное к точному кандидату и scope.
+7. \`BuildProvenanceRecord\` — происхождение конкретных выходов сборки.
+8. \`ReleaseManifest\` — точный состав пакета выпуска.
+
+Общие типы \`Digest\`, \`EvidenceRef\`, \`IdentityClaim\`, \`ChangeRecordRef\`, \`RepositoryRef\`, \`RevisionRef\` и \`RecordHeader\` повторно используются через \`$defs\`. Они не являются самостоятельными хранилищами.
+
+### 3.1. RecordHeader
+
+Каждая запись содержит:
+- \`recordKind\` — неизменяемый тип записи;
+- \`recordId\` — уникальный в рамках домена идентификатор;
+- \`recordVersion\` — версия содержимого по SemVer;
+- \`createdAt\` — время создания с timezone;
+- \`createdBy\` — claim о субъекте создания и состоянии аутентификации;
+- \`parentChangeRecord\` — ссылка на канонический ChangeRecord AL-083;
+- \`supersedes\` — необязательная ссылка на запись, которую эта запись заменяет;
+- \`evidenceRefs\` — ссылки на первичные свидетельства.
+
+RecordHeader не доказывает подлинность creator, точность времени или неизменность содержимого. Эти свойства требуют отдельной проверки источника и доверенной attestation.
+
+### 3.2. Digest
+
+В текущем профиле структурно определён SHA-256:
+- \`algorithm = "sha256"\`;
+- \`value\` — ровно 64 lowercase hexadecimal characters.
+
+Digest означает отпечаток определённой последовательности байтов по указанной процедуре. Он не означает, что объект безопасен, корректен, авторизован, полон или получен доверенным способом.
+
+Не допускается:
+- сравнивать digest, вычисленные для разных представлений одного объекта, без указания canonicalization;
+- подменять digest коротким commit abbreviation;
+- считать branch name, PR number, tag или release label содержимым объекта;
+- использовать digest одного объекта как digest другого объекта (например, tree digest как package digest).
+
+### 3.3. EvidenceRef
+
+Ссылка содержит тип, ID, версию и content digest целевой записи. Ссылка не копирует содержимое и не создаёт независимую запись.
+
+Проверяющий обязан:
+1. разрешить ссылку к каноническому источнику;
+2. получить указанную версию;
+3. вычислить digest по объявленной процедуре;
+4. сравнить digest с ссылкой;
+5. проверить полномочия и происхождение источника;
+6. проверить, не superseded/revoked/expired ли запись;
+7. проверить совместимость записи с конкретным candidate и ChangeRecord.
+
+Недоступная ссылка — UNKNOWN, не PASS. Отсутствующая ссылка — MISSING, не NOT_APPLICABLE.
+
+### 3.4. IdentityClaim
+
+\`IdentityClaim\` — claim о субъекте, а не сертификат личности. \`AUTHENTICATED\` разрешается только при наличии \`authenticationEvidence\`, которое проверено по соответствующей политике доверия. \`displayLabel\` не является идентификатором полномочий.
+
+Типы субъектов:
+- HUMAN;
+- SERVICE;
+- MODEL;
+- TOOL;
+- UNKNOWN.
+
+Model/tool contribution не становится человеческим авторством; авторство не становится approval; approval не становится ответственностью за исполнение.
+
+## 4. Типизированные записи
+
+### 4.1. SoftwareChangePackage
+
+Агрегирует ссылки на:
+- родительский ChangeRecord;
+- repository identity;
+- source revision binding;
+- artifact manifest;
+- verification bundles;
+- human decisions;
+- build provenance records;
+- release manifests;
+- migration envelope;
+- переходные свидетельства;
+- открытые обязательства.
+
+\`currentState\` — проекция текущего состояния из канонической истории, а не самостоятельный изменяемый truth source. Если проекция расходится с историей, история и owner receipts имеют приоритет; пакет переводится в CONFLICTED/UNKNOWN до разрешения.
+
+### 4.2. RepositoryIdentityRecord
+
+Содержит stable repository ID, provider и canonical URI. \`ownerAndName\` является удобным locator, не stable identity.
+
+\`enforcementObservations\` раздельно фиксируют:
+- OBSERVED_ENABLED;
+- OBSERVED_DISABLED;
+- NOT_OBSERVED;
+- INACCESSIBLE;
+- UNKNOWN.
+
+Нельзя выводить OBSERVED_ENABLED из наличия AGENTS.md, README, CODEOWNERS без наблюдения конкретного server-side control. Нельзя выводить OBSERVED_DISABLED из ошибки доступа. В каждом observation обязательны control name, фактическое наблюдение, состояние evidence и ссылка на источник, если он доступен.
+
+### 4.3. SourceRevisionBinding
+
+Содержит:
+- repository identity reference;
+- exact base commit SHA и tree SHA;
+- exact candidate commit SHA и tree SHA;
+- parent commit lineage;
+- mutable ref names только как дополнительную навигацию;
+- diff digest;
+- состояние binding.
+
+\`BOUND\` допустим только после проверки, что candidate действительно основан на заявленном base и diff рассчитан между этими точными ревизиями. Неоднозначная или неполная parent lineage означает INCOMPLETE/UNKNOWN.
+
+Изменение branch ref само по себе не меняет уже зафиксированную ревизию. Новая ревизия candidate требует новой SourceRevisionBinding и новой проверки зависимых свидетельств.
+
+### 4.4. ChangedArtifactManifest
+
+Каждая запись объекта содержит path, operation, objectKind, старые/новые object IDs и digest, patch digest, размер, reviewability и generatedBy при наличии.
+
+Полный manifest включает:
+- added, modified, deleted, renamed, moved;
+- generated code and generated outputs;
+- binaries and resources;
+- submodules and LFS pointers;
+- schema and migration files;
+- dependency/lockfiles;
+- configuration and workflow files;
+- documentation and policy artifacts.
+
+\`UNCHANGED_CONTEXT\` разрешён только как явно маркированный контекст, не как изменённый объект. Manifest digest охватывает детерминированно упорядоченный полный список записей и их полей. Порядок в массиве не должен зависеть от случайного порядка обхода файловой системы.
+
+Отсутствующий blob, неразрешённый rename, скрытый generated output или бинарный объект без способа проверки оставляет manifest INCOMPLETE.
+
+### 4.5. VerificationEvidenceBundle
+
+Содержит точную candidate binding, заранее закреплённый plan reference, execution mode, environment reference и per-check outcomes.
+
+Допустимые состояния:
+- PASS;
+- FAIL;
+- PARTIAL;
+- BLOCKED;
+- UNKNOWN;
+- NOT_RUN;
+- NOT_APPLICABLE_WITH_REASON.
+
+Каждая проверка привязана к exact candidate commit SHA. Для исполнявшихся проверок фиксируются команда, время, exit code, log digest и output references там, где применимо. Для непроведённых — NOT_RUN и причина, если известна.
+
+Правила:
+- NOT_RUN никогда не преобразуется в PASS;
+- exit code 0 не доказывает семантическую корректность;
+- local PASS не является CI PASS;
+- skipped test не исчезает из знаменателя;
+- flaky/conflicting results остаются видимыми;
+- результат с другого commit/tree является STALE/MISMATCH;
+- отсутствие логов ограничивает воспроизводимость и силу утверждения.
+
+### 4.6. HumanDecisionBinding
+
+Решение должно быть привязано к:
+- точной candidate revision reference;
+- candidate digest;
+- base revision;
+- scope;
+- target branch/environment;
+- decision maker identity;
+- authority evidence;
+- decision timestamp;
+- expiry, если применимо;
+- conditions;
+- signature evidence, если оно реально существует;
+- supersession/revocation link.
+
+Decision values:
+- APPROVE;
+- REJECT;
+- REQUEST_MORE_EVIDENCE;
+- REVOKE;
+- EXPIRE.
+
+Decision scopes:
+- REVIEW_ACCEPTANCE;
+- MERGE_ONLY;
+- RELEASE_ONLY;
+- DEPLOY_ONLY;
+- MIGRATION_ONLY;
+- POLICY_CHANGE;
+- OTHER_EXPLICIT_SCOPE.
+
+Нельзя считать \`APPROVE\` универсальным разрешением. Решение MERGE_ONLY не даёт разрешения на release/deploy. Решение для candidate A не распространяется на candidate B. Наличие signatureEvidenceRef не доказывает валидность подписи, доверие к ключу, отсутствие отзыва ключа или полномочия подписанта.
+
+### 4.7. BuildProvenanceRecord
+
+Содержит source revision reference, builder identity, digest build definition, toolchain, materials, external parameters digest, outputs и trust assessment.
+
+Для каждого output обязательны name, media type и digest. Если один build производит несколько outputs, каждый имеет собственный digest.
+
+\`provenanceTrust\`:
+- TRUSTED_VERIFIED;
+- AUTHENTICATED_LIMITED;
+- SELF_ASSERTED;
+- UNVERIFIED;
+- UNKNOWN.
+
+Это оценка доказательной силы, не SLSA level. Ни одна запись не получает TRUSTED_VERIFIED только потому, что JSON schema прошла валидацию или attestation self-signed неизвестным ключом.
+
+\`reproducibility\` отдельно фиксирует:
+- REPRODUCED_MATCH;
+- REPRODUCED_MISMATCH;
+- NOT_ATTEMPTED;
+- NOT_APPLICABLE_WITH_REASON;
+- UNKNOWN.
+
+Повторяемость сборки и доверенность provenance — разные свойства.
+
+### 4.8. ReleaseManifest
+
+Содержит release version, source revision, build provenance, package digests, SBOM references, signature references, migration reference, target environments, release state и known limitations.
+
+\`SEALED\` означает, что точный release candidate был собран и зафиксирован в пределах установленного процесса. Это не означает deployment или acceptance.
+
+SBOM reference должен быть привязан к конкретному package digest. SBOM от предыдущего релиза, даже если версия похожа, не является доказательством состава текущего пакета.
+
+## 5. Канонизация, digest и подпись
+
+### 5.1. Разделение четырёх операций
+
+1. **Structural validation:** объект соответствует JSON Schema.
+2. **Canonicalization:** определено однозначное представление байтов для хеширования/подписи.
+3. **Digest verification:** фактический digest совпадает с заявленным.
+4. **Authentication/authorization verification:** подпись, субъект, ключ, доверие, полномочие и scope подтверждены соответствующим владельцем.
+
+Успех предыдущего пункта не доказывает следующий.
+
+### 5.2. Канонизация JSON
+
+Для будущего вычисления digest JSON-записей предлагается RFC 8785 JCS как кандидат на единое каноническое представление. Это решение требует отдельного утверждения владельцем AL-083 до реализации. До утверждения нельзя предполагать, что произвольный JSON serialization является canonical.
+
+Требования к будущему профилю:
+- запрет duplicate object member names;
+- сохранение Unicode string values без нормализации, если это меняет байты/значение;
+- детерминированная сортировка property names по JCS;
+- соблюдение I-JSON ограничений;
+- числовые величины, не представимые безопасно в interoperable JSON number, сериализуются строкой с отдельным типом/единицей;
+- digest вычисляется над canonical bytes, а не над self-referential полем digest;
+- signature envelope хранится отдельно от подписываемого payload либо исключается по точному правилу.
+
+JCS — Informational RFC, а не утверждение о криптографической безопасности всего процесса.
+
+### 5.3. Self-reference и digest graph
+
+Запись не должна включать собственный digest в тот же payload, который хешируется. Внешняя ссылка/attestation может связывать:
+- canonical record bytes;
+- digest;
+- signer identity;
+- signature envelope;
+- signing time/verification metadata.
+
+Для связанных записей строится DAG ссылок. Циклические digest references запрещены. Если две записи должны взаимно ссылаться, создаётся отдельный relation/attestation record, не самоссылочный digest.
+
+## 6. Семантика межзаписных проверок
+
+JSON Schema проверяет форму и локальные ограничения. Следующие проверки требуют семантического validator, который в этой спецификации не реализован:
+
+1. \`parentChangeRecord.ownerId = AL-AR04-083\` и точное совпадение ID/revision с канонической записью.
+2. Все EvidenceRef разрешаются и их digest совпадают.
+3. \`SourceRevisionBinding.repositoryIdentityRef\` относится к тому же repository, что и candidate.
+4. Candidate commit действительно descendant от заявленного base либо lineage имеет явно одобренное исключение.
+5. Diff digest рассчитан именно для пары base/candidate.
+6. Manifest покрывает полный tree diff; все пути нормализованы и уникальны в пределах snapshot.
+7. Каждый changed artifact имеет requirement/impact/review routing либо явное объяснение отсутствия.
+8. Verification bundle привязан к тому же candidate digest, что и пакет.
+9. Каждый check result связан с конкретным commit; смешение ревизий запрещено.
+10. \`HUMAN_APPROVED\` требует APPROVE от HUMAN с аутентифицированной идентичностью и проверенным authority scope.
+11. Approval scope включает требуемый переход; более узкий scope не расширяется.
+12. Decision не истёк, не отозван, не superseded и не относится к другой ревизии.
+13. Build provenance source revision совпадает с approved/merged source revision.
+14. Все build materials перечислены в пределах заявленной полноты; отсутствующие материалы отражаются явно.
+15. Output digest совпадает с фактическим package digest.
+16. ReleaseManifest package digest совпадает с build output digest.
+17. SBOM subject digest совпадает с package digest.
+18. Release target environment входит в разрешённый scope.
+19. Deployment observation относится к тому же release digest и target.
+20. Recovery/rollback evidence проверяет фактическое состояние после операции, а не только наличие плана.
+
+## 7. Семантика состояний и переходов
+
+### 7.1. Состояния
+
+Основной путь AL083-SW:
+\`DRAFTED → CLASSIFIED → BASELINE_PINNED → SOURCE_PACKAGE_BOUND → IMPACT_REVIEWED → CANDIDATE_ISOLATED → DIFF_REVIEWED → VERIFICATION_RECORDED → SECURITY_REVIEWED → OWNER_REVIEWED → HUMAN_APPROVED → MERGE_ELIGIBLE → MERGED → BUILD_VERIFIED → RELEASE_SEALED → STAGED → DEPLOYED → OBSERVED → ACCEPTED\`.
+
+Дополнительные состояния:
+\`BLOCKED, UNKNOWN, CONFLICTED, REJECTED, WITHDRAWN, SUPERSEDED, QUARANTINED, ROLLBACK_REQUIRED, ROLLBACK_EXECUTED, ROLLBACK_VERIFIED, COMPENSATION_REQUIRED, COMPENSATED, CLOSED_WITH_LIMITATIONS\`.
+
+Эти значения не создают новую машину состояний AL-083; они уточняют программную часть ChangeRecord.
+
+### 7.2. Переходные условия
+
+| Переход | Минимальные обязательства | Запрещённая подмена |
+|---|---|---|
+| DRAFTED → CLASSIFIED | ChangeIntent, полный первичный scope | название PR вместо классификации |
+| CLASSIFIED → BASELINE_PINNED | repository identity, exact base commit/tree, baseline digest | branch name вместо commit |
+| BASELINE_PINNED → SOURCE_PACKAGE_BOUND | exact candidate, diff digest, artifact manifest | неполный diff |
+| SOURCE_PACKAGE_BOUND → IMPACT_REVIEWED | dependency closure, owner routing, open unknowns | отсутствие найденной зависимости как доказательство отсутствия |
+| IMPACT_REVIEWED → CANDIDATE_ISOLATED | точная base lineage, scope isolation | наличие branch name как доказательство изоляции |
+| CANDIDATE_ISOLATED → DIFF_REVIEWED | полный reviewable manifest, semantic preservation | review заголовков/выборки файлов |
+| DIFF_REVIEWED → VERIFICATION_RECORDED | pinned criteria, per-check results, exact commit | план проверки вместо результата |
+| VERIFICATION_RECORDED → SECURITY_REVIEWED | security/rights/privacy review на exact digest | общий security policy текст вместо review |
+| SECURITY_REVIEWED → OWNER_REVIEWED | canonical owner receipts или reasoned N/A | самоназначение владельца |
+| OWNER_REVIEWED → HUMAN_APPROVED | human identity, authority, candidate digest, explicit scope | AI recommendation вместо human decision |
+| HUMAN_APPROVED → MERGE_ELIGIBLE | scope permits merge, approval fresh, branch controls assessed | approval без target/scope |
+| MERGE_ELIGIBLE → MERGED | exact merge event and source lineage | draft PR или local merge plan |
+| MERGED → BUILD_VERIFIED | trusted build evidence and output digest | успешный build exit code |
+| BUILD_VERIFIED → RELEASE_SEALED | exact release package, provenance, SBOM/rights gates | build artifact как автоматически разрешённый release |
+| RELEASE_SEALED → STAGED | target-specific deployment approval and plan | release approval вместо deployment permit |
+| STAGED → DEPLOYED | execution receipt and target observation | dispatch/request accepted |
+| DEPLOYED → OBSERVED | runtime telemetry/inspection bound to release and target | факт установки вместо наблюдения |
+| OBSERVED → ACCEPTED | acceptance criteria and accountable owner decision | отсутствие замечаний как acceptance |
+
+Переходы могут быть пропущены только если каноническая AL-083 процедура допускает это, исключение записано, scope не нарушен и все обязательства явно закрыты. Профиль не вводит упрощённые обходные переходы.
+
+### 7.3. Invalidation graph
+
+Изменение исходного свидетельства инвалидирует только зависимые от него свидетельства, но всегда по dependency graph, а не по произвольному правилу «всё старое».
+
+Обязательные зависимости:
+- изменился base/candidate commit/tree → invalidate diff, artifact manifest, reviews, verification, approval, build provenance, release manifest;
+- изменился один changed artifact → invalidate manifest digest, affected review receipts, checks covering that artifact, approval, build and release;
+- изменился verification plan → результаты, собранные по прежним критериям, не доказывают новый план; требуется явная compatibility assessment или повтор;
+- изменился dependency closure/toolchain/build definition → invalidate affected build provenance, output digest binding, SBOM and release;
+- изменился target environment or deployment scope → invalidate target-specific approval and deployment readiness;
+- approval revoked/expired/superseded → block only transitions that depend on that approval; preserve historical event;
+- signature key revoked or trust root changed → re-evaluate attestations within the affected trust scope.
+
+Invalidation не удаляет исходное свидетельство. Оно помечается STALE/REVOKED/SUPERSEDED с причиной и сохраняет историческую пригодность для реконструкции уже совершённых событий.
+
+## 8. Версионирование и совместимость схемы
+
+1. JSON Schema dialect закреплён как Draft 2020-12.
+2. Каждая запись имеет recordVersion; каждая schema release имеет отдельную версию.
+3. Patch version допускает исправления, не меняющие смысл или набор обязательных полей.
+4. Minor version добавляет совместимые поля/варианты при сохранении старого смысла.
+5. Major version меняет обязательность, семантику, допустимые состояния или интерпретацию digest/identity.
+6. Нельзя менять семантику поля без major version.
+7. Нельзя silently coerce unknown enum values в ближайшее известное значение.
+8. Unknown field/value для внутреннего AL083-SW schema version означает schema mismatch до обновления валидатора; нельзя просто отбросить критические поля.
+9. Внешние in-toto/SLSA payloads разбираются по собственным правилам их версий, а не по правилам локальной закрытой схемы.
+10. Consumer обязан объявлять поддерживаемые schema versions и отказываться от неподдерживаемой major version без потери исходного payload.
+
+## 9. Структурная и семантическая валидация
+
+### 9.1. Структурная валидация
+
+Проверяет:
+- JSON syntax;
+- JSON Schema Draft 2020-12;
+- required fields;
+- types, enums, patterns, arrays;
+- digest shape;
+- timestamps/URI syntax при включённом assertion;
+- отсутствие неожиданных полей в текущей версии внутренней схемы.
+
+Наличие \`format\` в JSON Schema не гарантирует, что реализация валидатора включает format-assertion vocabulary. Реализация должна явно зафиксировать режим.
+
+### 9.2. Семантическая валидация
+
+Проверяет:
+- ссылки и digest resolution;
+- owner authority;
+- source ancestry and diff completeness;
+- approval scope and freshness;
+- state transition legality;
+- cross-record consistency;
+- dependency closure;
+- attestation trust;
+- output/release/deployment digest matching;
+- revocation, supersession and invalidation.
+
+### 9.3. Человеческая проверка
+
+Нужна для:
+- смысла требований;
+- корректности архитектурного impact analysis;
+- достаточности evidence;
+- адекватности классификации риска;
+- правовых и privacy решений;
+- acceptance и остаточного риска.
+
+Машинная валидность не заменяет человеческое решение. Человеческое решение не исправляет неверный digest или некорректную структуру.
+
+## 10. Межоперабельность с внешними форматами
+
+- JSON Schema 2020-12 задаёт локальную форму записи.
+- in-toto Statement связывает attestation с точным subject digest и predicate type.
+- SLSA Provenance описывает происхождение build outputs, builder, build definition, source/materials и параметры исполнения.
+- CycloneDX или SPDX могут представлять SBOM.
+- RFC 8785 JCS может использоваться для детерминированной сериализации перед digest/signature, если это отдельно утверждено.
+
+Локальные записи не объявляются официальными in-toto predicate, SLSA attestation или SPDX/CycloneDX document без полного соответствия выбранной спецификации и её проверок.
+
+## 11. Инварианты
+
+- **INV-DATA-001:** каждый software record принадлежит ровно одному parent ChangeRecord AL-083.
+- **INV-DATA-002:** никакой record не создаёт самостоятельный change authority.
+- **INV-DATA-003:** recordId не переиспользуется для другого содержимого.
+- **INV-DATA-004:** новая версия содержимого получает новую recordVersion и supersession relation.
+- **INV-DATA-005:** evidence reference содержит kind, ID, version и digest.
+- **INV-DATA-006:** digest всегда привязан к конкретному объекту и представлению.
+- **INV-DATA-007:** branch name не заменяет commit SHA.
+- **INV-DATA-008:** commit SHA не заменяет tree SHA.
+- **INV-DATA-009:** tree/diff digest не заменяет package digest.
+- **INV-DATA-010:** package digest не заменяет installed runtime identity.
+- **INV-DATA-011:** source revision binding содержит точную repository identity.
+- **INV-DATA-012:** changed artifact manifest покрывает весь diff.
+- **INV-DATA-013:** generated/binary/submodule/LFS объекты не исключаются молча.
+- **INV-DATA-014:** author identity не выводится из display label.
+- **INV-DATA-015:** tool/model contribution не является human approval.
+- **INV-DATA-016:** structural validation не доказывает semantic validity.
+- **INV-DATA-017:** semantic validity не доказывает authorization.
+- **INV-DATA-018:** approval всегда bound к candidate digest.
+- **INV-DATA-019:** approval scope не расширяется автоматически.
+- **INV-DATA-020:** approval не равен merge event.
+- **INV-DATA-021:** merge event не равен trusted source provenance.
+- **INV-DATA-022:** build success не равен build provenance.
+- **INV-DATA-023:** build provenance не доказывает correctness.
+- **INV-DATA-024:** release manifest не доказывает deployment.
+- **INV-DATA-025:** dispatch receipt не доказывает installed runtime.
+- **INV-DATA-026:** deployment не доказывает observation.
+- **INV-DATA-027:** observation не доказывает acceptance.
+- **INV-DATA-028:** NOT_RUN никогда не становится PASS.
+- **INV-DATA-029:** local PASS не становится CI PASS.
+- **INV-DATA-030:** неизвестное значение не coercеится в PASS/false/empty.
+- **INV-DATA-031:** inaccessible evidence остаётся UNKNOWN.
+- **INV-DATA-032:** stale approval не применяется к новой ревизии.
+- **INV-DATA-033:** invalidation сохраняет исходное свидетельство.
+- **INV-DATA-034:** supersession не переписывает историю.
+- **INV-DATA-035:** revoked approval не удаляется из lineage.
+- **INV-DATA-036:** release package digest совпадает с build output digest.
+- **INV-DATA-037:** SBOM subject digest совпадает с package digest.
+- **INV-DATA-038:** rollback plan не является rollback execution.
+- **INV-DATA-039:** rollback execution не является rollback verification.
+- **INV-DATA-040:** compensation не называется exact rollback.
+- **INV-DATA-041:** schema migration проверяет семантику, не только row count.
+- **INV-DATA-042:** неизвестный owner не считается отсутствующим impact.
+- **INV-DATA-043:** machine-readable state не даёт полномочия на действие.
+- **INV-DATA-044:** no automatic self-approval or self-authorization.
+- **INV-DATA-045:** один общий ChangeRecord, одна Cognitive Identity, один change governance owner.
+
+## 12. Read-only projections
+
+Следующие проекции могут быть вычислены из записей и канонической истории. Они не являются источниками истины и не имеют write authority:
+
+1. **ChangePackageCompletenessProjection** — полнота обязательных записей и ссылок.
+2. **SourceRevisionIntegrityProjection** — совпадение repository/base/candidate/tree/diff identities.
+3. **ArtifactCoverageProjection** — покрытие всех changed objects.
+4. **RequirementTraceabilityProjection** — двунаправленная трассировка требований.
+5. **OwnerImpactClosureProjection** — статус owner receipts и unresolved dependencies.
+6. **AuthorshipProvenanceProjection** — происхождение contributions и неизвестные атрибуции.
+7. **VerificationCoverageProjection** — pass/fail/partial/not-run per check и знаменатель.
+8. **DecisionAuthorityProjection** — субъект, полномочия, scope, freshness, revocation.
+9. **BuildLineageProjection** — source → materials → builder → outputs.
+10. **ReleaseCompositionProjection** — package digests, SBOM, signatures, migration.
+11. **TransitionEligibilityProjection** — выполнены ли обязательства следующего перехода.
+12. **InvalidationImpactProjection** — зависимые stale/revoked/superseded records.
+
+## 13. Обязательные запреты и границы исполнения
+
+- Не создавать отдельную БД/таблицу/registry специально для этого профиля в обход канонического хранилища AL-083.
+- Не создавать собственную identity authority, signing key service, approval endpoint или merge controller.
+- Не считать схему JSON рабочим validator без реализации и проверок.
+- Не запускать GitHub Actions/CI без отдельного прямого разрешения владельца на конкретный workflow и ref.
+- Не менять branch protection, rulesets, secrets, permissions или workflows этой спецификацией.
+- Не выполнять миграции, сборки, релизы, развёртывания или rollback.
+- Не присваивать SLSA level и не заявлять secure-development certification.
+- Не менять Конституцию или нормативные полномочия через software profile.
+- Не упрощать процедуры, состояния, доказательства, исключения и ограничения.
+
+## 14. Зрелость и статус
+
+- Архитектурная спецификация: подготовлена, требует owner review.
+- JSON Schema file: создан как draft schema artifact; независимая валидация не выполнена.
+- Semantic validator: NOT_IMPLEMENTED.
+- Canonicalization implementation: NOT_IMPLEMENTED; RFC 8785 пока candidate, не утверждённый обязательный механизм.
+- Signature verification: NOT_IMPLEMENTED.
+- State-transition engine: NOT_IMPLEMENTED.
+- Database integration: NOT_IMPLEMENTED.
+- Test fixtures: NOT_CREATED.
+- Validation scenarios: NOT_STARTED.
+- Runtime enforcement: NOT_OBSERVED.
+- Production authorization: NOT_GRANTED.
+
+---
+
+## 15. Исследовательское основание
+
+1. JSON Schema Draft 2020-12 Core and Validation — разделение структуры схемы, vocabulary и правил проверки.
+2. in-toto Attestation Framework v1 — разделение Statement, Subject, Predicate, Envelope and Bundle.
+3. SLSA v1.2 Provenance — связь output artifacts с builder, build definition, source and materials.
+4. RFC 8785 — каноническая сериализация JSON для воспроизводимого hashing/signing.
+
+Источники и ограничения подробно записаны в Research 236. Наличие стандарта не подтверждает соответствие IThink этому стандарту.
+
+## 16. Условия дальнейшего продвижения
+
+Перед реализацией требуется отдельное решение владельца AL-083 по каждому вопросу:
+1. утверждение JSON Schema Draft 2020-12 как локального dialect;
+2. утверждение RFC 8785 как canonicalization method или выбор альтернативы;
+3. определение canonical repository/record IDs и их owner;
+4. подтверждение места хранения записей в существующей AL-083 persistence;
+5. утверждение identity/authentication and authority trust roots;
+6. выбор in-toto/SLSA integration profile and verifier;
+7. выбор SPDX/CycloneDX format and SBOM completeness policy;
+8. утверждение semantic validator responsibilities;
+9. согласование migration/rollback evidence with data owners;
+10. отдельное разрешение на любой runtime implementation and test execution.
+
+До закрытия этих вопросов статус остаётся L1 / PROPOSED / OWNER_REVIEW_REQUIRED.
