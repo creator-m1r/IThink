@@ -206,13 +206,13 @@ final class RecoveryReceiptCommitmentProtocol
             || !is_string($value['intent_hash'] ?? null)
             || preg_match('/\A[a-f0-9]{64}\z/', $value['intent_hash']) !== 1
             || ($value['registration_event_id'] ?? null) !== self::registrationEventId($value['contract_id'])
-            || !is_array($value['core'] ?? null)
-            || !hash_equals(
-                $value['intent_hash'],
-                hash('sha256', MemoryRepository::encodeCanonical($value['core']))
-            )
-            || ($value['core']['contract_id'] ?? null) !== $value['contract_id']
-            || ($value['core']['operation_id'] ?? null) !== $value['operation_id']) {
+            || !is_array($value['core'] ?? null)) {
+            throw new InvalidArgumentException('AL27299_INTENT_COMMITMENT_INVALID');
+        }
+        $claims = $value['core'];
+        unset($claims['schema_id'], $claims['schema_version']);
+        $rebuilt = self::createIntentCommitment($claims);
+        if (MemoryRepository::encodeCanonical($rebuilt) !== MemoryRepository::encodeCanonical($value)) {
             throw new InvalidArgumentException('AL27299_INTENT_COMMITMENT_INVALID');
         }
     }
