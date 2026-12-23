@@ -410,3 +410,8 @@ Research index registration
 ## Research 207 — Computational accountability, answerability, provenance and responsibility boundaries
 
 - [Research 207](207_COMPUTATIONAL_ACCOUNTABILITY_ANSWERABILITY_PROVENANCE.md) — 10 sources on computational accountability, account-giver/account-taker relations, provenance, governance, delegated authority and the distinction between causal contribution and blame; AL-AR04-619.
+
+
+## Research 208 — External witnessing, transparency logs and checkpoint consistency
+
+- [Research 208](208_EXTERNAL_WITNESS_TRANSPARENCY_CHECKPOINT_CONSISTENCY.md) — 10 sources on Certificate Transparency, SCITT, attestation, external witnessing, disconnected audit records and evidentiary limits; AL-AR04-620.
