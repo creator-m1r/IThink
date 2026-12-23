@@ -1,36 +1,46 @@
 <?php
 declare(strict_types=1);
 
-use IThink\AgiPhp\Memory\RecoveryReceiptManifestContract;
+require_once __DIR__ . '/al273_04_signed_recovery_fixture.php';
+
+use IThink\AgiPhp\Memory\RecoveryReceiptManifestRegistry;
 
 /**
- * Transitional signed fixture adapter for adversarial tests.
+ * Compatibility adapter for AL-273-02 adversarial checks.
  *
- * It executes the established AL-272-98 cryptographic fixture in isolated
- * function scope and returns only the named artifacts. The next refactoring
- * step will move fixture construction itself out of the historical test.
+ * The signed cryptographic fixture is built independently; this adapter adds
+ * the immutable AL-182 manifest registration required by AL-273-02.
  *
  * @return array<string,mixed>
  */
 function al27302CreateSignedFixture(): array
 {
-    ob_start();
-    try {
-        require __DIR__ . '/al272_98_recovery_manifest_immutable_registration.php';
-        $fixtureOutput = ob_get_clean();
-    } catch (Throwable $error) {
-        ob_end_clean();
-        throw $error;
-    }
+    $fixture = al27304CreateSignedRecoveryFixture();
+    $pdo = $fixture['pdo'];
+    $pdo->exec('PRAGMA query_only = OFF');
+    $now = $fixture['now'];
+    $contract = $fixture['contract'];
+    $rootPublic = $fixture['rootPublic'];
+
+    $registered = RecoveryReceiptManifestRegistry::register(
+        $pdo,
+        'sqlite-al27298-test-db',
+        $contract,
+        base64_encode($rootPublic),
+        'fixture:manifest-registrar',
+        'Register sealed recovery manifest before adversarial evidence checks',
+        $now->modify('+1 seconds')->format('Y-m-d\\TH:i:s\\Z')
+    );
 
     return [
         'pdo' => $pdo,
         'contract' => $contract,
-        'claims' => $claims,
+        'claims' => $fixture['claims'],
         'root_public' => $rootPublic,
-        'experiment_id' => $experimentId,
+        'experiment_id' => $fixture['experimentId'],
         'registered' => $registered,
         'now' => $now,
-        'fixture_output' => $fixtureOutput,
+        'verified' => $fixture['verified'],
+        'fixture_assertions' => $fixture['assertions'],
     ];
 }
