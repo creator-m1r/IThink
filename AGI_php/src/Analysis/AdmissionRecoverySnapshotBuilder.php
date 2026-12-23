@@ -129,7 +129,8 @@ final class AdmissionRecoverySnapshotBuilder
                 $linksMatch = ($outcomeContent['intent_id'] ?? null) === $intentId
                     && ($outcomeContent['campaign_key'] ?? null) === ($intentContent['campaign_key'] ?? null)
                     && ($outcomeContent['object_ref'] ?? null) === ($intentContent['object_ref'] ?? null)
-                    && ($outcomeContent['expected_content_hash'] ?? null) === ($intentContent['expected_content_hash'] ?? null);
+                    && ($outcomeContent['expected_content_hash'] ?? null) === ($intentContent['expected_content_hash'] ?? null)
+                    && ($outcomeContent['attempt_no'] ?? null) === ($intentContent['attempt_no'] ?? null);
                 if (!$linksMatch) {
                     $outcomeState = 'INVALID';
                 }
@@ -163,8 +164,22 @@ final class AdmissionRecoverySnapshotBuilder
                 return $this->blocked('CONCURRENT_STATE_CHANGE_DURING_SNAPSHOT', $identity);
             }
 
-            if ($intent !== null && ($intent['content']['attempt_id'] ?? null) !== $intentId) {
-                $intentState = 'INVALID';
+            if ($intent !== null) {
+                $intentContent = $intent['content'];
+                if (($intentContent['attempt_id'] ?? null) !== $intentId
+                    || !is_string($intentContent['campaign_key'] ?? null)
+                    || !is_int($intentContent['attempt_no'] ?? null)
+                    || !is_array($intentContent['object_ref'] ?? null)
+                    || !is_string($intentContent['expected_content_hash'] ?? null)
+                    || preg_match('/\\A[a-f0-9]{64}\\z/', $intentContent['expected_content_hash']) !== 1) {
+                    $intentState = 'INVALID';
+                }
+            }
+            if ($outcome !== null) {
+                $outcomeDecision = $outcome['content']['decision'] ?? null;
+                if (!in_array($outcomeDecision, ['SUCCEEDED', 'RETRY_SCHEDULED', 'TERMINAL_FAILURE'], true)) {
+                    $outcomeState = 'INVALID';
+                }
             }
 
             $snapshot = [
