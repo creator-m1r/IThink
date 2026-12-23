@@ -107,3 +107,11 @@ The plan now contains 66 scenarios. All remain NOT_STARTED.
 - EXP201-068 — A declared review_routing object with an empty requirements list is invalid and cannot produce a complete route plan.
 
 The plan now contains 68 scenarios. All remain NOT_STARTED.
+
+
+## I. Routing registry snapshot identity addendum (69–70)
+
+- EXP201-069 — A competency taxonomy snapshot change produces a distinct deterministic review obligation identity.
+- EXP201-070 — A canonical owner directory snapshot change produces a different routing_policy_digest.
+
+The plan now contains 70 scenarios. All remain NOT_STARTED.
