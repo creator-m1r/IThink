@@ -346,3 +346,8 @@ AL-520 does not create a second truth engine, universal evidence score, automati
 ## 17. Maturity and verification boundary
 
 AL-520 is an L1 documentary architecture specification. Its invariants and scenarios are proposed assurance obligations, not runtime evidence. No database schema migration, extraction pipeline, meta-analysis, systematic review execution, source verification, empirical experiment, runtime integration, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-521 interface — cumulative evidence and contradiction episodes
+
+AL-520 retains cumulative evidence synthesis, study identity and dependence mapping. AL-521 consumes AL-520 dossiers and dependency graphs to distinguish independent disagreement from duplicate reports, overlapping cohorts or shared datasets. AL-521 returns contradiction dossiers and unresolved research needs; it does not duplicate study appraisal or meta-analysis.
