@@ -437,3 +437,8 @@ AL-516 consumes AL-477/domain-reviewed explanation-mode and theory-comparison re
 ## AL-519 interface — scientific reasoning and theory revision
 
 AL-477 retains authority for scientific/mechanistic model validity and theory-change review. AL-519 coordinates question framing, competing hypothesis sets, prediction derivation, discriminating test design and evidence dossiers, then requests AL-477 review for mechanism and model claims. Failed predictions trigger explicit audit of hypothesis, auxiliary assumptions, measurement and execution; no unbounded ad hoc rescue is permitted.
+
+
+## AL-520 interface — theory and scientific model review
+
+AL-477 retains scientific reasoning, mechanistic model validity and theory-change review. AL-520 provides the cross-study evidence body, study-dependence map, heterogeneity analysis, contradiction register and robustness results. AL-477 determines whether scientific/mechanistic model implications are warranted; pooled estimates do not bypass model assumptions or domain review.

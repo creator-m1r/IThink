@@ -1352,3 +1352,8 @@ AL-041 remains owner of model adequacy and scientific-result interpretation. AL-
 ## AL-514 interface contract — context-dependent property significance
 
 AL-041 remains owner of scientific interpretation, engineering/practical significance, model adequacy, decision relevance, applicability domains, transferability and uncertainty qualification. AL-514 consumes AL-041's exact effect-size, model-sensitivity, engineering-threshold, safety-significance and applicability receipts when property relevance depends on empirical or modeled behavior. AL-514 organizes the property-to-task/function/constraint trace; it does not introduce another model-adequacy evaluator, statistical significance method, safety assessment or decision-relevance score. If AL-041 or the domain validator is unavailable, the dependent pathway remains unresolved or blocked.
+
+
+## AL-520 interface — cumulative evidence and model adequacy
+
+AL-041 remains the owner of interpretation of research results, model-adequacy evaluation and calibrated scientific conclusions. AL-520 submits versioned evidence-synthesis dossiers, dependence graphs, outcome-specific certainty rationales and consolidation proposals. It MUST NOT translate study counts, pooled estimates or source prestige directly into scientific truth. AL-041 reviews whether the synthesized body of evidence warrants a change in model adequacy or conclusion, preserving scope and uncertainty.
