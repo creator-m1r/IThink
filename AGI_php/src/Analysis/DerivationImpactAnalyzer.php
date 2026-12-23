@@ -32,6 +32,27 @@ final class DerivationImpactAnalyzer
         if ($maxNodeVisits < 1 || $maxNodeVisits > 100000 || $maxStepVisits < 1 || $maxStepVisits > 100000) {
             throw new InvalidArgumentException('AL27276_DERIVATION_BUDGET_INVALID');
         }
+        if (count($nodes) > $maxNodeVisits || count($derivationSteps) > $maxStepVisits) {
+            return [
+                'status'=>'ANALYSIS_INCOMPLETE',
+                'affected_input_node_ids'=>[],
+                'affected_node_ids'=>[],
+                'affected_steps'=>[],
+                'paths'=>[],
+                'cycle_report'=>['is_acyclic'=>null,'component_count'=>0,'cyclic_node_ids'=>[]],
+                'counts'=>[
+                    'nodes'=>count($nodes),
+                    'valid_derivation_steps'=>0,
+                    'affected_nodes'=>0,
+                    'affected_steps'=>0,
+                    'node_visits'=>0,
+                    'step_visits'=>0,
+                ],
+                'diagnostics'=>[['code'=>'GRAPH_INPUT_COLLECTION_BUDGET_EXCEEDED']],
+                'scientific_validation'=>'NOT_PERFORMED',
+                'claim_truth_changed'=>false,
+            ];
+        }
 
         $diagnostics = [];
         $nodeIds = [];
