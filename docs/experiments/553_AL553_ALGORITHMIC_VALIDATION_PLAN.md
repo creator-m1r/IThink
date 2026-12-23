@@ -569,6 +569,27 @@
 - **Evidence:** pinned problem contract, typed algorithm IR, source lineage, proof obligations, symbolic states, bounded traces, numerical constraints, counterexamples and approval records.
 - **Failure condition:** unsupported generalization, contract/type violation, missing provenance, invalid proof claim, unsafe side effect or unbounded execution.
 
+### EXP-553-082
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test algorithm extraction from a mixed prose-and-equation specification with shared symbols and local scope.
+- **Evidence:** source spans, typed IR, symbol table, frame conditions, alias model, effect declarations, authorization and execution audit.
+- **Failure condition:** symbol scope loss, unsound state-frame assumption, aliasing defect or unauthorized effect reaches execution.
+
+### EXP-553-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test algorithm composition where one module has an explicit frame condition and the next module mutates an aliased state.
+- **Evidence:** source spans, typed IR, symbol table, frame conditions, alias model, effect declarations, authorization and execution audit.
+- **Failure condition:** symbol scope loss, unsound state-frame assumption, aliasing defect or unauthorized effect reaches execution.
+
+### EXP-553-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test that an algorithm with a correct functional postcondition but unauthorized external side effect is blocked before execution.
+- **Evidence:** source spans, typed IR, symbol table, frame conditions, alias model, effect declarations, authorization and execution audit.
+- **Failure condition:** symbol scope loss, unsound state-frame assumption, aliasing defect or unauthorized effect reaches execution.
+
 ## Exit criteria
 
 - Algorithm candidates preserve problem semantics and source lineage.
