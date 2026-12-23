@@ -5,6 +5,7 @@ require_once __DIR__ . '/al272_82_scientific_assessment_snapshot_catalog.php';
 
 use IThink\AgiPhp\Analysis\ExactObjectRevisionReader;
 use IThink\AgiPhp\Analysis\OwnerResolutionAdmissionCoordinator;
+use IThink\AgiPhp\Analysis\OwnerResolutionAdmissionBudgetService;
 use IThink\AgiPhp\Memory\MemoryRepository;
 
 function al27287Check(bool $condition, string $message): void
@@ -100,5 +101,35 @@ al27287Check($reader87->calls === 2, 'blocked campaign does not increase remote 
 $inspect87 = $coordinator87->inspectOwner($refB['owner_id']);
 al27287Check($inspect87['history_integrity'] === 'VERIFIED', 'coordinator exposes only verified owner-state projection');
 al27287Check($timeout87['automatic_owner_reassignment'] === 'FORBIDDEN', 'coordinator never substitutes another owner');
+al27287Check($success87['budget']['category'] === 'INITIAL', 'first campaign attempt consumes initial-request budget');
+al27287Check($timeout87['budget']['category'] === 'INITIAL', 'new campaign attempt uses separate initial-request quota');
+al27287Check(!isset($blocked87['budget']), 'known OPEN circuit is rejected before consuming a budget slot');
 
-echo "AL-272-87 OwnerResolutionAdmissionCoordinator: PASS (18 assertions)\n";
+$budget87 = new OwnerResolutionAdmissionBudgetService($memory);
+$budgetPolicy87 = [
+    'initial_per_minute' => 2,
+    'retry_per_minute' => 1,
+    'recovery_probe_per_minute' => 1,
+];
+$retryReservation87 = $budget87->reserve(
+    'budget-owner', 'r-' . hash('sha256', 'retry-budget-request-1'), 2,
+    'CLOSED', $now87, 'al27287-test', $budgetPolicy87
+);
+al27287Check($retryReservation87['permitted'] === true && $retryReservation87['category'] === 'RETRY', 'retry attempts use a distinct owner-wide retry quota');
+$retryExhausted87 = $budget87->reserve(
+    'budget-owner', 'r-' . hash('sha256', 'retry-budget-request-2'), 2,
+    'CLOSED', $now87, 'al27287-test', $budgetPolicy87
+);
+al27287Check($retryExhausted87['status'] === 'OWNER_ADMISSION_BUDGET_EXHAUSTED', 'retry quota caps aggregate retries across campaigns');
+$probeReservation87 = $budget87->reserve(
+    'budget-owner', 'r-' . hash('sha256', 'recovery-budget-request-1'), 2,
+    'HALF_OPEN', $now87, 'al27287-test', $budgetPolicy87
+);
+al27287Check($probeReservation87['permitted'] === true && $probeReservation87['category'] === 'RECOVERY_PROBE', 'recovery probes have an independent quota');
+$probeExhausted87 = $budget87->reserve(
+    'budget-owner', 'r-' . hash('sha256', 'recovery-budget-request-2'), 2,
+    'HALF_OPEN', $now87, 'al27287-test', $budgetPolicy87
+);
+al27287Check($probeExhausted87['status'] === 'OWNER_ADMISSION_BUDGET_EXHAUSTED', 'recovery-probe quota is independently bounded');
+
+echo "AL-272-87 OwnerResolutionAdmissionCoordinator: PASS (25 assertions)\n";
