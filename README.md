@@ -597,3 +597,8 @@ README roadmap registration
 ## AL-AR04-529 — Skill Acquisition, Procedural Competence and Knowledge Transfer
 
 - [AL-AR04-529 — приобретение навыков, процедурная компетентность и перенос знаний](docs/architecture/00AR-04_AL-AR04-529_SKILL_ACQUISITION_PROCEDURAL_COMPETENCE_AND_KNOWLEDGE_TRANSFER.md) — 36 процедур, 250 инвариантов, 8 read-only views, EXP-529 (72 сценария), Research 117 (12 источников); skill ontology, competency contracts, declarative-to-procedural learning, practice curriculum, skill composition, multidimensional competence assessment, near/far/negative transfer, retention, drift and lifecycle governance. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-528. Existing Rita competence artifacts are referenced as prior work and are not rewritten.
+
+
+## AL-AR04-530 — Language, Symbolic Representation and Compositional Thought
+
+- [AL-AR04-530 — язык, символические представления и композиционное мышление](docs/architecture/00AR-04_AL-AR04-530_LANGUAGE_SYMBOLIC_REPRESENTATION_AND_COMPOSITIONAL_THOUGHT.md) — 36 процедур, 250 инвариантов, 8 read-only views, EXP-530 (72 сценария), Research 118 (12 источников); интеграционный контракт композиционной совместимости, типизированных структур, семантических преобразований, сохранения scope/roles/units/provenance, systematic recombination and generalization. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-529. Explicitly does not duplicate AL-055/103/171/209/436/463/500/513 canonical ownership.
