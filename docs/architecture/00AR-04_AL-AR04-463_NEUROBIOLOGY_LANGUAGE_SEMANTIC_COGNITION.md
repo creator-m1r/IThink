@@ -236,3 +236,8 @@ Use biological findings to inform hypotheses for AL-103 grounding, AL-436 semant
 ## 9. Acceptance boundary
 
 Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until actually executed. Documentation does not establish a validated model of human understanding, clinical capability or runtime capability in IThink.
+
+
+## AL-530 interface — biological evidence and computational design boundary
+
+AL-463 remains the scientific owner of neurobiological language and semantic cognition research. AL-530 may use biological findings to motivate hypotheses about composition, semantic control and representation, but must label biological observations, computational analogies and engineering decisions separately. No one-to-one brain-to-software mapping is presumed.

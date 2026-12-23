@@ -846,3 +846,48 @@ AL-144 получает:
 12. privacy, retention, resource limits и independent validation.
 
 **Критерий завершения L1:** определены понятия, типы зависимостей, схемы данных, 24 алгоритма, 76 инвариантов, 68 тестовых сценариев, метрики, ограничения, источники и порядок реализации. Наличие спецификации не означает, что IThink уже способен объяснять все свои вычисления или достоверно восстанавливать недоступные внутренние процессы.
+
+
+## AL-515 interface contract — explanation package lineage
+
+AL-144 remains owner of causal modeling of actual internal computation, decision provenance, runtime traces, replay, intervention and counterfactual analysis. AL-515 consumes exact AL-144 trace and replay receipts when explaining an IThink internal computation or decision. It may present a read-only, task-scoped claim-to-trace projection, but it does not construct a second runtime causal graph, infer actual execution from static source code, fill missing events with plausible narrative or certify an unobserved mechanism. If trace coverage is incomplete, the dossier exposes the exact missing span and limits the explanation to what the recorded evidence supports. External-world causal explanations remain with AL-100 and domain causal owners.
+
+
+## AL-516 interface — runtime provenance
+
+AL-516 may consume actual execution/event ordering only from AL-144 revision-pinned traces. A displayed explanatory sequence is not an execution trace. AL-516 MUST label narrative, pedagogical and navigation ordering separately and MUST NOT reconstruct events absent from the authoritative trace.
+
+
+## AL-517 interface — adaptation decision trace
+
+AL-144 owns actual internal computation, decision provenance and replay. Each AL-517 diagnosis, probe selection, intervention choice, rejection, update and escalation MUST be traceable to actual runtime events when implemented. A proposed trace schema or planned procedure is not evidence that an event occurred. Replay must preserve source revisions, owner receipts, candidate hypotheses, observed outcomes and the exact delivered explanation.
+
+
+## AL-527 interface — decision provenance and execution boundary
+
+AL-527 records the provenance of deliberation, selection, review and handoff. AL-144 retains ownership of internal-computation and execution provenance. A selected decision is not authorization, an authorization is not execution, and an execution trace is not proof of goal achievement. Consequential actions require separately scoped authority.
+
+
+## AL-527 interface — decision provenance and execution boundary
+
+AL-527 records the provenance of deliberation, selection, review and handoff. AL-144 retains ownership of internal-computation and execution provenance. A selected decision is not authorization, an authorization is not execution, and an execution trace is not proof of goal achievement. Consequential actions require separately scoped authority.
+
+
+## AL-528 interface — learning and execution provenance
+
+AL-528 records the computation trace, model versions, decision and plan references, authorization links and execution evidence needed to reconstruct an experience. AL-144 retains ownership of internal-computation and execution provenance. A logged proposal is not an executed action; execution is not proof of outcome efficacy.
+
+
+## AL-528 interface — learning and execution provenance
+
+AL-528 records the computation trace, model versions, decision and plan references, authorization links and execution evidence needed to reconstruct an experience. AL-144 retains ownership of internal-computation and execution provenance. A logged proposal is not an executed action; execution is not proof of outcome efficacy.
+
+
+## AL-529 interface — skill execution provenance
+
+Every invocation references Skill ID/version, Task ID, Working State revision, Execution ID, inputs, outputs, tool calls, authorization, state transitions and deviations. AL-144 retains execution and computation provenance; a proposed operation is not an executed operation.
+
+
+## AL-530 interface — transformation and computation provenance
+
+Every semantic transformation records source/target revisions, rule version, intermediate structures, test evidence, tool calls and outputs. AL-144 retains computation/execution provenance. A proposed translation, generated AST or planned execution must not be recorded as an executed operation.

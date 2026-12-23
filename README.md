@@ -2242,3 +2242,185 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 
 
 - [AL-AR04-507 — калибровка когнитивных прогнозов и оценка эффективности рассуждения](docs/architecture/00AR-04_AL-AR04-507_COGNITIVE_FORECAST_CALIBRATION_METAREASONING_EFFICIENCY.md) — 40 процедур жизненного цикла прогноза и калибровки; 120 инвариантов; 10 read-only views; EXP-421 (96 сценариев); Research 95 (16 источников); специализированный evidence-контур без второго learner или metareasoner. AL-310 задан как предполагаемый владелец общего learning lifecycle в отдельном PR #1; интеграция в базовую ветвь ещё не подтверждена.
+- [AL-AR04-507 — контракты атрибуции исходов, калибровочных свидетельств и управляемой адаптации](docs/architecture/00AR-04_AL-AR04-507_OUTCOME_ATTRIBUTION_CALIBRATION_EVIDENCE_CROSS_OWNER_CONTRACTS.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-421 (96 сценариев), Research 95 (16 источников); межмодульный evidence-контракт без второго learner или calibration engine.
+
+- [AL-AR04-508 — карта компетентности, границы применимости и готовность к переносу](docs/architecture/00AR-04_AL-AR04-508_COMPETENCE_ENVELOPE_AND_TRANSFER_READINESS.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-422 (96 сценариев), Research 96 (16 источников); competence dossier и transfer contracts без второго self-model, learner или confidence engine.
+
+- [AL-AR04-509 — протокол разрешения когнитивных неудач и маршрутизация корректирующих действий](docs/architecture/00AR-04_AL-AR04-509_COGNITIVE_FAILURE_RESOLUTION_AND_CORRECTION_ROUTING.md) — 32 процедуры, 100 инвариантов, 8 read-only views, EXP-423 (72 сценария), Research 97 (13 источников); координация диагностических evidence и owner handoffs без второго causal-diagnosis engine.
+
+- [AL-AR04-510 — согласование эволюции модели мира от открытия до согласованного изменения](docs/architecture/00AR-04_AL-AR04-510_DISCOVERY_TO_WORLD_MODEL_EVOLUTION_RECONCILIATION.md) — 30 процедур, 100 инвариантов, 8 read-only views, EXP-424 (65 сценариев), Research 98 (8 источников); межпредставительный change dossier без второго knowledge store, world-model engine, dependency graph или transaction manager.
+
+- [AL-AR04-511 — обоснование границ знания и контракты покрытия](docs/architecture/00AR-04_AL-AR04-511_EPISTEMIC_BOUNDARY_ASSURANCE_AND_COVERAGE_CONTRACTS.md) — 24 процедуры, 100 инвариантов, 8 read-only views, EXP-425 (90 сценариев), Research 99 (10 источников); ограниченные по intended use boundary statements без второго реестра неизвестного, вопросов, компетенций или evidence.
+
+- [AL-AR04-512 — контракт соответствия понимания реальности](docs/architecture/00AR-04_AL-AR04-512_REALITY_CORRESPONDENCE_AND_GROUNDED_UNDERSTANDING_CONTRACT.md) — 30 процедур, 109 инвариантов, 8 read-only views, EXP-426 (81 сценарий), Research 100 (10 источников); типизация claim–target–evidence и запрет категориальных подмен без второго grounding engine или World Model.
+
+- [AL-AR04-513 — проверка идентичности и инвариантов между представлениями](docs/architecture/00AR-04_AL-AR04-513_CROSS_REPRESENTATION_IDENTITY_AND_INVARIANCE_ASSURANCE.md) — 30 процедур, 100 инвариантов, 8 read-only views, EXP-513 (72 сценария), Research 101 (10 источников); scoped correspondence и property-level equivalence без второго реестра объектов, representation lineage или geometry engine.
+
+
+
+- [AL-AR04-514 — контекстно-зависимая существенность свойств и функциональная релевантность](docs/architecture/00AR-04_AL-AR04-514_CONTEXT_DEPENDENT_PROPERTY_SIGNIFICANCE_AND_FUNCTIONAL_RELEVANCE_ASSURANCE.md) — 30 процедур, 100 уникальных инвариантов, 8 read-only views, EXP-514 (72 сценария), Research 102 (10 источников); task/context-scoped property significance без глобального рейтинга, второго ContextModel, causal engine или scheduler.
+
+
+
+- [AL-AR04-515 — достаточность объяснения и реконструируемость](docs/architecture/00AR-04_AL-AR04-515_PURPOSE_BOUNDED_EXPLANATORY_SUFFICIENCY_AND_RECONSTRUCTIBILITY_ASSURANCE.md) — 30 процедур, 100 уникальных инвариантов, 8 read-only views, EXP-515 (72 сценария), Research 103 (12 источников); интеграционный контракт AL-58/80/144/209/437/436/477/512/513/514 без дублирования их алгоритмов.
+
+
+- [AL-AR04-516 — порядок зависимостей объяснения и прогрессивное раскрытие](docs/architecture/00AR-04_AL-AR04-516_EXPLANATORY_DEPENDENCY_ORDERING_AND_PROGRESSIVE_DISCLOSURE_ASSURANCE.md) — 30 процедур, 100 инвариантов, 8 read-only views, EXP-516 (72 сценария), Research 104 (12 источников); типизированный частичный порядок и многоуровневое представление без смешения причинности, времени, вывода и педагогической последовательности. Документальная спецификация L1; сценарии NOT_STARTED.
+
+
+- [AL-AR04-517 — контекстная адаптация объяснений и уточнение на основе свидетельств понимания](docs/architecture/00AR-04_AL-AR04-517_CONTEXTUAL_EXPLANATION_ADAPTATION_AND_UNDERSTANDING_DRIVEN_REFINEMENT_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-517 (72 сценария), Research 105 (12 источников); task-scoped differential diagnosis and evidence-driven refinement без второго UnderstandingModel, learner scoring engine или изменения канонической истины. L1; сценарии NOT_STARTED.
+
+- [AL-AR04-518 — перенос понимания, обобщение и контрфактическое рассуждение](docs/architecture/00AR-04_AL-AR04-518_UNDERSTANDING_TRANSFER_GENERALIZATION_AND_COUNTERFACTUAL_REASONING_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-518 (72 сценария), Research 106 (12 источников); distinguishes recall, near/far transfer, generalization, analogy, prediction, simulation and counterfactual inference. L1; scenarios NOT_STARTED; depends on unmerged AL-517.
+
+README roadmap registration
+
+
+## README roadmap registration
+
+- [AL-AR04-520 — накопительный синтез свидетельств и консолидация научных знаний](docs/architecture/00AR-04_AL-AR04-520_CUMULATIVE_EVIDENCE_SYNTHESIS_AND_SCIENTIFIC_KNOWLEDGE_CONSOLIDATION_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-520 (72 сценария), Research 108 (12 источников); distinguishes artifacts/reports/studies/results, maps dependence and overlap, qualifies heterogeneity/conflicts/missing evidence, and routes versioned consolidation proposals to canonical owners. L1; scenarios NOT_STARTED; depends on unmerged AL-519.
+
+
+## README roadmap registration
+
+- [AL-AR04-521 — обнаружение противоречий знаний, контекстное согласование и контроль целостности](docs/architecture/00AR-04_AL-AR04-521_KNOWLEDGE_CONTRADICTION_DETECTION_CONTEXTUAL_RECONCILIATION_AND_COHERENCE_ASSURANCE.md) — 36 процедур, 110 инвариантов, 8 read-only views, EXP-521 (72 сценария), Research 109 (12 источников); classifies formal/contextual/temporal/semantic/measurement/modality/model conflicts, uses scoped four-valued information states and non-explosive inference containment, and routes revisions to canonical owners. L1; scenarios NOT_STARTED; depends on unmerged AL-520.
+
+
+## AL-AR04-522 — Causal Knowledge, Mechanism Discovery and Intervention Reasoning
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-522_CAUSAL_KNOWLEDGE_MECHANISM_DISCOVERY_AND_INTERVENTION_REASONING.md`.
+- Assurance: 36 operational procedures, 120 invariants, 8 read-only views, 72 validation scenarios (all NOT_STARTED), Research 110 (12 sources).
+- Scope: causal question and estimand, competing causal models, mechanism traceability, confounding/selection, identification before estimation, refutation and sensitivity, intervention semantics, counterfactual queries, transportability, uncertainty and domain action authorization.
+- Dependency: AL-AR04-521 branch `al-ar04-521-knowledge-contradiction-detection-contextual-reconciliation`; this PR remains documentary L1 and depends on the unmerged AL-521 chain.
+
+
+## AL-AR04-523 — Dynamic World Models, Temporal State Evolution and Predictive Simulation
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-523_DYNAMIC_WORLD_MODELS_TEMPORAL_STATE_EVOLUTION_AND_PREDICTIVE_SIMULATION.md`.
+- Assurance: 36 operational procedures, 160 invariants, 8 read-only views, 72 validation scenarios (all NOT_STARTED), Research 111 (12 sources).
+- Scope: unified temporal world model; revisioned state and belief-state records; event/process history; asynchronous state estimation; dynamic transitions; immutable forecasts; isolated scenario branches; forecast verification; prediction-error learning and as-of-time queries.
+- Dependency: AL-AR04-522 branch `al-ar04-522-causal-knowledge-mechanism-discovery-intervention-reasoning`; documentary L1; scenarios NOT_STARTED.
+
+
+## AL-AR04-524 — Active Perception, Attention and Information Acquisition
+
+- [AL-AR04-524 — активное восприятие, внимание и получение информации](docs/architecture/00AR-04_AL-AR04-524_ACTIVE_PERCEPTION_ATTENTION_AND_INFORMATION_ACQUISITION.md) — 36 процедур, 180 инвариантов, 8 read-only views, EXP-524 (72 сценария), Research 112 (12 источников); one global attention controller for the unified mind, information-gap detection, constrained value-of-information, source-dependence analysis, acquisition budgets, bias resistance and auditable stopping. L1; scenarios NOT_STARTED; depends on unmerged AL-523.
+
+
+## AL-AR04-525 — Memory Formation, Consolidation, Retrieval and Forgetting Governance
+
+- [AL-AR04-525 — формирование, консолидация, извлечение и управление забыванием памяти](docs/architecture/00AR-04_AL-AR04-525_MEMORY_FORMATION_CONSOLIDATION_RETRIEVAL_AND_FORGETTING_GOVERNANCE.md) — 36 процедур, 180 инвариантов, 8 read-only views, EXP-525 (72 сценария), Research 113 (12 источников); one provenance-preserving memory fabric linked to the unified world model, episodic/semantic/procedural/prospective distinctions, reconstructive retrieval labels, versioned reconsolidation and governed archival/deletion. L1; scenarios NOT_STARTED; depends on unmerged AL-524.
+
+
+## AL-AR04-526 — Goal Formation, Hierarchical Planning and Executive Control
+
+- [AL-AR04-526 — формирование целей, иерархическое планирование и исполнительный контроль](docs/architecture/00AR-04_AL-AR04-526_GOAL_FORMATION_HIERARCHICAL_PLANNING_AND_EXECUTIVE_CONTROL.md) — 36 процедур, 220 инвариантов, 8 read-only views, EXP-526 (72 сценария), Research 114 (12 источников); one unified goal-directed control process, explicit goal/plan/intention/decision/authorization/execution/outcome distinctions, hierarchical dependency graphs, robust plan alternatives, executive focus/switching, interruption/resumption and verified outcome learning. L1; scenarios NOT_STARTED; depends on unmerged AL-525.
+
+
+## AL-AR04-527 — Decision Making, Deliberation and Choice Governance
+
+- [AL-AR04-527 — принятие решений, обсуждение альтернатив и управление выбором](docs/architecture/00AR-04_AL-AR04-527_DECISION_MAKING_DELIBERATION_AND_CHOICE_GOVERNANCE.md) — 36 процедур, 280 инвариантов, 8 read-only views, EXP-527 (72 сценария), Research 115 (12 источников); one unified decision process, alternative-space governance, separation of facts/values/preferences/constraints, multi-criteria deliberation, bounded rationality, bias review, consequence/risk/reversibility analysis, rationale and reconsideration. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-526.
+
+
+## AL-AR04-528 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement
+
+- [AL-AR04-528 — обучение на опыте, анализ ошибок и управляемое уточнение знаний](docs/architecture/00AR-04_AL-AR04-528_LEARNING_FROM_EXPERIENCE_ERROR_ANALYSIS_AND_ADAPTIVE_KNOWLEDGE_REFINEMENT.md) — 36 процедур, 220 инвариантов, 8 read-only views, EXP-528 (78 сценариев), Research 116 (12 источников); experience capture, discrepancy qualification, cognitive-pipeline error localization, competing root-cause hypotheses, causal attribution boundaries, candidate lessons, regression/transfer validation, stability-plasticity governance, approved knowledge revisions, monitoring and rollback. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-527.
+
+
+## AL-AR04-529 — Skill Acquisition, Procedural Competence and Knowledge Transfer
+
+- [AL-AR04-529 — приобретение навыков, процедурная компетентность и перенос знаний](docs/architecture/00AR-04_AL-AR04-529_SKILL_ACQUISITION_PROCEDURAL_COMPETENCE_AND_KNOWLEDGE_TRANSFER.md) — 36 процедур, 250 инвариантов, 8 read-only views, EXP-529 (72 сценария), Research 117 (12 источников); skill ontology, competency contracts, declarative-to-procedural learning, practice curriculum, skill composition, multidimensional competence assessment, near/far/negative transfer, retention, drift and lifecycle governance. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-528. Existing Rita competence artifacts are referenced as prior work and are not rewritten.
+
+
+## AL-AR04-530 — Language, Symbolic Representation and Compositional Thought
+
+- [AL-AR04-530 — язык, символические представления и композиционное мышление](docs/architecture/00AR-04_AL-AR04-530_LANGUAGE_SYMBOLIC_REPRESENTATION_AND_COMPOSITIONAL_THOUGHT.md) — 36 процедур, 250 инвариантов, 8 read-only views, EXP-530 (72 сценария), Research 118 (12 источников); интеграционный контракт композиционной совместимости, типизированных структур, семантических преобразований, сохранения scope/roles/units/provenance, systematic recombination and generalization. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-529. Explicitly does not duplicate AL-055/103/171/209/436/463/500/513 canonical ownership.
+
+## AL-AR04-531 — Conceptual Abstraction, Analogy and Relational Generalization
+- [AL-AR04-531 — концептуальная абстракция, аналогия и реляционное обобщение](docs/architecture/00AR-04_AL-AR04-531_CONCEPTUAL_ABSTRACTION_ANALOGY_RELATIONAL_GENERALIZATION.md) — 36 процедур, 250 инвариантов, 8 read-only views, EXP-531 (77 сценариев), Research 119; структурное сопоставление ролей и отношений, построение абстрактных схем, допустимость междоменного переноса, negative transfer, контрпримеры и аудит обобщения. L1 documentary specification; all scenarios NOT_STARTED; depends on unmerged AL-530. Integrates with existing AL-180/249/250/437/442/444/446/447 and does not create a duplicate abstraction or analogy subsystem.
+
+## AL-AR04-532 — Causal Discovery, Mechanism Induction and Explanatory Models
+- [AL-AR04-532 — обнаружение причин, индукция механизмов и объяснительные модели](docs/architecture/00AR-04_AL-AR04-532_CAUSAL_DISCOVERY_MECHANISM_INDUCTION_EXPLANATORY_MODELS.md) — 36 процедур, 250 инвариантов, 8 read-only views, EXP-532 (70 сценариев), Research 120 (12 источников). Различение association/intervention/counterfactual, причинная идентификация, конфаундинг, структурные модели, физические механизмы, контрфактуалы и проверяемые объяснения. L1 documentary specification; all scenarios NOT_STARTED. Depends on unmerged AL-531 / Draft PR #297.
+
+## AL-AR04-533 — Model-Based Simulation, Prediction and Scenario Evaluation
+- [AL-AR04-533 — моделирование, прогнозирование и анализ сценариев](docs/architecture/00AR-04_AL-AR04-533_MODEL_BASED_SIMULATION_PREDICTION_SCENARIO_EVALUATION.md) — 36 процедур, 250 инвариантов, 11 read-only views, EXP-533 (81 сценарий), Research 121 (12 источников). Включает динамические и гибридные модели, сценарное ветвление, VVUQ, uncertainty propagation, model discrepancy и безопасную изоляцию симуляций. L1 documentary specification; all scenarios NOT_STARTED. Depends on AL-532 / Draft PR #298.
+
+## AL-AR04-534 — Adaptive Planning, Goal Decomposition and Hierarchical Problem Solving
+- [AL-AR04-534 — адаптивное планирование и иерархическое решение задач](docs/architecture/00AR-04_AL-AR04-534_ADAPTIVE_PLANNING_GOAL_DECOMPOSITION_HIERARCHICAL_PROBLEM_SOLVING.md) — 36 процедур, 250 инвариантов, 15 read-only views, EXP-534 (82 сценария), Research 122 (14 источников). Включает goal contracts, HTN-inspired decomposition, partial-order plans, feasibility, resource scheduling, contingent planning, multi-criteria evaluation, monitoring and plan repair. L1 documentary specification; all scenarios NOT_STARTED. Depends on AL-533 / Draft PR #299.
+
+## AL-AR04-535 — Metacognition, Self-Monitoring and Cognitive Control
+- [AL-AR04-535 — метапознание, самонаблюдение и когнитивный контроль](docs/architecture/00AR-04_AL-AR04-535_METACOGNITION_SELF_MONITORING_COGNITIVE_CONTROL.md) — 36 процедур, 275 инвариантов в 11 группах, 15 read-only views, EXP-535 (85 сценариев, все NOT_STARTED), Research 123 (15 источников). Включает monitoring/control, confidence calibration, metacognitive sensitivity, knowledge boundaries, error detection, verification selection, resource allocation, abstention and governed policy proposals. L1 documentary specification; depends on AL-534.
+
+## AL-AR04-536 — Attention, Cognitive Resource Allocation and Dynamic Focus
+- [AL-AR04-536 — внимание, распределение когнитивных ресурсов и динамический фокус](docs/architecture/00AR-04_AL-AR04-536_ATTENTION_COGNITIVE_RESOURCE_ALLOCATION_DYNAMIC_FOCUS.md) — 36 процедур, 275 инвариантов в 11 группах, 15 read-only views, EXP-536 (89 сценариев, все NOT_STARTED), Research 124 (12 источников). Включает selective attention, relevance/priority separation, broad context and narrow focus, stability/flexibility, interruption, checkpoint/resume, context loss accounting and resource allocation. L1 documentary specification; depends on AL-535.
+
+## AL-AR04-537 — Working Memory, Context Integration and Active Representation Management
+- [AL-AR04-537 — рабочая память, интеграция контекста и управление активными представлениями](docs/architecture/00AR-04_AL-AR04-537_WORKING_MEMORY_CONTEXT_INTEGRATION_ACTIVE_REPRESENTATIONS.md) — 36 процедур, 250 инвариантов в 10 группах, 15 read-only views, EXP-537 (84 сценария, все NOT_STARTED), Research 125 (12 источников). Временные активные представления и рабочие наборы остаются проекциями канонической общей памяти; определены entity/context/time/provenance bindings, интеграция, реконструкция и передача обучения. L1 documentary specification; depends on AL-536.
+
+## AL-AR04-538 — Memory Consolidation, Retention, Forgetting and Knowledge Revision Governance
+- [AL-AR04-538 — консолидация памяти, удержание, забывание и управление пересмотром знаний](docs/architecture/00AR-04_AL-AR04-538_MEMORY_CONSOLIDATION_RETENTION_FORGETTING_KNOWLEDGE_REVISION.md) — 36 процедур, 250 инвариантов в 10 группах, 15 read-only views, EXP-538 (84 сценария, все NOT_STARTED), Research 126 (12 источников). Определяет lifecycle кандидатов и evidence, консолидацию и scope обобщений, revalidation, revision/supersession, de-prioritization, archive, access restriction и авторизованное deletion с legal-hold/backup/derivative checks. L1 documentary specification; depends on AL-537.
+
+## AL-AR04-539 — Knowledge Retrieval, Associative Search and Contextual Recall
+- [AL-AR04-539 — поиск знаний, ассоциативный поиск и контекстное воспоминание](docs/architecture/00AR-04_AL-AR04-539_KNOWLEDGE_RETRIEVAL_ASSOCIATIVE_SEARCH_CONTEXTUAL_RECALL.md) — 40 процедур, 250 инвариантов в 10 группах, 15 read-only views, EXP-539 (84 сценария, все NOT_STARTED), Research 127 (12 источников). Определяет многоканальный lexical/semantic/entity/relational/temporal/causal/episodic/procedural/analogical retrieval, ограниченное ассоциативное расширение, контекстную и evidence-проверку. L1 documentary specification; depends on AL-538.
+
+## AL-AR04-540 — Evidence-Grounded Reasoning, Knowledge Synthesis and Inference
+- [AL-AR04-540 — доказательное рассуждение, синтез знаний и вывод](docs/architecture/00AR-04_AL-AR04-540_EVIDENCE_GROUNDED_REASONING_KNOWLEDGE_SYNTHESIS_INFERENCE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-540 (84 сценария, все NOT_STARTED), Research 128 (12 источников). Определяет типизированный argument graph, дедукцию, индукцию, абдукцию, причинный и контрфактический вывод, аналогии, оценку неопределённости, поиск опровержений и версионированный пересмотр. L1 documentary specification; depends on AL-539.
+
+## AL-AR04-541 — Cognitive Inquiry, Active Learning, Experimental Design and Information Gain
+- [AL-AR04-541 — исследовательский цикл, активное обучение и ценность информации](docs/architecture/00AR-04_AL-AR04-541_COGNITIVE_INQUIRY_ACTIVE_LEARNING_EXPERIMENTAL_DESIGN_INFORMATION_GAIN.md) — 41 процедура, 250 инвариантов, 15 read-only views, EXP-541 (84 сценария, все NOT_STARTED), Research 129 (15 источников). Определяет обнаружение информационных потребностей, EIG/EVSI, проектирование исследований и экспериментов, active learning, безопасную авторизацию и обучение на ошибках. L1 documentary specification; depends on AL-540.
+
+## AL-AR04-542 — Autonomous Goal Formation, Curiosity, Intrinsic Motivation and Long-Horizon Planning
+- [AL-AR04-542 — формирование целей, любопытство и долгосрочное планирование](docs/architecture/00AR-04_AL-AR04-542_AUTONOMOUS_GOAL_FORMATION_CURIOSITY_INTRINSIC_MOTIVATION_LONG_HORIZON_PLANNING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-542 (84 сценария, все NOT_STARTED), Research 130 (15 источников). Цели формируются из traceable triggers; intrinsic signals разделяются; инициативность отделена от полномочий. L1 documentary specification; depends on AL-541.
+
+## AL-AR04-543 — Executive Control, Attention Allocation, Cognitive Inhibition and Task Switching
+- [AL-AR04-543 — исполнительный контроль, внимание и переключение задач](docs/architecture/00AR-04_AL-AR04-543_EXECUTIVE_CONTROL_ATTENTION_ALLOCATION_COGNITIVE_INHIBITION_TASK_SWITCHING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-543 (84 сценария, все NOT_STARTED), Research 131 (15 источников). Фокус отделён от приоритета; переключение требует checkpoint и revalidation; L1 documentary specification; depends on AL-542.
+
+## AL-AR04-544 — Cognitive Error Monitoring, Conflict Detection, Self-Evaluation and Adaptive Control
+- [AL-AR04-544 — мониторинг ошибок, конфликты и адаптивный контроль](docs/architecture/00AR-04_AL-AR04-544_COGNITIVE_ERROR_MONITORING_CONFLICT_DETECTION_SELF_EVALUATION_ADAPTIVE_CONTROL.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-544 (84 сценария, все NOT_STARTED), Research 132 (15 источников). Detection, diagnosis, correction and verification разделены; L1 documentary specification; depends on AL-543.
+
+## AL-AR04-545 — Unified Cognitive Workspace and Global Information Integration
+- [AL-AR04-545 — единое когнитивное рабочее пространство](docs/architecture/00AR-04_AL-AR04-545_UNIFIED_COGNITIVE_WORKSPACE_GLOBAL_INFORMATION_INTEGRATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-545 (84 сценария, все NOT_STARTED), Research 133 (15 источников). Единый контракт координации с сохранением canonical ownership; L1 documentary specification; depends on AL-544.
+
+## AL-AR04-546 — Cognitive State Continuity and Temporal Self-Consistency
+- [AL-AR04-546 — непрерывность состояния и временная согласованность](docs/architecture/00AR-04_AL-AR04-546_COGNITIVE_STATE_CONTINUITY_TEMPORAL_SELF_CONSISTENCY_PERSISTENT_IDENTITY.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-546 (84 сценария, все NOT_STARTED), Research 134 (15 источников). Versioned state lineage, temporal semantics, decision-time evidence and recovery; L1 documentary specification; depends on AL-545.
+
+## AL-AR04-547 — Cognitive Self-Model and Metacognitive Capability Awareness
+- [AL-AR04-547 — модель собственных возможностей и метакогнитивный контроль](docs/architecture/00AR-04_AL-AR04-547_COGNITIVE_SELF_MODEL_CAPABILITY_AWARENESS_LIMITATION_RECOGNITION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-547 (84 сценария, все NOT_STARTED), Research 135 (15 источников). Evidence-backed capability awareness, competence calibration, limitation recognition, abstention and transparency; L1 documentary specification; depends on AL-546.
+
+## AL-AR04-548 — Cognitive Agency and Goal Governance
+- [AL-AR04-548 — целеполагание, инициативы и управление действиями](docs/architecture/00AR-04_AL-AR04-548_COGNITIVE_AGENCY_GOAL_OWNERSHIP_AUTONOMOUS_INITIATIVE_GOVERNANCE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-548 (84 сценария, все NOT_STARTED), Research 136 (15 источников). Goal generation, prioritization, bounded internal initiative, action authorization and human oversight; L1 documentary specification; depends on AL-547.
+
+## AL-AR04-549 — Hierarchical Planning and Adaptive Plan Repair
+- [AL-AR04-549 — иерархическое планирование, контрфактическая симуляция и адаптивный ремонт планов](docs/architecture/00AR-04_AL-AR04-549_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_ADAPTIVE_PLAN_REPAIR.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-549 (84 сценария, все NOT_STARTED), Research 137 (15 источников). Hierarchical decomposition, counterfactual branches, prediction uncertainty, robustness, execution monitoring and plan repair/replanning; L1 documentary specification; depends on AL-548.
+
+## AL-AR04-550 — Predictive World Modeling and Reality Synchronization
+- [AL-AR04-550 — предиктивная модель мира, причинное открытие и синхронизация с реальностью](docs/architecture/00AR-04_AL-AR04-550_PREDICTIVE_WORLD_MODELING_CAUSAL_DISCOVERY_REALITY_SYNCHRONIZATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-550 (84 сценария, все NOT_STARTED), Research 138 (15 источников). Evidence provenance, temporal belief states, causal identifiability, predictive dynamics, drift detection and governed reality synchronization; L1 documentary specification; depends on AL-549.
+
+## AL-AR04-551 — Multimodal Perception and Evidence-Guided Attention
+- [AL-AR04-551 — мультимодальное восприятие, внимание и активное получение свидетельств](docs/architecture/00AR-04_AL-AR04-551_MULTIMODAL_PERCEPTION_ATTENTION_ACTIVE_OBSERVATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-551 (84 сценария, все NOT_STARTED), Research 139 (20 источников). Modality provenance, temporal/spatial alignment, scene hypotheses, attention control, active observation and graceful degradation; L1 documentary specification; depends on AL-550.
+
+## AL-AR04-552 — Unified Semantic Understanding and Compositional Reasoning
+- [AL-AR04-552 — формирование понятий, семантические структуры и композиционное рассуждение](docs/architecture/00AR-04_AL-AR04-552_UNIFIED_SEMANTIC_UNDERSTANDING_CONCEPT_FORMATION_COMPOSITIONAL_REASONING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-552 (84 сценария, все NOT_STARTED), Research 140 (15 источников). L1 documentary specification; depends on AL-551.
+
+## AL-AR04-553 — Algorithmic Reasoning, Mathematical Cognition and Executable Knowledge
+- [AL-AR04-553 — алгоритмическое мышление, математическая корректность и исполняемое знание](docs/architecture/00AR-04_AL-AR04-553_ALGORITHMIC_REASONING_MATHEMATICAL_COGNITION_EXECUTABLE_KNOWLEDGE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-553 (84 сценария, все NOT_STARTED), Research 141 (20 источников). L1 documentary specification; depends on AL-552.
+
+## AL-AR04-554 — Autonomous Scientific Inquiry, Experimental Design and Evidence Discovery
+- [AL-AR04-554 — научное исследование, экспериментальный дизайн и обнаружение свидетельств](docs/architecture/00AR-04_AL-AR04-554_AUTONOMOUS_SCIENTIFIC_INQUIRY_EXPERIMENTAL_DESIGN_EVIDENCE_DISCOVERY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-554 (84 сценария, все NOT_STARTED), Research 142 (24 источника). L1 documentary specification; depends on AL-553.
+
+## AL-AR04-555 — Unified Knowledge Integration, Scientific Theory Formation and Worldview
+- [AL-AR04-555 — интеграция знаний, формирование научных теорий и единая картина мира](docs/architecture/00AR-04_AL-AR04-555_UNIFIED_KNOWLEDGE_INTEGRATION_SCIENTIFIC_THEORY_FORMATION_WORLDVIEW.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-555 (84 сценария, все NOT_STARTED), Research 143 (24 источника). L1 documentary specification; depends on AL-554.
+
+## AL-AR04-556 — Unified Reasoning Across Knowledge, Models and Reality
+- [AL-AR04-556 — единый механизм рассуждения](docs/architecture/00AR-04_AL-AR04-556_UNIFIED_REASONING_ACROSS_KNOWLEDGE_MODELS_REALITY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-556 (84 сценария, все NOT_STARTED), Research 144 (24 источника). L1 documentary specification; depends on AL-555.
+
+## AL-AR04-557 — Unified Memory, Experience and Lifelong Learning
+- [AL-AR04-557 — память, опыт и непрерывное обучение](docs/architecture/00AR-04_AL-AR04-557_UNIFIED_MEMORY_EXPERIENCE_LIFELONG_LEARNING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-557 (84 сценария, все NOT_STARTED), Research 145 (24 источника). L1 documentary specification; depends on AL-556.
+
+## AL-AR04-558 — Unified Self-Model, Identity and Autobiographical Continuity
+- [AL-AR04-558 — модель себя, идентичность и автобиографическая непрерывность](docs/architecture/00AR-04_AL-AR04-558_UNIFIED_SELF_MODEL_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-558 (84 сценария, все NOT_STARTED), Research 146 (24 источника). L1 documentary specification; depends on AL-557.
+
+## AL-AR04-559 — Unified Attention, Working Memory and Cognitive Resource Allocation
+- [AL-AR04-559 — внимание, рабочая память и распределение вычислительных ресурсов](docs/architecture/00AR-04_AL-AR04-559_UNIFIED_ATTENTION_WORKING_MEMORY_COGNITIVE_RESOURCE_ALLOCATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-559 (84 сценария, все NOT_STARTED), Research 147 (24 источника). L1 documentary specification; depends on AL-558.
+
+## AL-AR04-560 — Unified Cognitive Cycles
+- [AL-AR04-560 — единые когнитивные циклы](docs/architecture/00AR-04_AL-AR04-560_UNIFIED_COGNITIVE_CYCLES_GLOBAL_INTEGRATION_COHERENT_THOUGHT_EXECUTION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-560 (120 сценариев, NOT_STARTED), Research 148 (24 источника). L1; depends on AL-559.

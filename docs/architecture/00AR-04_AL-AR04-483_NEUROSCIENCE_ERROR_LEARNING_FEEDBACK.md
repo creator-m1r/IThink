@@ -446,3 +446,8 @@ Read-only representation of predictions, observations, discrepancy evidence, pro
 - Нет новых canonical owners.
 - Нет runtime, SQL, hardware/robot execution, clinical procedures, human/animal experiments, neural recordings/stimulation, CI или GitHub Actions.
 - Структурная проверка не равна научной или runtime валидации.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-483 remains an evidence supplement describing error and feedback learning mechanisms. It does not own the operational prediction-error detector, causal diagnosis, confidence estimator, learner or model-update lifecycle. AL-507 provides explicit forecast/outcome matching, attribution uncertainty, delayed-feedback lineage, evaluator quality and owner routing. AL-095 retains prediction-error decomposition; AL-100/031 causal identification; AL-105 confidence calibration; AL-214 learning trajectory; AL-034 model update governance. Error detection, causal credit assignment, corrective action, durable learning and independent verification remain separate transitions.

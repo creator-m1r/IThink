@@ -1161,3 +1161,13 @@ IThink должен поддерживать проверяемую запись
 **Текущий статус:** L1 — архитектурно-алгоритмическая спецификация. Код, эксперименты, интеграция в runtime и независимая валидация не заявляются.
 
 **Следующий инженерный шаг:** начать M0–M2: реализовать неизменяемый ObservationRecord, типизированные RealityStatus/EpistemicStatus и проверяемые CoordinateFrame/TransformRecord. Затем M11–M13: создать реестр WorldMatrix и параметрический исследовательский движок с воспроизводимым поиском. После этого M14–M16: создать каталог реального лабораторного оборудования и обратное отображение успешных симуляций в безопасные экспериментальные протоколы. На каждом этапе отдельно проверять виртуальную корректность и физическую реализуемость.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-199 remains the canonical owner of RealityStatus, observer perspective, reality/model separation, representation lineage and model-reality discrepancies. AL-512 consumes version-pinned RealityStatus and perspective records to prevent simulation/observation, reconstruction/history and counterfactual/fact substitutions. AL-512 does not define a second reality taxonomy or update WorldState.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-199 remains canonical owner of RepresentationRecord, observer perspective, transformation chain, RealityStatus, scale alignment and model/reality discrepancy. AL-513 consumes exact RepresentationRecord revisions and owner-computed transformation receipts to assess cross-representation identity/equivalence within a declared scope. It must not create a second representation registry, transform engine, coordinate-frame authority or reality taxonomy. Loss and invariant profiles are dossier projections; transformation semantics and source lineage remain with AL-199 and the source owner.

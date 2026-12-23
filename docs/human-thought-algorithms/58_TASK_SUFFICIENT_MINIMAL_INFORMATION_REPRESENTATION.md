@@ -523,3 +523,8 @@ R_X^*=\inf_{b\in\mathcal B}\mathbb E[\ell(b(X),Y)].
 - Номер AL-AR04 не назначен; обязательный gate раздела 20 архитектурного аудита остаётся в силе.
 
 **Ключевой архитектурный результат для IThink:** система должна хранить не «самое короткое описание мира», а проверенное представление, достаточное для зарегистрированных задач, с явными границами применимости, стоимостью потерь, происхождением и путём расширения к более полным данным. Если задача меняется, система должна уметь обнаружить, что старого представления больше недостаточно.
+
+
+## AL-515 interface contract — purpose-bounded explanatory sufficiency
+
+AL-58 remains the owner of task-family information sufficiency, TaskEnvelope, candidate representation evaluation, minimality, rate–distortion, retention tiers and SufficiencyCertificate. AL-515 consumes the exact task-sufficiency and retention receipts when constructing an explanation package. It adds no new information bottleneck, minimal representation search, feature selection or sufficiency estimator. AL-515 additionally checks whether the selected representation preserves the explanatory obligations, claim/evidence lineage, model assumptions, alternatives and source drill-down needed for the declared explanation use. A representation certified sufficient for prediction or a registered decision is not thereby certified sufficient for causal explanation, audit, reconstruction or an unregistered future task. Any such expansion returns to AL-58 through TaskExpansionTrigger and owner governance. Presentation omission in AL-515 never authorizes deletion of canonical source information.

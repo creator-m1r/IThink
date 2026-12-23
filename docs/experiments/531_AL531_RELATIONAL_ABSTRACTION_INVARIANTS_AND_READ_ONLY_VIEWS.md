@@ -1,0 +1,271 @@
+# AL-AR04-531 — Relational Abstraction Invariants and Read-only Views
+
+**Статус:** нормативный реестр инвариантов и схемы отчётов; не свидетельствует о runtime-проверке.
+
+## 1. Инварианты
+
+- **INV-531-001** [Identity and ownership] Одна Cognitive Identity владеет всеми операциями абстрагирования.
+- **INV-531-002** [Identity and ownership] Нет отдельного агента или самостоятельной цели у процесса аналогии.
+- **INV-531-003** [Identity and ownership] Все операции используют общий Working State.
+- **INV-531-004** [Identity and ownership] Все долговременные результаты относятся к общей логической памяти.
+- **INV-531-005** [Identity and ownership] Каноническая World Model остаётся единственной.
+- **INV-531-006** [Identity and ownership] AL-531 не создаёт дублирующий concept registry.
+- **INV-531-007** [Identity and ownership] AL-531 не создаёт отдельную память аналогий.
+- **INV-531-008** [Identity and ownership] Канонические понятия принадлежат AL-055.
+- **INV-531-009** [Identity and ownership] Канонические отношения и факты принадлежат их существующим владельцам.
+- **INV-531-010** [Identity and ownership] Владение причинными моделями не переносится в AL-531.
+- **INV-531-011** [Identity and ownership] Параллельные кандидаты остаются процессами одной системы.
+- **INV-531-012** [Identity and ownership] Предметные пакеты не получают частной глобальной памяти.
+- **INV-531-013** [Identity and ownership] Все межмодульные передачи имеют version pinning.
+- **INV-531-014** [Identity and ownership] Изменения канонических данных выполняет только владелец.
+- **INV-531-015** [Identity and ownership] Отчёты AL-531 по умолчанию read-only.
+- **INV-531-016** [Identity and ownership] Внешние модели не становятся внутренними когнитивными идентичностями.
+- **INV-531-017** [Identity and ownership] Функциональная декомпозиция не создаёт независимых целей.
+- **INV-531-018** [Identity and ownership] Все выводы сохраняют связь с общим контекстом.
+- **INV-531-019** [Identity and ownership] Все операции подчиняются общему контуру управления.
+- **INV-531-020** [Identity and ownership] Никакая абстракция не обходит safety gate.
+- **INV-531-021** [Identity and ownership] Никакой перенос не санкционирует действие сам по себе.
+- **INV-531-022** [Identity and ownership] Обучение от ошибок проходит через AL-528.
+- **INV-531-023** [Identity and ownership] Навыки использования схем согласуются с AL-529.
+- **INV-531-024** [Identity and ownership] Композиционная совместимость согласуется с AL-530.
+- **INV-531-025** [Identity and ownership] Никакой автономной модификации канонических правил нет.
+- **INV-531-026** [Identity, provenance and versioning] Каждый случай имеет устойчивый идентификатор.
+- **INV-531-027** [Identity, provenance and versioning] Каждый источник имеет provenance.
+- **INV-531-028** [Identity, provenance and versioning] Версии source и target фиксируются.
+- **INV-531-029** [Identity, provenance and versioning] Каждая схема версионируется.
+- **INV-531-030** [Identity, provenance and versioning] Правило сопоставления версионируется.
+- **INV-531-031** [Identity, provenance and versioning] Каждая роль ссылается на канонический тип.
+- **INV-531-032** [Identity, provenance and versioning] Каждое отношение сохраняет источник.
+- **INV-531-033** [Identity, provenance and versioning] Каждый кандидат вывода имеет трассу основания.
+- **INV-531-034** [Identity, provenance and versioning] Контрпример имеет источник и контекст.
+- **INV-531-035** [Identity, provenance and versioning] Отвергнутая схема не удаляется бесследно.
+- **INV-531-036** [Identity, provenance and versioning] Изменение схемы создаёт новую версию.
+- **INV-531-037** [Identity, provenance and versioning] Производная структура ссылается на исходные случаи.
+- **INV-531-038** [Identity, provenance and versioning] Заимствованные сведения не считаются независимыми наблюдениями.
+- **INV-531-039** [Identity, provenance and versioning] Дубликаты источников выявляются.
+- **INV-531-040** [Identity, provenance and versioning] Время наблюдения отличается от времени регистрации.
+- **INV-531-041** [Identity, provenance and versioning] Контекст версии не подменяется текущим контекстом.
+- **INV-531-042** [Identity, provenance and versioning] Нормализация сохраняет исходное значение.
+- **INV-531-043** [Identity, provenance and versioning] Единицы исходных измерений сохраняются.
+- **INV-531-044** [Identity, provenance and versioning] Координатные системы сохраняются.
+- **INV-531-045** [Identity, provenance and versioning] Неопределённость имеет происхождение.
+- **INV-531-046** [Identity, provenance and versioning] Недостающие источники явно обозначаются.
+- **INV-531-047** [Identity, provenance and versioning] Редактирование не маскируется под первичный факт.
+- **INV-531-048** [Identity, provenance and versioning] Сериализация сохраняет идентификаторы.
+- **INV-531-049** [Identity, provenance and versioning] Миграция схемы фиксируется.
+- **INV-531-050** [Identity, provenance and versioning] Любой отчёт воспроизводим по версиям.
+- **INV-531-051** [Representation and semantic typing] Признак отличен от отношения.
+- **INV-531-052** [Representation and semantic typing] Участник отличен от роли.
+- **INV-531-053** [Representation and semantic typing] Роль типизирована.
+- **INV-531-054** [Representation and semantic typing] Отношение имеет сигнатуру.
+- **INV-531-055** [Representation and semantic typing] Арность отношения сохраняется.
+- **INV-531-056** [Representation and semantic typing] Порядок аргументов сохраняется.
+- **INV-531-057** [Representation and semantic typing] Направление отношения сохраняется.
+- **INV-531-058** [Representation and semantic typing] Симметричное отношение помечено явно.
+- **INV-531-059** [Representation and semantic typing] Асимметричное отношение не симметризуется.
+- **INV-531-060** [Representation and semantic typing] Референт отличен от символа.
+- **INV-531-061** [Representation and semantic typing] Понятие отличено от конкретного экземпляра.
+- **INV-531-062** [Representation and semantic typing] Структурный узел отличен от факта мира.
+- **INV-531-063** [Representation and semantic typing] Синтаксическое совпадение не доказывает семантическое.
+- **INV-531-064** [Representation and semantic typing] Одинаковая метка не доказывает тождество понятий.
+- **INV-531-065** [Representation and semantic typing] Неизвестный тип не заменяется приблизительным без пометки.
+- **INV-531-066** [Representation and semantic typing] Неизвестное отношение остаётся unresolved.
+- **INV-531-067** [Representation and semantic typing] Кардинальность роли явная.
+- **INV-531-068** [Representation and semantic typing] Отрицание сохраняет область действия.
+- **INV-531-069** [Representation and semantic typing] Модальность сохраняется.
+- **INV-531-070** [Representation and semantic typing] Временная область сохраняется.
+- **INV-531-071** [Representation and semantic typing] Пространственная система координат сохраняется.
+- **INV-531-072** [Representation and semantic typing] Размерность физической величины сохраняется.
+- **INV-531-073** [Representation and semantic typing] Приближение отлично от точного равенства.
+- **INV-531-074** [Representation and semantic typing] Причинная связь отлична от корреляции.
+- **INV-531-075** [Representation and semantic typing] Функциональная эквивалентность не доказывает физическую идентичность.
+- **INV-531-076** [Structural mapping] Каждое соответствие имеет основание.
+- **INV-531-077** [Structural mapping] Локальные совпадения не объявляются глобальной аналогией автоматически.
+- **INV-531-078** [Structural mapping] Глобальная карта проверяется на согласованность.
+- **INV-531-079** [Structural mapping] Параллельная связность отношений сохраняется.
+- **INV-531-080** [Structural mapping] Роли сравниваются по типам и функциям.
+- **INV-531-081** [Structural mapping] Нарушение арности блокирует обычное отображение.
+- **INV-531-082** [Structural mapping] 1:1 применяется там, где требуется структурная идентичность.
+- **INV-531-083** [Structural mapping] Many-to-one требует явного типа агрегирования.
+- **INV-531-084** [Structural mapping] One-to-many требует явного типа разложения.
+- **INV-531-085** [Structural mapping] Частичное соответствие допускается и маркируется.
+- **INV-531-086** [Structural mapping] Unmapped элементы не исчезают.
+- **INV-531-087** [Structural mapping] Несовместимые карты сохраняются как альтернативы.
+- **INV-531-088** [Structural mapping] Карта содержит source и target стороны.
+- **INV-531-089** [Structural mapping] Карта указывает направление.
+- **INV-531-090** [Structural mapping] Обратная карта не предполагается автоматически.
+- **INV-531-091** [Structural mapping] Отношения более высокого порядка учитываются.
+- **INV-531-092** [Structural mapping] Системность не подменяется числом совпадений.
+- **INV-531-093** [Structural mapping] Поверхностные признаки оцениваются отдельно.
+- **INV-531-094** [Structural mapping] Одинаковые объекты не гарантируют одинаковые роли.
+- **INV-531-095** [Structural mapping] Разные объекты могут занимать соответствующие роли.
+- **INV-531-096** [Structural mapping] Перестановка ролей проверяется.
+- **INV-531-097** [Structural mapping] Обратное направление связи проверяется.
+- **INV-531-098** [Structural mapping] Пропущенные промежуточные роли отмечаются.
+- **INV-531-099** [Structural mapping] Связность графа сравнения проверяется.
+- **INV-531-100** [Structural mapping] Оптимальная карта не объявляется единственно возможной без доказательства.
+- **INV-531-101** [Abstraction and scope] Каждая абстракция имеет цель.
+- **INV-531-102** [Abstraction and scope] Каждая абстракция имеет целевого потребителя.
+- **INV-531-103** [Abstraction and scope] Область применимости объявлена.
+- **INV-531-104** [Abstraction and scope] Область исключений объявлена.
+- **INV-531-105** [Abstraction and scope] Сохранённые характеристики перечислены.
+- **INV-531-106** [Abstraction and scope] Отброшенные характеристики перечислены.
+- **INV-531-107** [Abstraction and scope] Потери обоснованы относительно задачи.
+- **INV-531-108** [Abstraction and scope] Деталь, критичная для безопасности, не удаляется.
+- **INV-531-109** [Abstraction and scope] Физические ограничения не исчезают.
+- **INV-531-110** [Abstraction and scope] Нормативные ограничения не исчезают.
+- **INV-531-111** [Abstraction and scope] Допуски не исчезают из инженерной абстракции.
+- **INV-531-112** [Abstraction and scope] Единицы не опускаются без эквивалентной нормализации.
+- **INV-531-113** [Abstraction and scope] Масштаб явно фиксируется.
+- **INV-531-114** [Abstraction and scope] Временной горизонт явно фиксируется.
+- **INV-531-115** [Abstraction and scope] Контекст применения явно фиксируется.
+- **INV-531-116** [Abstraction and scope] Универсальность не выводится из двух случаев.
+- **INV-531-117** [Abstraction and scope] Схема различает обязательные и факультативные роли.
+- **INV-531-118** [Abstraction and scope] Схема различает допустимые и запрещённые отношения.
+- **INV-531-119** [Abstraction and scope] Диапазоны параметров заданы или отмечены неизвестными.
+- **INV-531-120** [Abstraction and scope] Пороговые условия не скрываются усреднением.
+- **INV-531-121** [Abstraction and scope] Абстракция допускает специализацию.
+- **INV-531-122** [Abstraction and scope] Абстракция допускает уточнение.
+- **INV-531-123** [Abstraction and scope] Исходные случаи остаются доступны.
+- **INV-531-124** [Abstraction and scope] Схема не заменяет конкретную модель мира.
+- **INV-531-125** [Abstraction and scope] Уровень детализации соответствует задаче.
+- **INV-531-126** [Inference and transfer] Аналогия не является доказательством.
+- **INV-531-127** [Inference and transfer] Кандидат вывода маркируется как гипотеза.
+- **INV-531-128** [Inference and transfer] Источник вывода указан.
+- **INV-531-129** [Inference and transfer] Целевой домен указан.
+- **INV-531-130** [Inference and transfer] Предпосылки переноса перечислены.
+- **INV-531-131** [Inference and transfer] Условия переноса проверяются отдельно.
+- **INV-531-132** [Inference and transfer] Факт источника не копируется как факт цели.
+- **INV-531-133** [Inference and transfer] Вывод источника проверяется до переноса.
+- **INV-531-134** [Inference and transfer] Совместимость цели проверяется до принятия вывода.
+- **INV-531-135** [Inference and transfer] Причинный механизм не переносится по одному совпадению.
+- **INV-531-136** [Inference and transfer] Физический закон требует доменного основания.
+- **INV-531-137** [Inference and transfer] Параметры не переносятся без размерностной проверки.
+- **INV-531-138** [Inference and transfer] Порядок операций сохраняется при процедурном переносе.
+- **INV-531-139** [Inference and transfer] Побочные эффекты учитываются.
+- **INV-531-140** [Inference and transfer] Ресурсные ограничения учитываются.
+- **INV-531-141** [Inference and transfer] Правовые ограничения учитываются.
+- **INV-531-142** [Inference and transfer] Отрицательный перенос регистрируется.
+- **INV-531-143** [Inference and transfer] Частичный перенос явно описывается.
+- **INV-531-144** [Inference and transfer] Неподтверждённый перенос не повышает уверенность факта.
+- **INV-531-145** [Inference and transfer] Высокий риск требует независимой проверки.
+- **INV-531-146** [Inference and transfer] Неизвестный домен блокирует сильные утверждения.
+- **INV-531-147** [Inference and transfer] Действие требует отдельной авторизации.
+- **INV-531-148** [Inference and transfer] Контрпример понижает область применимости.
+- **INV-531-149** [Inference and transfer] Вывод может быть отозван при новых данных.
+- **INV-531-150** [Inference and transfer] Переносимый результат имеет статус и receipt.
+- **INV-531-151** [Counterexamples and uncertainty] Контрпримеры ищутся активно.
+- **INV-531-152** [Counterexamples and uncertainty] Исключения сохраняются.
+- **INV-531-153** [Counterexamples and uncertainty] Отсутствие контрпримера не доказывает универсальность.
+- **INV-531-154** [Counterexamples and uncertainty] Неопределённость не скрывается средним баллом.
+- **INV-531-155** [Counterexamples and uncertainty] Альтернативные схемы сохраняются.
+- **INV-531-156** [Counterexamples and uncertainty] Конфликтующие доказательства не удаляются.
+- **INV-531-157** [Counterexamples and uncertainty] Смещение выборки учитывается.
+- **INV-531-158** [Counterexamples and uncertainty] Зависимость наблюдений учитывается.
+- **INV-531-159** [Counterexamples and uncertainty] Повторные измерения не считаются независимыми автоматически.
+- **INV-531-160** [Counterexamples and uncertainty] Сдвиг домена фиксируется.
+- **INV-531-161** [Counterexamples and uncertainty] Сдвиг распределения фиксируется.
+- **INV-531-162** [Counterexamples and uncertainty] Пробелы данных видимы.
+- **INV-531-163** [Counterexamples and uncertainty] Непроверенные предпосылки перечислены.
+- **INV-531-164** [Counterexamples and uncertainty] Неизвестность отлична от отрицательного результата.
+- **INV-531-165** [Counterexamples and uncertainty] Структурный match отличен от эмпирической поддержки.
+- **INV-531-166** [Counterexamples and uncertainty] Уверенность не выводится из частоты токенов.
+- **INV-531-167** [Counterexamples and uncertainty] Калибровка проверяется на независимых данных.
+- **INV-531-168** [Counterexamples and uncertainty] Ложноположительные аналогии учитываются.
+- **INV-531-169** [Counterexamples and uncertainty] Ложноотрицательные соответствия учитываются.
+- **INV-531-170** [Counterexamples and uncertainty] Минимальные контрасты включены в тесты.
+- **INV-531-171** [Counterexamples and uncertainty] Случаи с одинаковой лексикой и разной структурой проверяются.
+- **INV-531-172** [Counterexamples and uncertainty] Случаи с разной лексикой и одинаковой структурой проверяются.
+- **INV-531-173** [Counterexamples and uncertainty] Скрытые переменные рассматриваются как гипотезы.
+- **INV-531-174** [Counterexamples and uncertainty] Контекстная чувствительность фиксируется.
+- **INV-531-175** [Counterexamples and uncertainty] Результат допускает статус insufficient evidence.
+- **INV-531-176** [Causal, physical and domain constraints] Корреляция не становится причинностью.
+- **INV-531-177** [Causal, physical and domain constraints] Причинная модель имеет источник.
+- **INV-531-178** [Causal, physical and domain constraints] Причинное направление сохраняется.
+- **INV-531-179** [Causal, physical and domain constraints] Обратная причинность проверяется.
+- **INV-531-180** [Causal, physical and domain constraints] Вмешательства отличны от наблюдений.
+- **INV-531-181** [Causal, physical and domain constraints] Механизм отличен от функции.
+- **INV-531-182** [Causal, physical and domain constraints] Функциональное сходство не доказывает общий механизм.
+- **INV-531-183** [Causal, physical and domain constraints] Материал и среда учитываются.
+- **INV-531-184** [Causal, physical and domain constraints] Энергетические ограничения учитываются.
+- **INV-531-185** [Causal, physical and domain constraints] Баланс вещества учитывается там, где применимо.
+- **INV-531-186** [Causal, physical and domain constraints] Граничные условия учитываются.
+- **INV-531-187** [Causal, physical and domain constraints] Начальные условия учитываются.
+- **INV-531-188** [Causal, physical and domain constraints] Масштабный эффект проверяется.
+- **INV-531-189** [Causal, physical and domain constraints] Нелинейность не теряется усреднением.
+- **INV-531-190** [Causal, physical and domain constraints] Обратная связь явно моделируется.
+- **INV-531-191** [Causal, physical and domain constraints] Задержки и временные константы учитываются.
+- **INV-531-192** [Causal, physical and domain constraints] Стабильность отлична от работоспособности.
+- **INV-531-193** [Causal, physical and domain constraints] Физическая реализуемость проверяется отдельно.
+- **INV-531-194** [Causal, physical and domain constraints] Математическая аналогия не гарантирует физическую.
+- **INV-531-195** [Causal, physical and domain constraints] Модельная эквивалентность ограничена допущениями.
+- **INV-531-196** [Causal, physical and domain constraints] Предметная экспертиза требуется по уровню риска.
+- **INV-531-197** [Causal, physical and domain constraints] Изменение домена может отменить перенос.
+- **INV-531-198** [Causal, physical and domain constraints] Единицы и размерности проверяются.
+- **INV-531-199** [Causal, physical and domain constraints] Безопасностные пределы не абстрагируются.
+- **INV-531-200** [Causal, physical and domain constraints] Нормативные и этические ограничения сохраняются.
+- **INV-531-201** [Learning and evolution] Новая схема — кандидат до проверки.
+- **INV-531-202** [Learning and evolution] Несколько случаев необходимы для общего обобщения, если иное не обосновано.
+- **INV-531-203** [Learning and evolution] Обучающие и тестовые случаи разделены.
+- **INV-531-204** [Learning and evolution] Тестовые случаи не используются для подгонки незаметно.
+- **INV-531-205** [Learning and evolution] Версия схемы сохраняет историю.
+- **INV-531-206** [Learning and evolution] Уточнение схемы сохраняет причины изменения.
+- **INV-531-207** [Learning and evolution] Отрицательные примеры участвуют в обучении.
+- **INV-531-208** [Learning and evolution] Сверхобобщение считается ошибкой.
+- **INV-531-209** [Learning and evolution] Недостаточное обобщение диагностируется отдельно.
+- **INV-531-210** [Learning and evolution] Новая комбинация отлична от нового примитива.
+- **INV-531-211** [Learning and evolution] OOD перенос оценивается отдельно.
+- **INV-531-212** [Learning and evolution] Глубина композиции фиксируется.
+- **INV-531-213** [Learning and evolution] Покрытие доменов фиксируется.
+- **INV-531-214** [Learning and evolution] Сложность структуры фиксируется.
+- **INV-531-215** [Learning and evolution] Устойчивость к переформулировке проверяется.
+- **INV-531-216** [Learning and evolution] Устойчивость к смене масштаба проверяется.
+- **INV-531-217** [Learning and evolution] Результат передаётся AL-528 с provenance.
+- **INV-531-218** [Learning and evolution] Навык использования схемы связан с AL-529.
+- **INV-531-219** [Learning and evolution] Семантическая композиция согласуется с AL-530.
+- **INV-531-220** [Learning and evolution] Каноническая схема изменяется только владельцем.
+- **INV-531-221** [Learning and evolution] Автоматическая модификация исходного алгоритма запрещена.
+- **INV-531-222** [Learning and evolution] Регрессии на ранее поддержанных случаях тестируются.
+- **INV-531-223** [Learning and evolution] Новые исключения добавляются в реестр.
+- **INV-531-224** [Learning and evolution] Метрики не объединяются без обоснования.
+- **INV-531-225** [Learning and evolution] Зрелость не выводится из числа документов.
+- **INV-531-226** [Governance, safety and reporting] Read-only представление не меняет память.
+- **INV-531-227** [Governance, safety and reporting] Отчёт не запускает действие.
+- **INV-531-228** [Governance, safety and reporting] Перенос не выдаёт разрешение.
+- **INV-531-229** [Governance, safety and reporting] Риск оценивается до практического применения.
+- **INV-531-230** [Governance, safety and reporting] Высокорисковое решение эскалируется.
+- **INV-531-231** [Governance, safety and reporting] Экспертная проверка фиксируется.
+- **INV-531-232** [Governance, safety and reporting] Конфиденциальные данные не раскрываются в отчётах.
+- **INV-531-233** [Governance, safety and reporting] Происхождение данных сохраняется при экспорте.
+- **INV-531-234** [Governance, safety and reporting] Срок актуальности источника учитывается.
+- **INV-531-235** [Governance, safety and reporting] Конфликт владельцев разрешается через контракт.
+- **INV-531-236** [Governance, safety and reporting] Нарушение границы владельца блокирует изменение.
+- **INV-531-237** [Governance, safety and reporting] Никаких скрытых побочных эффектов.
+- **INV-531-238** [Governance, safety and reporting] Никаких неподтверждённых заявлений о выполнении тестов.
+- **INV-531-239** [Governance, safety and reporting] Никаких заявлений о AGI/сознании по документу.
+- **INV-531-240** [Governance, safety and reporting] Никаких SQL migrations в AL-531.
+- **INV-531-241** [Governance, safety and reporting] Никаких GitHub Actions/CI workflows.
+- **INV-531-242** [Governance, safety and reporting] Никаких несанкционированных сетевых действий.
+- **INV-531-243** [Governance, safety and reporting] Никакого исполнения кандидата вывода по умолчанию.
+- **INV-531-244** [Governance, safety and reporting] Откат схемы оставляет audit trail.
+- **INV-531-245** [Governance, safety and reporting] Права доступа остаются у общей системы.
+- **INV-531-246** [Governance, safety and reporting] Все статусы имеют определённую семантику.
+- **INV-531-247** [Governance, safety and reporting] Все блокировки имеют объяснимую причину.
+- **INV-531-248** [Governance, safety and reporting] Неизвестные значения не трактуются как успех.
+- **INV-531-249** [Governance, safety and reporting] Результат воспроизводим.
+- **INV-531-250** [Governance, safety and reporting] Ограничения раскрываются пользователю.
+
+## 2. Read-only views (8)
+
+| View | Поля |
+|---|---|
+| abstraction_candidate_view | candidate_id, version, purpose, scope, status, provenance |
+| relational_alignment_view | source_roles, target_roles, relation_pairs, unmapped, consistency |
+| alignable_differences_view | difference_id, role, source_value, target_value, relevance |
+| abstraction_scope_view | domains, inclusion, exclusions, preserved, omitted, constraints |
+| candidate_inference_view | inference_id, source_basis, target_claim, assumptions, status |
+| transfer_contract_view | source, target, mapping, risk, checks, receipt_status |
+| counterexample_register_view | case_id, violated_invariant, scope_effect, disposition |
+| generalization_audit_view | domain_coverage, novelty, depth, OOD_results, uncertainty, limits |
+
+Все представления являются проекциями общей памяти и не имеют права записи.

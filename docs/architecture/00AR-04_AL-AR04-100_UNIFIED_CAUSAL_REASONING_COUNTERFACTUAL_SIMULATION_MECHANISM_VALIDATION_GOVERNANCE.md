@@ -1153,3 +1153,8 @@ AL-AR04-100 создаёт основу для следующего контур
 ---
 
 **История:** v1.0 — первичная архитектурная спецификация причинного рассуждения, контрфактической симуляции и проверки механизмов.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-100 remains canonical owner of causal reasoning, counterfactual simulation, mechanism validation and causal identification. AL-507 does not infer causation from sequence, correlation, a successful episode or a strategy-performance association. AL-507 may submit an attribution assessment with matched episode/outcome references, candidate causes, temporal order, confounders, selection mechanism, evidence for/against, alternatives and unresolved variables. AL-100 determines whether the estimand is meaningful, assumptions defensible, identification possible and intervention/counterfactual evidence adequate. When not identified, outcome remains UNIDENTIFIED or PARTIALLY_IDENTIFIED.

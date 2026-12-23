@@ -583,3 +583,23 @@ AL-209 не утверждает, что:
 **Критерий успеха:** IThink выбирает формат не по абстрактному предпочтению, а по требованиям задачи; умеет раскрывать и сворачивать представления; обнаруживает потерю смысла; сохраняет исходную версию и альтернативы; может объяснить, почему переключилось и какие ограничения остались.
 
 Документ остаётся L1 до фактической реализации, benchmark, независимой репликации и предметной проверки.
+
+
+## AL-515 interface contract — explanation-level representation and loss
+
+AL-209 remains owner of representation suitability, switching, transformation validation, semantic preservation, round-trip and representation loss. AL-515 consumes AL-209 TransformationValidation and loss receipts when producing linked overview, intermediate and detailed explanation views. It does not select or transform concept representations itself. A compact explanation view must retain canonical claim semantics, polarity, modality, quantifiers, uncertainty, source lineage and required obligations; any loss that affects these must block the relevant adequacy dimension. A source drill-down route is not proof of mathematical reversibility or recovery of an irreversibly deleted source.
+
+
+## AL-516 interface — representation switching
+
+AL-516 consumes AL-209-approved representation routes and semantic-preservation receipts. Layer transitions and audience-specific views MUST retain stable source references, modality, quantifiers, units, scope and round-trip/re-entry routes. AL-516 does not select or transform canonical representations independently.
+
+
+## AL-517 interface — intervention representation route
+
+AL-209 owns representation selection, switching and semantic preservation. AL-517 requests an approved alternative representation (verbal, diagrammatic, symbolic, mathematical, physical or code) based on a diagnosed representational or conceptual gap. The selected route MUST retain canonical claim modality, polarity, units, quantifiers, scope, conditions, exceptions and uncertainty, and return a semantic-preservation receipt. AL-517 cannot create an unvalidated representation mapping.
+
+
+## AL-530 interface — representation selection versus composition assurance
+
+AL-209 remains owner of representation portfolio, suitability, selection and switching. AL-530 does not select a universal format or repeat the representation manager. It validates whether a selected representation and its composition rules satisfy the task's semantic contract, and returns loss/uncertainty receipts to AL-209.

@@ -741,3 +741,7 @@ AL-081 не подменяет научную экспертизу, промыш
 ---
 
 **Сохранение полноты:** AL-081 дополняет AL-065–080 и не заменяет их. Определения, шаги, идентификаторы, ограничения, причинные ветви, ошибки, критерии, восстановления и тесты предыдущих алгоритмов не сокращаются. ITHINK_NO_SIMPLIFICATION = TRUE. При недостатке ресурсов уменьшается объём следующей задачи, но не полнота уже затронутого материала.
+
+## AL-509 interface adoption — cross-owner resolution of cognitive failure cases
+
+AL-081 remains canonical owner of cognitive outcome integration, attribution and controlled behavioral adaptation. AL-509 consumes AL-081 episode/outcome/cause references to coordinate diagnostic obligations across owners and returns owner-specific correction outcomes to AL-081. AL-509 does not implement a second causal learning loop, adaptation policy or behavioral executor. Any learning/adaptation remains governed by AL-081 and the designated model/policy owners; case closure requires the original criterion, regression obligations and residual risks to be recorded.

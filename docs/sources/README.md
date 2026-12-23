@@ -129,6 +129,7 @@
 | [92_SCIENTIFIC_MODEL_INTERFACES_AND_COMPOSITIONAL_COMPATIBILITY.md](92_SCIENTIFIC_MODEL_INTERFACES_AND_COMPOSITIONAL_COMPATIBILITY.md) | Scientific model interfaces, semantic and dimensional contracts, temporal coupling, adapters and compositional compatibility; AL-AR04-504 |
 | [93_TEMPORAL_COORDINATION_CLOCKS_EVENT_TIME_AND_MULTIRATE_EXECUTION.md](93_TEMPORAL_COORDINATION_CLOCKS_EVENT_TIME_AND_MULTIRATE_EXECUTION.md) | Clock domains, partial event order, event-time watermarks, late data, temporal contracts and multirate coordination; AL-AR04-505 |
 | [94_INFORMATION_VALUE_RATIONAL_METAREASONING_AND_RESOURCE_RATIONALITY.md](94_INFORMATION_VALUE_RATIONAL_METAREASONING_AND_RESOURCE_RATIONALITY.md) | Information gain versus decision-dependent VOI, expected value of computation, resource-rational strategy selection, active information acquisition and stopping; AL-AR04-506 |
+| [95_FORECAST_VERIFICATION_CALIBRATION_OUTCOME_ATTRIBUTION_AND_ADAPTIVE_EVALUATION.md](95_FORECAST_VERIFICATION_CALIBRATION_OUTCOME_ATTRIBUTION_AND_ADAPTIVE_EVALUATION.md) | Forecast/outcome matching, proper scoring rules, confidence and EVC calibration, attribution uncertainty, adaptive holdout exposure, evaluator validity and model-update governance; AL-AR04-507 |
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
 
@@ -373,3 +374,118 @@
 
 - [134_METACOGNITIVE_INTELLIGENCE_EPISTEMIC_STATE_AND_SELF_EVALUATION.md](134_METACOGNITIVE_INTELLIGENCE_EPISTEMIC_STATE_AND_SELF_EVALUATION.md) — metacognition and confidence, evidence provenance, uncertainty, calibration and epistemic self-evaluation (AL-AR04-435).
 | [95_COGNITIVE_FORECAST_CALIBRATION_METACOGNITION_AND_COMPUTATION_SELECTION.md](95_COGNITIVE_FORECAST_CALIBRATION_METACOGNITION_AND_COMPUTATION_SELECTION.md) | Proper scoring rules, probabilistic and interval calibration, metacognitive sensitivity, rational metareasoning, computation selection, distribution shift and Goodhart safeguards; AL-AR04-507 |
+
+- [Research 96 — компетентность, перенос, обобщение и selective prediction](96_COMPETENCE_ASSESSMENT_TRANSFER_GENERALIZATION_AND_SELECTIVE_PREDICTION.md) — 16 источников; калибровка, transfer, domain generalization, uncertainty и selective prediction.
+
+- [Research 97 — диагностика когнитивных отказов, причинная атрибуция и проверка исправлений](97_COGNITIVE_FAILURE_DIAGNOSIS_CAUSAL_ATTRIBUTION_AND_REPAIR.md) — 13 источников; root-cause localization, causal inference, диагностические траектории, fault injection и независимая проверка исправлений.
+
+- [Research 98 — эволюция модели мира, семантические изменения и пересмотр знаний](98_WORLD_MODEL_EVOLUTION_SEMANTIC_CHANGE_AND_BELIEF_REVISION.md) — 8 источников; ontology evolution, consistent change propagation, belief revision/update и совместимость версий.
+
+- [Research 99 — эпистемические границы, неизвестные неизвестные и оценка покрытия моделей](99_EPISTEMIC_BOUNDARIES_UNKNOWN_UNKNOWNS_AND_MODEL_COVERAGE.md) — 10 источников; open-world unknown unknowns, competency questions, model criticism, external validity и intended-use coverage.
+
+- [Research 100 — типы заземления, соответствие утверждений реальности и операциональная проверка понимания](100_REALITY_CORRESPONDENCE_SYMBOL_GROUNDING_AND_OPERATIONAL_UNDERSTANDING.md) — 10 источников; symbol grounding, grounded cognition, robotic language grounding, semantic constructs и scene understanding.
+
+- [Research 101 — тождество представлений, provenance и жизненный цикл изделия](101_CROSS_REPRESENTATION_IDENTITY_PROVENANCE_AND_PRODUCT_LIFECYCLE.md) — 10 источников; PROV-O, derivation, artifact/version identity, product lifecycle, configuration management и representation lineage.
+
+
+
+- [Research 102 — контекстно-зависимые свойства, функциональная релевантность и значимость изделия](102_CONTEXT_DEPENDENT_PROPERTIES_FUNCTIONAL_RELEVANCE_AND_PRODUCT_SIGNIFICANCE.md) — 10 источников; ISO 13584-24, ISO 10303-235, characteristics-properties modelling, contextual requirements, functional properties, affordances and lifecycle relevance.
+
+
+
+- [Research 103 — достаточность объяснения, полнота, глубина и реконструируемость](103_EXPLANATORY_SUFFICIENCY_COMPLETENESS_DEPTH_AND_RECONSTRUCTIBILITY.md) — 12 научных и методологических источников о полноте механистических объяснений, глубине, точности, робастности, evidence fidelity и human-centered evaluation.
+
+
+- [Research 104 — порядок объяснения, графы зависимостей и прогрессивное раскрытие](104_EXPLANATORY_ORDERING_DEPENDENCY_GRAPHS_AND_PROGRESSIVE_DISCLOSURE.md) — 12 научных и методологических источников о причинных и механистических объяснениях, provenance, cognitive load, адаптации к знаниям аудитории и принципах взаимодействия.
+
+
+- [Research 105 — адаптивные объяснения, диагностика ошибочных представлений и свидетельства понимания](105_ADAPTIVE_EXPLANATIONS_MISCONCEPTION_DIAGNOSIS_AND_UNDERSTANDING_EVIDENCE.md) — 12 научных и методологических источников о formative feedback, tutoring, knowledge tracing, misconception diagnosis, transfer, scaffolding and adaptive instruction.
+
+- [Research 106 — перенос, аналогическое обобщение и контрфактическое рассуждение](106_TRANSFER_GENERALIZATION_AND_COUNTERFACTUAL_REASONING.md) — 12 sources on transfer taxonomy, analogical encoding, counterfactual reasoning, structural causal models, interventions and causal inference.
+
+Research index registration
+
+
+## Research index registration
+
+- [Research 108 — накопительный синтез свидетельств и консолидация научных знаний](108_CUMULATIVE_EVIDENCE_SYNTHESIS_AND_KNOWLEDGE_CONSOLIDATION.md) — 12 sources on systematic reviews, study/report identity, dependence, heterogeneity, missing evidence, certainty assessment and living evidence updates.
+
+
+## Research index registration
+
+- [Research 109 — обнаружение противоречий знаний, контекстное согласование и паранепротиворечивое рассуждение](109_KNOWLEDGE_CONTRADICTION_RECONCILIATION_AND_PARACONSISTENT_REASONING.md) — 12 sources on paraconsistent logic, belief revision, four-valued information, inconsistent knowledge bases and evolving scientific knowledge graphs.
+
+
+## Research 110 — Causal Knowledge, Mechanism Discovery and Intervention Reasoning
+
+- [110_CAUSAL_KNOWLEDGE_MECHANISM_DISCOVERY_AND_INTERVENTION_REASONING.md](110_CAUSAL_KNOWLEDGE_MECHANISM_DISCOVERY_AND_INTERVENTION_REASONING.md) — 12 references covering structural causal models, potential outcomes, causal graphs and discovery, confounding, estimands, identification, estimation, refutation, counterfactuals and transportability.
+
+
+## Research 111 — Dynamic World Models, Temporal State Evolution and Predictive Simulation
+
+- [111_DYNAMIC_WORLD_MODELS_TEMPORAL_STATE_EVOLUTION_AND_PREDICTIVE_SIMULATION.md](111_DYNAMIC_WORLD_MODELS_TEMPORAL_STATE_EVOLUTION_AND_PREDICTIVE_SIMULATION.md) — 12 references on state estimation, system identification, dynamic forecasting, temporal knowledge, event processes, uncertainty and predictive validation.
+
+
+## Research 112 — Active Perception, Attention and Information Acquisition
+
+- [Research 112 — Active Perception, Attention and Information Acquisition](112_ACTIVE_PERCEPTION_ATTENTION_AND_INFORMATION_ACQUISITION.md) — 12 references on active sensing, information seeking, attention, active learning, expected information gain, source selection, experimental design and acquisition policy.
+
+
+## Research 113 — Memory Formation, Consolidation, Retrieval and Forgetting Governance
+
+- [Research 113 — Memory Formation, Consolidation, Retrieval and Forgetting Governance](113_MEMORY_FORMATION_CONSOLIDATION_RETRIEVAL_AND_FORGETTING_GOVERNANCE.md) — 12 references on episodic and semantic memory, consolidation, reconstructive retrieval, reconsolidation, forgetting and long-term memory evaluation.
+
+
+## Research 114 — Goal Formation, Hierarchical Planning and Executive Control
+
+- [Research 114 — Goal Formation, Hierarchical Planning and Executive Control](114_GOAL_FORMATION_HIERARCHICAL_PLANNING_AND_EXECUTIVE_CONTROL.md) — 12 references on cognitive control, goal pursuit, hierarchical/automated planning, task switching, metareasoning and plan evaluation.
+
+
+## Research 115 — Decision Making, Deliberation and Choice Governance
+
+- [Research 115 — Decision Making, Deliberation and Choice Governance](115_DECISION_MAKING_DELIBERATION_AND_CHOICE_GOVERNANCE.md) — 12 references on bounded rationality, heuristics and biases, prospect theory, adaptive choice, multi-criteria decision analysis, preference elicitation and cognitive burden.
+
+
+## Research 116 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement
+
+- [Research 116 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement](116_LEARNING_FROM_EXPERIENCE_ERROR_ANALYSIS_AND_ADAPTIVE_KNOWLEDGE_REFINEMENT.md) — 12 references on error-based learning, self-explanation, adaptive feedback, continual learning, stability-plasticity, catastrophic forgetting and causal inference limitations.
+
+
+## Research 117 — Skill Acquisition, Procedural Competence and Knowledge Transfer
+
+- [Research 117 — Skill Acquisition, Procedural Competence and Knowledge Transfer](117_SKILL_ACQUISITION_PROCEDURAL_COMPETENCE_AND_KNOWLEDGE_TRANSFER.md) — 12 references on cognitive skill acquisition, motor learning, deliberate practice, expertise, transfer, hierarchical planning and tool-use competence.
+
+
+## Research 118 — Language, Symbolic Representation and Compositional Thought
+
+- [Research 118 — Language, Symbolic Representation and Compositional Thought](118_LANGUAGE_SYMBOLIC_REPRESENTATION_AND_COMPOSITIONAL_THOUGHT.md) — 12 references on formal/compositional semantics, semantic parsing, symbolic grounding, systematic generalization and hybrid vector-symbolic representation.
+| [119_CONCEPTUAL_ABSTRACTION_ANALOGY_RELATIONAL_GENERALIZATION.md](119_CONCEPTUAL_ABSTRACTION_ANALOGY_RELATIONAL_GENERALIZATION.md) | structure-mapping, relational reasoning, analogical transfer, schema abstraction, counterexamples and negative transfer; AL-AR04-531 |
+| [120_CAUSAL_DISCOVERY_MECHANISM_INDUCTION_EXPLANATORY_MODELS.md](120_CAUSAL_DISCOVERY_MECHANISM_INDUCTION_EXPLANATORY_MODELS.md) | causal discovery, structural causal models, interventions, identifiability, counterfactuals and mechanistic explanation; AL-AR04-532 |
+| [121_MODEL_BASED_SIMULATION_PREDICTION_SCENARIO_EVALUATION.md](121_MODEL_BASED_SIMULATION_PREDICTION_SCENARIO_EVALUATION.md) | model-based simulation, prediction, scenario analysis, VVUQ, uncertainty propagation and hybrid models; AL-AR04-533 |
+| [122_ADAPTIVE_PLANNING_GOAL_DECOMPOSITION_HIERARCHICAL_PROBLEM_SOLVING.md](122_ADAPTIVE_PLANNING_GOAL_DECOMPOSITION_HIERARCHICAL_PROBLEM_SOLVING.md) | adaptive AI planning, hierarchical task decomposition, partial-order plans, uncertainty, plan repair and explainability; AL-AR04-534 |
+| [123_METACOGNITION_SELF_MONITORING_COGNITIVE_CONTROL.md](123_METACOGNITION_SELF_MONITORING_COGNITIVE_CONTROL.md) | metacognition, self-monitoring, metareasoning, confidence calibration, uncertainty communication and cognitive control; AL-AR04-535 |
+| [124_ATTENTION_COGNITIVE_RESOURCE_ALLOCATION_DYNAMIC_FOCUS.md](124_ATTENTION_COGNITIVE_RESOURCE_ALLOCATION_DYNAMIC_FOCUS.md) | selective attention, working memory, cognitive control, task switching, attentional capture and resource allocation; AL-AR04-536 |
+| [125_WORKING_MEMORY_CONTEXT_INTEGRATION_ACTIVE_REPRESENTATIONS.md](125_WORKING_MEMORY_CONTEXT_INTEGRATION_ACTIVE_REPRESENTATIONS.md) | working memory, contextual binding, active/latent representations, memory reconstruction and composition; AL-AR04-537 |
+| [126_MEMORY_CONSOLIDATION_RETENTION_FORGETTING_KNOWLEDGE_REVISION.md](126_MEMORY_CONSOLIDATION_RETENTION_FORGETTING_KNOWLEDGE_REVISION.md) | memory consolidation, reconsolidation, continual learning, forgetting, retention and deletion governance; AL-AR04-538 |
+| [127_KNOWLEDGE_RETRIEVAL_ASSOCIATIVE_SEARCH_CONTEXTUAL_RECALL.md](127_KNOWLEDGE_RETRIEVAL_ASSOCIATIVE_SEARCH_CONTEXTUAL_RECALL.md) | associative memory retrieval, contextual recall, knowledge graphs, hybrid retrieval and retrieval evaluation; AL-AR04-539 |
+| [128_EVIDENCE_GROUNDED_REASONING_KNOWLEDGE_SYNTHESIS_INFERENCE.md](128_EVIDENCE_GROUNDED_REASONING_KNOWLEDGE_SYNTHESIS_INFERENCE.md) | abductive and deductive reasoning, knowledge graph reasoning, causal inference, uncertainty and reproducibility; AL-AR04-540 |
+| [129_COGNITIVE_INQUIRY_ACTIVE_LEARNING_EXPERIMENTAL_DESIGN_INFORMATION_GAIN.md](129_COGNITIVE_INQUIRY_ACTIVE_LEARNING_EXPERIMENTAL_DESIGN_INFORMATION_GAIN.md) | Bayesian experimental design, active learning, predictive information gain, causal experiments and reproducibility; AL-AR04-541 |
+| [130_AUTONOMOUS_GOAL_FORMATION_INTRINSIC_MOTIVATION_CURIOSITY_LONG_HORIZON_PLANNING.md](130_AUTONOMOUS_GOAL_FORMATION_INTRINSIC_MOTIVATION_CURIOSITY_LONG_HORIZON_PLANNING.md) | Goal reasoning, intrinsic motivation, curiosity, empowerment, hierarchical skills and long-horizon planning; AL-AR04-542 |
+| [131_EXECUTIVE_CONTROL_ATTENTION_ALLOCATION_INHIBITION_TASK_SWITCHING.md](131_EXECUTIVE_CONTROL_ATTENTION_ALLOCATION_INHIBITION_TASK_SWITCHING.md) | Executive functions, attention control, inhibition, task switching, working memory and prospective memory; AL-AR04-543 |
+| [132_COGNITIVE_ERROR_MONITORING_CONFLICT_DETECTION_METACOGNITION_ADAPTIVE_CONTROL.md](132_COGNITIVE_ERROR_MONITORING_CONFLICT_DETECTION_METACOGNITION_ADAPTIVE_CONTROL.md) | Error monitoring, conflict detection, metacognition, calibration, causal diagnosis and adaptive control; AL-AR04-544 |
+| [133_UNIFIED_COGNITIVE_WORKSPACE_GLOBAL_INFORMATION_INTEGRATION.md](133_UNIFIED_COGNITIVE_WORKSPACE_GLOBAL_INFORMATION_INTEGRATION.md) | Shared workspace, global availability, blackboard coordination, cognitive architectures and integration limits; AL-AR04-545 |
+| [134_COGNITIVE_STATE_CONTINUITY_TEMPORAL_SELF_CONSISTENCY.md](134_COGNITIVE_STATE_CONTINUITY_TEMPORAL_SELF_CONSISTENCY.md) | Cognitive state lineage, episodic/autobiographical memory, temporal reasoning, recovery and continuity limits; AL-AR04-546 |
+| [135_COGNITIVE_SELF_MODEL_METACOGNITION_CAPABILITY_AWARENESS.md](135_COGNITIVE_SELF_MODEL_METACOGNITION_CAPABILITY_AWARENESS.md) | Metacognition, self-evaluation, calibration, introspection and selective prediction; AL-AR04-547 |
+| [136_COGNITIVE_AGENCY_GOAL_REASONING_AND_ACTION_GOVERNANCE.md](136_COGNITIVE_AGENCY_GOAL_REASONING_AND_ACTION_GOVERNANCE.md) | Goal reasoning, autonomous initiative, action governance and human oversight; AL-AR04-548 |
+| [137_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_PLAN_REPAIR.md](137_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_PLAN_REPAIR.md) | Hierarchical planning, counterfactual simulation, robustness and plan repair; AL-AR04-549 |
+| [138_PREDICTIVE_WORLD_MODELS_CAUSAL_DISCOVERY_REALITY_SYNCHRONIZATION.md](138_PREDICTIVE_WORLD_MODELS_CAUSAL_DISCOVERY_REALITY_SYNCHRONIZATION.md) | Predictive world models, causal discovery, temporal state estimation and reality synchronization; AL-AR04-550 |
+| [139_MULTIMODAL_PERCEPTION_ATTENTION_ACTIVE_OBSERVATION.md](139_MULTIMODAL_PERCEPTION_ATTENTION_ACTIVE_OBSERVATION.md) | Multimodal perception, attention, active observation and robust sensor fusion; AL-AR04-551 |
+| [140_UNIFIED_SEMANTIC_UNDERSTANDING_CONCEPT_FORMATION_COMPOSITIONAL_REASONING.md](140_UNIFIED_SEMANTIC_UNDERSTANDING_CONCEPT_FORMATION_COMPOSITIONAL_REASONING.md) | Semantic understanding, concept formation, typed relations, analogy and compositional reasoning; AL-AR04-552 |
+| [141_ALGORITHMIC_REASONING_MATHEMATICAL_COGNITION_EXECUTABLE_KNOWLEDGE.md](141_ALGORITHMIC_REASONING_MATHEMATICAL_COGNITION_EXECUTABLE_KNOWLEDGE.md) | Algorithmic reasoning, mathematical correctness, program synthesis and executable knowledge; AL-AR04-553 |
+| [142_AUTONOMOUS_SCIENTIFIC_INQUIRY_EXPERIMENTAL_DESIGN_EVIDENCE_DISCOVERY.md](142_AUTONOMOUS_SCIENTIFIC_INQUIRY_EXPERIMENTAL_DESIGN_EVIDENCE_DISCOVERY.md) | Scientific inquiry, hypothesis generation, experimental design, information gain, evidence and reproducibility; AL-AR04-554 |
+| [143_UNIFIED_KNOWLEDGE_INTEGRATION_SCIENTIFIC_THEORY_FORMATION_WORLDVIEW.md](143_UNIFIED_KNOWLEDGE_INTEGRATION_SCIENTIFIC_THEORY_FORMATION_WORLDVIEW.md) | Unified knowledge integration, theory structure, contradiction analysis, model composition and worldview; AL-AR04-555 |
+| [144_UNIFIED_REASONING_ACROSS_KNOWLEDGE_MODELS_REALITY.md](144_UNIFIED_REASONING_ACROSS_KNOWLEDGE_MODELS_REALITY.md) | Unified reasoning, causal/counterfactual inference, mathematical, spatial and model-based reasoning; AL-AR04-556 |
+| [145_UNIFIED_MEMORY_EXPERIENCE_LIFELONG_LEARNING.md](145_UNIFIED_MEMORY_EXPERIENCE_LIFELONG_LEARNING.md) | Episodic/semantic/procedural memory, consolidation, continual learning, provenance and governance; AL-AR04-557 |
+| [146_UNIFIED_SELF_MODEL_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY.md](146_UNIFIED_SELF_MODEL_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY.md) | Self-model, autobiographical continuity, metacognition, identity versioning and provenance; AL-AR04-558 |
+| [147_UNIFIED_ATTENTION_WORKING_MEMORY_COGNITIVE_RESOURCE_ALLOCATION.md](147_UNIFIED_ATTENTION_WORKING_MEMORY_COGNITIVE_RESOURCE_ALLOCATION.md) | Attention, working memory, task switching, metareasoning, scheduling and resource allocation; AL-AR04-559 |
+| [148_UNIFIED_COGNITIVE_CYCLES_GLOBAL_INTEGRATION_COHERENT_THOUGHT_EXECUTION.md](148_UNIFIED_COGNITIVE_CYCLES_GLOBAL_INTEGRATION_COHERENT_THOUGHT_EXECUTION.md) | Unified cognitive cycles, global integration, predictive processing, causal inference and verification; AL-AR04-560 |

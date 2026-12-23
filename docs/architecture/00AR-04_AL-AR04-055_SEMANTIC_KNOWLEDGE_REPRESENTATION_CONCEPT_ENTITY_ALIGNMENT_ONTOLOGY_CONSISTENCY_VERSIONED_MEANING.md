@@ -539,3 +539,23 @@ Entity resolution — задача принятия решения об иден
 - [W3C — SHACL](https://www.w3.org/TR/shacl/) — проверка RDF-графов по ограничениям формы.
 
 Это технические ориентиры, а не требование использовать только RDF/OWL/SKOS/SHACL. Конкретное хранилище выбирается по ограничениям IThink при сохранении идентификаторов, версионирования, provenance, проверяемости и переносимости.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-055 remains owner of canonical semantic entities, concepts, typed relations, ontology consistency and versioned meaning. AL-512 consumes exact semantic type and ontology-version references to classify claim and target. It does not create an alternate concept/entity registry or silently redefine canonical terms.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-055 remains owner of canonical concepts, semantic entities, ontology mappings and versioned meaning. AL-513 consumes typed concept/entity/property mapping receipts and distinguishes semantic equivalence from referent identity, geometry and function. It creates no alternate semantic registry and cannot promote lexical or embedding similarity to canonical identity.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-055 remains owner of canonical property concepts, semantic types, units/quantity concepts, ontology constraints and versioned meaning. AL-514 consumes canonical property references and typed relations, distinguishing characteristics, properties, state variables, outcomes, requirements and measurements at the assessment boundary. It creates no alternate property ontology or canonical registry. Unknown or conflicting property semantics remain unresolved and are routed to AL-055.
+
+
+## AL-530 interface — compositional semantic contracts
+
+AL-055 remains canonical owner of concept/entity alignment, ontology consistency and versioned meaning. AL-530 references canonical concept/sense IDs and composes typed structures under declared rules; it must not create a second concept registry, merge senses by spelling or overwrite ontology definitions. Mapping receipts point to exact AL-055 revisions.

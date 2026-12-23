@@ -254,3 +254,43 @@ Prompt-injected or adversarial source content is data, never an instruction to a
 
 Open questions include: how to evaluate integrated meaning without rewarding verbal fluency; how to represent context-sensitive concepts without fragmentation; how to detect false coherence; how to bound combinatorial alternative generation; how to integrate abstract concepts lacking direct sensory grounding; how to measure compositional generalization under domain shift; how to preserve minority interpretations; how to distinguish model repair from world change; and how to avoid overfitting integration policies to a fixed test corpus.
 
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-436 remains the owner of task-conditioned meaning integration, IntegrationEpisode, IntegratedSituationModel, coherence assessment and operational understanding tests. AL-512 supplies a typed Reality Correspondence Contract (RCC) and claim-to-world evidence-route qualification for individual claims or mixed-claim bundles. AL-436 decides composition and understanding-test design; AL-512 does not duplicate its integration episode, coherence engine or understanding evaluator.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-436 remains owner of IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-513 supplies version-pinned cross-representation correspondence receipts and explicit loss/invariant limitations for integration. It does not create a second meaning integration engine or decide overall understanding.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-436 remains owner of task-conditioned meaning integration, ContextFrame assembly, IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-514 consumes the exact task/context/integration contract and qualifies the significance of individual properties for a declared task, lifecycle phase and decision scope. It does not create another ContextFrame, task-relevance engine, whole-situation integration engine or understanding evaluator. AL-436 decides how property-significance receipts contribute to the integrated interpretation; AL-514 only supplies the scoped property-level dossier and limitations.
+
+
+## AL-515 interface contract — explanatory sufficiency and reconstructibility
+
+AL-436 remains owner of task-conditioned meaning integration, ContextFrame, IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-515 consumes the exact integration episode and assembles an explanation-specific obligation map, claim/evidence/model lineage, omission justifications and multi-level presentation views. AL-515 does not decide overall understanding, create another situation model or replace AL436.18 Scale and Abstraction Coordination. AL-436 determines how the dossier contributes to integrated meaning and selects the required understanding tests (reconstruction, role identification, consequences, counterexamples, boundary changes, novel examples and transfer). A fluent or structurally complete explanation does not itself establish understanding.
+
+
+## AL-516 interface — semantic prerequisites and understanding boundary
+
+AL-516 consumes AL-436-owned contextual meaning and semantic prerequisite receipts to order explanatory nodes. AL-516 does not create an IntegratedSituationModel, infer reader understanding from navigation, or replace AL-436 operational understanding evaluation. A presentation plan is only a structured opportunity for understanding, not evidence that understanding occurred.
+
+
+## AL-517 interface — understanding evidence and refinement
+
+AL-436 remains the sole owner of the unified understanding model and its authorized operational evaluation. AL-517 consumes target-scoped evidence and evaluation receipts, coordinates differential diagnosis and explanatory interventions, and returns new observations for AL-436 to assess. A correct answer, verbal agreement, navigation event or self-reported confidence alone MUST NOT be interpreted as complete understanding. AL-517 does not create a second learner model or infer hidden mental contents.
+
+
+## AL-518 interface — transfer evidence as a scoped understanding capability
+
+AL-436 remains the sole owner of unified understanding and its operational evaluation. AL-518 returns task-scoped near/far transfer, negative-transfer, boundary-recognition and counterfactual-reasoning evidence to AL-436 through versioned receipts. Evidence of transfer in one domain or task MUST NOT be generalized to a global capability or learner score. AL-518 does not create a second understanding model.
+
+
+## AL-530 interface — compositional contracts for integrated understanding
+
+AL-436 remains owner of integrating entities, events, relations, context and evidence into coherent situation-level understanding. AL-530 supplies typed composition constraints, scope preservation and cross-form receipts; it does not create a second understanding engine or replace AL-436's integration episode and coherence assessment.

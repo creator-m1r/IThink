@@ -267,3 +267,88 @@ Acceptance requires: 36 unique sequential algorithms with input/actions/output/f
 Read-only projections are permission-filtered. Restricted evidence is not exposed; inaccessible evidence is not treated as absent. Prompt-injected source content is data, never governance. No self-assessment grants execution authority. No automatic self-modification or promotion to accepted knowledge is authorized.
 
 Open research: evaluator overfitting; semantic equivalence across language and abstraction; hidden source dependence; competence under domain drift; detecting unrepresented prerequisites; combining human and machine expertise without status bias; measuring explanation fidelity; calibrating delayed/contested labels; bounding self-model completeness. Changes to claims, thresholds, boundaries or policies preserve prior versions and generate regression obligations.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-435 remains owner of integrated epistemic self-model, claim states, knowledge gaps, competence boundaries, understanding coverage and learning-from-error records. AL-507 does not create a second epistemic registry or memory. AL-435 may consume a verified closure record containing prior claim/assessment revisions, observed outcome, error class, causal-analysis reference, corrected claim candidate, affected dependencies, owner decisions and regression evidence. A proposed lesson remains a candidate until the appropriate knowledge, confidence, causal, learning or model owner approves its own update. Unresolved attribution, evaluator limitations and domain boundaries remain explicit.
+
+
+## AL-508 interface adoption — scoped competence dossiers
+
+AL-435 remains the sole owner of the integrated epistemic self-model, knowledge/claim states, competence boundaries, knowledge gaps and understanding coverage. AL-508 supplies versioned competence dossiers: atomic skill definitions, performance envelopes, evidence lineage, prerequisite closure, multidimensional performance, transfer hypotheses, target-domain probes, conflicts, uncertainty and reopen triggers. AL-435 decides how these records alter the integrated self-model. A local capability assessment is not a complete self-model; a successful task is not proof of broad competence; a readiness statement is not authorization. Unknown and out-of-scope conditions remain explicit.
+
+
+## AL-510 interface adoption — epistemic self-model synchronization
+
+AL-435 remains the owner of the integrated epistemic self-model and its knowledge/competence state coordination. AL-510 supplies references to approved and actually published claim/model revisions, their declared scope, unresolved conflicts and downstream limitations. AL-435 decides how these owner-confirmed states are reflected in the epistemic self-model. A proposed delta, prepared transaction or partial publication must not be represented as accepted knowledge or completed world-model evolution.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-435 remains owner of the integrated epistemic self-model and its knowledge/competence state coordination. AL-510 supplies references to approved and actually published claim/model revisions, their declared scope, unresolved conflicts and downstream limitations. AL-435 decides how these owner-confirmed states are reflected in the epistemic self-model. A proposed delta, prepared transaction or partial publication must not be represented as accepted knowledge or completed world-model evolution.
+
+
+## AL-520 interface — epistemic state and consolidation
+
+AL-435 retains authority over IThink's epistemic self-state and knowledge-state representation. AL-520 may propose a versioned update with supporting, conflicting, excluded and unresolved evidence, but the proposal is not an accepted belief or fact until canonical owners review it. Prior states and reasons for supersession remain accessible; no silent overwrite or certainty inflation is permitted.
+
+
+## AL-521 interface — epistemic state and controlled revision
+
+AL-435 retains epistemic self-state authority. AL-521 represents supported, refuted, both and neither as scoped information states and prepares revision alternatives. These states are not global truth values. Only AL-435 and the relevant canonical owners may accept epistemic transitions; previous states, dissent and unresolved conflicts remain auditable.
+
+
+## AL-522 interface — epistemic status of causal knowledge
+
+AL-522 supplies scoped causal claims, model alternatives, identification status and uncertainty decomposition. AL-435 retains epistemic-state authority and decides whether evidence changes the system's knowledge state. Association, discovered graph edges, simulated effects and unobserved counterfactuals MUST NOT be promoted as established causal facts by AL-522.
+
+
+## AL-523 interface — epistemic state and temporal knowledge
+
+AL-435 retains epistemic-state authority. AL-523 distinguishes what was observed, what was estimated as of a cutoff, what is predicted, what was simulated and what became known retrospectively. Later evidence may revise a historical estimate but cannot rewrite what was available at the earlier time.
+
+
+## AL-524 interface — knowing what is not known and whether to ask
+
+AL-524 operationalizes selected information gaps and decides whether to retrieve, observe, ask the user or accept residual uncertainty. AL-435 retains epistemic-state authority. The controller must not infer sensitive facts merely to avoid clarification, and must not equate absence from memory with falsity.
+
+
+## AL-525 interface — metacognitive awareness of memory limits
+
+AL-525 provides AL-435 with retrieval failures, uncertain traces, competing memories, reconstruction labels, stale procedures and unresolved provenance. AL-435 retains epistemic-state authority. The system must be able to state that it does not remember, distinguish a missing trace from a false event, and avoid presenting a reconstruction as exact recall.
+
+
+## AL-526 interface — executive awareness of limitations
+
+AL-526 provides AL-435 with goal ambiguity, missing knowledge, planning uncertainty, resource exhaustion, unresolved conflicts, failed assumptions and confidence in outcome verification. AL-435 retains epistemic-state authority. The mind must be able to report that it cannot safely plan or verify a goal with current knowledge.
+
+
+## AL-527 interface — metacognitive awareness during deliberation
+
+AL-527 reports missing alternatives, uncertain premises, unresolved value conflicts, resource exhaustion, bias-check limitations and reasons for abstention to AL-435. The unified mind must be able to say that no defensible unique choice is currently established.
+
+
+## AL-527 interface — metacognitive awareness during deliberation
+
+AL-527 reports missing alternatives, uncertain premises, unresolved value conflicts, resource exhaustion, bias-check limitations and reasons for abstention to AL-435. The unified mind must be able to say that no defensible unique choice is currently established.
+
+
+## AL-528 interface — metacognitive error awareness
+
+AL-528 exposes uncertainty about error existence, localization, causal attribution, generalization, regression risk and learning status to AL-435. The unified mind must be able to report 'cause unknown', 'lesson unvalidated' and 'insufficient evidence' without fabricating closure.
+
+
+## AL-528 interface — metacognitive error awareness
+
+AL-528 exposes uncertainty about error existence, localization, causal attribution, generalization, regression risk and learning status to AL-435. The unified mind must be able to report 'cause unknown', 'lesson unvalidated' and 'insufficient evidence' without fabricating closure.
+
+
+## AL-529 interface — competence self-assessment
+
+AL-529 supplies AL-435 with competence evidence by task family, context, independence, assistance, correctness, robustness, recency, retention and transfer distance. AL-435 exposes what the system can and cannot do, including unassessed domains and uncertainty. No single global mastery score is assumed.
+
+
+## AL-530 interface — awareness of semantic uncertainty
+
+AL-530 exposes ambiguity, unproven equivalence, partial mappings, failed tests and unvalidated composition families to AL-435. AL-435 retains epistemic and metacognitive self-state. The system must not claim understanding or compositional competence beyond tested structures and contexts.

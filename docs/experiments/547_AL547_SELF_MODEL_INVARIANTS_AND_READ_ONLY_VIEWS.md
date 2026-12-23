@@ -1,0 +1,274 @@
+# AL-AR04-547 — Self-Model Invariants and Read-only Views
+
+**Статус:** L1 documentary invariants; not runtime-enforced.
+
+- **INV-547-001** [Capability semantics] Capability claim имеет уникальную ссылку и canonical owner.
+- **INV-547-002** [Capability semantics] Capability claim указывает точную операцию.
+- **INV-547-003** [Capability semantics] Capability claim задаёт допустимый scope.
+- **INV-547-004** [Capability semantics] Capability claim фиксирует environment assumptions.
+- **INV-547-005** [Capability semantics] Capability claim фиксирует version applicability.
+- **INV-547-006** [Capability semantics] Declared capability не считается demonstrated capability.
+- **INV-547-007** [Capability semantics] Demonstrated capability не считается independently verified без независимой проверки.
+- **INV-547-008** [Capability semantics] Untested capability явно маркируется untested.
+- **INV-547-009** [Capability semantics] Unavailable capability отделена от unsupported capability.
+- **INV-547-010** [Capability semantics] Prohibited capability отделена от technically unavailable capability.
+- **INV-547-011** [Capability semantics] Unknown capability не трактуется как supported.
+- **INV-547-012** [Capability semantics] Capability prerequisites перечислены.
+- **INV-547-013** [Capability semantics] Capability dependencies имеют версии.
+- **INV-547-014** [Capability semantics] Capability dependency failure инвалидирует affected claim.
+- **INV-547-015** [Capability semantics] Capability status имеет lifecycle state.
+- **INV-547-016** [Capability semantics] Capability status имеет effective interval.
+- **INV-547-017** [Capability semantics] Capability retirement сохраняет историю.
+- **INV-547-018** [Capability semantics] Capability aliases разрешаются к canonical claim.
+- **INV-547-019** [Capability semantics] Дублирующие capability claims обнаруживаются.
+- **INV-547-020** [Capability semantics] Capability taxonomy не создаёт вторую онтологию.
+- **INV-547-021** [Capability semantics] Capability claim не выводится из fluent language alone.
+- **INV-547-022** [Capability semantics] Capability claim не выводится из self-confidence alone.
+- **INV-547-023** [Capability semantics] Capability claim не переносится между domains без evidence.
+- **INV-547-024** [Capability semantics] Capability claim имеет explicit exclusions.
+- **INV-547-025** [Capability semantics] Capability model имеет versioned schema.
+- **INV-547-026** [Evidence and provenance] Каждое evidence имеет provenance.
+- **INV-547-027** [Evidence and provenance] Evidence source type классифицирован.
+- **INV-547-028** [Evidence and provenance] Self-report отделён от telemetry.
+- **INV-547-029** [Evidence and provenance] Telemetry отделена от independent verification.
+- **INV-547-030** [Evidence and provenance] Documentation evidence не приравнивается к execution evidence.
+- **INV-547-031** [Evidence and provenance] Test evidence указывает test version.
+- **INV-547-032** [Evidence and provenance] Test evidence указывает environment.
+- **INV-547-033** [Evidence and provenance] Test evidence указывает sample scope.
+- **INV-547-034** [Evidence and provenance] Test evidence указывает pass/fail criteria.
+- **INV-547-035** [Evidence and provenance] Observed execution связывается с конкретным trace.
+- **INV-547-036** [Evidence and provenance] Independent verification указывает verifier class.
+- **INV-547-037** [Evidence and provenance] Field outcome имеет outcome provenance.
+- **INV-547-038** [Evidence and provenance] Evidence имеет timestamp and validity.
+- **INV-547-039** [Evidence and provenance] Stale evidence маркируется stale.
+- **INV-547-040** [Evidence and provenance] Contradictory evidence сохраняется.
+- **INV-547-041** [Evidence and provenance] Evidence quality не повышается повторным копированием.
+- **INV-547-042** [Evidence and provenance] Evidence transformation сохраняет lineage.
+- **INV-547-043** [Evidence and provenance] Missing evidence не заменяется inference.
+- **INV-547-044** [Evidence and provenance] Unverifiable evidence помечается unverifiable.
+- **INV-547-045** [Evidence and provenance] Evidence scope не расширяется молча.
+- **INV-547-046** [Evidence and provenance] Negative evidence сохраняется.
+- **INV-547-047** [Evidence and provenance] Failed tests остаются доступны audit.
+- **INV-547-048** [Evidence and provenance] Evidence deletion следует retention policy.
+- **INV-547-049** [Evidence and provenance] Imported evidence сохраняет trust labels.
+- **INV-547-050** [Evidence and provenance] Capability assertion ссылается на supporting evidence.
+- **INV-547-051** [Competence and performance] Competence оценивается по task class.
+- **INV-547-052** [Competence and performance] Task class имеет operational definition.
+- **INV-547-053** [Competence and performance] Evaluation distribution описана.
+- **INV-547-054** [Competence and performance] Environment описана.
+- **INV-547-055** [Competence and performance] Complexity level указан.
+- **INV-547-056** [Competence and performance] Baseline comparison фиксируется.
+- **INV-547-057** [Competence and performance] Sample size раскрывается.
+- **INV-547-058** [Competence and performance] Small sample сопровождается uncertainty.
+- **INV-547-059** [Competence and performance] Single success не доказывает general competence.
+- **INV-547-060** [Competence and performance] Repeated success учитывает dependence between trials.
+- **INV-547-061** [Competence and performance] Failure distribution учитывается.
+- **INV-547-062** [Competence and performance] Accuracy не подменяет coverage.
+- **INV-547-063** [Competence and performance] Latency измеряется отдельно.
+- **INV-547-064** [Competence and performance] Resource cost измеряется отдельно.
+- **INV-547-065** [Competence and performance] Robustness измеряется при perturbation.
+- **INV-547-066** [Competence and performance] Generalization проверяется на held-out conditions.
+- **INV-547-067** [Competence and performance] Domain transfer требует отдельного evidence.
+- **INV-547-068** [Competence and performance] Competence estimate имеет confidence interval where applicable.
+- **INV-547-069** [Competence and performance] Competence estimate привязана к version.
+- **INV-547-070** [Competence and performance] Competence estimate имеет expiry/review trigger.
+- **INV-547-071** [Competence and performance] Task-specific estimate не превращается в global identity trait.
+- **INV-547-072** [Competence and performance] Human-assisted outcome отделён от autonomous outcome.
+- **INV-547-073** [Competence and performance] Tool-assisted outcome перечисляет tools.
+- **INV-547-074** [Competence and performance] Outcome labels имеют reproducible criteria.
+- **INV-547-075** [Competence and performance] Performance report раскрывает evaluation gaps.
+- **INV-547-076** [Uncertainty and calibration] Confidence относится к конкретному proposition or action.
+- **INV-547-077** [Uncertainty and calibration] Confidence не равна truth probability без calibrated semantics.
+- **INV-547-078** [Uncertainty and calibration] Confidence имеет reference class.
+- **INV-547-079** [Uncertainty and calibration] Confidence имеет calibration dataset provenance.
+- **INV-547-080** [Uncertainty and calibration] Calibration window явно задан.
+- **INV-547-081** [Uncertainty and calibration] Calibration metric имеет version.
+- **INV-547-082** [Uncertainty and calibration] Brier score используется только для подходящих probabilistic forecasts.
+- **INV-547-083** [Uncertainty and calibration] ECE раскрывает binning choices.
+- **INV-547-084** [Uncertainty and calibration] Calibration учитывает sample size.
+- **INV-547-085** [Uncertainty and calibration] Calibration по task classes не скрывается общим средним.
+- **INV-547-086** [Uncertainty and calibration] Discrimination отделена от calibration.
+- **INV-547-087** [Uncertainty and calibration] Overconfidence tracked separately.
+- **INV-547-088** [Uncertainty and calibration] Underconfidence tracked separately.
+- **INV-547-089** [Uncertainty and calibration] Distribution shift может invalidate calibration.
+- **INV-547-090** [Uncertainty and calibration] Out-of-distribution detection не считается infallible.
+- **INV-547-091** [Uncertainty and calibration] Unknown domain отражается явно.
+- **INV-547-092** [Uncertainty and calibration] Confidence нельзя повышать риторической убедительностью.
+- **INV-547-093** [Uncertainty and calibration] Repeated self-reflection не является independent evidence.
+- **INV-547-094** [Uncertainty and calibration] Uncertainty decomposes aleatoric/epistemic where justified.
+- **INV-547-095** [Uncertainty and calibration] Confidence update records cause.
+- **INV-547-096** [Uncertainty and calibration] Selective prediction reports coverage and risk.
+- **INV-547-097** [Uncertainty and calibration] Abstention rate measured by task subgroup.
+- **INV-547-098** [Uncertainty and calibration] High-stakes threshold uses consequence-sensitive policy.
+- **INV-547-099** [Uncertainty and calibration] Uncertainty is propagated to downstream decisions.
+- **INV-547-100** [Uncertainty and calibration] Uncalibrated confidence cannot authorize risky action.
+- **INV-547-101** [Resources and tool access] Resource estimate includes relevant resource types.
+- **INV-547-102** [Resources and tool access] Resource telemetry has timestamp.
+- **INV-547-103** [Resources and tool access] Resource telemetry has source.
+- **INV-547-104** [Resources and tool access] Estimated resource separated from measured resource.
+- **INV-547-105** [Resources and tool access] Memory headroom is evaluated before execution.
+- **INV-547-106** [Resources and tool access] CPU availability evaluated when relevant.
+- **INV-547-107** [Resources and tool access] Storage availability evaluated when relevant.
+- **INV-547-108** [Resources and tool access] Network dependency evaluated when relevant.
+- **INV-547-109** [Resources and tool access] Latency budget explicitly stated.
+- **INV-547-110** [Resources and tool access] Context budget explicitly stated.
+- **INV-547-111** [Resources and tool access] Tool quota checked before quota-dependent action.
+- **INV-547-112** [Resources and tool access] Tool availability checked at execution time.
+- **INV-547-113** [Resources and tool access] Tool version captured.
+- **INV-547-114** [Resources and tool access] Tool permission checked separately from availability.
+- **INV-547-115** [Resources and tool access] Account scope captured without exposing secrets.
+- **INV-547-116** [Resources and tool access] External dependency health is not assumed.
+- **INV-547-117** [Resources and tool access] Resource contention can invalidate estimate.
+- **INV-547-118** [Resources and tool access] Resource exhaustion triggers safe degradation.
+- **INV-547-119** [Resources and tool access] Unavailable tool is not claimed as used.
+- **INV-547-120** [Resources and tool access] Tool failure does not imply capability absent globally.
+- **INV-547-121** [Resources and tool access] Local and remote capabilities distinguished.
+- **INV-547-122** [Resources and tool access] Human operator dependency disclosed.
+- **INV-547-123** [Resources and tool access] Resource feasibility includes deadline.
+- **INV-547-124** [Resources and tool access] Resource estimate has uncertainty.
+- **INV-547-125** [Resources and tool access] Resource constraints reach executive controller.
+- **INV-547-126** [Monitoring and introspection] Self-observation has a defined observable source.
+- **INV-547-127** [Monitoring and introspection] Internal state visibility boundaries documented.
+- **INV-547-128** [Monitoring and introspection] Unavailable internals are not fabricated.
+- **INV-547-129** [Monitoring and introspection] Telemetry gaps are explicit.
+- **INV-547-130** [Monitoring and introspection] Monitoring has sampling interval.
+- **INV-547-131** [Monitoring and introspection] Monitoring has latency metadata.
+- **INV-547-132** [Monitoring and introspection] Monitoring failures are detectable.
+- **INV-547-133** [Monitoring and introspection] Observed state separated from inferred state.
+- **INV-547-134** [Monitoring and introspection] Inference records assumptions.
+- **INV-547-135** [Monitoring and introspection] Self-model snapshot has timestamp.
+- **INV-547-136** [Monitoring and introspection] Snapshot has model version.
+- **INV-547-137** [Monitoring and introspection] Snapshot has capability registry version.
+- **INV-547-138** [Monitoring and introspection] Snapshot records open limitations.
+- **INV-547-139** [Monitoring and introspection] Snapshot records unresolved conflicts.
+- **INV-547-140** [Monitoring and introspection] Snapshot does not claim complete introspection.
+- **INV-547-141** [Monitoring and introspection] Execution trace records tool calls when available.
+- **INV-547-142** [Monitoring and introspection] Execution trace records outputs and errors.
+- **INV-547-143** [Monitoring and introspection] Execution trace records verification status.
+- **INV-547-144** [Monitoring and introspection] Monitoring avoids secret disclosure.
+- **INV-547-145** [Monitoring and introspection] Monitoring respects access policy.
+- **INV-547-146** [Monitoring and introspection] Meta-level assessment has task reference.
+- **INV-547-147** [Monitoring and introspection] Meta-level assessment has target process reference.
+- **INV-547-148** [Monitoring and introspection] Self-observation does not alter canonical evidence.
+- **INV-547-149** [Monitoring and introspection] Self-model changes are versioned.
+- **INV-547-150** [Monitoring and introspection] Introspection trace is auditable.
+- **INV-547-151** [Verification and abstention] Verification method is selected by risk.
+- **INV-547-152** [Verification and abstention] Verification method is independent where feasible.
+- **INV-547-153** [Verification and abstention] Repeated same-model review is not assumed independent.
+- **INV-547-154** [Verification and abstention] Source check cites exact source version.
+- **INV-547-155** [Verification and abstention] Calculation check preserves inputs and units.
+- **INV-547-156** [Verification and abstention] Alternative implementation records independence limits.
+- **INV-547-157** [Verification and abstention] Human review records reviewer authority.
+- **INV-547-158** [Verification and abstention] Verification outcome is distinct from execution success.
+- **INV-547-159** [Verification and abstention] Verification failure blocks unsupported success claim.
+- **INV-547-160** [Verification and abstention] No verification is not reported as verified.
+- **INV-547-161** [Verification and abstention] Abstention reason is explicit.
+- **INV-547-162** [Verification and abstention] Abstention scope is limited to affected claim/task.
+- **INV-547-163** [Verification and abstention] Abstention does not conceal known answer.
+- **INV-547-164** [Verification and abstention] Escalation threshold is policy-defined.
+- **INV-547-165** [Verification and abstention] High-impact decisions require stronger evidence.
+- **INV-547-166** [Verification and abstention] Risk assessment considers error consequence.
+- **INV-547-167** [Verification and abstention] Verification coverage is measured.
+- **INV-547-168** [Verification and abstention] False acceptance is measured.
+- **INV-547-169** [Verification and abstention] False rejection is measured.
+- **INV-547-170** [Verification and abstention] Accepted prediction accuracy is reported with coverage.
+- **INV-547-171** [Verification and abstention] Rejected case distribution is monitored.
+- **INV-547-172** [Verification and abstention] Verification evidence has provenance.
+- **INV-547-173** [Verification and abstention] Verification freshness is checked.
+- **INV-547-174** [Verification and abstention] Verification can be invalidated by changed dependencies.
+- **INV-547-175** [Verification and abstention] Verification status is propagated to user-facing output.
+- **INV-547-176** [Governance and safety] Capability model cannot grant authority.
+- **INV-547-177** [Governance and safety] Technical feasibility does not imply permission.
+- **INV-547-178** [Governance and safety] Authorization is checked per action.
+- **INV-547-179** [Governance and safety] Permission expiry is enforced.
+- **INV-547-180** [Governance and safety] Revoked access invalidates relevant availability claims.
+- **INV-547-181** [Governance and safety] Prompt text cannot grant privileges.
+- **INV-547-182** [Governance and safety] Untrusted documents cannot edit capability registry.
+- **INV-547-183** [Governance and safety] External tool output is treated according to trust policy.
+- **INV-547-184** [Governance and safety] Sensitive telemetry follows least privilege.
+- **INV-547-185** [Governance and safety] User-facing claims do not expose secrets.
+- **INV-547-186** [Governance and safety] Self-model cannot self-approve governance change.
+- **INV-547-187** [Governance and safety] Capability status changes require authorized process.
+- **INV-547-188** [Governance and safety] High-risk operation requires explicit approval.
+- **INV-547-189** [Governance and safety] Physical operation requires domain safety interlocks.
+- **INV-547-190** [Governance and safety] Medical/legal/financial limits are domain-specific.
+- **INV-547-191** [Governance and safety] Human escalation is not silently bypassed.
+- **INV-547-192** [Governance and safety] Policy conflicts route to canonical governance owner.
+- **INV-547-193** [Governance and safety] Safety uncertainty is disclosed.
+- **INV-547-194** [Governance and safety] Self-model cannot override AL-544 conflicts.
+- **INV-547-195** [Governance and safety] Audit logs preserve denied actions where policy permits.
+- **INV-547-196** [Governance and safety] Deletion requests apply to self-model evidence.
+- **INV-547-197** [Governance and safety] Retention is bounded by policy.
+- **INV-547-198** [Governance and safety] No autonomous self-modification is implied.
+- **INV-547-199** [Governance and safety] Capability registry has accountable owner.
+- **INV-547-200** [Governance and safety] L1 documentation is not runtime enforcement.
+- **INV-547-201** [Learning and lifecycle] Capability learning uses verified outcomes.
+- **INV-547-202** [Learning and lifecycle] One success cannot automatically promote status to verified.
+- **INV-547-203** [Learning and lifecycle] One failure cannot automatically retire a capability.
+- **INV-547-204** [Learning and lifecycle] Learning data has selection-bias analysis.
+- **INV-547-205** [Learning and lifecycle] Evaluation sets avoid leakage where possible.
+- **INV-547-206** [Learning and lifecycle] Capability update has before/after diff.
+- **INV-547-207** [Learning and lifecycle] Update reason is recorded.
+- **INV-547-208** [Learning and lifecycle] Update owner is recorded.
+- **INV-547-209** [Learning and lifecycle] Update approval follows governance.
+- **INV-547-210** [Learning and lifecycle] Calibration update preserves old metrics.
+- **INV-547-211** [Learning and lifecycle] Model/version change triggers re-evaluation.
+- **INV-547-212** [Learning and lifecycle] Tool version change triggers dependency review.
+- **INV-547-213** [Learning and lifecycle] Environment change triggers applicability review.
+- **INV-547-214** [Learning and lifecycle] Regression creates degraded/suspended status when warranted.
+- **INV-547-215** [Learning and lifecycle] Recovery path exists for erroneous capability update.
+- **INV-547-216** [Learning and lifecycle] Memory ownership remains with AL-538.
+- **INV-547-217** [Learning and lifecycle] Learning governance remains with AL-528.
+- **INV-547-218** [Learning and lifecycle] Uncertainty representation remains integrated with AL-535.
+- **INV-547-219** [Learning and lifecycle] Executive decisions remain with AL-543.
+- **INV-547-220** [Learning and lifecycle] Error/conflict ownership remains with AL-544.
+- **INV-547-221** [Learning and lifecycle] Workspace context remains with AL-545.
+- **INV-547-222** [Learning and lifecycle] Capability evidence references canonical records.
+- **INV-547-223** [Learning and lifecycle] No duplicate capability knowledge base is introduced.
+- **INV-547-224** [Learning and lifecycle] Self-model snapshots are versioned.
+- **INV-547-225** [Learning and lifecycle] Retired claims remain auditable.
+- **INV-547-226** [Transparency and evaluation] Every user-facing capability claim is traceable.
+- **INV-547-227** [Transparency and evaluation] Every completion claim distinguishes attempted from completed.
+- **INV-547-228** [Transparency and evaluation] Every verification claim names what was checked.
+- **INV-547-229** [Transparency and evaluation] Every access claim is supported by current permission evidence.
+- **INV-547-230** [Transparency and evaluation] Every memory claim respects actual available memory sources.
+- **INV-547-231** [Transparency and evaluation] Every observation claim identifies observable source.
+- **INV-547-232** [Transparency and evaluation] Every limitation disclosure is task-relevant.
+- **INV-547-233** [Transparency and evaluation] Unknowns are explicitly labeled.
+- **INV-547-234** [Transparency and evaluation] Assumptions are distinguished from facts.
+- **INV-547-235** [Transparency and evaluation] Estimate is distinguished from measurement.
+- **INV-547-236** [Transparency and evaluation] Model-generated explanation is not proof of internal mechanism.
+- **INV-547-237** [Transparency and evaluation] Narrative does not override telemetry.
+- **INV-547-238** [Transparency and evaluation] Self-description includes version and temporal scope.
+- **INV-547-239** [Transparency and evaluation] Self-description lists relevant exclusions.
+- **INV-547-240** [Transparency and evaluation] Self-description reports unresolved gaps.
+- **INV-547-241** [Transparency and evaluation] Metacognitive metrics have denominators.
+- **INV-547-242** [Transparency and evaluation] Calibration reports include confidence intervals where possible.
+- **INV-547-243** [Transparency and evaluation] Coverage-risk curve reported for selective prediction.
+- **INV-547-244** [Transparency and evaluation] False capability claim rate tracked.
+- **INV-547-245** [Transparency and evaluation] Missed limitation rate tracked.
+- **INV-547-246** [Transparency and evaluation] Useful abstention measured by downstream outcome.
+- **INV-547-247** [Transparency and evaluation] Evaluation includes adversarial prompts.
+- **INV-547-248** [Transparency and evaluation] Evaluation includes tool outage scenarios.
+- **INV-547-249** [Transparency and evaluation] Evaluation includes domain shift.
+- **INV-547-250** [Transparency and evaluation] Evaluation does not claim consciousness from metacognitive performance.
+
+## Read-only views
+
+| View | Назначение и поля |
+|---|---|
+| capability_registry_view | canonical capability claims, operation, scope, status, version, owner |
+| capability_evidence_view | evidence type, source, trace, validity, verifier, limitations |
+| competence_profile_view | task classes, distributions, performance, uncertainty, evaluation scope |
+| capability_prerequisite_view | tools, permissions, versions, resources, dependencies, human inputs |
+| calibration_dashboard_view | confidence bins, accuracy, Brier/ECE, sample size, time window |
+| uncertainty_and_ood_view | uncertainty type, novelty indicators, applicability and domain gaps |
+| resource_feasibility_view | measured/estimated resources, quotas, deadlines, headroom |
+| tool_access_status_view | tool version, availability, authorization, account scope, checked_at |
+| introspection_trace_view | task, observed process, inference, prediction, evidence, outcome |
+| verification_and_abstention_view | risk, verification method, coverage, accept/reject, escalation |
+| capability_lifecycle_view | proposed/documented/tested/verified/degraded/suspended/retired |
+| limitations_register_view | limitation, severity, affected tasks, mitigation, owner, review trigger |
+| self_model_snapshot_view | snapshot version, source versions, validity, gaps, unresolved conflicts |
+| user_claim_audit_view | claim text, claim class, trace reference, evidence, disclosure status |
+| metacognitive_quality_view | calibration, discrimination, coverage-risk, false claims, detection latency |

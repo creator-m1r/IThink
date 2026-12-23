@@ -1332,3 +1332,83 @@ AL-AR04-041 определяет архитектурный контракт и�
 **Физические эксперименты:** только через AL-035/AL-036 с установленными разрешениями и safety gates.  
 **Runtime-применение:** только с проверкой AL-038.  
 **Основной выход:** CalibratedConclusionPackage с явными границами применимости, неопределённостью, provenance и версионируемой историей.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-041 remains canonical owner of model-adequacy evaluation, interpretation of research results and calibration of scientific conclusions. AL-511 consumes AL-041's model-criticism findings, discrepancy definitions, validation scope and residual limitations. AL-511 does not introduce another adequacy metric or replace scientific interpretation. A model that passes declared checks is only supported against those checks and does not thereby establish universal completeness.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-041 remains owner of model adequacy and scientific-result interpretation. AL-512 routes model-structure, predictive and causal claims to AL-041 or the relevant causal owner, and consumes their exact adequacy/limitation receipts. AL-512 does not define a competing model score or declare scientific adequacy.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-041 remains owner of model adequacy and scientific-result interpretation. AL-513 routes geometry/model/measurement equivalence claims to AL-041 or the relevant domain validator and consumes exact adequacy/limitation receipts. A correspondence dossier is not evidence that a digital model is empirically adequate.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-041 remains owner of scientific interpretation, engineering/practical significance, model adequacy, decision relevance, applicability domains, transferability and uncertainty qualification. AL-514 consumes AL-041's exact effect-size, model-sensitivity, engineering-threshold, safety-significance and applicability receipts when property relevance depends on empirical or modeled behavior. AL-514 organizes the property-to-task/function/constraint trace; it does not introduce another model-adequacy evaluator, statistical significance method, safety assessment or decision-relevance score. If AL-041 or the domain validator is unavailable, the dependent pathway remains unresolved or blocked.
+
+
+## AL-520 interface — cumulative evidence and model adequacy
+
+AL-041 remains the owner of interpretation of research results, model-adequacy evaluation and calibrated scientific conclusions. AL-520 submits versioned evidence-synthesis dossiers, dependence graphs, outcome-specific certainty rationales and consolidation proposals. It MUST NOT translate study counts, pooled estimates or source prestige directly into scientific truth. AL-041 reviews whether the synthesized body of evidence warrants a change in model adequacy or conclusion, preserving scope and uncertainty.
+
+
+## AL-521 interface — contradiction and model adequacy
+
+AL-041 retains scientific conclusion calibration and model-adequacy authority. AL-521 provides scoped contradiction episodes, normalized assertions, temporal/context overlap, four-valued information state and affected inference paths. AL-041 determines whether the conflict changes scientific interpretation or model adequacy; AL-521 cannot resolve model truth by selecting one assertion.
+
+
+## AL-522 interface — causal effect and model adequacy
+
+AL-522 formalizes causal questions, estimands, identification, competing causal models, interventions and counterfactual queries. AL-041 retains scientific result interpretation and model adequacy: it reviews whether causal conclusions are justified by design, assumptions, estimates and uncertainty. A numerical estimate does not become a causal conclusion merely because it is statistically precise.
+
+
+## AL-523 interface — temporal model adequacy
+
+AL-041 retains model adequacy, scientific interpretation and calibrated conclusions. AL-523 supplies horizon-specific forecast performance, uncertainty calibration, regime-specific diagnostics and failure analysis. No single score replaces domain-specific adequacy review.
+
+
+## AL-524 interface — metacognitive acquisition value
+
+AL-524 supplies predicted versus actual information value, source reliability, gap-resolution outcomes, missed signals and acquisition-policy calibration. AL-041 retains scientific interpretation and model adequacy. Attention-policy metrics are not a substitute for epistemic or scientific validation.
+
+
+## AL-525 interface — memory confidence and epistemic interpretation
+
+AL-525 exposes capture fidelity, provenance completeness, retrieval relevance, reconstruction dependence, contradiction and applicability as separate dimensions. AL-041 retains scientific interpretation and model adequacy. No single memory score substitutes for evidence quality or epistemic calibration.
+
+
+## AL-526 interface — metareasoning and plan adequacy
+
+AL-526 exposes uncertainty, model adequacy, sensitivity, robustness, resource costs and unresolved assumptions to AL-041. AL-041 retains interpretation and scientific conclusion calibration. Plan scores must not conceal uncertainty or make incomparable values appear objectively commensurable.
+
+
+## AL-527 interface — calibrated decision interpretation
+
+AL-527 exposes criterion ambiguity, model adequacy, uncertainty type, sensitivity, robustness and unresolved trade-offs to AL-041. Decision fluency or a numeric score is not calibrated evidence. AL-041 retains interpretation and conclusion calibration.
+
+
+## AL-528 interface — interpretation and model-adequacy learning
+
+AL-528 sends error-localization hypotheses, evidence-qualified discrepancies, calibration histories and proposed model revisions to AL-041. AL-041 retains interpretation, model-adequacy evaluation and calibrated conclusions. A performance change is not automatically a valid model explanation; the exact evaluation protocol, denominator, context and uncertainty must accompany every claimed improvement.
+
+
+## AL-528 interface — interpretation and model-adequacy learning
+
+AL-528 sends error-localization hypotheses, evidence-qualified discrepancies, calibration histories and proposed model revisions to AL-041. AL-041 retains interpretation, model-adequacy evaluation and calibrated conclusions. A performance change is not automatically a valid model explanation; the exact evaluation protocol, denominator, context and uncertainty must accompany every claimed improvement.
+
+
+## AL-529 interface — skill evaluation and model adequacy
+
+AL-529 provides task-family and context-specific competence evidence, validation protocols, uncertainty and transfer limits to AL-041. AL-041 retains interpretation, model adequacy and calibrated conclusions. Fluency, speed or a successful benchmark alone is not evidence of broad competence.
+
+
+## AL-530 interface — formalization and semantic claim calibration
+
+AL-530 supplies explicit representation contracts, formal assumptions, scope and transformation receipts to AL-041. AL-041 retains interpretation, model adequacy and scientific conclusion calibration. A syntactically valid or formally derivable expression is not automatically an empirically adequate model or true claim.

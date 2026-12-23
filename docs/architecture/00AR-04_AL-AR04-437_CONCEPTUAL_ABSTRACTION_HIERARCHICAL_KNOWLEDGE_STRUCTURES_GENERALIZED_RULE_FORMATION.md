@@ -269,3 +269,28 @@ Acceptance requires:
 Open questions: how to discover task-relevant invariants without overfitting; how to distinguish defining properties from correlates under confounding; how to combine feature and relational abstraction; how to represent fuzzy boundaries without making decisions irreproducible; how to discover mathematical concepts from examples while preserving proof obligations; how to detect when one concept should split; how to distinguish stable cross-domain mechanisms from superficial analogy; how to prevent hierarchy inheritance from amplifying errors; how to evaluate generalization beyond a finite sample; how to set minimum evidence thresholds for different risks.
 
 Abstraction is an epistemic operation over representations, not a guarantee of truth. Generalization remains conditional on sample coverage, domain assumptions and test design. Biological theories provide hypotheses and inspiration, not proof that the software reproduces human cognition.
+
+
+## AL-515 interface contract — abstraction in explanatory packages
+
+AL-437 remains owner of abstraction candidate discovery, invariant identification, hierarchical knowledge structures, generalized rule formation and transfer evaluation. AL-515 consumes the selected abstraction candidate and its evidence/transfer receipts to determine whether the abstraction level covers the explanation contract's obligations and permits drill-down to source instances, exceptions and counterexamples. AL-515 does not discover abstractions, promote generalized rules or independently certify transfer. If an abstraction hides a required mechanism, boundary condition or local failure, AL-515 requests a lower-level view or marks the explanation inadequate for the intended use.
+
+
+## AL-516 interface — abstraction levels
+
+AL-516 consumes AL-437-owned abstraction hierarchy and transfer constraints to expose overview-to-detail paths. It MUST retain links from each abstraction to source instances, exceptions, disanalogies and validity conditions. Layering does not authorize creation of new abstractions or omission of known counterexamples.
+
+
+## AL-517 interface — abstraction-aware understanding evidence
+
+AL-437 owns abstraction discovery, hierarchical knowledge structures, generalization and transfer constraints. AL-517 consumes AL-437-approved concept levels, prerequisite links, exception sets and validity domains to formulate target-specific diagnostic probes and transfer tasks. An inability to transfer a principle MUST NOT automatically be interpreted as failure to understand its original case; the probe must respect the abstraction's declared scope and domain conditions. AL-517 cannot create or modify generalized rules, erase counterexamples or infer a new abstraction from one learner response.
+
+
+## AL-518 interface — transfer and generalization evidence
+
+AL-437 remains the sole owner of abstraction discovery, hierarchical knowledge structures and accepted generalized rules. AL-518 supplies characterized source/target cases, candidate structural mappings, boundary cases, counterexamples and transfer evidence for AL-437 review. AL-518 MUST NOT promote a candidate abstraction to an accepted rule without a versioned AL-437/domain-owner generalization receipt that states quantifier, validity domain, preconditions, counterexamples and uncertainty. Transfer success in a finite set of cases does not establish an unrestricted universal rule.
+
+
+## AL-519 interface — hypothesis and generalization handoff
+
+AL-437 remains the owner of abstraction discovery and generalized structures. AL-519 may submit observation-derived regularity candidates, alternative rule formulations, counterexamples and scope tests. AL-437 reviews and issues any accepted abstraction/generalization receipt. AL-519 MUST NOT independently promote an observed pattern or finite sample to a general rule.

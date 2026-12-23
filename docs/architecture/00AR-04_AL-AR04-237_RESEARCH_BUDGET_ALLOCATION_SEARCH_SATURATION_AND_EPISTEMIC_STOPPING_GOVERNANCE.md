@@ -943,3 +943,11 @@ Monahan, *Optimal Stopping in a Partially Observable Markov Process with Costly 
 **Запрещено заявлять:** «AL-237 реализован», «исследовательская остановка оптимальна», «насыщение доказано», «CI прошёл» или «IThink научился любопытству» без проверяемых свидетельств.
 
 **Следующий логический шаг:** провести отдельный аудит реестра AL-AR04, разрешить коллизию AL-234 и проверить архитектурную согласованность контрактов AL-234/235/236/237. Затем можно проектировать AL-238 — оценку устойчивости знаний во времени, условия повторной проверки и планирование ревалидации. Не начинать AL-238 до устранения неоднозначности ссылок, влияющей на его входы.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-237 remains owner of research budget allocation, search saturation and epistemic stopping decisions. AL-511 exposes unresolved coverage obligations and their decision relevance; AL-237 decides whether further search is justified under the resource envelope. Search saturation never converts UNKNOWN_COVERAGE into complete coverage. A stop decision records a bounded stopping rationale, not proof that no additional knowledge exists.
+
+### AL-511 registry-collision correction note
+A fresh recursive repository-tree inspection found three distinct files carrying the identifier AL-AR04-234, not two: the curiosity/knowledge-gap document, the civilian alternative-futures document and the early-warning/degradation document. AL-511 therefore requires exact path-and-title references. This note corrects the observed inventory count; it does not rename or renumber any document.

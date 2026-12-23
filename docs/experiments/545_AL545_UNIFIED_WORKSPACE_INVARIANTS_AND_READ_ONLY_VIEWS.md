@@ -1,0 +1,276 @@
+# AL-AR04-545 — Unified Workspace Invariants and Read-only Views
+
+**Статус:** L1 documentary invariants; not runtime-enforced.
+
+## Invariants
+
+- **INV-545-001** [Workspace identity and canonical ownership] Существует один логический shared-workspace contract для согласования когнитивных функций.
+- **INV-545-002** [Workspace identity and canonical ownership] Workspace не является отдельной когнитивной личностью или агентом.
+- **INV-545-003** [Workspace identity and canonical ownership] Workspace не является второй canonical memory.
+- **INV-545-004** [Workspace identity and canonical ownership] Workspace не является второй ontology или World Model.
+- **INV-545-005** [Workspace identity and canonical ownership] Каждая функция сохраняет собственную canonical ответственность.
+- **INV-545-006** [Workspace identity and canonical ownership] Каждый интерфейс имеет стабильный идентификатор.
+- **INV-545-007** [Workspace identity and canonical ownership] Каждый интерфейс имеет версию схемы.
+- **INV-545-008** [Workspace identity and canonical ownership] Каждый producer идентифицирован.
+- **INV-545-009** [Workspace identity and canonical ownership] Каждый consumer идентифицирован.
+- **INV-545-010** [Workspace identity and canonical ownership] Каждая запись имеет canonical owner или явный unknown owner.
+- **INV-545-011** [Workspace identity and canonical ownership] Рабочая проекция не подменяет исходный объект.
+- **INV-545-012** [Workspace identity and canonical ownership] Ссылка на объект предпочтительнее копирования полного объекта.
+- **INV-545-013** [Workspace identity and canonical ownership] Дубликаты identity выявляются до создания новой сущности.
+- **INV-545-014** [Workspace identity and canonical ownership] Представления не смешиваются с canonical identity.
+- **INV-545-015** [Workspace identity and canonical ownership] Владелец данных определяет правила обновления.
+- **INV-545-016** [Workspace identity and canonical ownership] Workspace не меняет чужую canonical запись напрямую.
+- **INV-545-017** [Workspace identity and canonical ownership] Обновление проходит через владельца или разрешённый контракт.
+- **INV-545-018** [Workspace identity and canonical ownership] Неизвестный владелец не назначается догадкой.
+- **INV-545-019** [Workspace identity and canonical ownership] Граница полномочий явна для каждого маршрута.
+- **INV-545-020** [Workspace identity and canonical ownership] Версии интерфейсов сохраняются в lineage.
+- **INV-545-021** [Workspace identity and canonical ownership] Старые версии имеют правила совместимости.
+- **INV-545-022** [Workspace identity and canonical ownership] Удаление интерфейса требует проверки потребителей.
+- **INV-545-023** [Workspace identity and canonical ownership] Ссылки на владельцев не теряются при агрегации.
+- **INV-545-024** [Workspace identity and canonical ownership] Системные функции не получают привилегий через общий доступ.
+- **INV-545-025** [Workspace identity and canonical ownership] Документальная схема не считается runtime реализацией.
+- **INV-545-026** [Message identity and provenance] Каждое сообщение имеет уникальный event identity.
+- **INV-545-027** [Message identity and provenance] Каждое сообщение имеет типизированный kind.
+- **INV-545-028** [Message identity and provenance] Каждое сообщение имеет scope.
+- **INV-545-029** [Message identity and provenance] Каждое сообщение имеет producer identity.
+- **INV-545-030** [Message identity and provenance] Каждое сообщение содержит timestamp semantics.
+- **INV-545-031** [Message identity and provenance] Каждое сообщение содержит schema version.
+- **INV-545-032** [Message identity and provenance] Каждое сообщение сохраняет provenance.
+- **INV-545-033** [Message identity and provenance] Каждое сообщение различает source time и processing time.
+- **INV-545-034** [Message identity and provenance] Каждое сообщение различает факты, гипотезы и выводы.
+- **INV-545-035** [Message identity and provenance] Неопределённость передаётся явно.
+- **INV-545-036** [Message identity and provenance] Частичный результат маркируется partial.
+- **INV-545-037** [Message identity and provenance] Предварительный результат маркируется provisional.
+- **INV-545-038** [Message identity and provenance] Неизвестное состояние не кодируется как false.
+- **INV-545-039** [Message identity and provenance] Отсутствие поля не интерпретируется без schema rule.
+- **INV-545-040** [Message identity and provenance] Единицы измерения сохраняются.
+- **INV-545-041** [Message identity and provenance] Локаль и timezone сохраняются, когда существенны.
+- **INV-545-042** [Message identity and provenance] Связи с исходными артефактами сохраняются.
+- **INV-545-043** [Message identity and provenance] Трансформации регистрируются в lineage.
+- **INV-545-044** [Message identity and provenance] Утрата provenance блокирует повышение статуса утверждения.
+- **INV-545-045** [Message identity and provenance] Подпись или trust label не выдумывается.
+- **INV-545-046** [Message identity and provenance] Untrusted content остаётся untrusted после broadcast.
+- **INV-545-047** [Message identity and provenance] Секретные данные не копируются в общедоступный envelope.
+- **INV-545-048** [Message identity and provenance] Envelope не даёт полномочий на действие.
+- **INV-545-049** [Message identity and provenance] Replay не создаёт новую логическую операцию без idempotency policy.
+- **INV-545-050** [Message identity and provenance] Аудит сохраняет superseded messages.
+- **INV-545-051** [Selection and global availability] Global availability определяется политикой отбора.
+- **INV-545-052** [Selection and global availability] Не вся информация автоматически транслируется всем функциям.
+- **INV-545-053** [Selection and global availability] Relevance имеет явное основание.
+- **INV-545-054** [Selection and global availability] Urgency не тождественна importance.
+- **INV-545-055** [Selection and global availability] Goal linkage сохраняет canonical goal reference.
+- **INV-545-056** [Selection and global availability] Novelty не является достаточным основанием broadcast.
+- **INV-545-057** [Selection and global availability] Uncertainty может повысить необходимость проверки, но не истинность.
+- **INV-545-058** [Selection and global availability] Safety-critical event имеет определённый путь доставки.
+- **INV-545-059** [Selection and global availability] Access policy проверяется до распространения.
+- **INV-545-060** [Selection and global availability] Purpose limitation проверяется до распространения.
+- **INV-545-061** [Selection and global availability] Least privilege применяется к получателям.
+- **INV-545-062** [Selection and global availability] Каждый broadcast имеет recipient scope.
+- **INV-545-063** [Selection and global availability] Каждый broadcast имеет expiry или invalidation semantics.
+- **INV-545-064** [Selection and global availability] Доступность не означает обработку.
+- **INV-545-065** [Selection and global availability] Доставка не означает acknowledgement.
+- **INV-545-066** [Selection and global availability] Acknowledgement не означает понимание или принятие.
+- **INV-545-067** [Selection and global availability] Processing не означает согласие с содержимым.
+- **INV-545-068** [Selection and global availability] Rejection потребителя сохраняется.
+- **INV-545-069** [Selection and global availability] Таймаут потребителя видим.
+- **INV-545-070** [Selection and global availability] Отзыв доступа распространяется на рабочие копии.
+- **INV-545-071** [Selection and global availability] Приоритет не отменяет ограничения безопасности.
+- **INV-545-072** [Selection and global availability] Workspace capacity ограничена и управляется.
+- **INV-545-073** [Selection and global availability] Eviction не удаляет canonical memory.
+- **INV-545-074** [Selection and global availability] Eviction сохраняет ссылки на восстановление при необходимости.
+- **INV-545-075** [Selection and global availability] Потеря глобальной доступности не объявляется потерей знания.
+- **INV-545-076** [Integration and consistency] Интеграция сохраняет исходные контексты.
+- **INV-545-077** [Integration and consistency] Разные scopes не объединяются без правила.
+- **INV-545-078** [Integration and consistency] Temporal snapshots не смешиваются с live state.
+- **INV-545-079** [Integration and consistency] Event time отличается от arrival time.
+- **INV-545-080** [Integration and consistency] Causal order не выводится только из времени прибытия.
+- **INV-545-081** [Integration and consistency] Версии данных сравниваются явно.
+- **INV-545-082** [Integration and consistency] Conflicting updates не разрешаются произвольным last-write-wins.
+- **INV-545-083** [Integration and consistency] Consistency level snapshot указывается.
+- **INV-545-084** [Integration and consistency] Snapshot имеет version boundary.
+- **INV-545-085** [Integration and consistency] Незавершённые updates перечислены.
+- **INV-545-086** [Integration and consistency] Partial integration маркируется.
+- **INV-545-087** [Integration and consistency] Dependency readiness проверяется.
+- **INV-545-088** [Integration and consistency] Blocked dependency видима.
+- **INV-545-089** [Integration and consistency] Missing dependency не считается пустым результатом.
+- **INV-545-090** [Integration and consistency] Stale input выявляется.
+- **INV-545-091** [Integration and consistency] Invalidated reference не используется как актуальный.
+- **INV-545-092** [Integration and consistency] Cross-functional contradiction направляется в AL-544.
+- **INV-545-093** [Integration and consistency] Конфликт не скрывается агрегацией.
+- **INV-545-094** [Integration and consistency] Слияние сохраняет альтернативные версии.
+- **INV-545-095** [Integration and consistency] Синтез содержит ссылки на исходные вклады.
+- **INV-545-096** [Integration and consistency] Потеря семантики при нормализации проверяется.
+- **INV-545-097** [Integration and consistency] Неоднозначная единица блокирует количественное слияние.
+- **INV-545-098** [Integration and consistency] Несовместимые типы не приводятся молча.
+- **INV-545-099** [Integration and consistency] Воспроизводимость snapshot поддерживается.
+- **INV-545-100** [Integration and consistency] Derived view не объявляется canonical truth.
+- **INV-545-101** [Delivery, ordering and resilience] Delivery имеет отдельный lifecycle.
+- **INV-545-102** [Delivery, ordering and resilience] Delivery и acknowledgement различаются.
+- **INV-545-103** [Delivery, ordering and resilience] Acknowledgement и processing различаются.
+- **INV-545-104** [Delivery, ordering and resilience] Processing и successful integration различаются.
+- **INV-545-105** [Delivery, ordering and resilience] Timeout не равен отказу producer.
+- **INV-545-106** [Delivery, ordering and resilience] Повторная доставка безопасна по idempotency contract.
+- **INV-545-107** [Delivery, ordering and resilience] Duplicate detection сохраняет исходный event reference.
+- **INV-545-108** [Delivery, ordering and resilience] Replay имеет declared scope.
+- **INV-545-109** [Delivery, ordering and resilience] Ordering policy определена для каждого stream.
+- **INV-545-110** [Delivery, ordering and resilience] Causal dependencies имеют явные references.
+- **INV-545-111** [Delivery, ordering and resilience] Out-of-order arrival обрабатывается явно.
+- **INV-545-112** [Delivery, ordering and resilience] Backpressure ограничивает queue growth.
+- **INV-545-113** [Delivery, ordering and resilience] Overload policy не теряет safety-critical events без alarm.
+- **INV-545-114** [Delivery, ordering and resilience] Deferred event сохраняет priority and expiry.
+- **INV-545-115** [Delivery, ordering and resilience] Shedding записывается в audit.
+- **INV-545-116** [Delivery, ordering and resilience] Bounded concurrency ограничивает fan-out.
+- **INV-545-117** [Delivery, ordering and resilience] Consumer failure не блокирует всю систему без обоснования.
+- **INV-545-118** [Delivery, ordering and resilience] Retry policy имеет предел и stop condition.
+- **INV-545-119** [Delivery, ordering and resilience] Retry не дублирует external side effect.
+- **INV-545-120** [Delivery, ordering and resilience] Dead-letter state видим и восстанавливаем по policy.
+- **INV-545-121** [Delivery, ordering and resilience] Partial outage отражается в consistency status.
+- **INV-545-122** [Delivery, ordering and resilience] Graceful degradation объявляет отсутствующие функции.
+- **INV-545-123** [Delivery, ordering and resilience] Отсутствующая функция не имитируется выдуманным результатом.
+- **INV-545-124** [Delivery, ordering and resilience] Recovery сверяет версии и invalidation.
+- **INV-545-125** [Delivery, ordering and resilience] Сбой маршрутизации оставляет audit trace.
+- **INV-545-126** [Cross-functional coordination] Task context содержит canonical task reference.
+- **INV-545-127** [Cross-functional coordination] Goal reference принадлежит AL-542.
+- **INV-545-128** [Cross-functional coordination] Focus and switch state принадлежит AL-543.
+- **INV-545-129** [Cross-functional coordination] Error findings принадлежат AL-544.
+- **INV-545-130** [Cross-functional coordination] Reasoning artifacts принадлежат AL-540.
+- **INV-545-131** [Cross-functional coordination] Inquiry and experiment artifacts принадлежат AL-541.
+- **INV-545-132** [Cross-functional coordination] Evidence provenance принадлежит AL-512/513.
+- **INV-545-133** [Cross-functional coordination] Memory lifecycle принадлежит AL-538.
+- **INV-545-134** [Cross-functional coordination] Learning governance принадлежит AL-528.
+- **INV-545-135** [Cross-functional coordination] Uncertainty representation интегрируется с AL-535.
+- **INV-545-136** [Cross-functional coordination] Workspace не копирует полные реестры владельцев.
+- **INV-545-137** [Cross-functional coordination] Потребитель получает минимально достаточный контекст.
+- **INV-545-138** [Cross-functional coordination] Каждый вклад имеет owner.
+- **INV-545-139** [Cross-functional coordination] Каждый вклад имеет status.
+- **INV-545-140** [Cross-functional coordination] Каждый вклад имеет dependencies.
+- **INV-545-141** [Cross-functional coordination] Параллельные результаты не сливаются без reconciliation.
+- **INV-545-142** [Cross-functional coordination] Разногласия потребителей сохраняются.
+- **INV-545-143** [Cross-functional coordination] Consumer acknowledgement не означает согласие.
+- **INV-545-144** [Cross-functional coordination] Невозможность потребителя обработать контекст видима.
+- **INV-545-145** [Cross-functional coordination] Handoff сохраняет checkpoint references.
+- **INV-545-146** [Cross-functional coordination] Resume требует revalidation при stale state.
+- **INV-545-147** [Cross-functional coordination] Один task context не смешивает независимые user scopes.
+- **INV-545-148** [Cross-functional coordination] Кросс-функциональная координация не создаёт общего права действий.
+- **INV-545-149** [Cross-functional coordination] Отсутствие ответа не подменяется позитивным ответом.
+- **INV-545-150** [Cross-functional coordination] Интеграция не скрывает canonical responsibility.
+- **INV-545-151** [Security, trust and governance] Каждый маршрут проверяет permission.
+- **INV-545-152** [Security, trust and governance] Каждый получатель проверяется на eligibility.
+- **INV-545-153** [Security, trust and governance] Sensitive labels сохраняются при трансформации.
+- **INV-545-154** [Security, trust and governance] Data minimization применяется к broadcast.
+- **INV-545-155** [Security, trust and governance] Purpose limitation остаётся проверяемым.
+- **INV-545-156** [Security, trust and governance] Untrusted input не становится trusted при агрегации.
+- **INV-545-157** [Security, trust and governance] Adversarial content имеет маркировку происхождения.
+- **INV-545-158** [Security, trust and governance] Speculative claims не маркируются как verified.
+- **INV-545-159** [Security, trust and governance] User data не выходит за scope без authority.
+- **INV-545-160** [Security, trust and governance] Revocation распространяется на downstream views.
+- **INV-545-161** [Security, trust and governance] Access denial записывается без утечки защищённого содержимого.
+- **INV-545-162** [Security, trust and governance] Audit доступен только уполномоченным субъектам.
+- **INV-545-163** [Security, trust and governance] Broadcast не является approval.
+- **INV-545-164** [Security, trust and governance] Visibility не является authorization.
+- **INV-545-165** [Security, trust and governance] Workspace не может сам расширить policy.
+- **INV-545-166** [Security, trust and governance] Внешнее действие требует отдельной authority path.
+- **INV-545-167** [Security, trust and governance] Физическое воздействие имеет отдельное управление.
+- **INV-545-168** [Security, trust and governance] Human approval не подразумевается по умолчанию.
+- **INV-545-169** [Security, trust and governance] Конфликт authority передаётся governance owner.
+- **INV-545-170** [Security, trust and governance] Нарушение policy блокирует маршрут.
+- **INV-545-171** [Security, trust and governance] Скрытые трансформации запрещены.
+- **INV-545-172** [Security, trust and governance] Trust labels не повышаются автоматически.
+- **INV-545-173** [Security, trust and governance] Data retention следует canonical policy.
+- **INV-545-174** [Security, trust and governance] Workspace snapshots не обходят deletion policy.
+- **INV-545-175** [Security, trust and governance] Security exceptions имеют owner и expiry.
+- **INV-545-176** [Observability and quality] Каждый event имеет observable lifecycle.
+- **INV-545-177** [Observability and quality] Измеряется delivery latency.
+- **INV-545-178** [Observability and quality] Измеряется processing latency.
+- **INV-545-179** [Observability and quality] Измеряется integration latency.
+- **INV-545-180** [Observability and quality] Измеряется freshness.
+- **INV-545-181** [Observability and quality] Измеряется provenance completeness.
+- **INV-545-182** [Observability and quality] Измеряется schema compatibility.
+- **INV-545-183** [Observability and quality] Измеряется consumer coverage.
+- **INV-545-184** [Observability and quality] Измеряется unresolved dependency rate.
+- **INV-545-185** [Observability and quality] Измеряется stale reference rate.
+- **INV-545-186** [Observability and quality] Измеряется duplicate/replay rate.
+- **INV-545-187** [Observability and quality] Измеряется context loss.
+- **INV-545-188** [Observability and quality] Измеряется conflict propagation latency.
+- **INV-545-189** [Observability and quality] Измеряется false broadcast rate.
+- **INV-545-190** [Observability and quality] Измеряется missed critical event rate.
+- **INV-545-191** [Observability and quality] Метрики имеют denominator.
+- **INV-545-192** [Observability and quality] Метрики имеют time window.
+- **INV-545-193** [Observability and quality] Метрики имеют versioned definition.
+- **INV-545-194** [Observability and quality] Метрики не подменяют primary task outcome.
+- **INV-545-195** [Observability and quality] Latency не оптимизируется ценой безопасности.
+- **INV-545-196** [Observability and quality] Coverage не приравнивается к comprehension.
+- **INV-545-197** [Observability and quality] Ack rate не приравнивается к usefulness.
+- **INV-545-198** [Observability and quality] Snapshot consistency failures видимы.
+- **INV-545-199** [Observability and quality] Observability gaps регистрируются.
+- **INV-545-200** [Observability and quality] Quality report сохраняет limitations.
+- **INV-545-201** [Lifecycle and evolution] Workspace derived state имеет reconstruction path.
+- **INV-545-202** [Lifecycle and evolution] Reconstruction сохраняет source lineage.
+- **INV-545-203** [Lifecycle and evolution] Schema evolution имеет migration mapping.
+- **INV-545-204** [Lifecycle and evolution] Breaking change объявляется до rollout.
+- **INV-545-205** [Lifecycle and evolution] Consumer impact оценивается.
+- **INV-545-206** [Lifecycle and evolution] Deprecated interface имеет срок и owner.
+- **INV-545-207** [Lifecycle and evolution] Compatibility layer имеет expiry.
+- **INV-545-208** [Lifecycle and evolution] Canonical owner подтверждает изменение принадлежащего ему контракта.
+- **INV-545-209** [Lifecycle and evolution] Historical events остаются интерпретируемыми по версии schema.
+- **INV-545-210** [Lifecycle and evolution] Unknown schema не парсится молча.
+- **INV-545-211** [Lifecycle and evolution] Reprocessing сохраняет исходный event identity.
+- **INV-545-212** [Lifecycle and evolution] Reprocessing не переписывает audit history.
+- **INV-545-213** [Lifecycle and evolution] Workspace rebuild имеет snapshot boundary.
+- **INV-545-214** [Lifecycle and evolution] Rebuild сообщает неполноту источников.
+- **INV-545-215** [Lifecycle and evolution] Data retention и deletion соблюдаются при rebuild.
+- **INV-545-216** [Lifecycle and evolution] Revoked data не восстанавливается из stale snapshot.
+- **INV-545-217** [Lifecycle and evolution] Version conflict блокирует небезопасное merge.
+- **INV-545-218** [Lifecycle and evolution] Rollback interface change документируется.
+- **INV-545-219** [Lifecycle and evolution] Evolution не создаёт parallel ontology.
+- **INV-545-220** [Lifecycle and evolution] Evolution не создаёт parallel memory.
+- **INV-545-221** [Lifecycle and evolution] Evolution не создаёт independent agent.
+- **INV-545-222** [Lifecycle and evolution] Evolution не изменяет policy без governance.
+- **INV-545-223** [Lifecycle and evolution] L1 design contract отделён от implementation.
+- **INV-545-224** [Lifecycle and evolution] Runtime readiness не предполагается из документа.
+- **INV-545-225** [Lifecycle and evolution] Validation claims соответствуют реально выполненным проверкам.
+- **INV-545-226** [Global coherence and cognitive boundaries] Глобальный контекст остаётся ограниченным и целевым.
+- **INV-545-227** [Global coherence and cognitive boundaries] Локальная специализированная обработка сохраняется.
+- **INV-545-228** [Global coherence and cognitive boundaries] Broadcast не требует полной синхронизации всех функций.
+- **INV-545-229** [Global coherence and cognitive boundaries] Разные функции могут сохранять различные временные состояния с явными версиями.
+- **INV-545-230** [Global coherence and cognitive boundaries] Глобальная доступность не тождественна сознанию.
+- **INV-545-231** [Global coherence and cognitive boundaries] Workspace не заявляет subjective experience.
+- **INV-545-232** [Global coherence and cognitive boundaries] Информационная интеграция не доказывает феноменальное сознание.
+- **INV-545-233** [Global coherence and cognitive boundaries] Нейробиологическая аналогия не является доказательством архитектурной идентичности.
+- **INV-545-234** [Global coherence and cognitive boundaries] Локальная автономия не отменяет canonical governance.
+- **INV-545-235** [Global coherence and cognitive boundaries] Глобальная согласованность не достигается удалением dissenting evidence.
+- **INV-545-236** [Global coherence and cognitive boundaries] Unresolved conflicts остаются видимыми.
+- **INV-545-237** [Global coherence and cognitive boundaries] Различие мнений не автоматически является системной ошибкой.
+- **INV-545-238** [Global coherence and cognitive boundaries] Синтез не стирает источник вклада.
+- **INV-545-239** [Global coherence and cognitive boundaries] Одна рабочая проекция не считается полной картиной мира.
+- **INV-545-240** [Global coherence and cognitive boundaries] Missing data не замещается plausible completion.
+- **INV-545-241** [Global coherence and cognitive boundaries] Критические ограничения доступны всем релевантным decision paths.
+- **INV-545-242** [Global coherence and cognitive boundaries] Task context имеет explicit validity window.
+- **INV-545-243** [Global coherence and cognitive boundaries] Context switch сохраняет и проверяет состояние.
+- **INV-545-244** [Global coherence and cognitive boundaries] Global priority не подменяет local authority.
+- **INV-545-245** [Global coherence and cognitive boundaries] Контекстное загрязнение обнаруживается.
+- **INV-545-246** [Global coherence and cognitive boundaries] Рабочее пространство не хранит бесконечную историю в активном контексте.
+- **INV-545-247** [Global coherence and cognitive boundaries] Полная история доступна через canonical references по policy.
+- **INV-545-248** [Global coherence and cognitive boundaries] Сжатие сохраняет ссылку на полную запись.
+- **INV-545-249** [Global coherence and cognitive boundaries] Согласование проверяется на end-to-end trace.
+- **INV-545-250** [Global coherence and cognitive boundaries] Ни одна функция не становится скрытым homunculus или единственным арбитром.
+
+## Read-only views
+
+| View | Назначение и поля |
+|---|---|
+| workspace_event_registry_view | event identity, kind, producer, schema, scope |
+| canonical_interface_registry_view | owner, interface version, producer/consumer contracts |
+| content_selection_view | relevance, urgency, goal links, selection rationale |
+| broadcast_delivery_view | recipients, delivery, acknowledgement, processing states |
+| provenance_lineage_view | source, transformations, artifact references, trust labels |
+| workspace_snapshot_view | snapshot boundary, consistency level, pending updates |
+| cross_function_context_view | task context, canonical references, validity window |
+| dependency_readiness_view | prerequisites, blocked/partial/stale status |
+| temporal_reconciliation_view | event time, processing time, causal links, versions |
+| conflict_propagation_view | AL-544 findings, affected consumers, resolution status |
+| capacity_backpressure_view | queue depth, bounded concurrency, deferred events |
+| access_policy_route_view | purpose, sensitivity, recipients, permission outcomes |
+| consumer_coverage_view | required consumers, acknowledgement, processing gaps |
+| integration_quality_view | freshness, latency, loss, reliability, consistency |
+| workspace_reconstruction_view | source events, rebuild boundary, omitted/revoked data |

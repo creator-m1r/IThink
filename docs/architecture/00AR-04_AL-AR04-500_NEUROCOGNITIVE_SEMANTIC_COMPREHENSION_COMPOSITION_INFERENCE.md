@@ -567,3 +567,13 @@ N400/P600, активация отдельных областей и успеш�
 - README и source catalog обновлены.
 - Все сценарии остаются планом до фактического выполнения.
 - Документальная проверка не объявляется runtime, нейрофизиологической или биологической валидацией.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-500 remains a research-to-engineering specification for semantic comprehension and compositional interpretation, not a second runtime. Interpretation traces passed to AL-436 may be accompanied by AL-512 RCC references that distinguish formal, empirical, measurement, causal, historical, normative, fictional and computational claim classes. AL-512 must preserve AL-500's scope and must not implement a competing parser or semantic engine.
+
+
+## AL-530 interface — research supplement and implementation ownership
+
+AL-500 remains a research supplement for neurocognitive semantic comprehension and composition. AL-530 consumes its evidence and maps research findings to testable architecture contracts without duplicating AL-500 procedures or claiming that human neurocognitive mechanisms are implemented in IThink.

@@ -277,3 +277,8 @@ AL-506 — документальная межмодульная специфи�
 ## 11. Трассировка владельцев
 
 AL-438 discovery → AL-468 epistemic evidence → AL-427/032 decision frame → AL-439 attention policy → AL-045 within-task metareasoning → AL-046 cross-task allocation → AL-434 physical grant → AL-441 cognitive sequencing → AL-420 dispatch → AL-073 execution → verification and canonical memory/provenance owners. AL-039 acquires external information; AL-505 provides temporal contracts; AL-417 independently governs external effects. AL-506 validates the interface chain only.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-506 remains owner of cross-module epistemic-effort coordination. AL-507 returns only owner-qualified evidence about predicted versus realized information value, computation benefit, resource cost, outcome status and unresolved obligations. AL-506 may use this evidence in future effort coordination only after relevant owners acknowledge it; it cannot reinterpret raw outcomes as an autonomous policy update. A completed effort episode is not automatically a successful learning episode. AL-505 temporal lineage and canonical provenance remain mandatory for delayed outcomes, revisions and invalidation.

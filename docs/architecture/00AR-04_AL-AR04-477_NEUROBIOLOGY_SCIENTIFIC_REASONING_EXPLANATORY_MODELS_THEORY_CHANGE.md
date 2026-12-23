@@ -422,3 +422,88 @@ Read-only mapping to AL-095/100/247/248/249/250/423/427/435/436/437/441/214/182/
 - Не создаются scientific reasoning agent, theory engine, explanation database или новый causal engine.
 - Нет runtime, SQL, эмпирических экспериментов, клинических процедур, neural recordings/stimulation, CI или GitHub Actions.
 - Структурные проверки не доказывают истинность причинной теории или эффективность IThink.
+
+
+## AL-515 interface contract — scientific explanation adequacy
+
+AL-477 remains owner of scientific reasoning, explanation-family analysis, hypothesis comparison, mechanistic/causal model review, empirical fit, falsification, theory revision and scientific explanatory limits. AL-515 consumes AL-477 review receipts to assemble the explanation contract and check obligation coverage, provenance, scope, omissions and reconstructibility. It does not create a second scientific reasoning or theory-evaluation engine. AL-477 determines whether scientific claims and explanatory models meet the relevant scientific norms; AL-515 checks that a particular explanation package faithfully presents those results and limitations for its declared use. A completed AL-515 dossier cannot upgrade a hypothesis or model to established scientific truth.
+
+
+## AL-516 interface — scientific explanation order
+
+AL-516 consumes AL-477/domain-reviewed explanation-mode and theory-comparison receipts. It MUST keep empirical support, model assumptions, explanatory mechanism, prediction, contrast and unresolved anomalies distinguishable. A preferred pedagogical order cannot upgrade a hypothesis or theory into an established fact.
+
+
+## AL-519 interface — scientific reasoning and theory revision
+
+AL-477 retains authority for scientific/mechanistic model validity and theory-change review. AL-519 coordinates question framing, competing hypothesis sets, prediction derivation, discriminating test design and evidence dossiers, then requests AL-477 review for mechanism and model claims. Failed predictions trigger explicit audit of hypothesis, auxiliary assumptions, measurement and execution; no unbounded ad hoc rescue is permitted.
+
+
+## AL-520 interface — theory and scientific model review
+
+AL-477 retains scientific reasoning, mechanistic model validity and theory-change review. AL-520 provides the cross-study evidence body, study-dependence map, heterogeneity analysis, contradiction register and robustness results. AL-477 determines whether scientific/mechanistic model implications are warranted; pooled estimates do not bypass model assumptions or domain review.
+
+
+## AL-521 interface — theory conflict and mechanistic review
+
+AL-477 retains scientific/mechanistic model validity and theory-change review. AL-521 detects incompatibilities among model assertions, assumptions, predictions and observations, and localizes the shared comparison scope. AL-477 evaluates model implications; a conflict episode or four-valued state does not establish a theory's falsity.
+
+
+## AL-522 interface — mechanism and theory validity
+
+AL-477 retains scientific/mechanistic model validity and theory review. AL-522 provides traceable mechanism representations, intermediate signatures, causal graphs and competing structural models. AL-477 evaluates explanatory adequacy and scientific validity; mechanistic narrative plausibility alone is insufficient.
+
+
+## AL-523 interface — dynamic mechanism validity
+
+AL-477 reviews whether dynamic mechanisms, transition laws, feedback, constraints and model revisions are scientifically adequate. AL-523 supplies time-indexed mechanism trajectories and validation evidence; predictive fit alone does not establish a correct mechanism.
+
+
+## AL-524 interface — attention to model-relevant evidence
+
+AL-524 uses scientific model uncertainty, mechanism-specific gaps and evidence needs to allocate acquisition effort. AL-477 retains scientific/mechanistic model validity and theory review. Information acquisition may reveal model inadequacy but does not independently revise or validate a theory.
+
+
+## AL-525 interface — scientific memory and model abstraction
+
+AL-525 may consolidate episodes into candidate concepts, rules and procedures with full lineage, counterexamples and scope. AL-477 retains scientific/mechanistic model validity and theory review. Biological memory research informs functional distinctions but does not establish that IThink reproduces neural mechanisms.
+
+
+## AL-526 interface — scientific and mechanistic review of plans
+
+AL-526 may use scientific models to evaluate plan feasibility and consequences. AL-477 retains scientific/mechanistic validity and theory review. A coherent plan or brain-inspired control analogy is not proof of biological equivalence, scientific correctness or operational safety.
+
+
+## AL-526 interface — scientific and mechanistic review of plans
+
+AL-526 may use scientific models to evaluate plan feasibility and consequences. AL-477 retains scientific/mechanistic validity and theory review. A coherent plan or brain-inspired control analogy is not proof of biological equivalence, scientific correctness or operational safety.
+
+
+## AL-527 interface — scientific validity of decision models
+
+AL-527 may use scientific models to predict consequences, but AL-477 retains scientific and mechanistic validity review. Formal decision-analysis methods and behavioral findings have domain limits; they do not prove a universal model of human judgment or normative correctness.
+
+
+## AL-527 interface — scientific validity of decision models
+
+AL-527 may use scientific models to predict consequences, but AL-477 retains scientific and mechanistic validity review. Formal decision-analysis methods and behavioral findings have domain limits; they do not prove a universal model of human judgment or normative correctness.
+
+
+## AL-528 interface — scientific validity of learning revisions
+
+AL-528 proposes scientific and mechanistic revisions with explicit evidence and scope; AL-477 retains scientific reasoning, mechanism validity and theory-change governance. Findings from human learning and neural plasticity research motivate design hypotheses but do not establish an artificial mind's learning mechanism.
+
+
+## AL-528 interface — scientific validity of learning revisions
+
+AL-528 proposes scientific and mechanistic revisions with explicit evidence and scope; AL-477 retains scientific reasoning, mechanism validity and theory-change governance. Findings from human learning and neural plasticity research motivate design hypotheses but do not establish an artificial mind's learning mechanism.
+
+
+## AL-529 interface — scientific interpretation of skill learning
+
+AL-529 may use human cognitive/motor learning and computational skill-acquisition theories as evidence-informed design sources. AL-477 retains scientific interpretation and theory validity. Biological learning stages are not presumed to map one-to-one onto software architecture; analogies remain labeled as such.
+
+
+## AL-530 interface — scientific validity of representation theories
+
+AL-530 provides explicit claims and formal assumptions about symbols, vectors, compositionality and grounding for AL-477 review. AL-477 retains scientific theory evaluation and change governance. A proposed hybrid representation is not elevated to established cognitive theory by architectural adoption.

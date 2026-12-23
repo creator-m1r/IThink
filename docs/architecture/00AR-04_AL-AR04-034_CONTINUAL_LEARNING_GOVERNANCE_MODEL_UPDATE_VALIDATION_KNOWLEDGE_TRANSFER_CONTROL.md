@@ -1085,3 +1085,23 @@ AL-033 — policy/preference governance; AL-032 — utility/risk evaluation; AL-
 AL-AR04-034 разделяет обучение, сохранение компетенций, перенос знаний и утверждение обновления. Каждая новая модель сравнивается с зафиксированной baseline не только по целевой задаче, но и по всей карте прежних навыков, доменным границам, безопасности, приватности, калибровке и способности признавать неизвестное. Перенос знаний между агентами требует проверки на стороне получателя; успех одного агента не становится коллективным знанием автоматически. Обновление остаётся отдельным версионируемым артефактом с provenance, approval, monitoring и rollback.
 
 **Статус: L1 — инженерная спецификация описана.** Тесты T-001—T-100 представлены как сценарии будущей проверки; фактическое исполнение тестов, реализация, отсутствие catastrophic forgetting и измеренная эффективность не заявляются.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-034 remains the sole owner of model/component update lifecycle, including data governance, training, candidate validation, retention/regression analysis, approval, deployment, monitoring and rollback. AL-507 cannot train, recalibrate, approve, promote or deploy a model. AL-034 may receive typed calibration evidence and change proposals with immutable forecast/outcome pairs, evaluator/cohort versions, exposure ledger, target semantics, sample adequacy, uncertainty, subgroup results, drift, provenance and unresolved attribution. Feedback is not automatically a training label, reward, training example or permission to fine-tune. AL-034 independently checks licensing/consent, poisoning, contamination, leakage, baseline integrity, retention, critical slices, reproducibility and approval. A candidate remains separate from the active artifact until AL-034 gates pass.
+
+
+## AL-508 interface adoption — competence envelope and transfer evidence
+
+AL-034 remains the sole owner of continual learning, candidate model/skill updates, validation, transfer governance, approval, deployment, monitoring and rollback. AL-508 may submit a scoped change proposal containing source/target competence dossiers, prerequisite mapping, target-domain probe results, retention and regression evidence, applicability limits, evaluator independence, provenance, uncertainty, license/consent checks and rollback baseline. A transfer hypothesis or improved proxy metric is not permission to update. AL-034 independently validates candidates and decides whether any model/skill change is approved. No AL-508 operation trains, recalibrates, promotes or deploys a model.
+
+
+## AL-510 interface adoption — model and skill update boundary
+
+AL-034 remains canonical owner of model/skill update requests, data governance, training/evaluation, capability retention, transfer assessment, approval, deployment, monitoring and rollback. AL-510 may identify that a semantic discovery has implications for a model, skill or capability and create an owner-specific request with versioned evidence and impact obligations. It cannot change parameters, training data, model artifacts, skill registry or deployment state. An accepted knowledge claim is not automatically a valid training target or permission to update a model.
+
+
+## AL-510 interface adoption — model and skill update boundary
+
+AL-034 remains canonical owner of model/skill update requests, data governance, training/evaluation, capability retention, transfer assessment, approval, deployment, monitoring and rollback. AL-510 may identify that a semantic discovery has implications for a model, skill or capability and create an owner-specific request with versioned evidence and impact obligations. It cannot change parameters, training data, model artifacts, skill registry or deployment state. An accepted knowledge claim is not automatically a valid training target or permission to update a model.

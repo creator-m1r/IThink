@@ -325,3 +325,13 @@
 - AL-072: трасса решения и реконструкция.
 
 **Ключевое правило:** сначала установить, какие сигналы могут иметь общую причину; затем оценить качество каждого; только после этого решать, что объединять. Слияние данных — проверяемая гипотеза, а не склеивание совпадающих меток.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-115 remains owner of multisensory candidate binding, channel reliability, causal common-source assessment and source segregation. AL-512 consumes fusion and source-dependence receipts. Agreement across modalities is not automatically independent corroboration, and AL-512 must not repeat fusion or collapse modality-specific disagreement.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-115 remains owner of multisensory candidate binding, common-source analysis, channel reliability and source segregation. AL-513 consumes fusion and dependency receipts to detect correlated/derived evidence. Multiple modalities derived from one scan/model are not independent corroboration; AL-513 does not repeat fusion.

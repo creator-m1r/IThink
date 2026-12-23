@@ -664,3 +664,8 @@ AL-123 не выбирает E1 только потому, что повторн
 ## 19. История изменений
 
 - **1.0 / 2026-12-15:** создана подробная спецификация AL-AR04-123; определены 12 алгоритмов, 36 инвариантов, 25 проектных сценариев, состояния, контракты, ошибки, критерии зрелости и источники. Реализация и прохождение тестов не заявляются.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-123 remains owner of robust discriminating observation/experiment selection, model misspecification checks, preregistration and result interpretation within its defined scope. AL-511 submits explicit uncovered requirements and challenge objectives; it consumes AL-123's feasibility, authority, protocol and result receipts. AL-511 does not select or execute experiments. A proposed check is not evidence that the check occurred, and a negative result is bounded by the test's power and observability.

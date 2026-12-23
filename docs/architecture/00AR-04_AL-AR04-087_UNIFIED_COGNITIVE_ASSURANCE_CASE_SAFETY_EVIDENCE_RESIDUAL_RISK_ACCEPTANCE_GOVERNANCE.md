@@ -1258,3 +1258,18 @@ AL-087 реализуется как набор функциональных к�
 - Green, D. M., & Swets, J. A. (1966). *Signal Detection Theory and Psychophysics*. Wiley.
 - Sterling, P. (2012). Allostasis: a model of predictive regulation. *Physiology & Behavior*, 106(1), 5–15.
 - Barrett, L. F., & Simmons, W. K. (2015). Interoceptive predictions in the brain. *Nature Reviews Neuroscience*, 16(7), 419–429.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-087 remains canonical owner of assurance-case argument structure, safety evidence sufficiency, independent challenge, reviewer authority and residual-risk acceptance. AL-511 supplies a bounded coverage statement and requirement-level evidence map as inputs to an AL-087 assurance case. AL-511 cannot accept residual risk, certify safety, declare assurance or substitute a coverage score for an argument. Required independent review and external authority remain governed by AL-087 and applicable policy.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-087 remains owner of assurance-case argumentation, independent review and residual-risk acceptance. AL-512 provides claim-class, target, correspondence relation, evidence-route and limitation references as inputs to an assurance case. AL-512 cannot certify a system, accept residual risk or authorize physical actions.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-087 remains owner of assurance-case structure, independent review and residual-risk acceptance. AL-513 provides scoped identity/equivalence decisions, owner receipts, loss profiles and limitations as evidence inputs. It cannot certify engineering conformity, accept residual risk or authorize physical operations.

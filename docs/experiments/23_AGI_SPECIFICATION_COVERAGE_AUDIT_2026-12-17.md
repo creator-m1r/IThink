@@ -152,3 +152,44 @@
 - сохранять историю пересмотра оценок.
 
 **Заключение:** IThink имеет широкий и содержательный архитектурный фундамент, но переход от набора спецификаций к автономному общему интеллекту требует завершения семантической интеграции, предметных компетенций, работающего runtime, полного цикла приобретения навыков и длительных независимых испытаний. Оценка около 65% относится исключительно к предварительному документальному функциональному покрытию.
+
+
+## Addendum 2026-12-23 — AL-511 and coverage assurance
+
+AL-511 introduces a scoped Epistemic Coverage Contract and Boundary Statement as a coordination/assurance layer. It does not replace the earlier architecture coverage audit and does not convert documentary coverage into implementation or evidence maturity. Future audits should report specification, implementation and evidence maturity separately and attach every coverage claim to intended use, population, conditions, time horizon and immutable repository snapshot.
+
+A repository-tree inspection for AL-511 found three distinct architecture documents using identifier AL-AR04-234: curiosity-driven knowledge-gap discovery; civilian alternative-futures analysis; and early-warning/degradation forecasting. The existing AL-237 document referred to a two-document collision. The observed inventory is therefore three files at this snapshot. No file was renamed or renumbered by AL-511; exact path-and-title references are required until the owner resolves the collision.
+
+## Addendum 2026-12-23 — AL-512 reality correspondence qualification
+
+AL-512 adds a typed contract for claim–target–evidence correspondence. It distinguishes physical empirical, measurement, formal mathematical, computational, model-structural, causal/mechanistic, historical, social-institutional, normative, functional-capability, fictional/virtual, counterfactual, predictive and mixed claims. Each class requires an appropriate evidence route and prohibits category substitutions such as simulation→observation, proof→empirical fact, report→fact, command→execution, or fictional→physical existence.
+
+AL-512 does not replace AL-171 referent grounding, AL-199 RealityStatus, AL-436 integrated understanding, AL-113 World Model, AL-115 multisensory fusion or AL-511 epistemic coverage. It composes their exact versioned receipts into a scope-bounded correspondence contract. It creates no canonical evidence registry, second grounding engine or world model.
+
+The new specification contains 30 procedures, 109 invariants, 8 read-only views, EXP-426 with 81 scenarios (all NOT_STARTED), and Research 100 with 10 sources. Documentary structure is not implementation or operational evidence.
+
+
+## Addendum 2026-12-23 — AL-513 cross-representation identity and invariance
+
+AL-513 defines a scoped assurance contract for correspondence among physical referents, digital artifacts, representation versions and views. It separates referent identity from artifact/version identity, derivation from equivalence, and property-level invariance from whole-representation equivalence. It consumes AL-199 representation lineage and transformation receipts, AL-116 physical identity decisions, AL-113 state/configuration snapshots, AL-055/171 semantic/reference mappings, AL-173 calibration/transform receipts, and AL-510 change coordination. It creates no second entity registry, representation catalog, geometry engine, transform engine, digital thread database or World Model.
+
+The specification contains 30 procedures, 100 unique invariants, 8 read-only views, EXP-513 with 72 scenarios (all NOT_STARTED), and Research 101 with 10 sources. The scenario catalogue is a documentary plan only; no runtime, geometry, metrology, physical, SQL or CI validation was executed. No GitHub Actions workflow was added or run.
+
+
+
+
+## Addendum 2026-12-23 — AL-514 context-dependent property significance
+
+AL-514 defines a task- and context-scoped assurance contract for assessing the significance of properties belonging to entities, components, processes, relations and systems. It distinguishes characteristics, properties, state variables, outcomes, requirements, measurements, relevance, significance, criticality and priority. It consumes task/context and meaning integration from AL-436, context/state from AL-113, property semantics from AL-055, model/engineering significance and applicability from AL-041, causal/function receipts from the relevant owners, representation/property mapping from AL-513, and claim/evidence qualification from AL-512. It creates no second context model, property ontology, causal/sensitivity engine, decision maker, attention mechanism or resource scheduler.
+
+The specification contains 30 procedures, 100 unique invariants, 8 read-only views, EXP-514 with 72 scenarios (all NOT_STARTED), and Research 102 with 10 sources. The scenario catalogue is documentary only; no runtime, model, physical, measurement, SQL, CI or GitHub Actions validation was executed. No workflow was added or run.
+
+
+
+
+
+## Addendum 2026-12-23 — AL-515 purpose-bounded explanatory sufficiency
+
+AL-515 defines a governed integration contract for explanations that are sufficient for an explicitly declared explanandum and intended use while remaining traceable to evidence, models, assumptions, alternatives, omissions and unresolved gaps. It consumes AL-58 task-sufficiency/retention receipts, AL-80 completion/acceptance contracts, AL-436 meaning integration and understanding tests, AL-437 abstraction/transfer, AL-209 representation and semantic-preservation receipts, AL-144 internal execution lineage, AL-477 scientific explanation review, AL-512 claim/evidence correspondence, AL-513 representation correspondence and AL-514 contextual property significance. It creates no second explanation generator, causal engine, abstraction system, information bottleneck, sufficiency estimator, understanding evaluator or completion authority.
+
+The specification contains 30 procedures, 100 unique invariants, 8 read-only views, EXP-515 with 72 scenarios (all NOT_STARTED), and Research 103 with 12 bibliographic entries. Seven existing owner documents and repository indexes were updated with explicit boundaries. Documentary structural checks only; no runtime, SQL, model, physical, empirical, CI or GitHub Actions validation was run or added. AL-515 is based on the AL-514 branch and must not be merged ahead of its dependency chain.

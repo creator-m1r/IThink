@@ -359,3 +359,12 @@ The following distinctions are mandatory:
 AL-502 does not promise universal laws, a single theory of everything, automatic scientific breakthroughs, complete theory integration, or autonomous truth certification. It cannot infer that two domains share an ontological mechanism merely because their equations or diagrams resemble each other. It does not replace domain scientists, peer review, metrology, ethical review, formal proof systems or independent replication.
 
 AL-502 is a research-to-engineering specification. Its existence does not establish that IThink can already perform the described procedures.
+
+## AL-510 interface adoption — discovery-to-world-model change dossier
+
+AL-502 remains the owner of theory-grounded cross-source principle synthesis, argument/derivation lineage and novelty assessment. It emits a versioned synthesis candidate with explicit scope, assumptions, predictions, evidence and unresolved alternatives. AL-510 consumes that exact package only after the required AL-502/receiving-owner status gates are met, decomposes it into typed semantic deltas and coordinates impact/owner handoffs. AL-510 does not generate or validate the principle, declare historical novelty, promote claims or mutate the active World Model. A candidate may legitimately result in no change, a scoped change, multiple parallel model branches or a blocked dossier.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-502 remains the owner of theory-grounded cross-source principle synthesis, argument/derivation lineage and novelty assessment. It emits a versioned synthesis candidate with explicit scope, assumptions, predictions, evidence and unresolved alternatives. AL-510 consumes that exact package only after the required AL-502/receiving-owner status gates are met, decomposes it into typed semantic deltas and coordinates impact/owner handoffs. AL-510 does not generate or validate the principle, declare historical novelty, promote claims or mutate the active World Model. A candidate may legitimately result in no change, a scoped change, multiple parallel model branches or a blocked dossier.

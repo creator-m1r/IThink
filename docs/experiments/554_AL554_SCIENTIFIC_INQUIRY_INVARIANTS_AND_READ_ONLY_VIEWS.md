@@ -1,0 +1,274 @@
+# AL-AR04-554 — Scientific Inquiry Invariants and Read-only Views
+
+**Статус:** L1 documentary specification; runtime enforcement не заявляется.
+
+- **INV-554-001** Every inquiry has a versioned research question.
+- **INV-554-002** The question identifies a target phenomenon.
+- **INV-554-003** The question states its domain of applicability.
+- **INV-554-004** Descriptive, predictive, causal and normative aims are distinct.
+- **INV-554-005** The unit of analysis is explicit.
+- **INV-554-006** Temporal and spatial scope are recorded.
+- **INV-554-007** Unknown is distinct from unavailable data.
+- **INV-554-008** A knowledge gap links to canonical knowledge identifiers.
+- **INV-554-009** A gap is not inferred solely from missing search results.
+- **INV-554-010** Search databases and search date are recorded.
+- **INV-554-011** Inclusion and exclusion criteria are recorded.
+- **INV-554-012** Source coverage limitations are visible.
+- **INV-554-013** Primary sources are distinguished from secondary summaries.
+- **INV-554-014** Preprints are distinguished from peer-reviewed work.
+- **INV-554-015** Retractions and corrections are checked where possible.
+- **INV-554-016** Negative findings remain in the evidence map.
+- **INV-554-017** Conflicting findings are not collapsed into consensus.
+- **INV-554-018** Novelty is a hypothesis requiring search evidence.
+- **INV-554-019** Question revisions preserve prior versions.
+- **INV-554-020** Completion and stopping criteria are explicit.
+- **INV-554-021** An inquiry may remain unresolved.
+- **INV-554-022** Cross-domain transfer records source and target context.
+- **INV-554-023** Sensitive topics receive domain safeguards.
+- **INV-554-024** The research budget is explicit.
+- **INV-554-025** Prohibited actions are identified.
+- **INV-554-026** Every hypothesis has a stable identifier and version.
+- **INV-554-027** A hypothesis is an assessable proposition.
+- **INV-554-028** Operational definitions accompany empirical hypotheses.
+- **INV-554-029** Predictions derive from stated assumptions.
+- **INV-554-030** A null or baseline explanation is considered where meaningful.
+- **INV-554-031** Competing hypotheses are retained concurrently.
+- **INV-554-032** Hypotheses are not ranked by fluency alone.
+- **INV-554-033** Supporting evidence is linked.
+- **INV-554-034** Contradicting evidence is linked.
+- **INV-554-035** Missing evidence is identified.
+- **INV-554-036** Conditions that weaken a hypothesis are stated.
+- **INV-554-037** Falsifiability is distinct from practical testability.
+- **INV-554-038** A hypothesis is distinct from a research question.
+- **INV-554-039** A hypothesis is distinct from a fitted model.
+- **INV-554-040** A fitted model is not automatically causal.
+- **INV-554-041** Causal edges record direction and rationale.
+- **INV-554-042** Confounders are considered before causal interpretation.
+- **INV-554-043** Mediators and moderators are distinct.
+- **INV-554-044** Selection mechanisms are represented when relevant.
+- **INV-554-045** Identifiability assumptions are explicit.
+- **INV-554-046** Intervention claims distinguish observation from manipulation.
+- **INV-554-047** Causal effects specify target population and estimand.
+- **INV-554-048** Alternative causal graphs are preserved.
+- **INV-554-049** Model revisions preserve prior graph versions.
+- **INV-554-050** Unsupported mechanisms remain hypotheses.
+- **INV-554-051** The design maps to a research question.
+- **INV-554-052** Each hypothesis maps to discriminating predictions.
+- **INV-554-053** Experimental and observational designs are distinguished.
+- **INV-554-054** The experimental unit is defined.
+- **INV-554-055** The observational unit is defined.
+- **INV-554-056** Replicates differ from technical repeats.
+- **INV-554-057** Nested structures are represented.
+- **INV-554-058** Independent and dependent variables are declared.
+- **INV-554-059** Control variables are justified.
+- **INV-554-060** Potential confounders are listed.
+- **INV-554-061** Measurement scales are specified.
+- **INV-554-062** Calibration requirements are specified.
+- **INV-554-063** Control groups are justified by the estimand.
+- **INV-554-064** Positive and negative controls are distinct.
+- **INV-554-065** Randomization is specified when applicable.
+- **INV-554-066** Blinding roles and limits are specified.
+- **INV-554-067** Allocation concealment differs from blinding.
+- **INV-554-068** Sample-size assumptions are recorded.
+- **INV-554-069** Power assumptions are recorded.
+- **INV-554-070** Effect-size target is justified.
+- **INV-554-071** Stopping rule is specified before confirmatory analysis.
+- **INV-554-072** Multiplicity is addressed.
+- **INV-554-073** Exclusion criteria are predeclared where possible.
+- **INV-554-074** Missing-data strategy is specified.
+- **INV-554-075** Preregistration distinguishes confirmatory from exploratory work.
+- **INV-554-076** Information gain states its uncertainty measure.
+- **INV-554-077** Expected information gain is not guaranteed realized gain.
+- **INV-554-078** Information gain differs from decision utility.
+- **INV-554-079** Prior distributions record rationale.
+- **INV-554-080** Likelihood and observation model are explicit.
+- **INV-554-081** Posterior updates identify used evidence.
+- **INV-554-082** Correlated evidence is not treated as independent.
+- **INV-554-083** Evidence dependence is modeled or disclosed.
+- **INV-554-084** Bayesian posterior is conditional on model assumptions.
+- **INV-554-085** Frequentist error rates differ from posterior probabilities.
+- **INV-554-086** P-values are not probabilities that the null is true.
+- **INV-554-087** Confidence intervals are not posterior probability intervals.
+- **INV-554-088** Effect magnitude accompanies uncertainty.
+- **INV-554-089** Practical significance differs from statistical significance.
+- **INV-554-090** Multiple testing is controlled or disclosed.
+- **INV-554-091** Optional stopping uses a valid sequential method.
+- **INV-554-092** Selection and publication bias are considered.
+- **INV-554-093** Power is not probability that a result is true.
+- **INV-554-094** Model misspecification is assessed.
+- **INV-554-095** Prior sensitivity is assessed when material.
+- **INV-554-096** Posterior predictive checks assess model-data compatibility.
+- **INV-554-097** Out-of-sample prediction differs from in-sample fit.
+- **INV-554-098** Causal identification assumptions are explicit.
+- **INV-554-099** Missingness mechanism is analyzed where possible.
+- **INV-554-100** Uncertainty propagates into conclusions.
+- **INV-554-101** Every dataset has provenance and a version.
+- **INV-554-102** Raw data is separate from transformed data.
+- **INV-554-103** Transformations are reproducible and versioned.
+- **INV-554-104** Schema and units are documented.
+- **INV-554-105** Measurement instrument identity is recorded.
+- **INV-554-106** Calibration records link to measurements.
+- **INV-554-107** Acquisition time and event time are distinct.
+- **INV-554-108** Clock synchronization uncertainty is recorded.
+- **INV-554-109** Data collection protocol is versioned.
+- **INV-554-110** Sampling frame is documented.
+- **INV-554-111** Selection into the dataset is described.
+- **INV-554-112** Missing values retain reason codes where known.
+- **INV-554-113** Outliers are not deleted without rationale.
+- **INV-554-114** Anomaly flags preserve original values.
+- **INV-554-115** Data exclusions are logged.
+- **INV-554-116** Data quality differs from scientific validity.
+- **INV-554-117** Synthetic data is labelled synthetic.
+- **INV-554-118** Simulated data differs from empirical observation.
+- **INV-554-119** Derived data links to source records.
+- **INV-554-120** Data lineage survives export.
+- **INV-554-121** Access controls protect sensitive observations.
+- **INV-554-122** Consent and permitted use constrain reuse.
+- **INV-554-123** Retention and deletion obligations are explicit.
+- **INV-554-124** Integrity checks detect modification.
+- **INV-554-125** FAIR metadata does not imply methodological quality.
+- **INV-554-126** Analysis code is versioned.
+- **INV-554-127** Software dependencies are pinned or constrained.
+- **INV-554-128** Random seeds are recorded where relevant.
+- **INV-554-129** Predeclared analysis differs from exploratory analysis.
+- **INV-554-130** Protocol deviations are documented.
+- **INV-554-131** All planned outcomes are accounted for.
+- **INV-554-132** Null results are retained and reported.
+- **INV-554-133** Robustness checks are reported.
+- **INV-554-134** Sensitivity analyses vary material assumptions.
+- **INV-554-135** Alternative models are compared.
+- **INV-554-136** Imputation assumptions are stated.
+- **INV-554-137** Measurement error is considered.
+- **INV-554-138** Effect heterogeneity is explored without overclaiming.
+- **INV-554-139** Subgroup analysis labels planned versus post hoc.
+- **INV-554-140** Data leakage is checked.
+- **INV-554-141** Train/test separation follows target use.
+- **INV-554-142** Validation independence is assessed.
+- **INV-554-143** Replication differs from reproduction.
+- **INV-554-144** Reproduction reruns same materials where possible.
+- **INV-554-145** Replication uses new observations or independent execution.
+- **INV-554-146** Repeated model output is not independent replication.
+- **INV-554-147** Failed replications remain evidence.
+- **INV-554-148** Failed replication triggers diagnosis.
+- **INV-554-149** Model fit does not prove causal structure.
+- **INV-554-150** Analysis links to exact data and code versions.
+- **INV-554-151** Research design differs from experiment authorization.
+- **INV-554-152** Authorization differs from physical execution.
+- **INV-554-153** An approved plan does not authorize execution by itself.
+- **INV-554-154** Human-subject research requires applicable ethical review.
+- **INV-554-155** Animal research requires welfare safeguards.
+- **INV-554-156** Hazardous experiments require qualified oversight.
+- **INV-554-157** Clinical decisions are not delegated to an unvalidated agent.
+- **INV-554-158** Privacy and data minimization are enforced.
+- **INV-554-159** Sensitive data access is purpose-limited.
+- **INV-554-160** External data transfer requires authorization.
+- **INV-554-161** Physical device actuation is denied by default.
+- **INV-554-162** Research budget limits are enforced.
+- **INV-554-163** Stop conditions include safety and ethics.
+- **INV-554-164** Protocol amendments are versioned.
+- **INV-554-165** Preregistration snapshot is immutable.
+- **INV-554-166** Deviations are visible to reviewers.
+- **INV-554-167** Conflicts of interest are disclosed where applicable.
+- **INV-554-168** Funding influence is documented where relevant.
+- **INV-554-169** Source licenses and reuse rights are tracked.
+- **INV-554-170** Retractions qualify dependent conclusions.
+- **INV-554-171** Corrections propagate downstream.
+- **INV-554-172** Audit logs preserve approvals.
+- **INV-554-173** Canonical promotion requires evidence review.
+- **INV-554-174** No autonomous self-modification is authorized.
+- **INV-554-175** Conclusions are bounded by evidence scope.
+
+## Read-only views
+
+| View | Назначение |
+|---|---|
+| research_question_map_view | вопросы, пробелы знаний, scope и критерии завершения |
+| evidence_landscape_view | источники, качество, противоречия и независимость |
+| hypothesis_registry_view | конкурирующие гипотезы, предсказания и условия опровержения |
+| causal_model_view | каузальные графы, конфаундеры и идентифицируемость |
+| prediction_matrix_view | различимые предсказания гипотез |
+| experimental_design_view | единицы, переменные, контроли, рандомизация и ослепление |
+| power_and_sample_size_view | эффекты, мощность, выборка и предположения |
+| preregistration_view | план, outcomes, stopping rules и deviations |
+| information_value_view | ожидаемый прирост информации, стоимость и риск |
+| data_provenance_view | сырьё, трансформации, приборы и калибровки |
+| analysis_reproducibility_view | код, зависимости, методы и результаты |
+| uncertainty_and_bias_view | неопределённость, смещения и missingness |
+| replication_ledger_view | reproduction, replication, failures and independent evidence |
+| research_authorization_view | этика, разрешения, ограничения и исполнение |
+| scientific_knowledge_update_view | выводы, review, canonical promotion и invalidation |
+- **INV-554-176** Research question scope is not silently widened during analysis.
+- **INV-554-177** Question wording preserves distinctions in the original problem.
+- **INV-554-178** Evidence search queries and filters are retained for audit.
+- **INV-554-179** Search ranking is not a measure of evidence quality.
+- **INV-554-180** Citation count is not a measure of truth.
+- **INV-554-181** A source's publication venue does not replace methodological appraisal.
+- **INV-554-182** Conflicts of interest are evaluated in context.
+- **INV-554-183** Source language and translation uncertainty are recorded.
+- **INV-554-184** Machine-translated evidence is distinguishable from original text.
+- **INV-554-185** A claim is linked to the exact passage or data supporting it.
+- **INV-554-186** A source may support one subclaim and contradict another.
+- **INV-554-187** Evidence relevance is distinct from evidence reliability.
+- **INV-554-188** Evidence strength is not assigned by source popularity.
+- **INV-554-189** Hypothesis generation preserves provenance of each premise.
+- **INV-554-190** Hypothesis novelty is not assumed from unfamiliar phrasing.
+- **INV-554-191** A hypothesis may be decomposed into testable subclaims.
+- **INV-554-192** Subclaims preserve logical dependence on the parent hypothesis.
+- **INV-554-193** A necessary implication is distinguished from a merely compatible observation.
+- **INV-554-194** A sufficient condition is distinguished from a necessary condition.
+- **INV-554-195** A counterexample's scope is checked against the hypothesis domain.
+- **INV-554-196** A hypothesis revision creates a new version.
+- **INV-554-197** A hypothesis is not declared false from absence of evidence alone.
+- **INV-554-198** Alternative mechanisms are considered before causal attribution.
+- **INV-554-199** Causal direction is not inferred from correlation alone.
+- **INV-554-200** Temporal precedence is necessary but not sufficient for causality.
+- **INV-554-201** Collider conditioning risks are considered in causal analysis.
+- **INV-554-202** Mediation analysis records assumptions about mediator-outcome confounding.
+- **INV-554-203** Effect modification is distinguished from confounding.
+- **INV-554-204** Target estimand is fixed before effect interpretation.
+- **INV-554-205** Transportability assumptions are explicit when generalizing populations.
+- **INV-554-206** Experimental unit determines the level of random assignment.
+- **INV-554-207** Randomization unit and analysis unit are not conflated.
+- **INV-554-208** Cluster randomization accounts for within-cluster dependence.
+- **INV-554-209** Repeated measures account for within-subject correlation.
+- **INV-554-210** Crossover designs state carryover and washout assumptions.
+- **INV-554-211** Factorial designs identify interaction estimands.
+- **INV-554-212** Blocking factors are specified before allocation.
+- **INV-554-213** Allocation sequence generation is reproducible.
+- **INV-554-214** Blinding success is assessed where relevant.
+- **INV-554-215** Outcome assessors are distinct from intervention operators where feasible.
+- **INV-554-216** Measurement validity is distinct from measurement reliability.
+- **INV-554-217** Construct validity is assessed for latent variables.
+- **INV-554-218** Proxy variables state limitations and possible construct mismatch.
+- **INV-554-219** Instrument resolution bounds reported precision.
+- **INV-554-220** Detection limits and censoring are represented.
+- **INV-554-221** Calibration uncertainty propagates into derived values.
+- **INV-554-222** Batch effects are considered in multi-batch studies.
+- **INV-554-223** Sample size calculation states primary endpoint and model.
+- **INV-554-224** Power is not optimized by post hoc changing the target effect.
+- **INV-554-225** Equivalence and non-inferiority require distinct margins and designs.
+- **INV-554-226** Interim analysis boundaries are predeclared for confirmatory sequential studies.
+- **INV-554-227** Stopping for efficacy differs from stopping for futility or harm.
+- **INV-554-228** Adaptive randomization records adaptation rules.
+- **INV-554-229** Adaptive designs preserve valid inference under their declared method.
+- **INV-554-230** Information gain calculation states the posterior or uncertainty representation.
+- **INV-554-231** Information gain accounts for model uncertainty when feasible.
+- **INV-554-232** Expected utility states stakeholder and outcome preferences.
+- **INV-554-233** Experiment selection respects hard safety constraints before utility ranking.
+- **INV-554-234** A low-cost experiment is not automatically scientifically informative.
+- **INV-554-235** A high-information experiment is not automatically ethical.
+- **INV-554-236** Simulation model validation is separate from design simulation.
+- **INV-554-237** Simulation parameters and distributions are versioned.
+- **INV-554-238** Sensitivity analysis explores plausible parameter ranges.
+- **INV-554-239** Monte Carlo uncertainty is reported for simulated design metrics.
+- **INV-554-240** Synthetic observations are never presented as empirical evidence.
+- **INV-554-241** Simulation-to-reality gap is explicitly considered.
+- **INV-554-242** Data collection protocol specifies inclusion and exclusion rules.
+- **INV-554-243** Instrument failure is recorded as a protocol deviation.
+- **INV-554-244** Environmental conditions are captured when they affect measurements.
+- **INV-554-245** Operator identity or role is recorded when methodologically relevant.
+- **INV-554-246** Chain of custody is retained for physical samples where required.
+- **INV-554-247** Raw data is immutable or changes are versioned with audit trail.
+- **INV-554-248** Data cleaning rules are defined and reproducible.
+- **INV-554-249** Data normalization choices are recorded.
+- **INV-554-250** Missingness assumptions are not inferred from convenience.

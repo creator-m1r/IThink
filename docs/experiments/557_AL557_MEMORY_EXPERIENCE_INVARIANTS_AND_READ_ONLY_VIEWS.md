@@ -1,0 +1,277 @@
+# AL-AR04-557 — Unified Memory and Lifelong Learning Invariants and Read-only Views
+
+**Статус:** L1 documentary specification; runtime enforcement не заявляется.
+
+- **INV-557-001** AL-557 is a memory-and-learning lifecycle specification, not a second mind.
+- **INV-557-002** AL-538 remains the sole owner of canonical long-term memory.
+- **INV-557-003** AL-550 remains the sole owner of the unified world model.
+- **INV-557-004** AL-555 remains the owner of cross-domain knowledge synthesis.
+- **INV-557-005** AL-552 remains the owner of semantic concept formation.
+- **INV-557-006** AL-553 remains the owner of algorithmic and mathematical knowledge verification.
+- **INV-557-007** AL-554 remains the owner of scientific inquiry and experiment design.
+- **INV-557-008** AL-544 remains the owner of error and contradiction resolution.
+- **INV-557-009** AL-535 remains the owner of uncertainty representation.
+- **INV-557-010** AL-556 remains the owner of unified reasoning orchestration.
+- **INV-557-011** AL-557 creates no parallel ontology or source-of-truth graph.
+- **INV-557-012** An episodic index is a retrieval projection, not canonical memory.
+- **INV-557-013** A memory candidate is not an accepted fact.
+- **INV-557-014** A learning proposal is not an authorized change.
+- **INV-557-015** A successful retrieval does not prove the retrieved content true.
+- **INV-557-016** A repeated statement does not become true through repetition.
+- **INV-557-017** A frequently retrieved item does not gain epistemic authority.
+- **INV-557-018** A source reference does not transfer source ownership.
+- **INV-557-019** Every canonical write is routed through its designated owner.
+- **INV-557-020** Every derived record links to its parent evidence.
+- **INV-557-021** Read-only projections cannot mutate canonical records.
+- **INV-557-022** Memory identity is distinct from display labels.
+- **INV-557-023** Duplicate delivery is distinct from a genuinely repeated event.
+- **INV-557-024** Memory lifecycle operations preserve audit lineage.
+- **INV-557-025** ITHINK_NO_SIMPLIFICATION remains TRUE.
+- **INV-557-026** Every experience record identifies its source or is marked source-unknown.
+- **INV-557-027** Every experience record distinguishes event time from recording time.
+- **INV-557-028** Time uncertainty is retained.
+- **INV-557-029** Observation is distinct from interpretation.
+- **INV-557-030** Interpretation is distinct from hypothesis.
+- **INV-557-031** Hypothesis is distinct from accepted knowledge.
+- **INV-557-032** Recollection is distinct from contemporaneous observation.
+- **INV-557-033** Reconstruction is marked as reconstruction.
+- **INV-557-034** An inferred participant is not represented as directly observed.
+- **INV-557-035** Entity matching preserves ambiguity.
+- **INV-557-036** An episode retains its context references.
+- **INV-557-037** Context references identify exact versions.
+- **INV-557-038** Missing context remains missing rather than fabricated.
+- **INV-557-039** Conflicting source records remain separately addressable.
+- **INV-557-040** Source reliability is contextual, not a universal scalar.
+- **INV-557-041** Source independence is evaluated before evidence aggregation.
+- **INV-557-042** Repeated ingestion of one source is not independent corroboration.
+- **INV-557-043** Transformations preserve source lineage.
+- **INV-557-044** Summaries link to source records and transformation versions.
+- **INV-557-045** An event boundary can remain uncertain.
+- **INV-557-046** Event segmentation records its criteria.
+- **INV-557-047** An episode is not assumed to be a complete account.
+- **INV-557-048** Absence of a record is not proof an event did not occur.
+- **INV-557-049** Experience records retain collection conditions.
+- **INV-557-050** Provenance survives consolidation and retrieval.
+- **INV-557-051** Episodic identity is stable under harmless display changes.
+- **INV-557-052** An episode can reference multiple canonical entities.
+- **INV-557-053** Entity references do not duplicate entity records.
+- **INV-557-054** Temporal queries use explicit time zones and calendars where relevant.
+- **INV-557-055** Spatial references identify coordinate or place semantics where relevant.
+- **INV-557-056** Retrieval criteria are recorded.
+- **INV-557-057** Retrieval results expose why each item matched.
+- **INV-557-058** Retrieval ranking does not alter truth status.
+- **INV-557-059** Approximate retrieval is labelled approximate.
+- **INV-557-060** Low-confidence matches remain distinguishable from exact matches.
+- **INV-557-061** Similar episodes are not silently merged.
+- **INV-557-062** Episode merging requires explicit identity evidence.
+- **INV-557-063** Episode splitting preserves parent lineage.
+- **INV-557-064** Retrieval can return contradictory episodes together.
+- **INV-557-065** Negative evidence is returned only with its search scope.
+- **INV-557-066** An empty retrieval result is not proof of nonexistence.
+- **INV-557-067** Context reconstruction lists unresolved gaps.
+- **INV-557-068** Reconstructed context cannot overwrite source context.
+- **INV-557-069** Temporal proximity alone does not establish causal connection.
+- **INV-557-070** Semantic similarity alone does not establish event identity.
+- **INV-557-071** Retrieval respects access permissions.
+- **INV-557-072** Sensitive episodes are not surfaced to unauthorized contexts.
+- **INV-557-073** Cross-session retrieval observes configured scope.
+- **INV-557-074** Current-task context is distinguished from long-term recollection.
+- **INV-557-075** Retrieved information is labelled with freshness and source.
+- **INV-557-076** Consolidation begins with candidate extraction, not direct writes.
+- **INV-557-077** Every candidate identifies its source episodes.
+- **INV-557-078** Candidate facts retain confidence and uncertainty.
+- **INV-557-079** Candidate relations identify direction and semantics.
+- **INV-557-080** Candidate concepts retain contextual definitions.
+- **INV-557-081** Candidate procedures include preconditions.
+- **INV-557-082** Candidate procedures include expected outcomes.
+- **INV-557-083** Candidate procedures include failure cases where known.
+- **INV-557-084** Repeated procedure steps are not generalized without variation analysis.
+- **INV-557-085** Candidate causal relations are hypotheses until validated.
+- **INV-557-086** Temporal order alone does not validate causality.
+- **INV-557-087** Candidate generalizations declare their sample.
+- **INV-557-088** Selection bias is considered.
+- **INV-557-089** Dependent observations are not counted as independent repetitions.
+- **INV-557-090** Conflicting evidence blocks unqualified consolidation.
+- **INV-557-091** Novelty is relative to a versioned knowledge snapshot.
+- **INV-557-092** Surprise is not equivalent to importance.
+- **INV-557-093** Frequency is not equivalent to reliability.
+- **INV-557-094** Utility is not equivalent to truth.
+- **INV-557-095** Memory priority is not an epistemic confidence score.
+- **INV-557-096** Candidate acceptance criteria are explicit.
+- **INV-557-097** Candidate rejection retains rationale where policy permits.
+- **INV-557-098** Deferred candidates retain unresolved questions.
+- **INV-557-099** Consolidation preserves original episodes.
+- **INV-557-100** Consolidation is reproducible from its evidence lineage.
+- **INV-557-101** Every evaluated prediction retains its original timestamp.
+- **INV-557-102** Prediction target and observation target are aligned before scoring.
+- **INV-557-103** Prediction horizon is explicit.
+- **INV-557-104** Prediction conditions are retained.
+- **INV-557-105** Outcome observation has provenance.
+- **INV-557-106** Missing outcome is distinct from prediction failure.
+- **INV-557-107** Prediction error is classified by cause where evidence permits.
+- **INV-557-108** Model drift is distinguished from random variation.
+- **INV-557-109** Input-data error is distinguished from model error.
+- **INV-557-110** Calibration is distinct from raw accuracy.
+- **INV-557-111** An isolated error does not automatically invalidate a model.
+- **INV-557-112** Repeated systematic errors trigger review.
+- **INV-557-113** Prediction updates route through AL-550/535/547 owners.
+- **INV-557-114** Counterfactual prediction is not scored as observed outcome.
+- **INV-557-115** Simulation output is not treated as real-world outcome.
+- **INV-557-116** Learning effect is evaluated against an explicit baseline.
+- **INV-557-117** Training and evaluation episodes are separated where required.
+- **INV-557-118** Evaluation leakage is detected and recorded.
+- **INV-557-119** Intervention effects require a valid comparison design.
+- **INV-557-120** Negative learning outcomes remain in the audit.
+- **INV-557-121** Successful cases alone do not establish competence.
+- **INV-557-122** Learning proposals specify expected measurable change.
+- **INV-557-123** Learning proposals specify potential regressions.
+- **INV-557-124** Learning proposals include rollback or reversion conditions.
+- **INV-557-125** Unverified learning proposals cannot alter canonical knowledge.
+- **INV-557-126** A procedure candidate identifies the task domain.
+- **INV-557-127** Procedure execution context is recorded.
+- **INV-557-128** Successful execution includes a success criterion.
+- **INV-557-129** Failed execution includes observed failure evidence.
+- **INV-557-130** Execution attempts are not collapsed into a single success rate without context.
+- **INV-557-131** Difficulty and environmental conditions are recorded.
+- **INV-557-132** Competence estimates retain sample size and uncertainty.
+- **INV-557-133** Competence is not inferred from textual familiarity alone.
+- **INV-557-134** Transfer requires an explicit source-target mapping.
+- **INV-557-135** Surface similarity alone does not establish transferability.
+- **INV-557-136** Transferred procedures retain domain restrictions.
+- **INV-557-137** Safety-critical skills require stronger validation.
+- **INV-557-138** Human demonstrations retain demonstrator and context provenance.
+- **INV-557-139** Imitation is distinct from causal understanding.
+- **INV-557-140** Procedural updates are proposals for canonical owner review.
+- **INV-557-141** An observed action sequence is not automatically an optimal procedure.
+- **INV-557-142** Unexpected outcomes trigger procedure review.
+- **INV-557-143** Exceptions and recovery paths remain part of the procedure.
+- **INV-557-144** Skill decay is distinct from factual forgetting.
+- **INV-557-145** Competence claims identify recency of evidence.
+- **INV-557-146** Practice frequency is not proof of mastery.
+- **INV-557-147** Performance under assistance is distinguished from independent performance.
+- **INV-557-148** Transfer validation includes out-of-domain tests where appropriate.
+- **INV-557-149** Failed transfer is retained as boundary evidence.
+- **INV-557-150** Procedural learning cannot bypass action authorization.
+- **INV-557-151** Retention policy is explicit and versioned.
+- **INV-557-152** Retention priority is distinct from truth status.
+- **INV-557-153** Low retrieval frequency does not imply falsity.
+- **INV-557-154** Decay simulation cannot alter canonical truth values.
+- **INV-557-155** Index pruning does not delete canonical evidence.
+- **INV-557-156** Deletion follows the designated owner and applicable policy.
+- **INV-557-157** Legal or safety preservation requirements override convenience-based pruning.
+- **INV-557-158** Sensitive data is minimized to task necessity.
+- **INV-557-159** Access controls apply to retrieval and consolidation.
+- **INV-557-160** Personal context is not silently generalized to public knowledge.
+- **INV-557-161** Organizational knowledge is not exposed across tenants.
+- **INV-557-162** Cross-user transfer requires authorized policy.
+- **INV-557-163** Privacy labels propagate to derived records.
+- **INV-557-164** Derived summaries cannot declassify their sources.
+- **INV-557-165** Memory expiration is distinguishable from evidence invalidation.
+- **INV-557-166** Expired data is not silently presented as current.
+- **INV-557-167** Anonymization claims require a defined method and validation.
+- **INV-557-168** Data export preserves provenance and access restrictions.
+- **INV-557-169** Audit logs avoid unnecessary sensitive payload duplication.
+- **INV-557-170** Deletion requests propagate according to defined lineage rules.
+- **INV-557-171** Retention changes are auditable.
+- **INV-557-172** Memory compaction preserves distinctions relevant to inference.
+- **INV-557-173** Compression does not erase uncertainty or provenance.
+- **INV-557-174** Summaries are not substitutes for source evidence in high-stakes reasoning.
+- **INV-557-175** Memory lifecycle status is visible to authorized reviewers.
+- **INV-557-176** Conflicting memories are not silently averaged.
+- **INV-557-177** Conflicts retain source and time context.
+- **INV-557-178** Later recollection does not automatically supersede earlier evidence.
+- **INV-557-179** Source authority is domain-specific.
+- **INV-557-180** Confidence criteria are explicit.
+- **INV-557-181** Confidence cannot be raised solely by repeated retrieval.
+- **INV-557-182** Confidence cannot be raised solely by narrative coherence.
+- **INV-557-183** Confabulation risk is assessed for similar episodes.
+- **INV-557-184** Missing details are not filled with stereotypical assumptions.
+- **INV-557-185** False memory hypotheses remain possible where provenance is weak.
+- **INV-557-186** Reconstruction alternatives are retained when material.
+- **INV-557-187** Conflicting entity bindings remain unresolved until adjudicated.
+- **INV-557-188** Time and place uncertainty propagate into reconstruction.
+- **INV-557-189** Memory retrieval exposes uncertainty to the reasoning process.
+- **INV-557-190** High-impact claims require source inspection.
+- **INV-557-191** An unverified recollection is not a verified historical fact.
+- **INV-557-192** Memory errors can be corrected without erasing the audit trail.
+- **INV-557-193** Corrections identify the affected derived records.
+- **INV-557-194** Reconstruction does not mutate original source material.
+- **INV-557-195** Evidence hierarchy is explicit for each claim type.
+- **INV-557-196** An unknown source cannot be upgraded by plausibility.
+- **INV-557-197** Contradiction routing does not itself resolve a contradiction.
+- **INV-557-198** Adjudication outcomes include rationale and evidence.
+- **INV-557-199** Rejected candidates remain distinguishable from disproven claims.
+- **INV-557-200** Memory confidence is calibrated against observed retrieval/verification outcomes.
+- **INV-557-201** Learning is a controlled proposal-and-evaluation lifecycle.
+- **INV-557-202** Observation alone does not authorize learning-rule mutation.
+- **INV-557-203** Every proposed update has a target owner.
+- **INV-557-204** Every proposed update has a reason and evidence set.
+- **INV-557-205** Every proposed update has expected benefits.
+- **INV-557-206** Every proposed update has foreseeable risks.
+- **INV-557-207** Every proposed update has acceptance criteria.
+- **INV-557-208** Every proposed update has rollback criteria.
+- **INV-557-209** Every accepted update records reviewer or authorization provenance.
+- **INV-557-210** Rejected updates preserve rationale where permitted.
+- **INV-557-211** Deferred updates preserve blockers.
+- **INV-557-212** Learning evaluation is reproducible.
+- **INV-557-213** Learning does not silently rewrite past experience.
+- **INV-557-214** Historical knowledge versions remain addressable.
+- **INV-557-215** New versions identify superseded scope.
+- **INV-557-216** Learning can increase uncertainty rather than force certainty.
+- **INV-557-217** Learning can conclude that evidence is insufficient.
+- **INV-557-218** Human review is required for consequential canonical changes.
+- **INV-557-219** No external side effect is authorized by memory consolidation.
+- **INV-557-220** No physical actuation is authorized by learning.
+- **INV-557-221** No autonomous self-modification is authorized.
+- **INV-557-222** No SQL migration is implied by this specification.
+- **INV-557-223** No GitHub Actions or CI workflow is added.
+- **INV-557-224** No runtime implementation is claimed.
+- **INV-557-225** All validation scenarios remain NOT_STARTED until actually executed.
+
+## Read-only views
+
+| View | Назначение |
+|---|---|
+| experience_event_ledger_view | неизменяемые события, источники и временные атрибуты |
+| episodic_timeline_view | эпизоды, временные интервалы и неопределённость границ |
+| episode_entity_context_view | участники, сущности и версии контекста |
+| observation_interpretation_separation_view | разделение наблюдений, интерпретаций и гипотез |
+| episodic_retrieval_explanation_view | критерии поиска и основания релевантности |
+| candidate_knowledge_consolidation_view | кандидаты фактов, понятий и отношений |
+| procedural_learning_candidate_view | кандидаты процедур, предусловия и исключения |
+| prediction_outcome_error_view | прогнозы, наблюдаемые исходы и классы ошибок |
+| novelty_surprise_context_view | новизна относительно версий ожиданий и знаний |
+| causal_experience_hypothesis_view | причинные гипотезы и альтернативы |
+| competence_evidence_view | выполнения, ошибки, условия и оценка навыка |
+| transfer_validation_view | отображения между областями и результаты переноса |
+| retention_privacy_policy_view | сроки хранения, доступ и чувствительность |
+| memory_conflict_reconstruction_view | конфликты, реконструкции и риски confabulation |
+| lifelong_learning_audit_view | предложения обучения, проверки, решения и версии |
+
+## Additional lifecycle and retrieval invariants
+
+- **INV-557-226** Memory records preserve the distinction between source content and derived interpretation.
+- **INV-557-227** An episode's confidence is not copied automatically to every candidate extracted from it.
+- **INV-557-228** Each derived candidate declares which episode details were excluded.
+- **INV-557-229** Consolidation records whether evidence was gathered before or after the hypothesis.
+- **INV-557-230** Evidence collected after a hypothesis is checked for confirmation bias.
+- **INV-557-231** Retrieval queries preserve the caller's purpose and authorization context.
+- **INV-557-232** Memory ranking cannot use restricted attributes outside the permitted purpose.
+- **INV-557-233** An episode can be relevant while remaining unreliable.
+- **INV-557-234** An episode can be reliable while irrelevant to the current task.
+- **INV-557-235** Temporal recency does not automatically outweigh source quality.
+- **INV-557-236** Context changes can invalidate applicability without erasing historical truth.
+- **INV-557-237** A corrected timestamp preserves the original timestamp and correction provenance.
+- **INV-557-238** Conflicting clocks and time sources remain explicitly distinguishable.
+- **INV-557-239** An event inferred from multiple records links all contributing records.
+- **INV-557-240** An inferred event is not relabelled as directly observed.
+- **INV-557-241** Memory summaries preserve distinctions between certain and uncertain details.
+- **INV-557-242** Compression can be reversed to source references when the original remains retained.
+- **INV-557-243** Consolidation records the algorithm or procedure version used.
+- **INV-557-244** Learning evaluation separates immediate performance from retained performance.
+- **INV-557-245** Learning evaluation checks interference with previously validated competencies.
+- **INV-557-246** Generalization is evaluated on conditions not used to form the candidate.
+- **INV-557-247** Memory retrieval failure is distinguished from memory absence.
+- **INV-557-248** Access denial is distinguished from empty retrieval.
+- **INV-557-249** Privacy filtering is recorded without exposing restricted payloads.
+- **INV-557-250** Every lifecycle transition records actor, time, policy version and rationale.

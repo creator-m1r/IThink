@@ -1203,3 +1203,63 @@ AL-AR04-113 не вводит отдельный разум или незави�
 World Model является общей структурой единой когнитивной системы. Различные представления, карты, прогнозы и перспективы — версии и проекции одной системы, а не отдельные когнитивные субъекты. Внутренние процедуры могут работать параллельно, но возвращают результаты в общий runtime с происхождением, версией контекста, неопределённостью, ограничениями и статусом проверки.
 
 **Итоговый принцип:** система имеет пригодную модель ситуации только тогда, когда она может показать, какие наблюдения поступили и откуда, каковы их временные и сенсорные ограничения, какие сущности и события были предположены, как проверялась их идентичность, какие состояния оценены и на какой момент, какие сигналы были объединены и почему предполагалось, что они имеют общую причину, какие отношения и контексты активны, что является наблюдением, что выводом, что воспоминанием и что прогнозом, какие альтернативы и неизвестные сохранены, как прогнозы сопоставлены с последующими фактами, почему модель была пересмотрена или оставлена без изменений, как синхронизирован единый Working State и можно ли воспроизвести или отменить каждое существенное обновление. Связный рассказ, уверенный ответ, карта с красивой визуализацией или точный прогноз на одном примере не заменяют проверяемую модель мира. Сходство с когнитивными картами, ситуационной осведомлённостью или нейронной динамикой человека и животных остаётся отдельной научной гипотезой. AGI является целью исследования, а не статусом, который можно присвоить документу.
+
+
+## AL-510 interface adoption — governed world-model semantic change handoff
+
+AL-113 remains owner of its defined cognitive-state, situation-awareness, state-estimation and world-model synchronization mechanisms. AL-510 does not build a second world model or replace AL-113's state estimation. It delivers approved, versioned semantic change references and cross-representation obligations to the relevant AL-113 owner interface; AL-113 determines the representation-specific state transition and synchronization semantics. A discovery package or AL-510 dossier alone is not an authoritative world-state observation.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-113 remains owner of its defined cognitive-state, situation-awareness, state-estimation and world-model synchronization mechanisms. AL-510 does not build a second world model or replace AL-113 state estimation. It delivers approved, versioned semantic change references and cross-representation obligations to the relevant AL-113 owner interface; AL-113 determines representation-specific state transition and synchronization semantics. A discovery package or AL-510 dossier alone is not an authoritative world-state observation.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-113 remains owner of the unified cognitive state and World Model representation/synchronization contracts. AL-511 reads version-pinned world-model snapshots and their declared scope; it does not create a second world model, estimate state or write canonical model data. A coverage statement is always tied to the exact snapshot and cannot be carried forward after a relevant model revision without review.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-113 remains owner of observations, state estimation, situation representation and World Model synchronization. AL-512 consumes exact state/observation revisions, uncertainty, temporal scope and owner receipts when an empirical or measurement claim refers to the current world. AL-512 must not estimate state, infer missing observations or write canonical world-state facts.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-113 remains owner of entity hypotheses, temporal state estimation, coordinate systems, object/relational continuity and World Model synchronization. AL-513 consumes version-pinned state/configuration snapshots and does not infer physical continuity, estimate state, transform coordinates or write WorldState. Differences between time-indexed states are routed to AL-113/AL-116 rather than normalized away.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-113 remains owner of ContextModel, SituationModel, state estimation, temporal validity, system/environment state, coordinate frames and World Model synchronization. AL-514 consumes exact context/state snapshots and binds properties to their declared operating conditions; it does not create or estimate context, fill missing state values, detect context changes independently or write WorldState. Any material context/state revision invalidates dependent AL-514 assessments and is signaled through the existing owner/change-governance route.
+
+
+## AL-527 interface — decisions over canonical world state
+
+AL-527 consumes revision-pinned canonical state and temporal context from AL-113. A selected alternative never mutates canonical facts. Decision premises reference the exact world-state revision and evidence cutoff used; counterfactual and simulated outcomes remain hypothetical.
+
+
+## AL-527 interface — decisions over canonical world state
+
+AL-527 consumes revision-pinned canonical state and temporal context from AL-113. A selected alternative never mutates canonical facts. Decision premises reference the exact world-state revision and evidence cutoff used; counterfactual and simulated outcomes remain hypothetical.
+
+
+## AL-528 interface — canonical world-state learning boundary
+
+AL-528 consumes revision-pinned canonical state and time-aligned observations from AL-113. It may propose a world-model correction but cannot directly rewrite canonical facts. Accepted updates must pass AL-113 governance, retain observation/inference distinctions and preserve historical as-of state.
+
+
+## AL-528 interface — canonical world-state learning boundary
+
+AL-528 consumes revision-pinned canonical state and time-aligned observations from AL-113. It may propose a world-model correction but cannot directly rewrite canonical facts. Accepted updates must pass AL-113 governance, retain observation/inference distinctions and preserve historical as-of state.
+
+
+## AL-529 interface — skill context and canonical world state
+
+AL-529 resolves skill applicability against the revision-pinned canonical world state from AL-113. A skill cannot maintain a competing environment or entity model. Context changes, state uncertainty and time alignment may invalidate preconditions and require safe stop or re-evaluation.
+
+
+## AL-530 interface — context and canonical world state
+
+AL-530 binds indexicals, temporal qualifiers, spatial frames and context-sensitive semantic structures to version-pinned AL-113 state. AL-113 remains the sole canonical world-state owner. A symbolic expression does not create or alter world facts merely by being parsed; conflicting or absent context remains unresolved.

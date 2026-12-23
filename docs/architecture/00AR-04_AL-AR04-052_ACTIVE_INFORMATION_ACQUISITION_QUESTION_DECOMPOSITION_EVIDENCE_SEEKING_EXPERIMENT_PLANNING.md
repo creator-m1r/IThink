@@ -395,3 +395,8 @@ REQUESTED → CONTRACTED → SNAPSHOTTED → DECOMPOSED → UNCERTAINTY_MAPPED �
 Калибровка VOI зависит от домена; вероятности могут быть недоступны; независимость источников частично наблюдаема; выборочная ошибка требует доменных проверок; физические эксперименты требуют отдельного инженерного safety-case.
 
 **AL-AR04-053 — Evidence Evaluation, Experimental Result Validation, Causal Inference & Replication Readiness.** Следующий документ описывает качество измерения, причинную идентификацию, конфаундеры, репликацию, устойчивость вывода, границы обобщения и передачу результата в проверенное свидетельство. Не дублирует AL-050, AL-051 и планирование AL-052.
+
+
+## AL-511 interface adoption — epistemic boundary assurance
+
+AL-052 remains owner of information-acquisition planning, question decomposition, evidence-seeking and authorized execution handoffs. AL-511 sends a typed requirement gap, acceptance criterion and evidence contract to AL-052. It consumes plan and acquisition receipts without duplicating search or experiment orchestration. Unavailable, denied, not attempted and negative acquisition outcomes remain distinct.

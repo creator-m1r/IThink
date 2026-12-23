@@ -793,3 +793,8 @@ AL-145 использует:
 14. Независимая проверка на реальных дефектах, нескольких языках/рантаймах и наборах с множественными причинами.
 
 **Критерий завершения L1:** определены 24 алгоритма, 80 инвариантов, 66 проектных тестов, диагностические сущности, формулы SBFL, причинные ограничения, жизненные циклы гипотез и исправлений, governance, метрики, источники и порядок реализации. Наличие документа не означает, что IThink уже локализует реальные ошибки, автоматически исправляет код или гарантирует отсутствие регрессий. Реализация, benchmark и независимая валидация должны регистрироваться отдельными артефактами.
+
+
+## AL-509 interface adoption — diagnostic orchestration without a second fault-localization engine
+
+AL-145 remains the canonical owner of causal fault localization, contribution analysis, repair proposal and repair verification. AL-509 does not duplicate AL145 algorithms, formulas, statuses, invariants or test catalog. It coordinates the cross-module case envelope around AL-145 outputs: verifies source episode and original criterion references, tracks competing owner obligations, resolves the canonical correction recipient, records approvals/receipts and ensures the original acceptance and regression obligations are returned for closure. AL-145 retains diagnostic and repair authority within its defined scope; AL-509 only coordinates handoffs and case lifecycle.
