@@ -175,3 +175,5 @@
 - [85_EVIDENCE_TO_DECISION_GOVERNANCE_HUMAN_OVERSIGHT_AND_DEPLOYMENT_LIFECYCLE.md](85_EVIDENCE_TO_DECISION_GOVERNANCE_HUMAN_OVERSIGHT_AND_DEPLOYMENT_LIFECYCLE.md) — evidence-to-decision governance, human oversight vs operational control, residual-risk ownership, enforceable deployment guardrails, incident response and post-deployment audit (AL-AR04-386).
 
 - [86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md](86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md) — temporal credit assignment, causal learning from intervention and dynamics, replay, selective labels and model-induced feedback loops (AL-AR04-387).
+
+- [87_EPISODIC_COUNTERFACTUAL_THINKING_CONSTRUCTIVE_MEMORY_SOURCE_MONITORING_HINDSIGHT_AND_REGRET.md](87_EPISODIC_COUNTERFACTUAL_THINKING_CONSTRUCTIVE_MEMORY_SOURCE_MONITORING_HINDSIGHT_AND_REGRET.md) — episodic counterfactual thinking, constructive memory, source-monitoring interference, hindsight bias, regret and decision review (AL-AR04-388).
