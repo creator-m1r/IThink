@@ -207,7 +207,7 @@ audit_id; state_revision; context_ref; item_lineage; binding_integrity; type_che
 
 **AL440.13 — Track open variables and missing information.** Represent unresolved variables, expected types, dependent operations, unknown reasons and resolution conditions. Prevent implicit substitution by plausible values. Output OpenVariable records. Verify unresolved dependencies block only affected operations and remain visible.
 
-**AL440.14 — Maintain temporal and sequence context.** Bind event order, durations, deadlines, temporal windows and relative references to explicit time scope. Check timezone/clock provenance where relevant; preserve unknown temporal relations. Output temporal binding set. Verify no event ordering is inferred solely from storage order.
+**AL440.14 — Maintain temporal and sequence context.** Bind event order, durations, deadlines, temporal windows and relative references to explicit time scope. Consume AL-505 time-domain and uncertainty assessments; preserve event/ingestion/processing times separately and retain partial order when clocks cannot establish a strict relation. Check timezone/clock provenance where relevant; preserve unknown temporal relations. Output temporal binding set. Verify no event ordering is inferred solely from storage order or scheduler execution order.
 
 **AL440.15 — Maintain entity and referent continuity.** Resolve temporary references against AL-116 identity and AL-423 World Model; keep provisional entities distinct; detect homonyms and context shifts. Output identity bindings. Verify a referent cannot silently switch entity during a reasoning chain.
 
@@ -231,7 +231,7 @@ audit_id; state_revision; context_ref; item_lineage; binding_integrity; type_che
 
 **AL440.25 — Compute context continuity certificate.** Compare source checkpoint with current task/world/owner revisions. Classify preserved, changed, stale, unresolved and invalidated components; calculate compatibility verdict. Output ContinuityCertificate. Verify a PASS requires all mandatory premises and bindings to remain compatible.
 
-**AL440.26 — Resume a paused cognitive process.** Validate continuity certificate, current task authority, deadlines, world state, owner revisions and resource grant. Restore only compatible items; re-evaluate stale premises; reopen unresolved obligations. Output resumed context or BLOCKED/REPLAN. Verify no silent context substitution.
+**AL440.26 — Resume a paused cognitive process.** Validate continuity certificate, current task authority, AL-505 clock assessment, deadlines and validity windows, world state, event cursor, owner revisions and resource grant. Reconcile pending dispatches and UNKNOWN execution states with their owners before resuming; restore only compatible items; re-evaluate stale premises; reopen unresolved obligations. Output resumed context or BLOCKED/REPLAN. Verify no silent context substitution.
 
 **AL440.27 — Handle task switching and context suspension.** Receive switch signal from AL-439/420; checkpoint state, record displaced obligations and mark suspended task set. Release only transient active access; preserve recoverable references. Output suspended context. Verify no pending reasoning dependency is lost.
 
@@ -243,9 +243,9 @@ audit_id; state_revision; context_ref; item_lineage; binding_integrity; type_che
 
 **AL440.31 — Invalidate state after material change.** On goal, world, policy, source or owner revision change, identify dependent items and operations; mark stale/invalidated with reason; preserve historical versions; request recomputation only for affected dependencies. Output invalidation delta. Verify invalidation is scoped and traceable.
 
-**AL440.32 — Synchronize with AL-113/423 and shared cognitive state.** Exchange versioned snapshots/deltas; detect concurrent modifications and divergent revisions; use owner-defined conflict resolution and transaction semantics; avoid last-write-wins where semantics conflict. Output synchronized revision or conflict. Verify one shared identity and consistent lineage.
+**AL440.32 — Synchronize with AL-113/423 and shared cognitive state.** Exchange versioned snapshots/deltas; detect concurrent modifications and divergent revisions; use owner-defined conflict resolution and transaction semantics; consume AL-505 temporal conflict/clock lineage where event ordering affects merge eligibility; avoid last-write-wins where semantics conflict. Output synchronized revision or conflict. Verify one shared identity and consistent lineage.
 
-**AL440.33 — Coordinate with AL-439, AL-420 and AL-434.** Receive attention selection and task lifecycle signals; expose state demand, checkpoint readiness and resume readiness; respond to resource throttling. Do not schedule tasks or own hardware budgets. Output explicit handoffs. Verify each interface respects owner authority.
+**AL440.33 — Coordinate with AL-439, AL-420, AL-434 and AL-505.** Receive attention selection and task lifecycle signals; expose state demand, checkpoint readiness, resume readiness and temporal context; consume AL-505 clock/readiness assessments without owning their calculation; respond to resource throttling. Do not schedule tasks or own hardware budgets. Output explicit handoffs. Verify each interface respects owner authority.
 
 **AL440.34 — Audit working-state integrity.** Check item type, binding validity, provenance, premise scope, dependency closure, stale state, contamination, capacity and checkpoint recoverability. Output WorkingStateAudit with PASS/FAIL/BLOCKED/INDETERMINATE. Verify audit is reproducible from recorded revisions.
 
