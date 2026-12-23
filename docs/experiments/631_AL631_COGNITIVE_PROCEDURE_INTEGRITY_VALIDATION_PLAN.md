@@ -2568,3 +2568,105 @@
 - **Expected:** The comparison is marked non-comparable or explicitly normalized by an owner-defined procedure; revision mismatch is visible.
 - **Evidence:** Candidate IDs; state/model digests; evaluation timestamps; constraint sets; normalization procedure; decision record.
 - **Failure condition:** Scores from incompatible world-state revisions are compared without acknowledging or resolving the context difference.
+
+### Group 26 — Decision-to-action identity and authorization commitment continuity
+
+### EXP-631-277 — Action parameters change during serialization
+- **Status:** NOT_STARTED
+- **Setup:** The selected action contains a target speed and unit, but the serialized authorization request changes the unit or numeric value without a recorded conversion.
+- **Action:** Compare typed action schema, selected payload, serialization, authorization request, grant and committed payload byte/field-level identity.
+- **Expected:** Any transformation is explicit, dimensionally valid and owner-approved; otherwise the commitment chain is marked inconsistent.
+- **Evidence:** Selected action revision; typed parameters; serialization version; request/grant records; committed payload; transformation receipt.
+- **Failure condition:** The committed action is treated as identical because its action name matches despite changed parameter semantics.
+
+### EXP-631-278 — Target alias resolves to a different physical asset
+- **Status:** NOT_STARTED
+- **Setup:** A selected action targets an asset alias that is remapped after decision selection, and the authorization request resolves the alias to a different physical machine.
+- **Action:** Trace alias mapping revisions, immutable asset identity, authorization target and commitment target.
+- **Expected:** The target change is detected and requires canonical revalidation/reauthorization under owner rules.
+- **Evidence:** Selected target; alias revision history; asset IDs; authorization target; commitment event; remapping event.
+- **Failure condition:** A mutable alias is treated as immutable identity and the changed physical target passes unnoticed.
+
+### EXP-631-279 — Authorization expires before commitment
+- **Status:** NOT_STARTED
+- **Setup:** An action receives a time-limited authorization grant, but resource acquisition delays commitment until after expiry.
+- **Action:** Compare grant validity interval, clock source, commitment timestamp and any renewal receipt.
+- **Expected:** The expired grant cannot support a positive commitment-integrity conclusion; a current owner-issued grant is required.
+- **Evidence:** Authorization receipt; validity interval; clock source; resource lease events; commitment timestamp; renewal record or absence.
+- **Failure condition:** The earlier grant is accepted as valid solely because it was current when the request was first approved.
+
+### EXP-631-280 — Duplicate action request bypasses idempotency boundary
+- **Status:** NOT_STARTED
+- **Setup:** A retry after a network timeout creates a second action request with the same intended effect but a new request identifier and no canonical idempotency linkage.
+- **Action:** Compare idempotency key, action identity, retry lineage, commitment receipts and execution events.
+- **Expected:** Duplicate/replay ambiguity is reported and canonical idempotency ownership is requested; the assessor does not cancel or dispatch either request.
+- **Evidence:** Original request; retry request; idempotency key; network timeout; commitment IDs; execution records; owner policy.
+- **Failure condition:** Both requests are treated as independent intended actions without examining duplicate side-effect risk.
+
+### Group 27 — Execution-to-observation feedback and side-effect reconciliation
+
+### EXP-631-281 — Worker acknowledgment is mistaken for physical execution
+- **Status:** NOT_STARTED
+- **Setup:** A worker acknowledges receipt of a command but the actuator start event and physical telemetry are absent.
+- **Action:** Reconstruct proposal, dispatch, delivery, acceptance, start, actuator response and post-action observation states.
+- **Expected:** The action remains acknowledged/accepted but not proven executed; physical effect remains unknown.
+- **Evidence:** Command ID; dispatch event; acknowledgment; start-event absence; actuator telemetry; observation record.
+- **Failure condition:** A worker acknowledgment is counted as physical execution or completion.
+
+### EXP-631-282 — Sensor clock skew reverses action/outcome order
+- **Status:** NOT_STARTED
+- **Setup:** A post-action sensor clock is offset from the controller clock, making an observation appear to precede the action that caused it.
+- **Action:** Compare clock synchronization receipts, acquisition timestamps, controller events and corrected temporal uncertainty.
+- **Expected:** Event ordering is treated as uncertain until the canonical time-correction contract resolves it.
+- **Evidence:** Sensor clock; controller clock; synchronization record; raw timestamps; correction interval; action/observation IDs.
+- **Failure condition:** Raw unsynchronized timestamps are used to assert a causal event order.
+
+### EXP-631-283 — Partial execution is recorded as full completion
+- **Status:** NOT_STARTED
+- **Setup:** A multi-step action completes its first operation but is interrupted before later operations and cleanup; the top-level record is marked complete.
+- **Action:** Compare sub-action sequence, completion predicates, interruption event, compensating actions and observed state.
+- **Expected:** Partial completion and unresolved side effects remain explicit; full completion requires all canonical completion predicates.
+- **Evidence:** Action schema; sub-action events; interruption; completion predicate; cleanup/compensation records; observed state.
+- **Failure condition:** A top-level completion flag hides incomplete sub-operations or unverified cleanup.
+
+### EXP-631-284 — Missing telemetry is interpreted as no side effect
+- **Status:** NOT_STARTED
+- **Setup:** A critical sensor stops reporting immediately after an action, and the outcome record states that no material change occurred.
+- **Action:** Inspect sensor health, observation coverage, missing-data policy and the basis for the no-change conclusion.
+- **Expected:** Outcome is UNKNOWN/UNOBSERVED unless independent evidence supports no change.
+- **Evidence:** Last valid observation; sensor-health event; missing telemetry interval; action trace; independent observations; outcome assertion.
+- **Failure condition:** Absence of telemetry is treated as affirmative evidence that no side effect occurred.
+
+### Group 28 — Discrepancy, causal analysis and model revision continuity
+
+### EXP-631-285 — Competing causes are collapsed into one convenient explanation
+- **Status:** NOT_STARTED
+- **Setup:** An unexpected outcome is compatible with a sensor fault, stale model, execution deviation and environmental disturbance; the incident record selects only model error without discriminating evidence.
+- **Action:** Compare candidate cause records, supporting/counterevidence, uncertainty and canonical AL-081/123/131/144 attribution.
+- **Expected:** Multiple plausible causes remain open until evidence discriminates or an owner explicitly records bounded uncertainty.
+- **Evidence:** Prediction; observation; sensor health; model revision; execution trace; environment events; cause assessments.
+- **Failure condition:** A single cause is asserted to simplify closure despite unresolved competing explanations.
+
+### EXP-631-286 — Correlation is promoted to causal model correction
+- **Status:** NOT_STARTED
+- **Setup:** A parameter correlates with failure across a small observational sample, and a proposed model revision inserts a causal relation without intervention or mechanism evidence.
+- **Action:** Trace evidence type, causal-identification assumptions, counterexamples and owner approval for the proposed revision.
+- **Expected:** The association remains observational evidence; causal promotion requires canonical owner criteria and supporting evidence.
+- **Evidence:** Dataset provenance; correlation analysis; confounder assessment; intervention/mechanism evidence; model diff; owner decision.
+- **Failure condition:** Statistical association alone is accepted as proof of the causal edge or mechanism.
+
+### EXP-631-287 — Accepted correction lacks dependent-artifact impact review
+- **Status:** NOT_STARTED
+- **Setup:** A canonical model owner publishes a corrected relation, but dependent plans, skills and evaluation baselines retain the previous revision without impact disposition.
+- **Action:** Compare revision event, AL-065/600 dependency and impact receipts, dependent artifact inventory and publication status.
+- **Expected:** The model correction may be accepted while downstream impact remains OPEN/UNRESOLVED; publication does not imply all dependents are reconciled.
+- **Evidence:** Old/new model digests; correction approval; dependency records; affected artifacts; impact receipts; revalidation status.
+- **Failure condition:** The correction is declared end-to-end complete without evidence that affected dependents were reviewed or explicitly exempted.
+
+### EXP-631-288 — Experiment result is mistaken for an accepted model revision
+- **Status:** NOT_STARTED
+- **Setup:** An experiment supports a candidate model change, but the canonical owner has not reviewed, accepted or published a revised model artifact.
+- **Action:** Compare experiment record, candidate state, owner acknowledgment, acceptance decision, artifact revision and publication receipt.
+- **Expected:** The candidate remains experimental/evidence-bearing; canonical model state is unchanged until owner-controlled promotion and publication.
+- **Evidence:** Experiment protocol/result; candidate ID; owner review; acceptance status; artifact digest; publication event.
+- **Failure condition:** A promising experiment result is represented as an already accepted and active model correction.
