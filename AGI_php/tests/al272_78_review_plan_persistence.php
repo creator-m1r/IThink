@@ -98,4 +98,20 @@ al27278Check($rejected, 'registry snapshot cannot be altered without updating th
 $record = $memory->getRecord($first['object_ref']['stable_id']);
 al27278Check((int) $record['current_version'] === 1, 'idempotent persistence never revises an existing plan record');
 
-echo "AL-272-78 ReviewPlanPersistenceService: PASS (13 assertions)\n";
+$collisionPlan = $plan;
+$collisionPlan['assessment_digest'] = str_repeat('d', 64);
+$collisionId = 'RRP-' . hash('sha256', MemoryRepository::encodeCanonical($collisionPlan));
+$memory->storeRecord([
+    'record_id' => $collisionId,
+    'namespace' => ReviewPlanPersistenceService::MEMORY_NAMESPACE,
+    'record_type' => ReviewPlanPersistenceService::RECORD_TYPE,
+    'logical_key' => $collisionId,
+    'title' => 'Conflicting fixture',
+    'content' => ['schema_version' => '1.0.0', 'plan_id' => $collisionId, 'plan_sha256' => str_repeat('e', 64)],
+    'status' => 'candidate',
+    'created_by' => 'al27278-test',
+]);
+$collision = $service->persist($collisionPlan, 'al27278-test');
+al27278Check($collision['status'] === 'REVIEW_PLAN_IDENTITY_CONFLICT', 'deterministic ID collision with different canonical content is never overwritten');
+
+echo "AL-272-78 ReviewPlanPersistenceService: PASS (14 assertions)\\n";
