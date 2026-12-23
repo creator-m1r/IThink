@@ -611,3 +611,6 @@ README roadmap registration
 
 ## AL-AR04-533 — Model-Based Simulation, Prediction and Scenario Evaluation
 - [AL-AR04-533 — моделирование, прогнозирование и анализ сценариев](docs/architecture/00AR-04_AL-AR04-533_MODEL_BASED_SIMULATION_PREDICTION_SCENARIO_EVALUATION.md) — 36 процедур, 250 инвариантов, 11 read-only views, EXP-533 (81 сценарий), Research 121 (12 источников). Включает динамические и гибридные модели, сценарное ветвление, VVUQ, uncertainty propagation, model discrepancy и безопасную изоляцию симуляций. L1 documentary specification; all scenarios NOT_STARTED. Depends on AL-532 / Draft PR #298.
+
+## AL-AR04-534 — Adaptive Planning, Goal Decomposition and Hierarchical Problem Solving
+- [AL-AR04-534 — адаптивное планирование и иерархическое решение задач](docs/architecture/00AR-04_AL-AR04-534_ADAPTIVE_PLANNING_GOAL_DECOMPOSITION_HIERARCHICAL_PROBLEM_SOLVING.md) — 36 процедур, 250 инвариантов, 15 read-only views, EXP-534 (82 сценария), Research 122 (14 источников). Включает goal contracts, HTN-inspired decomposition, partial-order plans, feasibility, resource scheduling, contingent planning, multi-criteria evaluation, monitoring and plan repair. L1 documentary specification; all scenarios NOT_STARTED. Depends on AL-533 / Draft PR #299.
