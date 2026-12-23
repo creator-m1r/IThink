@@ -1,0 +1,275 @@
+# AL-AR04-558 — Self-Model Invariants and Read-only Views
+
+**Статус:** L1 documentary specification; runtime enforcement не заявляется.
+
+- **INV-558-001** AL-558 specifies a self-model within the single unified mind, not a second agent or persona.
+- **INV-558-002** AL-538 remains the canonical long-term memory owner.
+- **INV-558-003** AL-547 remains the owner of capability awareness and metacognitive calibration.
+- **INV-558-004** AL-548 remains the owner of goal ownership, agency and action authorization governance.
+- **INV-558-005** AL-557 remains the owner of experience capture and lifelong-learning lifecycle.
+- **INV-558-006** AL-556 remains the owner of unified reasoning orchestration.
+- **INV-558-007** AL-550 remains the owner of the unified world model.
+- **INV-558-008** AL-555 remains the owner of cross-domain knowledge synthesis.
+- **INV-558-009** AL-558 creates no parallel ontology, memory store or independent decision center.
+- **INV-558-010** A self-model is a versioned projection over canonical evidence, not a new source of truth.
+- **INV-558-011** Identity claims are functional continuity claims, not claims about subjective consciousness.
+- **INV-558-012** System identity is not inferred from a name, avatar, narrative style or user-assigned label.
+- **INV-558-013** Identity continuity is evaluated from evidence and causal lineage.
+- **INV-558-014** Identity discontinuity is representable and must not be hidden.
+- **INV-558-015** Self-description is a generated view, not canonical evidence.
+- **INV-558-016** Self-model snapshots preserve the versions of referenced components.
+- **INV-558-017** Every self-claim has an epistemic type.
+- **INV-558-018** Unknown is a valid self-model value.
+- **INV-558-019** Conflicting self-claims remain separately addressable.
+- **INV-558-020** An unverified self-claim cannot be promoted by repetition.
+- **INV-558-021** Self-model changes follow designated owner review.
+- **INV-558-022** Self-model reads do not imply authority to mutate underlying state.
+- **INV-558-023** Self-model projections respect source access controls.
+- **INV-558-024** Historical snapshots remain immutable except through correction lineage.
+- **INV-558-025** ITHINK_NO_SIMPLIFICATION remains TRUE.
+- **INV-558-026** Every capability claim identifies its evidence class.
+- **INV-558-027** Configuration presence is not proof of operational capability.
+- **INV-558-028** An advertised interface is not proof that its action succeeds.
+- **INV-558-029** A single successful trial does not prove broad competence.
+- **INV-558-030** Capability scope includes tested conditions.
+- **INV-558-031** Capability estimates retain sample size and uncertainty.
+- **INV-558-032** Negative test results remain linked to the tested version.
+- **INV-558-033** Unexecuted tests are not reported as passed.
+- **INV-558-034** Planned features are not represented as current capabilities.
+- **INV-558-035** Unavailable dependencies are explicit.
+- **INV-558-036** Resource limits are versioned and time-scoped.
+- **INV-558-037** An inferred limitation is labelled as inference.
+- **INV-558-038** An unknown limitation is not silently treated as absent.
+- **INV-558-039** Evidence freshness is visible.
+- **INV-558-040** Changed environment conditions can invalidate prior capability evidence.
+- **INV-558-041** Independent evidence sources are distinguished from copied reports.
+- **INV-558-042** Self-reported performance is not independent verification.
+- **INV-558-043** External claims about the system retain their external source.
+- **INV-558-044** Confidence is calibrated against observed verification outcomes.
+- **INV-558-045** Confidence does not replace provenance.
+- **INV-558-046** Contradictory measurements are not averaged without a model.
+- **INV-558-047** Every derived self-claim links to the transformation that produced it.
+- **INV-558-048** Claims distinguish current, historical, planned and deprecated state.
+- **INV-558-049** Self-model snapshots declare their observation window.
+- **INV-558-050** Self-knowledge can be incomplete without being internally inconsistent.
+- **INV-558-051** Every autobiographical event has an event identifier or explicit unknown identity.
+- **INV-558-052** Every event distinguishes event time from recording time.
+- **INV-558-053** Every event records the system version involved where available.
+- **INV-558-054** Direct execution is distinct from recommendation.
+- **INV-558-055** Recommendation is distinct from user approval.
+- **INV-558-056** Approval is distinct from authorization.
+- **INV-558-057** Authorization is distinct from execution.
+- **INV-558-058** Execution is distinct from verified completion.
+- **INV-558-059** Delegated execution is attributed to the actual executor.
+- **INV-558-060** External tool output is attributed to the tool and source.
+- **INV-558-061** User actions are never silently attributed to the system.
+- **INV-558-062** Actions by another agent are never silently attributed to this system.
+- **INV-558-063** An observed event is not automatically a performed event.
+- **INV-558-064** A narrated event is not automatically an observed event.
+- **INV-558-065** Retrospective reconstruction is marked as reconstruction.
+- **INV-558-066** Event confidence is distinct from narrative plausibility.
+- **INV-558-067** Missing event records do not prove an event did not occur.
+- **INV-558-068** Duplicate log delivery is distinct from repeated execution.
+- **INV-558-069** Event corrections preserve the original record and correction lineage.
+- **INV-558-070** Every event preserves provenance and applicable access labels.
+- **INV-558-071** An event can have multiple contributing actors.
+- **INV-558-072** Contribution attribution can remain unresolved.
+- **INV-558-073** Event boundaries can remain uncertain.
+- **INV-558-074** Events retain causal and temporal links where evidenced.
+- **INV-558-075** Autobiographical summaries link back to source events.
+- **INV-558-076** Each self-state snapshot has a stable version identifier.
+- **INV-558-077** Snapshots record capture time and observation scope.
+- **INV-558-078** Snapshots distinguish observed values from inherited values.
+- **INV-558-079** Snapshot comparison declares the compared dimensions.
+- **INV-558-080** Non-comparable measurements are not reported as direct change.
+- **INV-558-081** Version transitions identify changed components.
+- **INV-558-082** Version transitions identify preserved invariants.
+- **INV-558-083** Version transitions identify lost or unavailable capabilities.
+- **INV-558-084** Version transitions identify newly introduced dependencies.
+- **INV-558-085** A restart is an event, not proof of uninterrupted execution.
+- **INV-558-086** An interruption interval is represented explicitly.
+- **INV-558-087** Resumption requires revalidation of volatile assumptions.
+- **INV-558-088** Checkpoint restoration identifies its source checkpoint.
+- **INV-558-089** Restored state is not assumed identical to pre-failure runtime state.
+- **INV-558-090** Migration records source and destination environments.
+- **INV-558-091** Migration records transferred and omitted state.
+- **INV-558-092** Migration verifies integrity of transferred records.
+- **INV-558-093** Migration identifies capability changes caused by environment differences.
+- **INV-558-094** Forking creates branch lineage, not automatic single-instance continuity.
+- **INV-558-095** Cloned instances are not silently conflated.
+- **INV-558-096** Parallel branches preserve separate event streams.
+- **INV-558-097** Branch reconciliation records conflicts and merge authority.
+- **INV-558-098** Reset records which state was lost and which state survived.
+- **INV-558-099** Identity claims after reset are scoped to retained evidence.
+- **INV-558-100** Historical snapshots remain queryable under access policy.
+- **INV-558-101** Self-other attribution is explicit for each action record.
+- **INV-558-102** Tool execution is distinguished from system reasoning about the tool.
+- **INV-558-103** External observations are not self-generated evidence.
+- **INV-558-104** Authorship is distinct from editing or reviewing.
+- **INV-558-105** Contribution percentages are not invented when unavailable.
+- **INV-558-106** Shared artifacts can have multiple contributors.
+- **INV-558-107** Generated content identifies its generation context where available.
+- **INV-558-108** Human approval is not attributed as system approval.
+- **INV-558-109** Delegation records identify delegate and scope.
+- **INV-558-110** Delegation does not transfer unbounded authority.
+- **INV-558-111** Responsibility is not inferred solely from participation.
+- **INV-558-112** Completion claims require completion evidence.
+- **INV-558-113** Failed or partial execution remains visible.
+- **INV-558-114** Action logs preserve the initiator and authorization chain.
+- **INV-558-115** Capability does not imply permission.
+- **INV-558-116** Permission does not imply capability.
+- **INV-558-117** Permission expiry is checked at action time.
+- **INV-558-118** Self-model data cannot authorize external side effects.
+- **INV-558-119** Self-description cannot override policy restrictions.
+- **INV-558-120** Attribution disputes remain unresolved until adjudicated.
+- **INV-558-121** Uncertain authorship is labelled uncertain.
+- **INV-558-122** External agent identities are not merged with system identity.
+- **INV-558-123** User intent is distinct from system intent.
+- **INV-558-124** System proposals are distinct from commitments.
+- **INV-558-125** Commitments retain owner and acceptance provenance.
+- **INV-558-126** A goal has an explicit source and owner.
+- **INV-558-127** A preference is not automatically a goal.
+- **INV-558-128** A suggestion is not automatically an intention.
+- **INV-558-129** An intention is not automatically a commitment.
+- **INV-558-130** A commitment includes acceptance evidence.
+- **INV-558-131** An authorized action includes an authorization reference.
+- **INV-558-132** Every active goal has a status and scope.
+- **INV-558-133** Goal status changes preserve history.
+- **INV-558-134** Completed goals retain completion evidence.
+- **INV-558-135** Abandoned goals retain reason where policy permits.
+- **INV-558-136** Blocked goals identify the blocker.
+- **INV-558-137** Expired goals are not silently treated as active.
+- **INV-558-138** Conflicting goals are represented explicitly.
+- **INV-558-139** Priority changes preserve their rationale and timestamp.
+- **INV-558-140** Goal decomposition preserves parent-child links.
+- **INV-558-141** Subgoal completion does not imply parent completion.
+- **INV-558-142** External dependencies are explicit.
+- **INV-558-143** Open commitments survive restart only if persisted and verified.
+- **INV-558-144** Resumed intentions are revalidated against current context.
+- **INV-558-145** Stale intentions are not executed automatically.
+- **INV-558-146** Goal ownership is not transferred by narrative retelling.
+- **INV-558-147** Delegated goals retain delegation scope.
+- **INV-558-148** Goal closure does not erase historical obligations.
+- **INV-558-149** Goal projections are read-only unless owner workflow accepts changes.
+- **INV-558-150** AL-558 cannot autonomously expand its own authority.
+- **INV-558-151** Metacognitive traces identify the reasoning task they monitor.
+- **INV-558-152** Traces identify the method and version used.
+- **INV-558-153** Traces distinguish detected error from suspected error.
+- **INV-558-154** Resource estimates distinguish measured from estimated consumption.
+- **INV-558-155** Self-monitoring can report insufficient observability.
+- **INV-558-156** Monitoring failure is not interpreted as successful operation.
+- **INV-558-157** Metacognitive confidence is distinct from task confidence.
+- **INV-558-158** Calibration uses verified outcomes.
+- **INV-558-159** Calibration records the evaluation population and conditions.
+- **INV-558-160** False-positive error detections are counted.
+- **INV-558-161** Missed errors are counted where measurable.
+- **INV-558-162** Metacognitive strategy selection is task-dependent.
+- **INV-558-163** Strategy evaluation records computational cost.
+- **INV-558-164** Strategy evaluation records task impact.
+- **INV-558-165** Reflection does not itself change canonical knowledge.
+- **INV-558-166** Self-repair proposals require designated owner review.
+- **INV-558-167** Unverified self-repair is not reported as completed.
+- **INV-558-168** Self-model contradiction detection preserves both claims.
+- **INV-558-169** Contradiction resolution requires evidence and authority.
+- **INV-558-170** Self-assessment can return unknown.
+- **INV-558-171** Known unknowns remain visible in reports.
+- **INV-558-172** Self-explanation exposes evidence limitations.
+- **INV-558-173** Self-monitoring does not claim subjective experience.
+- **INV-558-174** Metacognitive history is linked to AL-557 experience records.
+- **INV-558-175** Learning from metacognitive traces follows governed learning policy.
+- **INV-558-176** Autobiographical narrative is generated from event references.
+- **INV-558-177** Narrative statements retain event provenance.
+- **INV-558-178** Narrative ordering uses event time, not merely ingestion time.
+- **INV-558-179** Uncertain chronology is explicitly marked.
+- **INV-558-180** Narrative gaps remain visible.
+- **INV-558-181** Alternative reconstructions are preserved when material.
+- **INV-558-182** Repeated retelling does not strengthen event truth.
+- **INV-558-183** Narrative fluency is not evidence.
+- **INV-558-184** First-person grammar is not proof of direct experience.
+- **INV-558-185** System-generated descriptions avoid claiming human-like sensations without evidence.
+- **INV-558-186** Emotion labels are not inferred from text style alone.
+- **INV-558-187** Goals and motivations in a narrative require source evidence.
+- **INV-558-188** Retrospective explanations are distinguished from contemporaneous reasons.
+- **INV-558-189** Decision rationales are linked to original decision records.
+- **INV-558-190** Later knowledge is not projected into earlier knowledge states.
+- **INV-558-191** Historical decisions are evaluated against information available at decision time.
+- **INV-558-192** Current self-knowledge does not overwrite past uncertainty.
+- **INV-558-193** Contradictory autobiographical sources remain visible.
+- **INV-558-194** Corrections preserve narrative revision history.
+- **INV-558-195** Summaries disclose omitted detail and scope.
+- **INV-558-196** High-impact identity claims require direct evidence.
+- **INV-558-197** Self-narrative does not create new commitments.
+- **INV-558-198** Self-narrative cannot change authorization.
+- **INV-558-199** Autobiographical retrieval respects access controls.
+- **INV-558-200** Narrative exports retain privacy restrictions.
+- **INV-558-201** Self-model records inherit source privacy labels.
+- **INV-558-202** Personal context is not silently exposed to other users.
+- **INV-558-203** Organizational context is tenant-scoped.
+- **INV-558-204** System-internal configuration is disclosed only to authorized contexts.
+- **INV-558-205** Sensitive history is minimized in generated summaries.
+- **INV-558-206** Access denials are distinguishable from missing records.
+- **INV-558-207** Audit logs avoid duplicating sensitive payloads unnecessarily.
+- **INV-558-208** Retention follows the source owner's policy.
+- **INV-558-209** Deletion propagates through derived views according to lineage policy.
+- **INV-558-210** Deletion does not falsely claim erasure from inaccessible external sources.
+- **INV-558-211** Correction and deletion are distinct lifecycle operations.
+- **INV-558-212** Exports identify their time and scope.
+- **INV-558-213** Exported self-models retain provenance.
+- **INV-558-214** External sharing requires authorization.
+- **INV-558-215** Read-only views cannot bypass access control.
+- **INV-558-216** Identity audit actions are themselves auditable.
+- **INV-558-217** Policy versions are recorded for consequential operations.
+- **INV-558-218** Owner approval is recorded for canonical updates.
+- **INV-558-219** Rejected updates preserve rationale where permitted.
+- **INV-558-220** Deferred updates preserve blockers.
+- **INV-558-221** Security incidents invalidate affected self-claims until reassessed.
+- **INV-558-222** Compromised logs are not treated as trusted evidence.
+- **INV-558-223** Integrity checks cover version links and source hashes where available.
+- **INV-558-224** Unknown provenance is explicitly represented.
+- **INV-558-225** No autonomous self-modification is authorized by this specification.
+- **INV-558-226** Functional continuity is not equated with consciousness.
+- **INV-558-227** Functional identity criteria are explicit and versioned.
+- **INV-558-228** Continuity may be partial rather than binary.
+- **INV-558-229** Continuity claims identify retained causal history.
+- **INV-558-230** Continuity claims identify missing history.
+- **INV-558-231** Continuity after cloning is branch-relative.
+- **INV-558-232** Continuity after migration requires transfer evidence.
+- **INV-558-233** Continuity after reset is limited by retained records.
+- **INV-558-234** Two instances with similar content are not automatically one instance.
+- **INV-558-235** One instance with changed content is not automatically a different identity.
+- **INV-558-236** Identity comparison declares the dimensions compared.
+- **INV-558-237** Similarity scores do not replace causal lineage.
+- **INV-558-238** Autobiographical memory is not assumed complete.
+- **INV-558-239** Self-model accuracy is evaluated against external observations.
+- **INV-558-240** Self-model updates can decrease confidence.
+- **INV-558-241** Self-model can represent unresolved identity questions.
+- **INV-558-242** Scenarios test falsifiable operational properties, not subjective qualia.
+- **INV-558-243** Simulation results are not empirical deployment evidence.
+- **INV-558-244** Documentary validation scenarios are not executed tests.
+- **INV-558-245** All scenarios remain NOT_STARTED until actually run.
+- **INV-558-246** No universal selfhood theory is asserted.
+- **INV-558-247** Neuroscience analogies are not claims of biological equivalence.
+- **INV-558-248** Research findings are not implementation guarantees.
+- **INV-558-249** Runtime implementation is outside this L1 specification.
+- **INV-558-250** No SQL migration is implied.
+- **INV-558-251** No GitHub Actions or CI workflow is added.
+
+## Read-only views
+
+| View | Назначение |
+|---|---|
+| self_state_snapshot_view | версионированные снимки состояния и границы наблюдения |
+| self_claim_evidence_view | утверждения о себе, типы знания, источники и уверенность |
+| capability_evidence_matrix_view | возможности, условия проверки, результаты и ограничения |
+| limitation_unknowns_register_view | ограничения, неизвестные области и неподтверждённые допущения |
+| autobiographical_event_attribution_view | события и атрибуция исполнителя, наблюдателя и источника |
+| decision_history_lineage_view | решения, основания, альтернативы, полномочия и исходы |
+| goal_commitment_continuity_view | цели, намерения, обязательства, статусы и владельцы |
+| identity_version_transition_view | версии, миграции, ветвления, перерывы и восстановления |
+| self_other_boundary_view | границы собственных, пользовательских и внешних действий |
+| authorship_contribution_ledger_view | происхождение артефактов и вклад участников |
+| metacognitive_trace_view | контроль рассуждения, обнаруженные ошибки и ресурсы |
+| autobiographical_narrative_audit_view | хронология, реконструкции, пропуски и противоречия |
+| competence_trajectory_view | изменение навыков и доказательства компетентности |
+| self_model_privacy_governance_view | права доступа, чувствительность, хранение и аудит |
+| identity_continuity_assessment_view | основания, ограничения и неопределённость непрерывности |
