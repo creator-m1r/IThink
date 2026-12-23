@@ -322,3 +322,8 @@ AL-525 provides AL-435 with retrieval failures, uncertain traces, competing memo
 ## AL-526 interface — executive awareness of limitations
 
 AL-526 provides AL-435 with goal ambiguity, missing knowledge, planning uncertainty, resource exhaustion, unresolved conflicts, failed assumptions and confidence in outcome verification. AL-435 retains epistemic-state authority. The mind must be able to report that it cannot safely plan or verify a goal with current knowledge.
+
+
+## AL-527 interface — metacognitive awareness during deliberation
+
+AL-527 reports missing alternatives, uncertain premises, unresolved value conflicts, resource exhaustion, bias-check limitations and reasons for abstention to AL-435. The unified mind must be able to say that no defensible unique choice is currently established.
