@@ -11,7 +11,7 @@
 9. **Alemdag, E., Eichelmann, A. & Narciss, S. (2025).** A Framework for Learning From Erroneous Examples and Meta-Analysis of Empirical Research. *Review of Educational Research*. https://doi.org/10.3102/00346543251390901 — meta-analysis of 42 papers and 177 effect sizes; overall effect reported as statistically significant but weak, with error-explanation design moderating outcomes.
 10. **(2025).** The art of negative feedback: A neuroeducational perspective. *Contemporary Educational Psychology*, 82, 102392. https://doi.org/10.1016/j.cedpsych.2025.102392 — review of feedback, error-driven learning, cognitive control and self-regulation.
 11. **(2025).** Conditions for Effective Learning from Erroneous Examples: A Systematic Review. *Educational Psychology Review*. https://doi.org/10.1007/s10648-025-10071-x — systematic review of 40 studies; effects depend on explanation, prompts, prior knowledge and cognitive load.
-12. **(2024).** A Comprehensive Survey of Continual Learning: Theory, Method and Application. PubMed record PMID 38407999. https://pubmed.ncbi.nlm.nih.gov/38407999/ — bibliographic cross-check of the TPAMI survey; not an independent study and not counted as independent evidence from item 7.
+12. **Metcalfe, J. (2017).** Learning from Errors. *Annual Review of Psychology*, 68, 465–489. https://doi.org/10.1146/annurev-psych-010416-044022 — foundational review of error-based learning, feedback, metacognition and conditions under which errors support or impair learning.
 
 ## Research interpretation and limits
 
