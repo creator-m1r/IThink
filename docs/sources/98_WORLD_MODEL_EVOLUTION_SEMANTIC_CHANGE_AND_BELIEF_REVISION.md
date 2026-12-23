@@ -4,7 +4,7 @@
 
 ## 1. Библиография
 
-1. **Zablith et al. (2013) — Ontology evolution: a process-centric survey.** https://doi.org/10.1017/S026988891200039X
+1. **Zablith et al. (2013) — Ontology evolution: a process-centric survey.** https://doi.org/10.1017/S0269888913000349
    - Релевантность: Этапы управления эволюцией онтологии и зависимыми артефактами.
 
 2. **Noy & Klein (2004) — Ontology Evolution: Not the Same as Schema Evolution.** https://doi.org/10.1007/s10115-003-0137-2
@@ -22,7 +22,7 @@
 6. **Katsuno & Mendelzon (1991) — On the difference between updating a knowledge base and revising it.** https://doi.org/10.1016/0004-3702(91)90030-P
    - Релевантность: Различие update при изменении мира и revision описания неизменившегося мира.
 
-7. **da Silva et al. (2022) — OWL ontology evolution: understanding and unifying the complex changes.** https://doi.org/10.1017/S0269888922000120
+7. **da Silva et al. (2022) — OWL ontology evolution: understanding and unifying the complex changes.** https://doi.org/10.1017/S0269888922000066
    - Релевантность: Сложные онтологические изменения и распространение изменений на зависимые артефакты.
 
 8. **Alchourrón, Gärdenfors & Makinson (1985) — On the Logic of Theory Change: Partial Meet Contraction and Revision Functions.** https://doi.org/10.2307/2274239
