@@ -145,8 +145,15 @@ final class ReviewPlanPersistenceService
                 'owner_directory' => $content['routing_policy_snapshot']['owner_directory'] ?? null,
                 'competency_registry' => $content['routing_policy_snapshot']['competency_registry'] ?? null,
             ])))
-            || ($content['route_plan']['routing_policy_digest'] ?? null) !== $content['routing_policy_digest']) {
+            || ($content['route_plan']['routing_policy_digest'] ?? null) !== $content['routing_policy_digest']
+            || ($content['route_plan']['assessment_digest'] ?? null) !== ($content['assessment_digest'] ?? null)
+            || ($content['route_plan']['routing_policy_snapshot'] ?? null) !== $content['routing_policy_snapshot']) {
             return ['status' => 'REVIEW_PLAN_EXACT_REVISION_SCHEMA_OR_DIGEST_INVALID'];
+        }
+        try {
+            $this->validatePlan($content['route_plan']);
+        } catch (InvalidArgumentException) {
+            return ['status' => 'REVIEW_PLAN_EXACT_REVISION_PLAN_INVALID'];
         }
         return [
             'status' => 'REVIEW_PLAN_EXACT_REVISION_VERIFIED',
