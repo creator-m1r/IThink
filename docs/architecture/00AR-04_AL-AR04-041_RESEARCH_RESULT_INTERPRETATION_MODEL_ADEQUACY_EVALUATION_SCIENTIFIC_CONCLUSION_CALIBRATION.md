@@ -1367,3 +1367,8 @@ AL-041 retains scientific conclusion calibration and model-adequacy authority. A
 ## AL-522 interface — causal effect and model adequacy
 
 AL-522 formalizes causal questions, estimands, identification, competing causal models, interventions and counterfactual queries. AL-041 retains scientific result interpretation and model adequacy: it reviews whether causal conclusions are justified by design, assumptions, estimates and uncertainty. A numerical estimate does not become a causal conclusion merely because it is statistically precise.
+
+
+## AL-523 interface — temporal model adequacy
+
+AL-041 retains model adequacy, scientific interpretation and calibrated conclusions. AL-523 supplies horizon-specific forecast performance, uncertainty calibration, regime-specific diagnostics and failure analysis. No single score replaces domain-specific adequacy review.
