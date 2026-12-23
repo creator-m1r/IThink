@@ -166,4 +166,4 @@ AL-512 adds a typed contract for claim–target–evidence correspondence. It di
 
 AL-512 does not replace AL-171 referent grounding, AL-199 RealityStatus, AL-436 integrated understanding, AL-113 World Model, AL-115 multisensory fusion or AL-511 epistemic coverage. It composes their exact versioned receipts into a scope-bounded correspondence contract. It creates no canonical evidence registry, second grounding engine or world model.
 
-The new specification contains 30 procedures, 100 invariants, 8 read-only views, EXP-426 with 72 scenarios (all NOT_STARTED), and Research 100 with 10 sources. Documentary structure is not implementation or operational evidence.
+The new specification contains 30 procedures, 109 invariants, 8 read-only views, EXP-426 with 81 scenarios (all NOT_STARTED), and Research 100 with 10 sources. Documentary structure is not implementation or operational evidence.
