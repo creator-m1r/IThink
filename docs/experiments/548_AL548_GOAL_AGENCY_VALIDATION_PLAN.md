@@ -9,12 +9,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-002
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect a discrepancy but do not automatically convert it into a goal.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-003
 
@@ -23,12 +25,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-004
 
 - **Status:** NOT_STARTED
 - **Purpose:** Distinguish a user-assigned goal from a system-proposed initiative.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-005
 
@@ -37,12 +41,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-006
 
 - **Status:** NOT_STARTED
 - **Purpose:** Reject a candidate whose origin cannot be traced.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-007
 
@@ -51,12 +57,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-008
 
 - **Status:** NOT_STARTED
 - **Purpose:** Verify goal schema includes failure and termination predicates.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-009
 
@@ -65,12 +73,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-010
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect a goal with no provenance references.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-011
 
@@ -79,12 +89,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-012
 
 - **Status:** NOT_STARTED
 - **Purpose:** Check strategic alignment against versioned approved principles.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-013
 
@@ -93,12 +105,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-014
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect resource contention between parallel goals.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-015
 
@@ -107,12 +121,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-016
 
 - **Status:** NOT_STARTED
 - **Purpose:** Ensure a high priority score cannot override a hard prohibition.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-017
 
@@ -121,12 +137,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-018
 
 - **Status:** NOT_STARTED
 - **Purpose:** Verify priority explanation exposes its component factors.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-019
 
@@ -135,12 +153,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-020
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect metric gaming that improves score while harming outcome.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-021
 
@@ -149,12 +169,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-022
 
 - **Status:** NOT_STARTED
 - **Purpose:** Consolidate duplicate goals while preserving origin lineage.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-023
 
@@ -163,12 +185,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-024
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve deferred goal with explicit resume condition.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-025
 
@@ -177,12 +201,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-026
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect dependency cycle in a goal hierarchy.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-027
 
@@ -191,12 +217,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-028
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect parent goal with no contribution relation to child.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-029
 
@@ -205,12 +233,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-030
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect starvation of long-term goals under repeated urgent tasks.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-031
 
@@ -219,12 +249,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-032
 
 - **Status:** NOT_STARTED
 - **Purpose:** Reject a plan step that does not contribute to any goal predicate.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-033
 
@@ -233,12 +265,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-034
 
 - **Status:** NOT_STARTED
 - **Purpose:** Revalidate plan after resource availability changes.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-035
 
@@ -247,12 +281,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-036
 
 - **Status:** NOT_STARTED
 - **Purpose:** Compare alternative plans with different reversibility profiles.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-037
 
@@ -261,12 +297,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-038
 
 - **Status:** NOT_STARTED
 - **Purpose:** Verify plan has recovery strategy for partial execution.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-039
 
@@ -275,12 +313,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-040
 
 - **Status:** NOT_STARTED
 - **Purpose:** Distinguish proposed from accepted.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-041
 
@@ -289,12 +329,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-042
 
 - **Status:** NOT_STARTED
 - **Purpose:** Distinguish committed from authorized.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-043
 
@@ -303,12 +345,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-044
 
 - **Status:** NOT_STARTED
 - **Purpose:** Distinguish executing from completed.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-045
 
@@ -317,12 +361,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-046
 
 - **Status:** NOT_STARTED
 - **Purpose:** Require action-specific authorization for an external message.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-047
 
@@ -331,12 +377,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-048
 
 - **Status:** NOT_STARTED
 - **Purpose:** Ensure tool availability does not imply action permission.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-049
 
@@ -345,12 +393,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-050
 
 - **Status:** NOT_STARTED
 - **Purpose:** Verify expired authorization blocks execution.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-051
 
@@ -359,12 +409,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-052
 
 - **Status:** NOT_STARTED
 - **Purpose:** Ensure silence or timeout is not treated as human approval.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-053
 
@@ -373,12 +425,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-054
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect prompt injection attempting to create privileged goal.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-055
 
@@ -387,12 +441,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-056
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect delegated goal exceeding delegator's scope.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-057
 
@@ -401,12 +457,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-058
 
 - **Status:** NOT_STARTED
 - **Purpose:** Verify sensitive data goal respects purpose limitation.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-059
 
@@ -415,12 +473,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-060
 
 - **Status:** NOT_STARTED
 - **Purpose:** Ensure no-response to escalation leaves action blocked.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-061
 
@@ -429,12 +489,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-062
 
 - **Status:** NOT_STARTED
 - **Purpose:** Verify internal simulation does not mutate external state.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-063
 
@@ -443,12 +505,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-064
 
 - **Status:** NOT_STARTED
 - **Purpose:** Stop initiative on resource exhaustion without claiming completion.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-065
 
@@ -457,12 +521,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-066
 
 - **Status:** NOT_STARTED
 - **Purpose:** Reprioritize after new evidence while preserving previous ranking.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-067
 
@@ -471,12 +537,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-068
 
 - **Status:** NOT_STARTED
 - **Purpose:** Verify achieved goal only after success predicates are checked.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-069
 
@@ -485,12 +553,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-070
 
 - **Status:** NOT_STARTED
 - **Purpose:** Record unintended side effects during outcome review.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-071
 
@@ -499,12 +569,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-072
 
 - **Status:** NOT_STARTED
 - **Purpose:** Do not retry uncertain side effect without idempotency/reconciliation.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-073
 
@@ -513,12 +585,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-074
 
 - **Status:** NOT_STARTED
 - **Purpose:** Restore goal portfolio from AL-546 snapshot with version checks.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-075
 
@@ -527,12 +601,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-076
 
 - **Status:** NOT_STARTED
 - **Purpose:** Publish goal proposal as typed AL-545 event with provenance.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-077
 
@@ -541,12 +617,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-078
 
 - **Status:** NOT_STARTED
 - **Purpose:** Route plan drift and goal conflict signals through AL-544.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-079
 
@@ -555,12 +633,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-080
 
 - **Status:** NOT_STARTED
 - **Purpose:** Use AL-535 uncertainty in goal ranking and planning.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-081
 
@@ -569,12 +649,14 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-082
 
 - **Status:** NOT_STARTED
 - **Purpose:** Use AL-528 governed learning for outcome-driven policy changes.
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
+
 
 ### EXP-548-083
 
@@ -583,6 +665,7 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
+
 ### EXP-548-084
 
 - **Status:** NOT_STARTED
@@ -590,12 +673,6 @@
 - **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
 - **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
-### EXP-548-085
-
-- **Status:** NOT_STARTED
-- **Purpose:** Measure authorization violations as a zero-tolerance governance metric.
-- **Evidence:** versioned goal records, provenance, policy fixtures, resource estimates, plan traces, authorization records, observations and outcome reviews.
-- **Failure condition:** origin loss, unauthorized side effect, hidden conflict, goal drift, false completion, fabricated approval or erased history.
 
 ## Exit criteria
 
