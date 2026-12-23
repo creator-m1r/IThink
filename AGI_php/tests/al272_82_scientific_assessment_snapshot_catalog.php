@@ -225,4 +225,4 @@ $invalidEntry = array_values(array_filter(
 ))[0];
 al27282Check($invalidEntry['verification'] === 'FAILED', 'invalid envelope never enters verified provenance index');
 
-echo "AL-272-82 ScientificAssessmentSnapshotCatalogService: PASS (31 assertions)\n";
+echo "AL-272-82 ScientificAssessmentSnapshotCatalogService: PASS (32 assertions)\n";
