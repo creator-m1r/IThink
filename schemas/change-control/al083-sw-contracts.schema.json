@@ -247,8 +247,7 @@
           },
           "uniqueItems": true
         }
-      },
-      "additionalProperties": false
+      }
     },
     "RepositoryIdentityRecord": {
       "allOf": [
