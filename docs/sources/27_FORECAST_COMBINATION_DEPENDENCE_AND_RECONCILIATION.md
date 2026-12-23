@@ -48,7 +48,7 @@ Open PDF: https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jas
 
 ## R27-004 — Proper scoring rules for multivariate probabilistic forecasts based on aggregation and transformation
 
-**(2025).** *Atmospheric Science and Chemistry Physics*, 11, 23.  
+**Pic, R., Dombry, C., Naveau, P., & Taillardat, M. (2025).** *Proper scoring rules for multivariate probabilistic forecasts based on aggregation and transformation*. Advances in Statistical Climatology, Meteorology and Oceanography, 11, 23–58.  
 DOI: https://doi.org/10.5194/ascmo-11-23-2025  
 Open access: https://ascmo.copernicus.org/articles/11/23/2025/index.html
 
