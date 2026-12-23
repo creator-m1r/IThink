@@ -132,6 +132,10 @@ final class ImpactReviewRoutePlanner
             'status'=>$complete?'REVIEW_ROUTE_PLAN_COMPLETE':'REVIEW_ROUTE_PLAN_INCOMPLETE',
             'assessment_digest'=>$assessmentDigest,
             'routing_policy_digest'=>$routingPolicyDigest,
+            'routing_policy_snapshot'=>[
+                'owner_directory'=>$ownerDirectory,
+                'competency_registry'=>$competencyRegistry,
+            ],
             'obligations'=>$proposals,
             'unroutable_dossiers'=>$unroutable,
             'conflict_report'=>$conflictReport,
