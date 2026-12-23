@@ -1185,3 +1185,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Границы владельцев: AL-023 — canonical memory retrieval; AL-243 — World Model entities/relations/admission; AL-201 — conceptual diagnosis; AL-050/AL-074 — provenance/persistence; AL-207/AL-149 — temporal semantics; AL-330/AL-335 — revision/version compatibility; AL-274 — final response and claim-to-text binding. AL-339 не создаёт search engine, vector store, ontology, entity registry, provenance graph, SQL ledger и не меняет каноническую память.
 - Research 38: `docs/sources/38_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_ENTITY_DISAMBIGUATION_AND_PROVENANCE.md`.
 - EXP-251: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-340 — Cross-Owner Claim Lineage & Epistemic Status Continuity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-340_CROSS_OWNER_CLAIM_LINEAGE_AND_EPISTEMIC_STATUS_CONTINUITY_AUDIT.md`.
+- 36 алгоритмов AL340.01–AL340.36; 44 инварианта INV340-01–INV340-44; 10 transient read-only projections; EXP-252 содержит 84 сценария T252-001–T252-084.
+- AL-340 независимо проверяет непрерывность identity/version claims, evidence relations, semantic qualifiers, provenance dependencies and epistemic status при переходах между AL-043/044/053/054/239/261/272-40/272-67/274. Проверяет handoff receipts, split/merge/reformulation, scope/modality/uncertainty drift, dropped counterevidence and ungrounded response additions.
+- AL-340 не выполняет retrieval, synthesis, scientific assessment, inference, derived-insight generation или response generation; не создаёт claim/evidence registry, provenance graph, handoff ledger, SQL tables or persistent store. Канонические владельцы сохраняют все доменные полномочия.
+- Research 39: `docs/sources/39_CROSS_OWNER_CLAIM_LINEAGE_EPISTEMIC_STATUS_AND_RESEARCH_OBJECT_INTEROPERABILITY.md`.
+- EXP-252: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
