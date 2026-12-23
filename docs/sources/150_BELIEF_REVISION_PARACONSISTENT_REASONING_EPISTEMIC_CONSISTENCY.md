@@ -11,7 +11,7 @@ The cited theories are not interchangeable. AGM-style belief revision studies ra
 ## Sources
 
 1. Alchourrón, C. E., Gärdenfors, P. & Makinson, D. (1985). On the Logic of Theory Change: Partial Meet Contraction and Revision Functions. *Journal of Symbolic Logic*, 50(2), 510–530. https://doi.org/10.2307/2274239
-2. Gärdenfors, P. (1988). *Knowledge in Flux: Modeling the Dynamics of Epistemic States*. MIT Press. https://mitpress.mit.edu/978026257ં
+2. Gärdenfors, P. (1988). *Knowledge in Flux: Modeling the Dynamics of Epistemic States*. MIT Press. https://mitpress.mit.edu/9780262572687
 3. Hansson, S. O. (1999). *A Textbook of Belief Dynamics: Theory Change and Database Updating*. Kluwer Academic.
 4. Rott, H. (2012). Belief Revision. In *Reasoning: The Cambridge Handbook of Thinking and Reasoning*. Cambridge University Press. https://www.cambridge.org/core/books/abs/reasoning/belief-revision/A5FADD243D6784BACE9FD95F85CAEC59
 5. Doyle, J. (1979). A Truth Maintenance System. *Artificial Intelligence*, 12(3), 231–272. https://doi.org/10.1016/0004-3702(79)90008-0
