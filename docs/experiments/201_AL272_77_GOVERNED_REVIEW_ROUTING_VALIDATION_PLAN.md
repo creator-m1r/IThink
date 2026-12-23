@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 64  
+**Planned scenarios:** 72  
 **Rule:** authored scenarios are not execution evidence.
 
 ## A. Routing declaration extraction (1–12)
