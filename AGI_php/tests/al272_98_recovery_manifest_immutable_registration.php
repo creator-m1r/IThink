@@ -285,6 +285,40 @@ $registeredAgain = RecoveryReceiptManifestRegistry::register(
 $assert(($registeredAgain['status'] ?? null) === RecoveryReceiptManifestRegistry::STATUS_ALREADY_REGISTERED, 'same contract registration must be idempotent');
 $assert(($registeredAgain['event_hash'] ?? null) === ($registered['event_hash'] ?? null), 'idempotent registration must preserve original event identity');
 
+
+$duplicateOperationClaims = $claims;
+$duplicateOperationClaims['contract_id'] = str_repeat('c', 32);
+$duplicateOperationContract = RecoveryReceiptManifestContract::create($duplicateOperationClaims);
+$duplicateOperationRejected = false;
+try {
+    RecoveryReceiptManifestRegistry::register(
+        $pdo,
+        'sqlite-al27298-test-db',
+        $duplicateOperationContract,
+        base64_encode($rootPublic),
+        'fixture:manifest-registrar',
+        'Attempt duplicate operation identity',
+        $now->modify('+3 seconds')->format('Y-m-d\TH:i:s\Z')
+    );
+} catch (Throwable $error) {
+    $duplicateOperationRejected = $error->getMessage() === 'AL27298_CONTRACT_ID_OR_OPERATION_ID_ALREADY_BOUND';
+}
+$assert($duplicateOperationRejected, 'a different contract must not register the same operation_id');
+
+$wrongHashRejected = false;
+try {
+    RecoveryReceiptManifestRegistry::assertRegistered(
+        $pdo,
+        $experimentId,
+        $contract['contract_id'],
+        str_repeat('f', 64),
+        $contract['operation_id']
+    );
+} catch (Throwable $error) {
+    $wrongHashRejected = $error->getMessage() === 'AL27298_REGISTERED_CONTRACT_BINDING_MISMATCH';
+}
+$assert($wrongHashRejected, 'executor lookup must reject a substituted contract hash');
+
 $pdo->exec('PRAGMA query_only = OFF');
 $wrongEventClaims = $claims;
 $wrongEventClaims['contract_id'] = str_repeat('c', 32);
