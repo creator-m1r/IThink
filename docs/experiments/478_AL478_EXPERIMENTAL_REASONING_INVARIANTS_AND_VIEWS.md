@@ -3,7 +3,7 @@
 **Связанный пакет:** [AL-AR04-478](../architecture/00AR-04_AL-AR04-478_NEUROBIOLOGY_EXPERIMENTAL_REASONING_ACTIVE_SCIENCE.md).  
 **Статус:** documentary L1; no new runtime owner.
 
-## 88 invariants
+## 93 invariants
 
 1. AL-478 является documentary evidence supplement; он не создаёт новый runtime owner.
 2. AL-073 остаётся владельцем единой Cognitive Identity/runtime.
