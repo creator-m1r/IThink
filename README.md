@@ -683,3 +683,6 @@ README roadmap registration
 
 ## AL-AR04-557 — Unified Memory, Experience and Lifelong Learning
 - [AL-AR04-557 — память, опыт и непрерывное обучение](docs/architecture/00AR-04_AL-AR04-557_UNIFIED_MEMORY_EXPERIENCE_LIFELONG_LEARNING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-557 (84 сценария, все NOT_STARTED), Research 145 (24 источника). L1 documentary specification; depends on AL-556.
+
+## AL-AR04-558 — Unified Self-Model, Identity and Autobiographical Continuity
+- [AL-AR04-558 — модель себя, идентичность и автобиографическая непрерывность](docs/architecture/00AR-04_AL-AR04-558_UNIFIED_SELF_MODEL_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-558 (84 сценария, все NOT_STARTED), Research 146 (24 источника). L1 documentary specification; depends on AL-557.
