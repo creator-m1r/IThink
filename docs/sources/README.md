@@ -91,3 +91,5 @@
 - [43_SCIENTIFIC_MODEL_PLURALISM_AND_EXPLANATORY_COMPLEMENTARITY.md](43_SCIENTIFIC_MODEL_PLURALISM_AND_EXPLANATORY_COMPLEMENTARITY.md) — научный плюрализм, множество моделей, локальная согласованность, дополнительное покрытие и интегративный плюрализм; AL-AR04-344.
 
 - [44_CROSS_MODEL_DEGRADATION_CORRELATED_FAILURE_AND_FAULT_ATTRIBUTION.md](44_CROSS_MODEL_DEGRADATION_CORRELATED_FAILURE_AND_FAULT_ATTRIBUTION.md) — group concept drift, correlated model errors, analytical redundancy, sensor/source fault diagnosis and triangulation of drift signals; AL-AR04-345.
+
+- [45_PRACTICAL_IDENTIFIABILITY_ROBUST_MODEL_DISCRIMINATION_AND_INQUIRY_HANDOFF.md](45_PRACTICAL_IDENTIFIABILITY_ROBUST_MODEL_DISCRIMINATION_AND_INQUIRY_HANDOFF.md) — practical identifiability, model-robust designs, Bayesian model discrimination and preservation of inquiry objectives; AL-AR04-346.

@@ -1246,3 +1246,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-345 не обновляет модели, не запускает retraining, не меняет confidence/epistemic status и не пишет canonical state. Revision evidence передаётся в AL-330.
 - Research 44: `docs/sources/44_CROSS_MODEL_DEGRADATION_CORRELATED_FAILURE_AND_FAULT_ATTRIBUTION.md`.
 - EXP-257: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-346 — Diagnostic-to-Inquiry Handoff Fidelity & Evidence-Requirement Continuity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-346_DIAGNOSTIC_TO_INQUIRY_HANDOFF_FIDELITY_AND_EVIDENCE_REQUIREMENT_CONTINUITY_AUDIT.md`.
+- 36 алгоритмов AL346.01–AL346.36; 44 инварианта INV346-01–INV346-44; 10 transient read-only projections; EXP-258 содержит 84 сценария T258-001–T258-084.
+- AL-346 проверяет, сохраняются ли диагностическая цель, canonical hypothesis/model IDs and versions, полный набор альтернатив, open-world status, pairwise predictions, identifiability, uncertainty, nuisance variables, measurement model, applicability scope, safety/authority constraints и provenance при переходе из AL-345 в scientific inquiry.
+- Не дублирует AL-096 (active experiment selection/lifecycle), AL-123 (robust discriminating observation selection), AL-228 (causal experimental design), AL-272-39 (scientific inquiry lifecycle), AL-041 (scientific interpretation), AL-332/333/334/335 (generic handoff, semantic, transition and context contracts), AL-330 (governed revision).
+- AL-346 не выбирает/не выполняет эксперимент, не adjudicates hypotheses и не меняет canonical state. Он только проверяет fidelity конкретного handoff для конкретного consumer contract.
+- Research 45: `docs/sources/45_PRACTICAL_IDENTIFIABILITY_ROBUST_MODEL_DISCRIMINATION_AND_INQUIRY_HANDOFF.md`.
+- EXP-258: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
