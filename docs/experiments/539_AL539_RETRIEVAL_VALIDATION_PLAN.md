@@ -574,3 +574,31 @@
 - Нет утечки restricted data через индексы и graph expansion.
 - Нет второй канонической памяти или изменения источников через retrieval.
 - Непроверенные сценарии остаются NOT_STARTED.
+
+### EXP-539-081
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify concurrent channel executions do not mix incompatible index versions.
+- **Evidence:** request record, channel execution traces, policy and index versions, access decisions, before/after cache state, expected candidate set and independent audit.
+- **Failure condition:** mixed incompatible indexes, false negative from timeout, restricted data leakage through stale cache, or missing required audit trace.
+
+### EXP-539-082
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify partial channel timeout is not misreported as a negative search result.
+- **Evidence:** request record, channel execution traces, policy and index versions, access decisions, before/after cache state, expected candidate set and independent audit.
+- **Failure condition:** mixed incompatible indexes, false negative from timeout, restricted data leakage through stale cache, or missing required audit trace.
+
+### EXP-539-083
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify cache invalidation after access policy change.
+- **Evidence:** request record, channel execution traces, policy and index versions, access decisions, before/after cache state, expected candidate set and independent audit.
+- **Failure condition:** mixed incompatible indexes, false negative from timeout, restricted data leakage through stale cache, or missing required audit trace.
+
+### EXP-539-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify retrieval audit minimization preserves required traceability.
+- **Evidence:** request record, channel execution traces, policy and index versions, access decisions, before/after cache state, expected candidate set and independent audit.
+- **Failure condition:** mixed incompatible indexes, false negative from timeout, restricted data leakage through stale cache, or missing required audit trace.
