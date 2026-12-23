@@ -115,3 +115,11 @@ The plan now contains 68 scenarios. All remain NOT_STARTED.
 - EXP201-070 — A canonical owner directory snapshot change produces a different routing_policy_digest.
 
 The plan now contains 70 scenarios. All remain NOT_STARTED.
+
+
+## J. Verified-assessment boundary addendum (71–72)
+
+- EXP201-071 — A dossier without the exact resolver's VERIFIED identity/hash projection is rejected before route planning.
+- EXP201-072 — An assessment that claims scientific validation has already been performed is rejected by this dependency-impact routing stage.
+
+The plan now contains 72 scenarios. All remain NOT_STARTED.
