@@ -140,7 +140,165 @@ Record uncertainty sources: measurement, parameter, model-form, manufacturing, e
 
 ## 9. Forty procedures AL590.01–AL590.40
 
-### AL590.01 — Creative objective formalization\n\nConvert a need or opportunity into a scoped design objective with stakeholders, intended use, success criteria, constraints and acceptance evidence.\n\n### AL590.02 — Design brief construction\n\nCreate a versioned brief covering context, user/system boundary, operating environment, interfaces, requirements, non-goals and unresolved assumptions.\n\n### AL590.03 — Knowledge-grounded concept retrieval\n\nRetrieve relevant canonical knowledge, candidate findings, prior designs, failures, standards and source artifacts with provenance and applicability limits.\n\n### AL590.04 — Cross-domain knowledge alignment\n\nAlign concepts and relations from different disciplines while preserving ontology differences, units, context and incompatible assumptions.\n\n### AL590.05 — Functional decomposition\n\nDecompose the objective into functions, subfunctions, inputs, outputs, transformations, flows and required operating conditions.\n\n### AL590.06 — Function-behavior-structure mapping\n\nConnect intended functions to physical or computational behaviors and candidate structures without treating a function label as proof of mechanism.\n\n### AL590.07 — Analogical source selection\n\nFind source systems with relevant relational structure and explicitly record both correspondences and disanalogies.\n\n### AL590.08 — Structural analogy mapping\n\nMap entities, relations, causal roles, constraints and boundary conditions between source and target domains.\n\n### AL590.09 — Compositional concept formation\n\nCompose known primitives, relations and mechanisms into candidate concepts while tracking novelty, compatibility and source lineage.\n\n### AL590.10 — Constraint-guided concept generation\n\nGenerate alternatives within explicit requirements, physical laws, interfaces, resource limits and safety constraints.\n\n### AL590.11 — Principle and mechanism transfer\n\nTransfer a mechanism only after checking invariant conditions, scaling, material, regime and domain-shift assumptions.\n\n### AL590.12 — Contradiction and opportunity detection\n\nDetect conflicting requirements, unused resources, bottlenecks, asymmetries and exploitable design tensions.\n\n### AL590.13 — Inventive transformation generation\n\nGenerate transformations such as segmentation, inversion, substitution, modularization, feedback, geometry change or sequence change, with rationale.\n\n### AL590.14 — Morphological option construction\n\nEnumerate compatible choices across function-bearing dimensions and retain the combination rules and exclusions.\n\n### AL590.15 — Concept portfolio generation\n\nMaintain diverse concepts across mechanism, architecture, risk and implementation paths rather than producing near-duplicates.\n\n### AL590.16 — Concept novelty and distance assessment\n\nEstimate novelty relative to a declared corpus and distinguish semantic difference, structural difference and useful novelty.\n\n### AL590.17 — Concept coherence verification\n\nCheck whether a concept's functions, mechanisms, components, interfaces and assumptions form a consistent whole.\n\n### AL590.18 — Physical feasibility screening\n\nCheck dimensions, units, conservation laws, kinematics, dynamics, energy, thermal, material and manufacturing constraints at declared fidelity.\n\n### AL590.19 — Functional feasibility screening\n\nCheck that the proposed structure can realize every required function under stated inputs, states, disturbances and operating conditions.\n\n### AL590.20 — Engineering requirement derivation\n\nTranslate objectives into measurable system, subsystem, component, interface, environmental and verification requirements.\n\n### AL590.21 — Architecture synthesis\n\nConstruct alternative system architectures with boundaries, components, interfaces, flows, allocation rationale and dependencies.\n\n### AL590.22 — Mechanism and kinematic synthesis\n\nDevelop mechanism alternatives with degrees of freedom, constraints, motion paths, force paths, singularities and operating envelope.\n\n### AL590.23 — Material and process selection\n\nCompare candidate materials and manufacturing processes against loads, environment, tolerances, availability, lifecycle and evidence.\n\n### AL590.24 — Control and automation concept design\n\nDefine sensing, actuation, control modes, feedback, interlocks, degraded modes and human-machine interfaces at concept level.\n\n### AL590.25 — Spatial and geometric layout synthesis\n\nDevelop layouts with envelopes, clearances, access, assembly sequence, serviceability and collision constraints.\n\n### AL590.26 — Energy and resource flow design\n\nModel energy, mass, information, heat, fluid and material flows including losses, capacity and bottlenecks.\n\n### AL590.27 — Interface and interoperability design\n\nSpecify mechanical, electrical, fluidic, data, software, human and organizational interfaces with ownership and compatibility.\n\n### AL590.28 — Reliability and maintainability design\n\nIdentify failure modes, wear, service access, diagnostic coverage, redundancy, repair strategy and maintenance burden.\n\n### AL590.29 — Safety and hazard-informed design\n\nIdentify hazards, exposure paths, severity, likelihood, safeguards and residual risk; do not infer safety from concept completeness.\n\n### AL590.30 — Manufacturability and assembly analysis\n\nAssess process capability, tolerances, joining, tooling, assembly access, inspection and production scalability.\n\n### AL590.31 — Lifecycle and sustainability assessment\n\nConsider sourcing, energy, emissions, waste, repair, reuse, end-of-life and lifecycle uncertainty.\n\n### AL590.32 — Cost and resource feasibility\n\nEstimate cost ranges, critical resources, schedule, supply dependencies and sensitivity without presenting rough estimates as quotations.\n\n### AL590.33 — Model-based consequence prediction\n\nConstruct explicit model assumptions and predict functional, physical, operational and failure consequences at a declared fidelity.\n\n### AL590.34 — Counterfactual design comparison\n\nCompare alternatives under common scenarios, baselines and boundary conditions; preserve scenario-specific trade-offs.\n\n### AL590.35 — Prototype and verification strategy design\n\nDefine the minimum informative prototype, test objective, instrumentation, acceptance criteria and authorization prerequisites.\n\n### AL590.36 — Design risk and uncertainty analysis\n\nTrack uncertainty, model-form risk, sensitivity, failure consequences, reversibility and unknown unknowns.\n\n### AL590.37 — Independent design challenge\n\nAttempt to falsify requirements coverage, mechanism plausibility, safety claims, interface assumptions and predicted performance.\n\n### AL590.38 — Design selection and rationale\n\nSelect, defer or abstain using explicit criteria, Pareto trade-offs, uncertainty and stakeholder priorities; preserve rejected options.\n\n### AL590.39 — Design knowledge packaging\n\nPackage verified design rationale, models, requirements, evidence, decisions, interfaces, limitations and revision lineage.\n\n### AL590.40 — Governed skill and algorithm proposal\n\nSubmit validated reusable methods to AL-588 as candidate procedural knowledge; never self-promote canonical skills.
+### AL590.01 — Creative objective formalization
+
+Convert a need or opportunity into a scoped design objective with stakeholders, intended use, success criteria, constraints and acceptance evidence.
+
+### AL590.02 — Design brief construction
+
+Create a versioned brief covering context, user/system boundary, operating environment, interfaces, requirements, non-goals and unresolved assumptions.
+
+### AL590.03 — Knowledge-grounded concept retrieval
+
+Retrieve relevant canonical knowledge, candidate findings, prior designs, failures, standards and source artifacts with provenance and applicability limits.
+
+### AL590.04 — Cross-domain knowledge alignment
+
+Align concepts and relations from different disciplines while preserving ontology differences, units, context and incompatible assumptions.
+
+### AL590.05 — Functional decomposition
+
+Decompose the objective into functions, subfunctions, inputs, outputs, transformations, flows and required operating conditions.
+
+### AL590.06 — Function-behavior-structure mapping
+
+Connect intended functions to physical or computational behaviors and candidate structures without treating a function label as proof of mechanism.
+
+### AL590.07 — Analogical source selection
+
+Find source systems with relevant relational structure and explicitly record both correspondences and disanalogies.
+
+### AL590.08 — Structural analogy mapping
+
+Map entities, relations, causal roles, constraints and boundary conditions between source and target domains.
+
+### AL590.09 — Compositional concept formation
+
+Compose known primitives, relations and mechanisms into candidate concepts while tracking novelty, compatibility and source lineage.
+
+### AL590.10 — Constraint-guided concept generation
+
+Generate alternatives within explicit requirements, physical laws, interfaces, resource limits and safety constraints.
+
+### AL590.11 — Principle and mechanism transfer
+
+Transfer a mechanism only after checking invariant conditions, scaling, material, regime and domain-shift assumptions.
+
+### AL590.12 — Contradiction and opportunity detection
+
+Detect conflicting requirements, unused resources, bottlenecks, asymmetries and exploitable design tensions.
+
+### AL590.13 — Inventive transformation generation
+
+Generate transformations such as segmentation, inversion, substitution, modularization, feedback, geometry change or sequence change, with rationale.
+
+### AL590.14 — Morphological option construction
+
+Enumerate compatible choices across function-bearing dimensions and retain the combination rules and exclusions.
+
+### AL590.15 — Concept portfolio generation
+
+Maintain diverse concepts across mechanism, architecture, risk and implementation paths rather than producing near-duplicates.
+
+### AL590.16 — Concept novelty and distance assessment
+
+Estimate novelty relative to a declared corpus and distinguish semantic difference, structural difference and useful novelty.
+
+### AL590.17 — Concept coherence verification
+
+Check whether a concept's functions, mechanisms, components, interfaces and assumptions form a consistent whole.
+
+### AL590.18 — Physical feasibility screening
+
+Check dimensions, units, conservation laws, kinematics, dynamics, energy, thermal, material and manufacturing constraints at declared fidelity.
+
+### AL590.19 — Functional feasibility screening
+
+Check that the proposed structure can realize every required function under stated inputs, states, disturbances and operating conditions.
+
+### AL590.20 — Engineering requirement derivation
+
+Translate objectives into measurable system, subsystem, component, interface, environmental and verification requirements.
+
+### AL590.21 — Architecture synthesis
+
+Construct alternative system architectures with boundaries, components, interfaces, flows, allocation rationale and dependencies.
+
+### AL590.22 — Mechanism and kinematic synthesis
+
+Develop mechanism alternatives with degrees of freedom, constraints, motion paths, force paths, singularities and operating envelope.
+
+### AL590.23 — Material and process selection
+
+Compare candidate materials and manufacturing processes against loads, environment, tolerances, availability, lifecycle and evidence.
+
+### AL590.24 — Control and automation concept design
+
+Define sensing, actuation, control modes, feedback, interlocks, degraded modes and human-machine interfaces at concept level.
+
+### AL590.25 — Spatial and geometric layout synthesis
+
+Develop layouts with envelopes, clearances, access, assembly sequence, serviceability and collision constraints.
+
+### AL590.26 — Energy and resource flow design
+
+Model energy, mass, information, heat, fluid and material flows including losses, capacity and bottlenecks.
+
+### AL590.27 — Interface and interoperability design
+
+Specify mechanical, electrical, fluidic, data, software, human and organizational interfaces with ownership and compatibility.
+
+### AL590.28 — Reliability and maintainability design
+
+Identify failure modes, wear, service access, diagnostic coverage, redundancy, repair strategy and maintenance burden.
+
+### AL590.29 — Safety and hazard-informed design
+
+Identify hazards, exposure paths, severity, likelihood, safeguards and residual risk; do not infer safety from concept completeness.
+
+### AL590.30 — Manufacturability and assembly analysis
+
+Assess process capability, tolerances, joining, tooling, assembly access, inspection and production scalability.
+
+### AL590.31 — Lifecycle and sustainability assessment
+
+Consider sourcing, energy, emissions, waste, repair, reuse, end-of-life and lifecycle uncertainty.
+
+### AL590.32 — Cost and resource feasibility
+
+Estimate cost ranges, critical resources, schedule, supply dependencies and sensitivity without presenting rough estimates as quotations.
+
+### AL590.33 — Model-based consequence prediction
+
+Construct explicit model assumptions and predict functional, physical, operational and failure consequences at a declared fidelity.
+
+### AL590.34 — Counterfactual design comparison
+
+Compare alternatives under common scenarios, baselines and boundary conditions; preserve scenario-specific trade-offs.
+
+### AL590.35 — Prototype and verification strategy design
+
+Define the minimum informative prototype, test objective, instrumentation, acceptance criteria and authorization prerequisites.
+
+### AL590.36 — Design risk and uncertainty analysis
+
+Track uncertainty, model-form risk, sensitivity, failure consequences, reversibility and unknown unknowns.
+
+### AL590.37 — Independent design challenge
+
+Attempt to falsify requirements coverage, mechanism plausibility, safety claims, interface assumptions and predicted performance.
+
+### AL590.38 — Design selection and rationale
+
+Select, defer or abstain using explicit criteria, Pareto trade-offs, uncertainty and stakeholder priorities; preserve rejected options.
+
+### AL590.39 — Design knowledge packaging
+
+Package verified design rationale, models, requirements, evidence, decisions, interfaces, limitations and revision lineage.
+
+### AL590.40 — Governed skill and algorithm proposal
+
+Submit validated reusable methods to AL-588 as candidate procedural knowledge; never self-promote canonical skills.
 
 ## 10. Integration contracts
 
