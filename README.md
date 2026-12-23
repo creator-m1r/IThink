@@ -1388,3 +1388,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт recovery executor, snapshot writer, replay engine, memory store, state repairer, lease issuer, authorization gate или runtime activation controller. Переиспользует AL-091/092, AL-073/074, AL-024/272-57, AL-093/320, AL-113/147/149, AL-178/245/272-50, AL-334/335, AL-272-90–AL-273-05 и AL-357/359.
 - Research 59: `docs/sources/59_DISTRIBUTED_STATE_RECONSTITUTION_AND_COGNITIVE_RECOVERY_READINESS.md`.
 - EXP-273: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-361 — Post-Recovery Observation Epoch Bridging & Fresh-Evidence Reconciliation Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-361_POST_RECOVERY_OBSERVATION_EPOCH_BRIDGING_AND_FRESH_EVIDENCE_RECONCILIATION_AUDIT.md`.
+- 36 алгоритмов AL361.01–AL361.36; 44 инварианта INV361-01–INV361-44; 10 transient read-only projections; EXP-274 содержит 84 сценария T274-001–T274-084.
+- AL-361 проверяет границу между восстановленным когнитивным состоянием и новыми наблюдениями: source identity/epoch, sequence namespaces, acquired/persisted/ingested/processed/model-committed frontiers, buffers/replay/gaps, event/acquisition/ingestion/processing/commit time, clocks, calibration, firmware, units, coordinate frames, watermarks, late/duplicate/out-of-order observations and downstream perception/event/belief/World Model lineage.
+- Не создаёт sensor manager, stream processor, watermark service, replay engine, event segmenter, belief engine или World Model. Переиспользует AL-091/092/113/114/147/149/150/172/187/238/333/360.
+- Research 60: `docs/sources/60_POST_RECOVERY_STREAM_EPOCH_BRIDGING_EVENT_TIME_WATERMARKS_AND_LATE_OBSERVATION_RECONCILIATION.md`.
+- EXP-274: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.

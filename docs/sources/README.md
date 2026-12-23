@@ -121,3 +121,5 @@
 - [58_GOAL_PLAN_ACTION_EXECUTION_TRACEABILITY_AND_GOAL_COVERAGE.md](58_GOAL_PLAN_ACTION_EXECUTION_TRACEABILITY_AND_GOAL_COVERAGE.md) — BDI goal/plan/action distinctions, goal lifecycle semantics, intention continuity, goal specification checking and forward/backward debugging; AL-AR04-359.
 
 - [59_DISTRIBUTED_STATE_RECONSTITUTION_AND_COGNITIVE_RECOVERY_READINESS.md](59_DISTRIBUTED_STATE_RECONSTITUTION_AND_COGNITIVE_RECOVERY_READINESS.md) — consistent distributed snapshots, event replay, snapshot reconstruction, projection lag and consumer-specific cognitive re-entry; AL-AR04-360.
+
+- [60_POST_RECOVERY_STREAM_EPOCH_BRIDGING_EVENT_TIME_WATERMARKS_AND_LATE_OBSERVATION_RECONCILIATION.md](60_POST_RECOVERY_STREAM_EPOCH_BRIDGING_EVENT_TIME_WATERMARKS_AND_LATE_OBSERVATION_RECONCILIATION.md) — event/acquisition/ingestion/processing time, source cursors, checkpoint/replay semantics, watermarks and late observations; AL-AR04-361.
