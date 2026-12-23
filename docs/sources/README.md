@@ -425,3 +425,8 @@ Research index registration
 ## Research 210 — TOCTOU, conditional mutation, authorization consistency and fencing
 
 - [Research 210](210_TOCTOU_CONDITIONAL_MUTATION_AUTHORIZATION_FENCING.md) — 10 MITRE, IETF, USENIX, Google Cloud, AWS and distributed-systems sources on check/use races, conditional writes, authorization consistency and receiver-enforced fencing; AL-AR04-622.
+
+
+## Research 211 — Runtime assurance, monitor trust, independence and safety evidence
+
+- [Research 211](211_RUNTIME_ASSURANCE_SAFETY_MONITOR_INDEPENDENCE_TRUST_EVIDENCE.md) — 10 NASA, IEC, NIST, FAA and functional-safety sources on runtime-assurance trust, input assurance, common-cause analysis, monitor implementation and OT constraints; AL-AR04-623.
