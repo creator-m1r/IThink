@@ -474,3 +474,8 @@ AL-526 owns current goal formation, qualification, prioritization, hierarchical 
 ## AL-526 interface — goals, plans and prospective memory
 
 AL-526 owns current goal formation, qualification, prioritization, hierarchical decomposition, plan selection and executive monitoring. AL-525 retains memory lifecycle and prospective-intention records. Goal/plan revisions, interruption checkpoints, execution episodes and verified lessons are sent to AL-525 with provenance. Remembered intention is not authorization or execution evidence; retrieved prior plans must be revalidated against current state, constraints and permissions.
+
+
+## AL-527 interface — decision memory and preference history
+
+AL-527 sends decision episodes, rationale, outcomes and validated lessons to AL-525 with provenance. Preference updates remain versioned and context-bound; current preferences do not rewrite historical preferences. Memory retrieval is not evidence that a past decision remains valid now.

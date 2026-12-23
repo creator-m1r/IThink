@@ -476,3 +476,8 @@ AL-526 plans against time-stamped AL-523 state/belief snapshots, dynamic models 
 ## AL-526 interface — planning against dynamic world states
 
 AL-526 plans against time-stamped AL-523 state/belief snapshots, dynamic models and forecast horizons. Predicted effects remain forecasts; they are not observations or guarantees. Plan validity is bounded by model applicability, temporal horizon and state changes. Execution monitoring refreshes state through AL-523 and does not mutate canonical world facts.
+
+
+## AL-527 interface — temporal decision validity
+
+AL-527 records time-aligned world-state snapshots, forecast issue times, target horizons and validity windows from AL-523. Later observations cannot be attributed to the original decision-time knowledge state. Dynamic drift may trigger reconsideration without rewriting history.

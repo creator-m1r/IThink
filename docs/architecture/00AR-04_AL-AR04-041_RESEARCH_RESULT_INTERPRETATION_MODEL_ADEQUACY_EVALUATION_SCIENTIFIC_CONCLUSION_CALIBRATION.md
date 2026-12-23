@@ -1387,3 +1387,8 @@ AL-525 exposes capture fidelity, provenance completeness, retrieval relevance, r
 ## AL-526 interface — metareasoning and plan adequacy
 
 AL-526 exposes uncertainty, model adequacy, sensitivity, robustness, resource costs and unresolved assumptions to AL-041. AL-041 retains interpretation and scientific conclusion calibration. Plan scores must not conceal uncertainty or make incomparable values appear objectively commensurable.
+
+
+## AL-527 interface — calibrated decision interpretation
+
+AL-527 exposes criterion ambiguity, model adequacy, uncertainty type, sensitivity, robustness and unresolved trade-offs to AL-041. Decision fluency or a numeric score is not calibrated evidence. AL-041 retains interpretation and conclusion calibration.

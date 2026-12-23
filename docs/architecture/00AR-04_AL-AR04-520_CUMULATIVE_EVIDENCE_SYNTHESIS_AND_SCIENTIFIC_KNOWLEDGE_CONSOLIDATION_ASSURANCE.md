@@ -381,3 +381,13 @@ AL-526 records evidence lineage for critical plan assumptions and uses AL-520 ev
 ## AL-526 interface — evidence-backed plan assumptions
 
 AL-526 records evidence lineage for critical plan assumptions and uses AL-520 evidence synthesis and source-dependence analysis. Plan selection cannot upgrade weak or dependent evidence. Outcome verification references qualified evidence; completion of steps is not a substitute for independent outcome assessment.
+
+
+## AL-527 interface — evidence lineage for decision premises
+
+AL-527 uses AL-520 evidence synthesis, independence and source-dependence analysis for material premises. Repeated citations or correlated sources cannot be counted as independent support. Decision review retains the evidence snapshot and its provenance.
+
+
+## AL-527 interface — evidence lineage for decision premises
+
+AL-527 uses AL-520 evidence synthesis, independence and source-dependence analysis for material premises. Repeated citations or correlated sources cannot be counted as independent support. Decision review retains the evidence snapshot and its provenance.

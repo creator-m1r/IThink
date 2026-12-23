@@ -367,3 +367,13 @@ AL-526 receives AL-521 contradiction states and preserves competing assumptions 
 ## AL-526 interface — planning under contradictory knowledge
 
 AL-526 receives AL-521 contradiction states and preserves competing assumptions in candidate plans. It must not silently resolve contradictory preconditions by recency, confidence scalar or plan convenience. If a contradiction changes safety or feasibility, planning pauses, branches conditionally or requests evidence/authority review.
+
+
+## AL-527 interface — contradiction-aware deliberation
+
+AL-527 consumes AL-521 contradiction states and preserves competing premises in alternative comparisons. It must not silently average, discard or resolve material conflicts to force a winner. If a contradiction affects safety, rights or admissibility, escalate or return unresolved status.
+
+
+## AL-527 interface — contradiction-aware deliberation
+
+AL-527 consumes AL-521 contradiction states and preserves competing premises in alternative comparisons. It must not silently average, discard or resolve material conflicts to force a winner. If a contradiction affects safety, rights or admissibility, escalate or return unresolved status.
