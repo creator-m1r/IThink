@@ -40,7 +40,8 @@
 | [26_CURIOSITY_DRIVEN_EXPLORATION_ANOMALY_RECOGNITION_SCIENTIFIC_SERENDIPITY.md](26_CURIOSITY_DRIVEN_EXPLORATION_ANOMALY_RECOGNITION_SCIENTIFIC_SERENDIPITY.md) | curiosity-driven exploration, anomaly recognition, scientific serendipity, source diversity, open-world coverage, tool-enabled discovery; AL-AR04-438 |
 | [27_ATTENTION_CONTROL_SALIENCE_SELECTION_HISTORY_WORKING_MEMORY.md](27_ATTENTION_CONTROL_SALIENCE_SELECTION_HISTORY_WORKING_MEMORY.md) | attentional control, salience, top-down/bottom-up capture, selection history, working-memory prioritization; AL-AR04-439 |
 | [28_WORKING_MEMORY_ACTIVE_MAINTENANCE_GATING_BINDING_CONTEXT_CONTINUITY.md](28_WORKING_MEMORY_ACTIVE_MAINTENANCE_GATING_BINDING_CONTEXT_CONTINUITY.md) | active maintenance, input gating, item-versus-binding updates, task-set stability/flexibility, context continuity; AL-AR04-440 |
-| `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
+
+| [29_COGNITIVE_CONTROL_GOAL_MAINTENANCE_TASK_SWITCHING_PERFORMANCE_MONITORING.md](29_COGNITIVE_CONTROL_GOAL_MAINTENANCE_TASK_SWITCHING_PERFORMANCE_MONITORING.md) | executive cognitive control, goal maintenance, task switching, operation selection, performance monitoring, conflict and recovery; AL-AR04-441 || `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
 
