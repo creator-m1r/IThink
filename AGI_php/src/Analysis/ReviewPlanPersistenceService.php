@@ -130,8 +130,16 @@ final class ReviewPlanPersistenceService
         if (($content['schema_version'] ?? null) !== self::SCHEMA_VERSION
             || ($content['plan_id'] ?? null) !== $objectRef['stable_id']
             || !is_array($content['route_plan'] ?? null)
-            || !is_array($content['routing_policy_snapshot'] ?? null)) {
-            return ['status' => 'REVIEW_PLAN_EXACT_REVISION_SCHEMA_INVALID'];
+            || !is_array($content['routing_policy_snapshot'] ?? null)
+            || !is_string($content['plan_sha256'] ?? null)
+            || !hash_equals($content['plan_sha256'], hash('sha256', MemoryRepository::encodeCanonical($content['route_plan'])))
+            || !is_string($content['routing_policy_digest'] ?? null)
+            || !hash_equals($content['routing_policy_digest'], hash('sha256', MemoryRepository::encodeCanonical([
+                'owner_directory' => $content['routing_policy_snapshot']['owner_directory'] ?? null,
+                'competency_registry' => $content['routing_policy_snapshot']['competency_registry'] ?? null,
+            ])))
+            || ($content['route_plan']['routing_policy_digest'] ?? null) !== $content['routing_policy_digest']) {
+            return ['status' => 'REVIEW_PLAN_EXACT_REVISION_SCHEMA_OR_DIGEST_INVALID'];
         }
         return [
             'status' => 'REVIEW_PLAN_EXACT_REVISION_VERIFIED',
