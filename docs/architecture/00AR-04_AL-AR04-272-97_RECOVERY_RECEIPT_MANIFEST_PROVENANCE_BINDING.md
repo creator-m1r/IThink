@@ -1,6 +1,6 @@
 # AL-AR04-272-97 — Recovery Receipt Manifest Provenance Binding
 
-**Status:** ORIGIN_AND_SIGNATURE_BINDINGS_VERIFIED / FULL_SCOPE_AUTHENTICATION_PENDING  
+**Status:** ORIGIN_AND_SIGNATURE_BINDINGS_VERIFIED / FULL_SCOPE_REVOCATION_AND_TRUSTED_TIME_PENDING  
 **Runtime:** NOT_RUN  
 **CI:** NOT_INVOKED  
 **Depends on:** AL-272-96 manifest contract; AL-182 event ledger; AL-257 Human Approval Record; Memory Core exact-version repository.
