@@ -100,11 +100,12 @@ function al27293RunScenario(string $mode, string $journalMode): array
         $marker = json_decode((string) $markerJson, true, 512, JSON_THROW_ON_ERROR);
         al27293Assert(($marker['pid'] ?? null) === proc_get_status($process)['pid'], 'marker PID does not match child process');
         al27293Assert(($marker['database_path'] ?? null) === $canonicalPath, 'worker marker database identity mismatch');
+    al27293Assert(($marker['journal_mode'] ?? null) === $journalMode, 'worker observed a different SQLite journal mode');
 
         $phaseExpected = [
-            'AFTER_FIRST_WRITE' => 'FIRST_WRITE_DURABLE_ONLY_INSIDE_UNCOMMITTED_TRANSACTION',
-            'AFTER_ALL_WRITES_BEFORE_COMMIT' => 'ALL_WRITES_AND_RECEIPT_STAGED_BEFORE_ROOT_COMMIT',
-            'AFTER_COMMIT_BEFORE_ACK' => 'ROOT_COMMIT_RETURNED_BEFORE_CALLER_ACKNOWLEDGEMENT',
+            'AFTER_FIRST_WRITE' => 'FIRST_WRITE_STAGED_INSIDE_UNCOMMITTED_SQLITE_TRANSACTION',
+            'AFTER_ALL_WRITES_BEFORE_COMMIT' => 'ALL_WRITES_AND_RECEIPT_STAGED_BEFORE_SQLITE_COMMIT',
+            'AFTER_COMMIT_BEFORE_ACK' => 'SQLITE_COMMIT_RETURNED_BEFORE_CALLER_ACKNOWLEDGEMENT',
         ];
         al27293Assert(($marker['phase'] ?? null) === $phaseExpected[$mode], 'worker reached an unexpected crash phase');
 
