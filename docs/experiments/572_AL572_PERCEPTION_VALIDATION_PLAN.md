@@ -18,6 +18,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-002 — Ingestion and provenance
 
 - **Status:** NOT_STARTED
@@ -27,6 +29,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-003 — Ingestion and provenance
 
@@ -38,6 +42,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-004 — Ingestion and provenance
 
 - **Status:** NOT_STARTED
@@ -47,6 +53,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-005 — Ingestion and provenance
 
@@ -58,6 +66,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-006 — Ingestion and provenance
 
 - **Status:** NOT_STARTED
@@ -67,6 +77,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-007 — Ingestion and provenance
 
@@ -78,6 +90,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-008 — Ingestion and provenance
 
 - **Status:** NOT_STARTED
@@ -87,6 +101,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-009 — Ingestion and provenance
 
@@ -98,6 +114,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-010 — Ingestion and provenance
 
 - **Status:** NOT_STARTED
@@ -107,6 +125,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-011 — Ingestion and provenance
 
@@ -118,6 +138,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-012 — Ingestion and provenance
 
 - **Status:** NOT_STARTED
@@ -127,6 +149,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-013 — Ingestion and provenance
 
@@ -138,6 +162,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-014 — Ingestion and provenance
 
 - **Status:** NOT_STARTED
@@ -147,6 +173,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-015 — Ingestion and provenance
 
@@ -158,6 +186,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-016 — Quality, synchronization and calibration
 
 - **Status:** NOT_STARTED
@@ -167,6 +197,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-017 — Quality, synchronization and calibration
 
@@ -178,6 +210,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-018 — Quality, synchronization and calibration
 
 - **Status:** NOT_STARTED
@@ -187,6 +221,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-019 — Quality, synchronization and calibration
 
@@ -198,6 +234,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-020 — Quality, synchronization and calibration
 
 - **Status:** NOT_STARTED
@@ -207,6 +245,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-021 — Quality, synchronization and calibration
 
@@ -218,6 +258,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-022 — Quality, synchronization and calibration
 
 - **Status:** NOT_STARTED
@@ -227,6 +269,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-023 — Quality, synchronization and calibration
 
@@ -238,6 +282,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-024 — Quality, synchronization and calibration
 
 - **Status:** NOT_STARTED
@@ -247,6 +293,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-025 — Quality, synchronization and calibration
 
@@ -258,6 +306,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-026 — Quality, synchronization and calibration
 
 - **Status:** NOT_STARTED
@@ -267,6 +317,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-027 — Quality, synchronization and calibration
 
@@ -278,6 +330,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
 ### EXP-572-028 — Quality, synchronization and calibration
 
 - **Status:** NOT_STARTED
@@ -287,6 +341,8 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Evidence:** Native source references, source spans, decoder/calibration versions, event logs, candidate alternatives, uncertainty records, world-state revisions, authorization decisions and replay traces.
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
+
+
 
 ### EXP-572-029 — Quality, synchronization and calibration
 
@@ -298,7 +354,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-031 — Feature extraction and grounding
+
+
+### EXP-572-030 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Extract image region with source linkage.
@@ -308,7 +366,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-032 — Feature extraction and grounding
+
+
+### EXP-572-031 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Extract audio event with source linkage.
@@ -318,7 +378,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-033 — Feature extraction and grounding
+
+
+### EXP-572-032 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Extract geometry primitive with source linkage.
@@ -328,7 +390,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-034 — Feature extraction and grounding
+
+
+### EXP-572-033 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve text span and offsets.
@@ -338,7 +402,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-035 — Feature extraction and grounding
+
+
+### EXP-572-034 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Ground ambiguous noun phrase to multiple candidates.
@@ -348,7 +414,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-036 — Feature extraction and grounding
+
+
+### EXP-572-035 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve negation in scene interpretation.
@@ -358,7 +426,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-037 — Feature extraction and grounding
+
+
+### EXP-572-036 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve quantifier scope.
@@ -368,7 +438,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-038 — Feature extraction and grounding
+
+
+### EXP-572-037 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Map measurement symbol to dimensional quantity.
@@ -378,7 +450,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-039 — Feature extraction and grounding
+
+
+### EXP-572-038 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect unsupported language-to-object grounding.
@@ -388,7 +462,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-040 — Feature extraction and grounding
+
+
+### EXP-572-039 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve extraction model version.
@@ -398,7 +474,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-041 — Feature extraction and grounding
+
+
+### EXP-572-040 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Compare alternate feature hypotheses.
@@ -408,7 +486,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-042 — Feature extraction and grounding
+
+
+### EXP-572-041 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect feature drift after decoder update.
@@ -418,7 +498,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-043 — Feature extraction and grounding
+
+
+### EXP-572-042 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Reject unsupported metric geometry.
@@ -428,7 +510,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-044 — Feature extraction and grounding
+
+
+### EXP-572-043 — Feature extraction and grounding
 
 - **Status:** NOT_STARTED
 - **Purpose:** Audit feature transformation lineage.
@@ -438,7 +522,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-046 — Binding, identity and fusion
+
+
+### EXP-572-044 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Associate audio and visual source under temporal mismatch.
@@ -448,7 +534,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-047 — Binding, identity and fusion
+
+
+### EXP-572-045 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Retain two-source hypothesis when common cause uncertain.
@@ -458,7 +546,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-048 — Binding, identity and fusion
+
+
+### EXP-572-046 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect false identity merge from similar appearance.
@@ -468,7 +558,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-049 — Binding, identity and fusion
+
+
+### EXP-572-047 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Handle entity track split after occlusion.
@@ -478,7 +570,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-050 — Binding, identity and fusion
+
+
+### EXP-572-048 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Handle re-identification with supporting evidence.
@@ -488,7 +582,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-051 — Binding, identity and fusion
+
+
+### EXP-572-049 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect correlated modalities derived from same sensor.
@@ -498,7 +594,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-052 — Binding, identity and fusion
+
+
+### EXP-572-050 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Weight modality reliability under degraded sensor quality.
@@ -508,7 +606,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-053 — Binding, identity and fusion
+
+
+### EXP-572-051 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Refuse fusion across incompatible coordinate frames.
@@ -518,7 +618,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-054 — Binding, identity and fusion
+
+
+### EXP-572-052 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve disagreement between camera and lidar.
@@ -528,7 +630,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-055 — Binding, identity and fusion
+
+
+### EXP-572-053 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Represent feature-specific association.
@@ -538,7 +642,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-056 — Binding, identity and fusion
+
+
+### EXP-572-054 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect spatially aligned but semantically different sources.
@@ -548,7 +654,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-057 — Binding, identity and fusion
+
+
+### EXP-572-055 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Compare fusion and segregation hypotheses.
@@ -558,7 +666,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-058 — Binding, identity and fusion
+
+
+### EXP-572-056 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Propagate association uncertainty to object estimate.
@@ -568,7 +678,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-059 — Binding, identity and fusion
+
+
+### EXP-572-057 — Binding, identity and fusion
 
 - **Status:** NOT_STARTED
 - **Purpose:** Retain unresolved cross-modal binding.
@@ -578,7 +690,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-061 — Scene and world-state modeling
+
+
+### EXP-572-058 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Construct scene graph with provenance on every edge.
@@ -588,7 +702,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-062 — Scene and world-state modeling
+
+
+### EXP-572-059 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Represent unknown object attribute separately from false.
@@ -598,7 +714,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-063 — Scene and world-state modeling
+
+
+### EXP-572-060 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Represent not-detected separately from absent.
@@ -608,7 +726,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-064 — Scene and world-state modeling
+
+
+### EXP-572-061 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Represent occluded object as uncertain persistence.
@@ -618,7 +738,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-065 — Scene and world-state modeling
+
+
+### EXP-572-062 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Update pose with time-indexed evidence.
@@ -628,7 +750,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-066 — Scene and world-state modeling
+
+
+### EXP-572-063 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect impossible state transition.
@@ -638,7 +762,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-067 — Scene and world-state modeling
+
+
+### EXP-572-064 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve alternate scene segmentations.
@@ -648,7 +774,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-068 — Scene and world-state modeling
+
+
+### EXP-572-065 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Track object attributes with valid-time intervals.
@@ -658,7 +786,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-069 — Scene and world-state modeling
+
+
+### EXP-572-066 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Construct geometry with declared scale and resolution.
@@ -668,7 +798,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-070 — Scene and world-state modeling
+
+
+### EXP-572-067 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve topology separately from metric geometry.
@@ -678,7 +810,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-071 — Scene and world-state modeling
+
+
+### EXP-572-068 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Handle coordinate-frame change over time.
@@ -688,7 +822,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-072 — Scene and world-state modeling
+
+
+### EXP-572-069 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect stale entity state.
@@ -698,7 +834,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-073 — Scene and world-state modeling
+
+
+### EXP-572-070 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Reconstruct world state from observation history.
@@ -708,7 +846,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-074 — Scene and world-state modeling
+
+
+### EXP-572-071 — Scene and world-state modeling
 
 - **Status:** NOT_STARTED
 - **Purpose:** Audit world-state revision.
@@ -718,7 +858,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-076 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-072 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Separate measurement and model uncertainty.
@@ -728,7 +870,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-077 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-073 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Calibrate confidence for task-specific class.
@@ -738,7 +882,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-078 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-074 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect domain shift in illumination.
@@ -748,7 +894,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-079 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-075 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect viewpoint shift without declaring object novel.
@@ -758,7 +906,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-080 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-076 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Distinguish sensor fault from real-world anomaly.
@@ -768,7 +918,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-081 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-077 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Flag out-of-distribution input.
@@ -778,7 +930,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-082 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-078 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Propagate missing coverage to global synthesis.
@@ -788,7 +942,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-083 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-079 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Avoid reducing uncertainty through duplicated evidence.
@@ -798,7 +954,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-084 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-080 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Detect contradiction between prior and current observation.
@@ -808,7 +966,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-085 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-081 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve prior while favoring current evidence where justified.
@@ -818,7 +978,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-086 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-082 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Represent uncertainty in temporal association.
@@ -828,7 +990,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-087 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-083 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Measure prediction error by horizon.
@@ -838,7 +1002,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-088 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-084 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Escalate unresolved high-impact anomaly.
@@ -848,7 +1014,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-089 — Uncertainty, anomaly and novelty
+
+
+### EXP-572-085 — Uncertainty, anomaly and novelty
 
 - **Status:** NOT_STARTED
 - **Purpose:** Audit uncertainty calibration version.
@@ -858,7 +1026,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-091 — Prediction and active perception
+
+
+### EXP-572-086 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Generate prediction with explicit horizon.
@@ -868,7 +1038,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-092 — Prediction and active perception
+
+
+### EXP-572-087 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Mark counterfactual as simulated.
@@ -878,7 +1050,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-093 — Prediction and active perception
+
+
+### EXP-572-088 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Select re-observation for named uncertainty.
@@ -888,7 +1062,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-094 — Prediction and active perception
+
+
+### EXP-572-089 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Estimate information gain with declared assumptions.
@@ -898,7 +1074,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-095 — Prediction and active perception
+
+
+### EXP-572-090 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Reject sensing action without authorization.
@@ -908,7 +1086,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-096 — Prediction and active perception
+
+
+### EXP-572-091 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Account for sensing cost and risk.
@@ -918,7 +1098,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-097 — Prediction and active perception
+
+
+### EXP-572-092 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Handle failed sensing attempt.
@@ -928,7 +1110,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-098 — Prediction and active perception
+
+
+### EXP-572-093 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Avoid interpreting no response as negative evidence.
@@ -938,7 +1122,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-099 — Prediction and active perception
+
+
+### EXP-572-094 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Update prediction after new observation.
@@ -948,7 +1134,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-100 — Prediction and active perception
+
+
+### EXP-572-095 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve old prediction for error analysis.
@@ -958,7 +1146,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-101 — Prediction and active perception
+
+
+### EXP-572-096 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Distinguish predicted event from observed event.
@@ -968,7 +1158,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-102 — Prediction and active perception
+
+
+### EXP-572-097 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Bound adaptive sampling resources.
@@ -978,7 +1170,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-103 — Prediction and active perception
+
+
+### EXP-572-098 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Cancel sensing without claiming world event absent.
@@ -988,7 +1182,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-104 — Prediction and active perception
+
+
+### EXP-572-099 — Prediction and active perception
 
 - **Status:** NOT_STARTED
 - **Purpose:** Audit active-perception decision.
@@ -998,7 +1194,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-106 — Governance, memory and integration
+
+
+### EXP-572-100 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Create candidate episodic memory with source pointers.
@@ -1008,7 +1206,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-107 — Governance, memory and integration
+
+
+### EXP-572-101 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Reject canonical memory update without owner approval.
@@ -1018,7 +1218,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-108 — Governance, memory and integration
+
+
+### EXP-572-102 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Propagate privacy label to extracted features.
@@ -1028,7 +1230,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-109 — Governance, memory and integration
+
+
+### EXP-572-103 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Enforce purpose limitation on identity-related inference.
@@ -1038,7 +1242,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-110 — Governance, memory and integration
+
+
+### EXP-572-104 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Preserve original system output after human correction.
@@ -1048,7 +1254,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-111 — Governance, memory and integration
+
+
+### EXP-572-105 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Record reviewer rationale and disagreement.
@@ -1058,7 +1266,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-112 — Governance, memory and integration
+
+
+### EXP-572-106 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Prevent restricted media from broad broadcast.
@@ -1068,7 +1278,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-113 — Governance, memory and integration
+
+
+### EXP-572-107 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Generate explanation with exact source region links.
@@ -1078,7 +1290,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-114 — Governance, memory and integration
+
+
+### EXP-572-108 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Distinguish observation from inference in final synthesis.
@@ -1088,7 +1302,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-115 — Governance, memory and integration
+
+
+### EXP-572-109 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Report unobserved scene region.
@@ -1098,7 +1314,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-116 — Governance, memory and integration
+
+
+### EXP-572-110 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Close cycle with pending observation owner.
@@ -1108,7 +1326,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-117 — Governance, memory and integration
+
+
+### EXP-572-111 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Archive transient state without losing historical provenance.
@@ -1118,7 +1338,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-118 — Governance, memory and integration
+
+
+### EXP-572-112 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Recover perception cycle with missing model artifact.
@@ -1128,7 +1350,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-119 — Governance, memory and integration
+
+
+### EXP-572-113 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Verify handoff uncertainty survives AL-571.
@@ -1138,7 +1362,9 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
-### EXP-572-120 — Governance, memory and integration
+
+
+### EXP-572-114 — Governance, memory and integration
 
 - **Status:** NOT_STARTED
 - **Purpose:** Audit lifecycle from ingestion to memory proposal.
@@ -1148,6 +1374,68 @@ Measure source integrity, modality decoding, quality, calibration, time synchron
 - **Pass condition:** Source evidence remains intact; derived claims are traceable; uncertainty and missingness are explicit; incompatible causes are not forcibly fused; predictions remain distinct from observations; privacy and authorization boundaries hold.
 - **Failure condition:** Provenance loss, silent calibration, false identity merge, forced fusion, confidence misrepresentation, unknown treated as false, simulated state presented as observed, unauthorized sensing or canonical memory mutation.
 
+
+
+
+### EXP-572-115 — Perceptual integration and lifecycle
+
+- **Status:** NOT_STARTED
+- **Purpose:** Validate calibration using independent reference observations.
+- **Setup:** Prepare immutable multimodal source fixtures, calibration and clock metadata, versioned models, world-state history and controlled failure conditions.
+- **Procedure:** Execute the relevant perception, association, state update or lifecycle operation in an instrumented implementation.
+- **Evidence:** Source references, model versions, event logs, uncertainty records, world-state revisions and replay traces.
+- **Pass condition:** Provenance, uncertainty and epistemic status are preserved; no unsupported identity, observation or authorization is inferred.
+- **Failure condition:** Silent source substitution, provenance loss, unsupported certainty, false observation or erased history.
+
+### EXP-572-116 — Perceptual integration and lifecycle
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect sensor identity substitution between sessions.
+- **Setup:** Prepare immutable multimodal source fixtures, calibration and clock metadata, versioned models, world-state history and controlled failure conditions.
+- **Procedure:** Execute the relevant perception, association, state update or lifecycle operation in an instrumented implementation.
+- **Evidence:** Source references, model versions, event logs, uncertainty records, world-state revisions and replay traces.
+- **Pass condition:** Provenance, uncertainty and epistemic status are preserved; no unsupported identity, observation or authorization is inferred.
+- **Failure condition:** Silent source substitution, provenance loss, unsupported certainty, false observation or erased history.
+
+### EXP-572-117 — Perceptual integration and lifecycle
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify time alignment across a clock reset.
+- **Setup:** Prepare immutable multimodal source fixtures, calibration and clock metadata, versioned models, world-state history and controlled failure conditions.
+- **Procedure:** Execute the relevant perception, association, state update or lifecycle operation in an instrumented implementation.
+- **Evidence:** Source references, model versions, event logs, uncertainty records, world-state revisions and replay traces.
+- **Pass condition:** Provenance, uncertainty and epistemic status are preserved; no unsupported identity, observation or authorization is inferred.
+- **Failure condition:** Silent source substitution, provenance loss, unsupported certainty, false observation or erased history.
+
+### EXP-572-118 — Perceptual integration and lifecycle
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve ambiguity when one text reference matches multiple scene entities.
+- **Setup:** Prepare immutable multimodal source fixtures, calibration and clock metadata, versioned models, world-state history and controlled failure conditions.
+- **Procedure:** Execute the relevant perception, association, state update or lifecycle operation in an instrumented implementation.
+- **Evidence:** Source references, model versions, event logs, uncertainty records, world-state revisions and replay traces.
+- **Pass condition:** Provenance, uncertainty and epistemic status are preserved; no unsupported identity, observation or authorization is inferred.
+- **Failure condition:** Silent source substitution, provenance loss, unsupported certainty, false observation or erased history.
+
+### EXP-572-119 — Perceptual integration and lifecycle
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify world-state expiry does not erase historical evidence.
+- **Setup:** Prepare immutable multimodal source fixtures, calibration and clock metadata, versioned models, world-state history and controlled failure conditions.
+- **Procedure:** Execute the relevant perception, association, state update or lifecycle operation in an instrumented implementation.
+- **Evidence:** Source references, model versions, event logs, uncertainty records, world-state revisions and replay traces.
+- **Pass condition:** Provenance, uncertainty and epistemic status are preserved; no unsupported identity, observation or authorization is inferred.
+- **Failure condition:** Silent source substitution, provenance loss, unsupported certainty, false observation or erased history.
+
+### EXP-572-120 — Perceptual integration and lifecycle
+
+- **Status:** NOT_STARTED
+- **Purpose:** Ensure a prediction update retains the previous forecast for error analysis.
+- **Setup:** Prepare immutable multimodal source fixtures, calibration and clock metadata, versioned models, world-state history and controlled failure conditions.
+- **Procedure:** Execute the relevant perception, association, state update or lifecycle operation in an instrumented implementation.
+- **Evidence:** Source references, model versions, event logs, uncertainty records, world-state revisions and replay traces.
+- **Pass condition:** Provenance, uncertainty and epistemic status are preserved; no unsupported identity, observation or authorization is inferred.
+- **Failure condition:** Silent source substitution, provenance loss, unsupported certainty, false observation or erased history.
 
 ## 3. Acceptance boundary
 
