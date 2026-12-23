@@ -66,8 +66,7 @@ Companion to [AL-AR04-446](../architecture/00AR-04_AL-AR04-446_PROCEDURAL_SKILL_
 60. Portfolio audits do not create a parallel canonical skill catalogue.
 61. Every output preserves uncertainty, limitations and unresolved cases.
 62. Every completion claim is bounded by task, context and evidence.
-63. All scenarios start NOT_STARTED until actual execution evidence is recorded.
-64. CI and GitHub Actions are not required or implied by this specification.
+63. All scenarios start NOT_STARTED until actual execution evidence is recorded; CI and GitHub Actions are not required or implied by this specification.
 
 ## 10 read-only projections
 
