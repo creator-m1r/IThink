@@ -426,3 +426,8 @@ AL-526 may create epistemic goals and propose experiment-related subgoals. AL-51
 ## AL-526 interface — scientific goals and experiment requests
 
 AL-526 may create epistemic goals and propose experiment-related subgoals. AL-519 retains hypothesis lifecycle, discriminating-test design and scientific experiment orchestration. A plan can request an experiment but cannot authorize or execute it. Test results return with provenance and uncertainty before a plan assumption is updated.
+
+
+## AL-528 interface — discriminating tests for error hypotheses
+
+When competing error explanations make different predictions, AL-528 requests discriminating tests through AL-519. AL-519 retains scientific hypothesis lifecycle and test semantics; AL-528 consumes results and manages the experience-to-lesson proposal. Error diagnosis does not bypass hypothesis quality, preregistration or test validity requirements defined by AL-519.
