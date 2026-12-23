@@ -163,3 +163,5 @@
 - [79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md](79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md) — механизм как организованные сущности и активности; feature-level доказательства; оценка методов, реализации и стабильности результатов; роль симуляций, противодействующих процессов и ограничений механистических утверждений; AL-AR04-380.
 
 - [80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md](80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md) — эмерджентные свойства, локальные уровни механизмов, различие агрегирования и организации, причинная эмерджентность, композиционная ошибка абстракции и границы AL-AR04-381.
+
+- [81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md](81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md) — cross-scale intervention correspondence vs. actual realization, implementation fidelity, treatment versions, delivery/receipt/adherence, interference and effect-attribution limits (AL-AR04-382).
