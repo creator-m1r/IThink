@@ -77,6 +77,8 @@ IThink — не утверждение, что мозг работает как 
 - [Research 18 — внутренние модели, предсказание и контрфактическое рассуждение](docs/sources/18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md) — forward/inverse models, hippocampal replay и planning, prediction error, причинные вмешательства и сценарии будущего.
 - [Research 19 — причинное активное экспериментирование и различение гипотез](docs/sources/19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md) — адаптивный выбор вмешательств, различимость моделей, причинные временные ряды и value of information.
 
+- **[AL-AR04-464 — нейробиология математического, логического и абстрактного мышления](docs/architecture/00AR-04_AL-AR04-464_NEUROBIOLOGY_MATHEMATICAL_LOGICAL_ABSTRACT_REASONING.md)** — 36 алгоритмов; [INV-464 и 10 проекций](docs/experiments/464_AL464_MATHEMATICAL_LOGICAL_INVARIANTS_AND_PROJECTIONS.md); [EXP-377](docs/experiments/377_AL464_MATHEMATICAL_LOGICAL_VALIDATION_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 52](docs/sources/52_NEUROBIOLOGY_MATHEMATICAL_LOGICAL_ABSTRACT_REASONING.md). Документальная спецификация L1; без реализации, эмпирических экспериментов, CI и GitHub Actions. Не создаёт отдельный математический интеллект или второй механизм доказательства.
+
 ## Документация
 
 - [Практическое руководство: алгоритмы человеческого мышления](docs/human-thought-algorithms/README.md)
