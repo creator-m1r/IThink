@@ -422,8 +422,7 @@ support, counterevidence, discriminators, uncertaintyangle
 - **INV345-41:** Diagnostic report не инициирует automatic retraining, update, rollback или canonical write.
 - **INV345-42:** Revision need передаётся в AL-330 как evidence handoff, не как commit authorization.
 - **INV345-43:** Raw observations не перезаписываются reconciled/estimated values.
-- **INV345-44:** Каждый verdict ограничен snapshots, monitoring contracts, context and cutoff.
-- **INV345-45:** Повтор одинакового аудита при одинаковых inputs/rules даёт идентичный report.
+- **INV345-44:** Каждый verdict ограничен snapshots, monitoring contracts, context and cutoff; повтор одинакового аудита при одинаковых inputs/rules даёт идентичный report.
 
 ## 11. Временные read-only проекции
 
