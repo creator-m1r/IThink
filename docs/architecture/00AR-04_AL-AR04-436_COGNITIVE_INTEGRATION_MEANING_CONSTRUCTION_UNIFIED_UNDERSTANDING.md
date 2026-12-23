@@ -259,3 +259,8 @@ Open questions include: how to evaluate integrated meaning without rewarding ver
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-436 remains the owner of task-conditioned meaning integration, IntegrationEpisode, IntegratedSituationModel, coherence assessment and operational understanding tests. AL-512 supplies a typed Reality Correspondence Contract (RCC) and claim-to-world evidence-route qualification for individual claims or mixed-claim bundles. AL-436 decides composition and understanding-test design; AL-512 does not duplicate its integration episode, coherence engine or understanding evaluator.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-436 remains owner of IntegratedSituationModel, semantic composition, coherence and operational understanding tests. AL-513 supplies version-pinned cross-representation correspondence receipts and explicit loss/invariant limitations for integration. It does not create a second meaning integration engine or decide overall understanding.
