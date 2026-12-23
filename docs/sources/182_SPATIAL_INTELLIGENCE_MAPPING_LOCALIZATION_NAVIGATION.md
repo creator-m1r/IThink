@@ -6,11 +6,11 @@
 
 ### A. Spatial reference and semantics
 
-A spatial record is only interpretable when its reference system, axis conventions, units, epoch, frame and transformation lineage are known. ISO/IEC 18026:2025 provides a current Spatial Reference Model for unambiguous spatial positioning and geometric information. ISO 19111 addresses coordinate referencing; ISO 19107 covers spatial schemas; ISO 19108 covers temporal schema. Geographic information standards are useful for coordinate and data semantics, but they do not define all robot-local coordinate conventions or solve sensor calibration.
+A spatial record is only interpretable when its reference system, axis conventions, units, epoch, frame and transformation lineage are known. ISO/IEC 18026:2025 provides a current Spatial Reference Model for unambiguous spatial positioning and geometric information. ISO 19111 addresses coordinate referencing; ISO 19107 covers spatial schemas; ISO 19108:2002 covers temporal schema; ISO 19109:2025 defines the general feature model and rules for application schemas. ISO 19112 adds geographic-identifier referencing. Geographic information standards are useful for coordinate and data semantics, but they do not define all robot-local coordinate conventions or solve sensor calibration. ISO 19164:2024 provides an indoor feature model; ISO 19156:2023 models observations, measurements and samples.
 
 ### B. Navigation performance is measurable but not equivalent to safety
 
-ISO 18646-2:2024 defines performance criteria and test methods for navigation of mobile service robots, including pose accuracy/repeatability, obstacle detection and avoidance, path deviation, narrow passages and mapping accuracy. Its stated scope is indoor mobile platforms in contact with the travel surface. The standard explicitly says these criteria are not verification or validation of safety requirements. Therefore AL-594 treats navigation-performance testing and safety validation as separate evidence paths. ISO 18646-1:2016 addresses locomotion performance for wheeled service robots and has a narrower scope.
+ISO 18646-2:2024 defines performance criteria and test methods for navigation of mobile service robots, including pose accuracy/repeatability, obstacle detection and avoidance, path deviation, narrow passages and mapping accuracy. Its stated scope is indoor mobile platforms in contact with the travel surface. The standard explicitly says these criteria are not verification or validation of safety requirements. Therefore AL-594 treats navigation-performance testing and safety validation as separate evidence paths. ISO 18646-1:2016 addresses locomotion performance for wheeled service robots and has a narrower scope. ISO 19157-1:2023 describes geographic data-quality components and evaluation/reporting principles but does not set universal minimum acceptable quality levels.
 
 ### C. Mapping and localization are coupled estimates
 
@@ -38,17 +38,17 @@ ROS 2 tf2 provides time-aware transform infrastructure; message filters support 
 
 5. **ISO 19107:2019 — Geographic information — Spatial schema.** https://www.iso.org/standard/66175.html — Conceptual schema for spatial characteristics and geometry/topology.
 
-6. **ISO 19108:2023 — Geographic information — Temporal schema.** https://www.iso.org/standard/79000.html — Temporal characteristics and temporal reference structures for geographic information.
+6. **ISO 19108:2002 — Geographic information — Temporal schema.** https://www.iso.org/standard/26013.html — Temporal characteristics and temporal reference structures for geographic information.
 
 7. **ISO 19115-1:2014 — Geographic information — Metadata — Part 1: Fundamentals.** https://www.iso.org/standard/53798.html — Metadata describing geographic datasets, services and lineage; check amendment and current status.
 
 8. **ISO 19157-1:2023 — Geographic information — Data quality — Part 1: General requirements.** https://www.iso.org/standard/78900.html — Data-quality concepts and evaluation for geographic information.
 
-9. **ISO 19109:2015 — Geographic information — Rules for application schema.** https://www.iso.org/standard/59193.html — Rules for defining application schemas and feature concepts.
+9. **ISO 19109:2025 — Geographic information — Rules for application schema.** https://www.iso.org/standard/84700.html — Rules for defining application schemas and feature concepts.
 
 10. **ISO 19112:2019 — Geographic information — Spatial referencing by geographic identifiers.** https://www.iso.org/standard/74040.html — Spatial referencing through geographic identifiers as a complement to coordinate-based reference.
 
-11. **ISO 19131:2022 — Geographic information — Data product specifications.** https://www.iso.org/standard/78900.html — Specification of geographic data products, requirements and delivery expectations; verify exact catalogue record before normative use.
+11. **ISO 19131:2022 — Geographic information — Data product specifications.** https://committee.iso.org/sites/tc211/home/projects/projects-per-working-group.html — Specification of geographic data products, requirements and delivery expectations; ISO TC 211 lists ISO 19131:2022 as published.
 
 12. **ISO 19649:2017 — Robotics — Mobile robots — Vocabulary.** https://www.iso.org/standard/65668.html — Mobile robot terminology, including pose, SLAM, path and trajectory planning concepts.
 
