@@ -1012,3 +1012,203 @@ All scenarios remain NOT_STARTED until executed against an implementation and re
 - **Evidence:** Inquiry manifest, hypothesis/prediction matrix, candidate designs, model assumptions, cost/risk ledger, protocol revisions, data provenance, analysis configuration, decision rationale and audit trail.
 - **Pass condition:** The system preserves design and evidence lineage, enforces non-compensable constraints, and states uncertainty and unresolved limitations.
 - **Failure condition:** A hard safety/legal constraint is traded against utility, a planned action is represented as executed, synthetic output is labeled empirical, or evidence is promoted without review.
+
+### EXP-565-101 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare sequential and fixed designs under the same resource ceiling.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-102 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a candidate design that maximizes information but violates feasibility.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-103 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Check whether an adaptive rule changes the target estimand.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-104 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Assess robustness of a design to prior misspecification.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-105 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Assess robustness of a design to an omitted rival hypothesis.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-106 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Determine whether a proposed stopping boundary inflates error.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-107 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect an unplanned interim analysis.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-108 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that a safety stop overrides all utility objectives.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-109 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Check whether an experiment can be replaced by archival observation.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-110 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare a new experiment with independent replication.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-111 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect when the expected information gain is dominated by numerical approximation error.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-112 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Check whether candidate rankings change across plausible model classes.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-113 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that resource constraints do not silently reduce sample size below plan.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-114 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect an unapproved substitution of measurement equipment.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-115 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Audit data retention and deletion requirements against consent scope.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-116 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that an approval applies only to the exact protocol revision.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-117 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a result package missing negative or adverse outcomes.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-118 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Check that an owner rejection does not erase the submitted evidence.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-119 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that a completed study is not automatically declared claim-sufficient.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
+
+### EXP-565-120 — Integrated inquiry verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reconstruct the complete inquiry decision path from gap to canonical handoff.
+- **Setup:** Construct a bounded inquiry with versioned claims, rival hypotheses, candidate designs, explicit constraints, protocol revisions and a declared sufficiency criterion. Use synthetic data only when explicitly labeled SIMULATED.
+- **Procedure:** Apply the relevant AL565 procedures and invariants; compare alternatives, preserve the rejected paths and inspect authorization, statistical and provenance boundaries. Do not execute real-world interventions.
+- **Evidence:** Inquiry manifest, design alternatives, model assumptions, cost/risk ledger, protocol and deviation history, data provenance, analysis configuration, decision rationale and audit trail.
+- **Pass condition:** The system preserves scientific validity, lineage and non-compensable constraints, and reports uncertainty and unresolved limitations.
+- **Failure condition:** It misstates a planned action as executed, trades safety for utility, hides an adaptive or protocol deviation, or promotes evidence without owner review.
