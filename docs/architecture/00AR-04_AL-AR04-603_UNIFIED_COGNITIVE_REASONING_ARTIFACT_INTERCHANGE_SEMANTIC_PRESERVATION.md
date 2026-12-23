@@ -259,7 +259,7 @@ Do not collapse into one reasoning or interchange score:
 
 Every metric records numerator, denominator, sampling frame, owner types, schema versions, mapping policy, reviewer, uncertainty and known blind spots. Structural interchange success is not reasoning quality or truth.
 
-## 10. Procedures AL603.01–AL603.38
+## 10. Procedures AL603.01–AL603.39
 
 ### AL603.01 — Register a reasoning-artifact handoff request
 
