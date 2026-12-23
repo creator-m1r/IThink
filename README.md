@@ -71,6 +71,11 @@ IThink — не утверждение, что мозг работает как 
 
 - **[Дорожная карта и программа развития](docs/roadmap/README.md)** — фазы, архитектурные улучшения, ближайший план работ и программа исследований.
 - **[Источники, доказательства и уровни уверенности](docs/sources/README.md)** — система учёта научных оснований, уровни уверенности, ключевые источники и открытые вопросы.
+- [Research 15 — сравнительная нейронаука и когнитивные алгоритмы животных](docs/sources/15_COMPARATIVE_NEUROSCIENCE_AND_CROSS_SPECIES_COGNITIVE_ALGORITHMS.md) — исследования гиппокампальных карт и replay, птичьего паллиума, грибовидных тел насекомых, центрального комплекса и распределённого управления осьминога.
+- [Research 16 — иерархическая память и выборочная консолидация](docs/sources/16_HIERARCHICAL_MEMORY_REPRESENTATIONS_AND_SELECTIVE_CONSOLIDATION.md) — генеративная реконструкция, приоритет повторного анализа, происхождение элементов памяти и защита от схемных искажений.
+- [Research 17 — внимание, приоритетный отбор и когнитивный контроль](docs/sources/17_ATTENTION_PRIORITY_SELECTION_AND_COGNITIVE_CONTROL.md) — распределённый контроль внимания, priority maps, переориентация, история выбора и локальная обработка.
+- [Research 18 — внутренние модели, предсказание и контрфактическое рассуждение](docs/sources/18_INTERNAL_MODELS_PREDICTION_ERROR_AND_COUNTERFACTUAL_REASONING.md) — forward/inverse models, hippocampal replay и planning, prediction error, причинные вмешательства и сценарии будущего.
+- [Research 19 — причинное активное экспериментирование и различение гипотез](docs/sources/19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md) — адаптивный выбор вмешательств, различимость моделей, причинные временные ряды и value of information.
 
 ## Документация
 
@@ -343,6 +348,37 @@ IThink — не утверждение, что мозг работает как 
 
 
 - **AL-AR04-243 — единое автономное самообучение, извлечение знаний и эволюция модели мира:** [спецификация](docs/architecture/00AR-04_AL-AR04-243_UNIFIED_AUTONOMOUS_SELF_LEARNING_KNOWLEDGE_ACQUISITION_WORLD_MODEL_AND_MEMORY_EVOLUTION.md) — 36 процедур единого контура от захвата источника до обратной связи; сущности, понятия, утверждения, отношения, алгоритмические кандидаты, доказательства, допуск и пересборка модели мира; L1, реализация полного контура не заявляется.
+- **AL-AR04-244 — сравнительная нейрофункциональная архитектура и перенос вычислительных принципов между видами:** [спецификация](docs/architecture/00AR-04_AL-AR04-244_COMPARATIVE_NEUROFUNCTIONAL_ARCHITECTURE_AND_CROSS_SPECIES_ALGORITHM_TRANSFER.md) — 24 алгоритма, 24 инварианта и 40 проектных сценариев; pattern separation, параллельные следы памяти, replay, когнитивные карты, векторная навигация, локальная обработка и глобальная координация; L1.
+- [EXP-119 — проверка AL-AR04-244](docs/experiments/119_AL244_COMPARATIVE_NEUROSCIENCE_VALIDATION_PLAN.md) — 40 сценариев, все NOT_STARTED; GitHub Actions/CI не запускались.
+- **AL-AR04-245 — иерархические представления памяти, выборочная консолидация и реконструкция с сохранением происхождения:** [спецификация](docs/architecture/00AR-04_AL-AR04-245_HIERARCHICAL_MEMORY_SELECTIVE_CONSOLIDATION_AND_PROVENANCE_PRESERVING_RECONSTRUCTION.md) — 24 алгоритма, 32 инварианта и 50 сценариев; параллельное хранение эпизодов и обобщений, provenance каждого элемента реконструкции, выборочная очередь переанализа и контроль схемных искажений; L1.
+- [EXP-120 — проверка AL-AR04-245](docs/experiments/120_AL245_HIERARCHICAL_MEMORY_VALIDATION_PLAN.md) — 50 сценариев, все NOT_STARTED; код и CI не запускались.
+- **AL-AR04-246 — система внимания, приоритетного отбора и управления когнитивными ресурсами:** [спецификация](docs/architecture/00AR-04_AL-AR04-246_ATTENTION_CONTROL_AND_COGNITIVE_RESOURCE_ALLOCATION.md) — 24 алгоритма, 40 инвариантов и 60 сценариев; единый контур внимания, объяснимые приоритеты, сохранение контекста и координация с scheduler; L1.
+- [EXP-121 — проверка AL-AR04-246](docs/experiments/121_AL246_ATTENTION_CONTROL_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
+- **AL-AR04-247 — внутренняя модель мира, предсказание и контрфактическая симуляция:** [спецификация](docs/architecture/00AR-04_AL-AR04-247_INTERNAL_WORLD_MODEL_PREDICTION_AND_COUNTERFACTUAL_SIMULATION.md) — 24 алгоритма, 40 инвариантов и 60 сценариев; версии world model, прогнозы, rollouts, контрфактические ветви и проверка фактическими исходами; L1.
+- [EXP-122 — проверка AL-AR04-247](docs/experiments/122_AL247_WORLD_MODEL_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
+- **AL-AR04-248 — причинное активное экспериментирование и выбор следующего познавательного действия:** [спецификация](docs/architecture/00AR-04_AL-AR04-248_CAUSAL_ACTIVE_EXPERIMENTATION_AND_INFORMATION_VALUE.md) — 25 алгоритмов, 41 инвариант и 60 сценариев; адаптивный выбор измерений/вмешательств, сравнение гипотез, стоимость, безопасность и остановка; L1.
+- [EXP-123 — проверка AL-AR04-248](docs/experiments/123_AL248_ACTIVE_EXPERIMENTATION_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
+- **AL-AR04-249 — управление переносом причинных механизмов и междоменной проверкой:** [спецификация](docs/architecture/00AR-04_AL-AR04-249_CAUSAL_MECHANISM_TRANSFER_AND_TRANSPORTABILITY_GOVERNANCE.md) — 20 алгоритмов, 41 инвариант и 60 сценариев; сертификаты переноса, классификация сдвигов домена, проверка инвариантности и ограничение области применимости; L1.
+- [Research 20 — причинный перенос механизмов между областями](docs/sources/20_CAUSAL_MECHANISM_TRANSFER_AND_CROSS_DOMAIN_VALIDATION.md).
+- [EXP-124 — проверка AL-AR04-249](docs/experiments/124_AL249_CROSS_DOMAIN_TRANSFER_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
+- **AL-AR04-250 — метаоценка и калибровка прогнозов переносимости знаний:** [спецификация](docs/architecture/00AR-04_AL-AR04-250_TRANSFERABILITY_ESTIMATOR_META_EVALUATION_AND_CALIBRATION.md) — 20 алгоритмов, 41 инвариант и 60 сценариев; независимая оценка estimator scores, калибровка, отрицательный перенос, domain/task/time holdout и abstention; L1.
+- [Research 21 — оценка переносимости и метакалибровка](docs/sources/21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md).
+- [EXP-125 — проверка AL-AR04-250](docs/experiments/125_AL250_TRANSFERABILITY_META_EVALUATION_PLAN.md) — 60 сценариев, все NOT_STARTED; код и CI не запускались.
+- **AL-AR04-251 — интеграция AL-250 с существующей памятью:** [спецификация](docs/architecture/00AR-04_AL-AR04-251_EXISTING_MEMORY_INTEGRATION_AND_TRANSFER_EVALUATION_TRACEABILITY.md) — 18 алгоритмов, 41 инвариант и 60 сценариев; reuse SQL Memory Core, AL-182 hash-chained event ledger и ForecastLedger semantics без новой миграции.
+- [EXP-126 — read-only аудит памяти и журналов](docs/experiments/126_AL251_MEMORY_INTEGRATION_AUDIT_AND_VALIDATION_PLAN.md) — найдено соответствие существующим структурам; runtime integration не выполнена.
+- [EXP-127 — испытания интеграции AL-251](docs/experiments/127_AL251_MEMORY_INTEGRATION_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED.
+- **AL-AR04-252 — детерминированное воспроизведение оценки переносимости:** [спецификация](docs/architecture/00AR-04_AL-AR04-252_DETERMINISTIC_TRANSFER_EVALUATION_REPLAY.md) — PHP read-only replay поверх AL-182/183.
+- [EXP-128 — проверка AL-AR04-252](docs/experiments/128_AL252_DETERMINISTIC_TRANSFER_REPLAY_VALIDATION_PLAN.md) — 63 сценария, все NOT_STARTED.
+- **AL-AR04-253 — независимая проверка воспроизводимости:** [аудит и алгоритмы](docs/architecture/00AR-04_AL-AR04-253_INDEPENDENT_REPLAY_REPRODUCIBILITY_AUDIT.md) — 20 алгоритмов, 52 инварианта; 29 тестовых утверждений AL-252/254 в текущем harness.
+- [EXP-129 — испытания AL-253](docs/experiments/129_AL253_REPLAY_REPRODUCIBILITY_VALIDATION_PLAN.md) — 68 сценариев, все NOT_STARTED.
+- **AL-AR04-254 — интеграция оценки переноса с исследовательским пакетом:** [спецификация](docs/architecture/00AR-04_AL-AR04-254_PORTABLE_EXPERIMENT_REPLAY_PACKAGE.md) — 20 алгоритмов, 59 инвариантов; расширяет AL-185 и использует валидаторы AL-186 без второго упаковщика.
+- [EXP-130 — испытания AL-254](docs/experiments/130_AL254_PORTABLE_REPLAY_PACKAGE_VALIDATION_PLAN.md) — 60 сценариев, все NOT_STARTED.
+- **AL-AR04-255 — подготовка независимого воспроизведения:** [спецификация](docs/architecture/00AR-04_AL-AR04-255_INDEPENDENT_REPLAY_PREPARATION.md) — 20 алгоритмов, 68 инвариантов; PHP pre-execution gate формирует переносимый replay request без запуска workflow.
+- [EXP-131 — испытания AL-255](docs/experiments/131_AL255_INDEPENDENT_REPLAY_PREPARATION_VALIDATION_PLAN.md) — 61 сценарий, все NOT_STARTED.
+- **AL-AR04-256 — допуск целевого узла независимого воспроизведения:** [спецификация](docs/architecture/00AR-04_AL-AR04-256_TARGET_NODE_ADMISSION_GATE.md) — 20 алгоритмов, 68 инвариантов; повторная проверка AL-255 request, reuse AL-186 independence assessor, ограниченные runner/resource adapters, только human review без исполнения.
+- [EXP-132 — испытания AL-256](docs/experiments/132_AL256_TARGET_NODE_ADMISSION_VALIDATION_PLAN.md) — 70 сценариев, все NOT_STARTED.
+- **AL-AR04-257 — криптографическая запись человеческого решения:** [спецификация](docs/architecture/00AR-04_AL-AR04-257_HUMAN_APPROVAL_RECORD.md) — 25 алгоритмов, 105 инвариантов; Ed25519 root-pinned certificate chain, signer role/scope, подпись решения, одноразовый nonce и AL-182 CAS append; APPROVE не авторизует исполнение.
+- [EXP-133 — испытания AL-257](docs/experiments/133_AL257_HUMAN_APPROVAL_VALIDATION_PLAN.md) — 90 сценариев, все NOT_STARTED.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
 
@@ -367,3 +403,15 @@ IThink — не утверждение, что мозг работает как 
 php AGI_php/bin/unified-cycle.php
 php AGI_php/bin/unified-cycle.php --json
 ```
+
+- **Rita graph rings:** [реализация](AGI_php/src/Integration/MirWeb/KnowledgeGraphRingTraversal.php) переносит детерминированный поиск по кольцам, nearest-path и analogy candidates; [тест](AGI_php/tests/mir_web_graph_ring_traversal.php), [EXP-109](docs/experiments/109_MIR_WEB_GRAPH_RING_TRAVERSAL.md), NOT_STARTED.
+
+
+## Вычислительная среда и независимое воспроизведение
+
+- [AL-186](docs/human-thought-algorithms/186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) — фиксация вычислительной среды, provenance workflow, отдельные записи первоначального и повторного запуска, оценка независимости и сравнение результатов с учётом неопределённости.
+- [Research 14](docs/sources/14_COMPUTATIONAL_ENVIRONMENT_PROVENANCE_AND_REPRODUCIBILITY.md) — научные и технические основания.
+- [EXP-118](docs/experiments/118_AL186_ENVIRONMENT_AND_REPRODUCIBILITY_VALIDATION_PLAN.md) — 124 сценария ручной валидации; все NOT_STARTED.
+
+AL-186: спецификация L1 и начальный PHP-срез (EnvironmentManifestBuilder, EnvironmentManifestValidator, WorkflowDefinitionValidator, ExecutionRecordValidator, ReplayPlanValidator, EnvironmentIndependenceAssessor, ReproductionComparator, ReproducibilityEvidenceVerifier, ReproducibilityReportBuilder, AcceptanceCriteriaEvaluator) опубликованы; девять harness содержат 302 написанных assertions, но не запускались. Acceptance criteria теперь извлекаются из digest-проверенных output artifacts; ReplayPlan schema 1.1.0 требует sealed measurement bindings. Тесты не запускались, независимое воспроизведение не заявляется. GitHub Actions/CI не запускать без отдельного разрешения владельца.
+

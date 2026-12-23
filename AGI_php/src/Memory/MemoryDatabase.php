@@ -21,6 +21,7 @@ final class MemoryDatabase
     public const EXPRESSION_AST_SCHEMA_VERSION = 'memory-expression-ast-v1';
     public const HYPOTHESIS_EVIDENCE_SCHEMA_VERSION = 'memory-hypothesis-evidence-v1';
     public const KNOWLEDGE_DEPENDENCY_SCHEMA_VERSION = 'memory-knowledge-dependency-impact-v1';
+    public const EXPERIMENT_EVENT_LEDGER_SCHEMA_VERSION = 'memory-experiment-event-ledger-v1';
 
     public static function connectFromConfig(?string $configPath = null): PDO
     {
@@ -96,6 +97,7 @@ final class MemoryDatabase
             [dirname($schemaPath) . '/006_memory_expression_ast.sql', self::EXPRESSION_AST_SCHEMA_VERSION, 'SQL registries and append-only typed expression AST snapshots'],
             [dirname($schemaPath) . '/007_hypothesis_evidence_memory.sql', self::HYPOTHESIS_EVIDENCE_SCHEMA_VERSION, 'Append-only versioned hypothesis, evidence, evidence-link and ACH matrix memory'],
             [dirname($schemaPath) . '/008_knowledge_dependency_impact.sql', self::KNOWLEDGE_DEPENDENCY_SCHEMA_VERSION, 'Typed append-only cross-registry dependencies and bounded impact reports'],
+            [dirname($schemaPath) . '/009_experiment_event_ledger.sql', self::EXPERIMENT_EVENT_LEDGER_SCHEMA_VERSION, 'Append-only hash-chained experimental events, raw artifact references and deviations'],
         ];
         foreach ($schemas as $schema) {
             $path = $schema[0];

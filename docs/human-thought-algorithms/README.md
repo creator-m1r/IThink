@@ -8,7 +8,7 @@
 
 [15 Cycle](15_UNIFIED_COGNITIVE_CYCLE.md) · [00BB Runtime](../architecture/00BB_AGI_RUNTIME_MODULE_MAP.md) · [00BA Theory](../architecture/00BA_FUNCTIONAL_UNIFIED_BRAIN_ALGORITHMS.md) · [00T-14 Temporal Credit](../architecture/00T-14_TEMPORAL_CREDIT_ASSIGNMENT_AND_DELAYED_OUTCOMES.md)
 
-## Рецепты единого мозга (07–105)
+## Рецепты единого мозга (07–186)
 
 | # | Файл | Зерно |
 |---|------|-------|
@@ -139,6 +139,16 @@
 | 173 | [Дросселирование информационного потока: backpressure, нагрузка внимания и управление прерываниями](173_BACKPRESSURE_THROTTLING_ATTENTIONAL_LOAD_AND_INTERRUPTION_CONTROL.md) | Backpressure / throttling / load levels / interruptions / recovery |
 | 174 | [Метрологическая прослеживаемость: цепочка сопоставлений, калибровка и происхождение чисел](174_METROLOGICAL_TRACEABILITY_CHAIN_COMPARISONS_CALIBRATION_AND_PROVENANCE.md) | Traceability / calibration chain / uncertainty / reference hierarchy |
 | 175 | [Информационная релевантность: меры, информационный след и выборка в информационном поиске](175_INFORMATION_RELEVANCE_MEASURES_INFORMATION_SCENT_AND_SEARCH_SAMPLING.md) | Relevance / information scent / precision-recall / coverage / stopping |
+| 177 | [Контекстуальная реконструкция эпизодической памяти и навигация по понятиям, событиям и контекстам](177_CONTEXTUAL_EPISODIC_MEMORY_RECONSTRUCTION_AND_CONCEPT_EVENT_CONTEXT_NAVIGATION.md) | Contextual episodic memory / concepts–events–contexts / source-grounded reconstruction |
+| 178 | [Консолидация памяти, обнаружение повторяющихся структур и образование проверяемых понятий](178_MEMORY_CONSOLIDATION_RECURRING_STRUCTURE_DISCOVERY_AND_VERIFIABLE_CONCEPT_FORMATION.md) | Memory consolidation / replay / recurrence / exemplars / prototypes / rules / exceptions |
+| 179 | [Иерархическое построение понятий, категорий и структур знаний](179_HIERARCHICAL_CONCEPT_CATEGORY_AND_KNOWLEDGE_STRUCTURE_BUILDING.md) | Concept formation / hierarchical categories / typed relations / compositional knowledge / structural analogy |
+| 180 | [Структурное сопоставление аналогий и контролируемый перенос отношений](180_STRUCTURAL_ANALOGY_MAPPING_AND_CONTROLLED_RELATION_TRANSFER.md) | Structure mapping / relational correspondence / disanalogy / transfer candidates / scientific analogy |
+| 181 | [Аудит проверяемости гипотезы и готовности экспериментального протокола](181_EXPERIMENT_PROTOCOL_FALSIFIABILITY_AND_READINESS_AUDIT.md) | Falsifiability / protocol audit / preregistration integrity / measurable predictions / human review gate |
+| 182 | [Неизменяемая история эксперимента и происхождение данных](182_APPEND_ONLY_EXPERIMENTAL_EVENT_HISTORY_AND_EVIDENCE_LINEAGE.md) | Append-only event history / raw artifact provenance / deviations / corrections / hash-chain integrity / dependent-knowledge review |
+| 183 | [Конечный автомат экспериментального процесса и проверка последовательности событий](183_EXPERIMENTAL_LIFECYCLE_STATE_MACHINE_AND_EVENT_SEQUENCE_VALIDATION.md) | Deterministic replay / protocol freeze / scoped authorization evidence / run lifecycle / analysis and review prerequisites / structured violations |
+| 184 | [Проверка байтовой целостности и происхождения экспериментальных артефактов](184_ARTIFACT_BYTE_INTEGRITY_AND_PROVENANCE_VERIFICATION.md) | Confined local locator resolution / streaming SHA-256 and byte-length verification / raw capture context / derived artifact lineage / AL-195-A41 graph reuse |
+| 185 | [Формирование переносимого исследовательского объекта и пакета воспроизводимости](185_PORTABLE_RESEARCH_OBJECT_PACKAGING_AND_REPRODUCIBILITY_BUNDLE.md) | BagIt 1.0 / RO-Crate 1.2 / pinned event head / portable evidence bundle / standalone package fixity / explicit completeness status |
+| 186 | [Фиксация вычислительной среды и независимое воспроизведение](186_COMPUTATIONAL_ENVIRONMENT_CAPTURE_AND_INDEPENDENT_REPRODUCTION.md) | environment manifests / workflow & execution provenance / replay plans / independence assessment / uncertainty-aware comparison |
 
 ## Базовый контур
 

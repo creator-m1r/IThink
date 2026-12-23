@@ -15,6 +15,24 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/../src/autoload.php';
+require_once __DIR__ . '/al178_memory_consolidator.php';
+require_once __DIR__ . '/al179_concept_graph_builder.php';
+require_once __DIR__ . '/al180_analogy_evaluator.php';
+require_once __DIR__ . '/al181_experiment_protocol_auditor.php';
+require_once __DIR__ . '/al182_experiment_event_ledger.php';
+require_once __DIR__ . '/al183_experimental_state_projector.php';
+require_once __DIR__ . '/al252_transfer_evaluation_replay.php';
+require_once __DIR__ . '/al184_artifact_evidence_verifier.php';
+require_once __DIR__ . '/al185_research_object_packager.php';
+require_once __DIR__ . '/al186_environment_manifest.php';
+require_once __DIR__ . '/al186_workflow_definition.php';
+require_once __DIR__ . '/al186_execution_record.php';
+require_once __DIR__ . '/al186_replay_plan.php';
+require_once __DIR__ . '/al186_environment_independence.php';
+require_once __DIR__ . '/al186_reproduction_comparator.php';
+require_once __DIR__ . '/al186_reproducibility_evidence.php';
+require_once __DIR__ . '/al186_reproducibility_report.php';
+require_once __DIR__ . '/al186_acceptance_criteria.php';
 require_once __DIR__ . '/../src/Lemma.php';
 require_once __DIR__ . '/../src/GoalStack.php';
 require_once __DIR__ . '/../src/Workspace.php';
@@ -2247,6 +2265,7 @@ if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     $memoryPdo = new PDO('sqlite::memory:');
     $memoryDatabase = \IThink\AgiPhp\Memory\MemoryDatabase::fromPdo($memoryPdo);
     $memoryDatabase->installSchema(dirname(__DIR__, 2) . '/database/schema/001_memory_core.sql');
+    check('MemoryDatabase installs the AL-182 experiment event ledger migration', (int) $memoryPdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='memory_experiment_events'")->fetchColumn() === 1 && (int) $memoryPdo->query("SELECT COUNT(*) FROM memory_schema_migrations WHERE migration_id='memory-experiment-event-ledger-v1'")->fetchColumn() === 1);
     $memoryRepository = new \IThink\AgiPhp\Memory\MemoryRepository($memoryPdo);
     $memoryRecord = $memoryRepository->storeRecord([
         'record_id' => 'memory-test-rule-001',
