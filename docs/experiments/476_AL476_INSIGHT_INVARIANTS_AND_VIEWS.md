@@ -1,9 +1,9 @@
-# AL-475 — Evidence invariants and read-only views
+# AL-476 — Evidence invariants and read-only views
 
 **Связанный пакет:** [AL-AR04-476](../architecture/00AR-04_AL-AR04-476_NEUROBIOLOGY_INSIGHT_PROBLEM_RESTRUCTURING_FIXATION_INCUBATION.md).  
 **Статус:** documentary L1; no new runtime owner.
 
-## 80 invariants
+## 86 invariants
 
 1. AL-476 является documentary neuroscience evidence supplement, не новым runtime owner.
 2. AL-476 не создаёт отдельный insight engine, creativity engine, incubation scheduler или problem-restructuring subsystem.
@@ -157,7 +157,7 @@ Read-only evidence review; no canonical state mutation and no independent runtim
 ## Structural checks
 
 1. 36 unique sequential algorithms AL476.01–AL476.36.
-2. 80 numbered invariants.
+2. 86 numbered invariants.
 3. 10 unique evidence-view IDs EV476-V01–V10.
 4. 96 unique review scenarios T389-001–T389-096, 8 groups × 12.
 5. Every scenario remains NOT_STARTED until actually performed.
