@@ -979,6 +979,67 @@ Uncertainty, novelty, model disagreement, information gain and expected model ch
 
 **Verification obligation:** A reviewer can trace every adequacy finding from the affected model span to evidence, canonical owner, owner decision and any resulting revision without relying on an AL-631-owned source of truth.
 
+
+## 8. World-model-to-decision consumption assurance procedures
+
+These procedures assess how existing model artifacts are consumed by goal, planning, decision, authorization and execution owners. They do not implement a planner, utility engine, causal model, authorization mechanism or runtime controller.
+
+### AL631.60 — Pin the world-model-to-decision consumption episode and boundary
+
+**Purpose:** Establish the exact decision episode in which a canonical world-model revision was consumed by goal evaluation, plan construction, decision selection or action execution.
+
+**Inputs:** AL631.52 model identity/scope; AL-130/144/072 episode, event and decision traces; AL-615 actual reasoning-input binding; AL-027/079 plan and goal references; AL-032 decision frame; AL-080 commitment; AL-028 execution session; AL-113/147/148 world-state references.
+
+**Operations:** Pin the decision episode, goal/intent revision, plan candidate or revision, decision frame, world-model revision, consumer skill, execution boundary, temporal interval and source references. Distinguish model availability from actual consumption and model-derived claims from independent evidence. Preserve missing or ambiguous bindings as unresolved. Do not construct a new episode or decision ledger.
+
+**Output:** A bounded consumption manifest linking the exact world-model revision and selected claims to the decision episode, plan and action references.
+
+**Failure and recovery:** If no reliable episode identity, model revision or actual-use evidence exists, return UNPINNED/UNRESOLVED; do not infer consumption from temporal proximity or a later explanation.
+
+**Verification obligation:** A reviewer can trace every assessed decision-model dependency to existing canonical records and distinguish actual input use from mere availability or retrospective association.
+
+### AL631.61 — Trace model-derived state, claims and assumptions into plan construction
+
+**Purpose:** Assess whether every world-model fact, relation, estimate, prediction and assumption that materially affects goal feasibility or plan construction is traceable through AL-027/079 planning inputs without semantic substitution or silent loss.
+
+**Inputs:** AL631.53–55 model findings; AL-027 goal-to-plan and task contracts; AL-079 decomposition, search and contingency records; AL-055 typed semantics; AL-113/147/148 world-state and belief records; AL-604/607 lineage; AL-615 actual-context binding; plan revisions.
+
+**Operations:** Map each decision-relevant claim to the exact typed plan input, precondition, effect, constraint, resource estimate, transition or assumption that consumes it. Verify identity, relation direction, units, temporal scope, modality, uncertainty and abstraction level. Distinguish explicit model input from planner-derived inference and planner-authored assumption. Do not generate or repair a plan.
+
+**Output:** A claim-to-plan consumption map with source semantics, transformation references, unconsumed critical facts, unsupported assumptions and information-loss findings.
+
+**Failure and recovery:** Missing mapping, changed units, inverted relation, omitted constraint or untraceable transformation remains a finding; matching labels or similar values do not prove semantic equivalence.
+
+**Verification obligation:** Every material plan premise is traceable to a versioned source or explicitly labeled assumption.
+
+### AL631.62 — Assess applicability envelope and decision-relevant validity
+
+**Purpose:** Determine whether model-derived inputs used by the plan or decision satisfy owner-defined applicability, validity, context and operational envelopes at the time and place of consumption.
+
+**Inputs:** AL-071 applicability contracts; AL-064 quality, drift and calibration; AL-055 meaning revisions; AL-065/600 validity dependencies and impact receipts; AL631.52–59 findings; AL-027/079 plan context; AL-032 decision frame; AL-113/147 current state.
+
+**Operations:** Compare actual task, environment, operating regime, entity identity, material/process configuration, time interval, sensor context and decision horizon with canonical applicability conditions. Preserve failed, unknown, expired, superseded or conditional states. Distinguish structural model validity from fact applicability to this decision. Consume owner-issued impact/revocation outputs; do not create a parallel validity graph or decide applicability on behalf of AL-071.
+
+**Output:** A decision-time applicability dossier identifying satisfied, failed, conditional, stale, out-of-envelope and unknown constraints with exact owner references.
+
+**Failure and recovery:** Absent or ambiguous applicability evidence blocks a positive applicability conclusion; stale knowledge is not silently treated as valid because it supported another decision.
+
+**Verification obligation:** Each material knowledge dependency has an owner-defined applicability disposition or remains explicitly unresolved and routed to AL-071/064/065/600.
+
+### AL631.63 — Verify uncertainty, ignorance and model disagreement survive decision evaluation
+
+**Purpose:** Assess whether uncertainty, non-identifiability, conflicting models, missing observations and open-world unknowns remain represented when the system evaluates plans, risks, utilities and alternatives.
+
+**Inputs:** AL-107 uncertainty semantics; AL-147 partially observable belief state; AL-115 multisensory integration; AL-032 utility/risk frame; AL-079 alternatives and contingency; AL-080 decision selection; AL-113/148 world state; AL631.56 findings; AL-144 causal uncertainty; AL-615 context binding.
+
+**Operations:** Trace uncertainty bounds, distributions, confidence/calibration, alternative latent states, source disagreement, missingness and epistemic limits into the exact plan evaluation and decision frame. Check whether risk, feasibility, utility and information-value estimates preserve scope and assumptions. Distinguish probabilistic uncertainty from ignorance and unknown model structure. Do not compute a new utility, risk model or belief state.
+
+**Output:** A decision uncertainty-preservation map linking source uncertainty and unresolved alternatives to plan/decision evaluations, with unsupported precision and discarded uncertainty identified.
+
+**Failure and recovery:** Collapsed uncertainty, unjustified point estimates, hidden model disagreement or false certainty from missing data produces a finding; no unsupported numeric confidence or probability is fabricated.
+
+**Verification obligation:** A reviewer can determine which uncertainty reached the decision, which was transformed under a documented owner method, and which was lost, ignored or never observed.
+
 ## 9. Assessment order and dependencies
 
 The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. For research-cycle assurance, AL631.44 verifies the gap; AL631.45 assesses question discrimination; AL631.46 checks method suitability and authority; AL631.47 assesses value-policy justification; AL631.48 checks actual acquisition integrity; AL631.49 compares predictions and observations; AL631.50 checks model-change and independent-confirmation evidence; AL631.51 assesses closure and residual unknowns. For world-model adequacy assurance, AL631.52 pins purpose and scope; AL631.53 assesses entity/concept coverage; AL631.54 checks relation semantics; AL631.55 assesses hierarchical and cross-scale composition; AL631.56 checks observability and latent-state boundaries; AL631.57 assesses dynamic/predictive/causal fit; AL631.58 checks transfer and domain boundaries; AL631.59 reconciles discrepancies and routes them to canonical owners. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
