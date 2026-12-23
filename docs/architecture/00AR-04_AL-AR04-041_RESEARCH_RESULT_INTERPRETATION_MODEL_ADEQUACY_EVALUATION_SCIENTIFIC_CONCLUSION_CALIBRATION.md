@@ -1397,3 +1397,8 @@ AL-527 exposes criterion ambiguity, model adequacy, uncertainty type, sensitivit
 ## AL-528 interface — interpretation and model-adequacy learning
 
 AL-528 sends error-localization hypotheses, evidence-qualified discrepancies, calibration histories and proposed model revisions to AL-041. AL-041 retains interpretation, model-adequacy evaluation and calibrated conclusions. A performance change is not automatically a valid model explanation; the exact evaluation protocol, denominator, context and uncertainty must accompany every claimed improvement.
+
+
+## AL-528 interface — interpretation and model-adequacy learning
+
+AL-528 sends error-localization hypotheses, evidence-qualified discrepancies, calibration histories and proposed model revisions to AL-041. AL-041 retains interpretation, model-adequacy evaluation and calibrated conclusions. A performance change is not automatically a valid model explanation; the exact evaluation protocol, denominator, context and uncertainty must accompany every claimed improvement.
