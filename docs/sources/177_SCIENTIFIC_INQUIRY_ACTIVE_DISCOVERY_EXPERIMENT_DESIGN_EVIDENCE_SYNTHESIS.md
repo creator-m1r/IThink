@@ -58,7 +58,6 @@ Curated references for AL-AR04-589.
 
 28. OSF Registries. Preregistration templates and resources. https://osf.io/registries/
 
-29. Modern guidance on preregistration and registered reports. https://www.cos.io/initiatives/prereg-more-information
 
 ## Research synthesis
 
