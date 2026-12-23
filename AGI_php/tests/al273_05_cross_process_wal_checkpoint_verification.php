@@ -237,7 +237,9 @@ try {
 } finally {
     if ($childPid !== null && !$childReaped) {
         @file_put_contents($releasePath, 'release', LOCK_EX);
-        @pcntl_waitpid($childPid, $ignoredStatus, WNOHANG);
+        // Reap the child before deleting its coordination files or database.
+        // The child's own bounded wait prevents an unbounded normal-path stall.
+        @pcntl_waitpid($childPid, $ignoredStatus);
     }
     foreach ([$readyPath, $releasePath, $resultPath, $databasePath, $databasePath . '-wal', $databasePath . '-shm'] as $path) {
         if (is_file($path)) {
