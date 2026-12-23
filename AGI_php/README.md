@@ -1124,3 +1124,12 @@ Added Analysis/ScientificAssessmentSnapshotCatalogService.php. It enumerates exa
 This is a read-only projection over existing Memory Core records. It creates no tables, migrations or parallel knowledge registry; it does not resolve external DID owners to latest, select a canonical assessment, change claim truth, approve, dispatch or authorize execution.
 
 Focused test authored: tests/al272_82_scientific_assessment_snapshot_catalog.php (36 assertions; NOT_RUN). EXP-206 contains 36 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-83 — Exact external reference resolution audit
+
+Added Analysis/ExactExternalReferenceResolutionAuditService.php. It requires an AL-272-81 exact verified snapshot and derives the complete expected reference set from verified/unresolved DID entries plus exact dependency-manifest references. Owner-adapter observations are matched to four-field ObjectRefs; missing observations are materialized as NOT_ATTEMPTED. Availability, exact identity, expected-vs-observed content hash, and owner-origin evidence are separate dimensions. HTTP outcomes are checked against status semantics. An owner assertion is never counted as cryptographically confirmed.
+
+The service persists a deterministic immutable audit entity in existing Memory Core. It does not perform network requests, redirects, retries, latest-version substitution, scientific validation, truth mutation, approval, dispatch, or execution authorization. No SQL tables or migrations were added.
+
+Focused test authored: tests/al272_83_exact_external_reference_resolution_audit.php (35 assertions; NOT_RUN). EXP-207 contains 35 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
