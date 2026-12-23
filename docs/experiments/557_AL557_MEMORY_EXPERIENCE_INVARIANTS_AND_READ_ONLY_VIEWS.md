@@ -247,3 +247,31 @@
 | retention_privacy_policy_view | сроки хранения, доступ и чувствительность |
 | memory_conflict_reconstruction_view | конфликты, реконструкции и риски confabulation |
 | lifelong_learning_audit_view | предложения обучения, проверки, решения и версии |
+
+## Additional lifecycle and retrieval invariants
+
+- **INV-557-226** Memory records preserve the distinction between source content and derived interpretation.
+- **INV-557-227** An episode's confidence is not copied automatically to every candidate extracted from it.
+- **INV-557-228** Each derived candidate declares which episode details were excluded.
+- **INV-557-229** Consolidation records whether evidence was gathered before or after the hypothesis.
+- **INV-557-230** Evidence collected after a hypothesis is checked for confirmation bias.
+- **INV-557-231** Retrieval queries preserve the caller's purpose and authorization context.
+- **INV-557-232** Memory ranking cannot use restricted attributes outside the permitted purpose.
+- **INV-557-233** An episode can be relevant while remaining unreliable.
+- **INV-557-234** An episode can be reliable while irrelevant to the current task.
+- **INV-557-235** Temporal recency does not automatically outweigh source quality.
+- **INV-557-236** Context changes can invalidate applicability without erasing historical truth.
+- **INV-557-237** A corrected timestamp preserves the original timestamp and correction provenance.
+- **INV-557-238** Conflicting clocks and time sources remain explicitly distinguishable.
+- **INV-557-239** An event inferred from multiple records links all contributing records.
+- **INV-557-240** An inferred event is not relabelled as directly observed.
+- **INV-557-241** Memory summaries preserve distinctions between certain and uncertain details.
+- **INV-557-242** Compression can be reversed to source references when the original remains retained.
+- **INV-557-243** Consolidation records the algorithm or procedure version used.
+- **INV-557-244** Learning evaluation separates immediate performance from retained performance.
+- **INV-557-245** Learning evaluation checks interference with previously validated competencies.
+- **INV-557-246** Generalization is evaluated on conditions not used to form the candidate.
+- **INV-557-247** Memory retrieval failure is distinguished from memory absence.
+- **INV-557-248** Access denial is distinguished from empty retrieval.
+- **INV-557-249** Privacy filtering is recorded without exposing restricted payloads.
+- **INV-557-250** Every lifecycle transition records actor, time, policy version and rationale.
