@@ -1,6 +1,7 @@
 # AL-452 — Invariants and Read-Only Projections
 
 ## 63 invariants
+63. Every derived energy quantity preserves its reference environment, input state and process-path assumptions where those affect interpretation.
 
 1. Every energy account identifies a bounded physical system and observation interval.
 2. Open, closed and isolated are declared model assumptions, not inferred labels without evidence.
@@ -130,66 +131,3 @@ Sources, derivations, research status, AL-429 plans and AL-417 authorization sta
 ## Ownership rule
 
 These projections are generated views over AL-423 canonical World Model and the existing provenance/governance owners. They must not become an independent energy database, duplicated component registry, or parallel simulation store.
-
-
-## 10 read-only projections
-
-### IM452-P01 — Energy boundary and port map
-
-Declared system boundary, subsystems, ports, environment and interval.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P02 — Energy-store ledger
-
-Typed stores, reference levels, state values and decomposition assumptions.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P03 — Transfer-flow ledger
-
-Heat/work/mass/electrical/radiative transfers, directions, rates and signs.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P04 — First-law balance sheet
-
-Accumulation, inflows, outflows, residual and uncertainty.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P05 — Thermal-path network
-
-Conduction, convection, radiation, contacts, fluid paths and interface assumptions.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P06 — Entropy and exergy assessment
-
-Entropy transfers/production, environment reference and exergy destruction.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P07 — Conversion-chain map
-
-Input-output chains, device boundaries, efficiency and loss categories.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P08 — Measurement and uncertainty register
-
-Sensors, calibration, sampling, covariance, epistemic status and lineage.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P09 — Model applicability and discrepancy report
-
-Assumptions, validity ranges, residual diagnoses and alternatives.
-
-**Access:** read-only projection; no independent canonical persistence.
-
-### IM452-P10 — Evidence and authorization trace
-
-Sources, derivations, research status, AL-429 plans and AL-417 authorization state.
-
-**Access:** read-only projection; no independent canonical persistence.
