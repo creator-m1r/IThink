@@ -252,30 +252,6 @@
 - **INV-555-248** A generated synthesis is marked as a synthesis artifact.
 - **INV-555-249** The system does not claim consensus where evidence is divided.
 - **INV-555-250** Every synthesis run records input versions.
-- **INV-555-251** Every synthesis run records method version.
-- **INV-555-252** Entity mappings are versioned.
-- **INV-555-253** Relation mappings are versioned.
-- **INV-555-254** Ontology alignment decisions are reversible or supersedable.
-- **INV-555-255** Duplicate detection never deletes source records.
-- **INV-555-256** Conflict classifications are reproducible from evidence links.
-- **INV-555-257** Model composition records dependency versions.
-- **INV-555-258** Theory comparison criteria are declared.
-- **INV-555-259** Unification evaluation records negative results.
-- **INV-555-260** Validation status is distinct from publication status.
-- **INV-555-261** A failed validation does not silently promote a candidate.
-- **INV-555-262** Regression checks include previously valid special cases.
-- **INV-555-263** New evidence triggers dependency impact analysis.
-- **INV-555-264** Retractions trigger dependent-claim review.
-- **INV-555-265** Stale knowledge is identified by source and validity period.
-- **INV-555-266** Quality scores expose their components.
-- **INV-555-267** No opaque scalar score replaces the evidence record.
-- **INV-555-268** Manual overrides record actor and rationale.
-- **INV-555-269** Review disagreement is preserved.
-- **INV-555-270** A snapshot identifies unresolved issues.
-- **INV-555-271** An audit records missing inputs and coverage limits.
-- **INV-555-272** A completed synthesis can still be revised.
-- **INV-555-273** Lifecycle state transitions are explicit.
-- **INV-555-274** All acceptance tests remain NOT_STARTED until executed.
 
 ## Read-only views
 
