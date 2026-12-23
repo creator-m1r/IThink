@@ -272,3 +272,8 @@ Open research: evaluator overfitting; semantic equivalence across language and a
 ## AL-507 interface adoption — cross-owner outcome evidence
 
 AL-435 remains owner of integrated epistemic self-model, claim states, knowledge gaps, competence boundaries, understanding coverage and learning-from-error records. AL-507 does not create a second epistemic registry or memory. AL-435 may consume a verified closure record containing prior claim/assessment revisions, observed outcome, error class, causal-analysis reference, corrected claim candidate, affected dependencies, owner decisions and regression evidence. A proposed lesson remains a candidate until the appropriate knowledge, confidence, causal, learning or model owner approves its own update. Unresolved attribution, evaluator limitations and domain boundaries remain explicit.
+
+
+## AL-508 interface adoption — scoped competence dossiers
+
+AL-435 remains the sole owner of the integrated epistemic self-model, knowledge/claim states, competence boundaries, knowledge gaps and understanding coverage. AL-508 supplies versioned competence dossiers: atomic skill definitions, performance envelopes, evidence lineage, prerequisite closure, multidimensional performance, transfer hypotheses, target-domain probes, conflicts, uncertainty and reopen triggers. AL-435 decides how these records alter the integrated self-model. A local capability assessment is not a complete self-model; a successful task is not proof of broad competence; a readiness statement is not authorization. Unknown and out-of-scope conditions remain explicit.
