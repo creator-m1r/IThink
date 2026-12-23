@@ -1100,3 +1100,8 @@ AL-034 remains the sole owner of continual learning, candidate model/skill updat
 ## AL-510 interface adoption — model and skill update boundary
 
 AL-034 remains canonical owner of model/skill update requests, data governance, training/evaluation, capability retention, transfer assessment, approval, deployment, monitoring and rollback. AL-510 may identify that a semantic discovery has implications for a model, skill or capability and create an owner-specific request with versioned evidence and impact obligations. It cannot change parameters, training data, model artifacts, skill registry or deployment state. An accepted knowledge claim is not automatically a valid training target or permission to update a model.
+
+
+## AL-510 interface adoption — model and skill update boundary
+
+AL-034 remains canonical owner of model/skill update requests, data governance, training/evaluation, capability retention, transfer assessment, approval, deployment, monitoring and rollback. AL-510 may identify that a semantic discovery has implications for a model, skill or capability and create an owner-specific request with versioned evidence and impact obligations. It cannot change parameters, training data, model artifacts, skill registry or deployment state. An accepted knowledge claim is not automatically a valid training target or permission to update a model.
