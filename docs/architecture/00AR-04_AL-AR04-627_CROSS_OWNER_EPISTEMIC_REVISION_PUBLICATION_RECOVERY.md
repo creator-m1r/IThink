@@ -561,6 +561,20 @@ AL-627 does not create a transaction coordinator, distributed lock manager, fenc
 
 **Verification obligation:** Publication closure and semantic revision closure remain distinct; no stronger status is inferred. Test crashes before and after the durable decision, lost responses after successful commits, duplicate and reordered messages, participant refusal, expired preparation, baseline races, contract drift, notification loss, partial owner publication, non-compensable history, stale reads and missing semantic acknowledgements. Scenarios remain NOT_STARTED until executed and independently recorded.
 
+### AL627.27 — Maintain protocol liveness, escalation and bounded termination
+
+**Purpose:** Ensure that an unavailable participant, unresolved owner outcome or non-progressing notification path cannot leave a revision silently appearing active or complete forever.
+
+**Inputs:** Durable decision anchor; participant manifest; per-owner prepare/commit/abort status; owner availability and retry policy; AL-420 workflow checkpoints; AL-413 authority; owner-defined deadlines and expiry; notification and acknowledgement matrix; resource budgets; recovery and escalation history.
+
+**Operations:** Evaluate progress only against owner-declared deadlines, retry limits and liveness conditions. Distinguish a temporarily unavailable participant, expired preparation, permanently unsupported operation, unknown commit outcome, unresolved semantic acknowledgement and policy-blocked escalation. Produce a bounded next-action recommendation for AL-420 and the responsible canonical owner. Preserve all prior attempts, receipts, wait intervals and resource consumption. A liveness timeout may trigger reconciliation or escalation but never choose COMMIT/ABORT, invent a participant result, or relax a required safety/knowledge constraint.
+
+**Output:** Protocol Liveness and Escalation Assessment (PLEA), containing last confirmed progress, stalled participant, durable decision, remaining obligations, expiry status, permitted recovery action, escalation owner, retry budget and terminal uncertainty.
+
+**Failure and recovery:** Missing deadline policy, unknown participant status or insufficient evidence yields LIVENESS_UNKNOWN and human/owner review. Exhausted retries yield SUSPENDED or ESCALATION_REQUIRED, not success. Resume only from the same transaction identity and durable decision after owner state is reconciled.
+
+**Verification obligation:** Test permanently unavailable participant, intermittent recovery, deadline expiry before and after decision, retry-budget exhaustion, contradictory owner replies, repeated recovery without progress, and escalation authority unavailable. Verify no timeout invents commit/abort and no nonterminal state is falsely closed.
+
 ## 12. Maturity and acceptance
 
 L1 documentary protocol specification. Structural acceptance requires 27 detailed procedures with six mandatory sections each, 260 unique invariants, 26 read-only projections, 104 validation scenarios, ten research sources and README/source-index registration. No transaction manager, distributed coordinator, database write, SQL migration, outbox, broker, 2PC execution, compensation execution, runtime integration, benchmark, empirical test, formal proof, CI or GitHub Actions run is included. All 104 scenarios remain NOT_STARTED.
