@@ -174,14 +174,14 @@ final class OwnerResolutionAdmissionReconciliationService
         }
         $circuit = $this->circuits->inspect($ownerId);
         $preQuarantinePhase = $gate['phase_before_quarantine'] ?? $gate['phase'];
-        if ($preQuarantinePhase === 'CIRCUIT_AUTHORIZED'
+        if (in_array($preQuarantinePhase, ['CIRCUIT_AUTHORIZATION_STARTED', 'CIRCUIT_AUTHORIZED'], true)
             && ($circuit['state'] ?? null) === 'HALF_OPEN') {
             return [
                 'status' => 'HALF_OPEN_PROBE_REQUIRES_SEPARATE_HUMAN_CIRCUIT_RESOLUTION',
                 'released' => false,
             ];
         }
-        if ($preQuarantinePhase === 'CIRCUIT_AUTHORIZED'
+        if (in_array($preQuarantinePhase, ['CIRCUIT_AUTHORIZATION_STARTED', 'CIRCUIT_AUTHORIZED'], true)
             && ($circuit['state'] ?? null) === 'CLOSED') {
             $cancel = $this->circuits->cancelUnusedAuthorization(
                 $ownerId, $requestId, $actor,
