@@ -1615,3 +1615,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of comparative causal/adaptive policy claims, evaluation-regime interpretation, comparator/estimand alignment, off-policy support and identification receipts, uncertainty, adaptive selection/multiplicity, holdout independence, external validation and bounded generalization. No causal/OPE estimator, counterfactual simulator, transferability estimator, policy ranking, optimizer or deployment authority.
 - Non-duplication: reuse AL-214, AL-249/250/350, AL-327, AL-378/379/376/377 and AL-383/384 owner receipts; no duplicate engines or stores.
 - EXP-298: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-386 — Evidence-to-Decision Governance & Deployment Transition Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-386_EVIDENCE_TO_DECISION_GOVERNANCE_AND_DEPLOYMENT_TRANSITION_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL386.01–AL386.36; 44 invariants INV386-01–INV386-44; 10 transient read-only projections; EXP-299 contains 84 scenarios T299-001–T299-084.
+- Research 85: `docs/sources/85_EVIDENCE_TO_DECISION_GOVERNANCE_HUMAN_OVERSIGHT_AND_DEPLOYMENT_LIFECYCLE.md`.
+- Scope: read-only audit from exact evidence/scope/risk review through decision-rights, human-decision binding, separate operational permit/admission, observed transition, monitoring, stop/rollback and post-deployment review.
+- Strict non-duplication: AL-257 remains canonical for signed human decisions; AL-256/258/259 for admission/controlled replay/verification; AL-071/089 for authority and safety; AL-330 for governed knowledge/model revision; AL-028/356 for orchestration/execution; AL-382 for realization; AL-329/370 for monitoring; AL-130/182 for provenance/ledger. AL-386 issues no approval, permit or deployment action.
+- EXP-299: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
