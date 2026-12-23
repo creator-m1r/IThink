@@ -219,3 +219,4 @@ Research index registration
 ## Research 118 — Language, Symbolic Representation and Compositional Thought
 
 - [Research 118 — Language, Symbolic Representation and Compositional Thought](118_LANGUAGE_SYMBOLIC_REPRESENTATION_AND_COMPOSITIONAL_THOUGHT.md) — 12 references on formal/compositional semantics, semantic parsing, symbolic grounding, systematic generalization and hybrid vector-symbolic representation.
+| [119_CONCEPTUAL_ABSTRACTION_ANALOGY_RELATIONAL_GENERALIZATION.md](119_CONCEPTUAL_ABSTRACTION_ANALOGY_RELATIONAL_GENERALIZATION.md) | structure-mapping, relational reasoning, analogical transfer, schema abstraction, counterexamples and negative transfer; AL-AR04-531 |
