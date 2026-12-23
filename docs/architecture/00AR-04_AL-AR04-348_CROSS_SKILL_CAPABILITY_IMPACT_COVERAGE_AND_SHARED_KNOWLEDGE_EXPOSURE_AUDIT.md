@@ -412,8 +412,7 @@ Produce stable digest and repeatable classifications for identical snapshots, re
 - **INV348-41:** Budget exhaustion returns INCOMPLETE with unresolved frontier.
 - **INV348-42:** Impact severity, exposure count, graph centrality and capability criticality are separate measures.
 - **INV348-43:** Canonical records and owner snapshots remain immutable during audit.
-- **INV348-44:** Audit report preserves all distinct impact paths and provenance.
-- **INV348-45:** Identical snapshots, policy versions and owner verdicts yield deterministic output.
+- **INV348-44:** Audit report preserves all distinct impact paths and provenance; identical snapshots, policy versions and owner verdicts yield deterministic output.
 
 ## 11. Временные read-only projections
 
