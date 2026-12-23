@@ -45,6 +45,7 @@ function al27293RunScenario(string $mode, string $journalMode): array
     al27293Assert(is_string($schema) && $schema !== '', 'canonical Memory Core schema is unavailable');
     al27293Assert(function_exists('proc_open'), 'proc_open is unavailable');
     al27293Assert(function_exists('proc_terminate'), 'proc_terminate is unavailable');
+    al27293Assert(PHP_OS_FAMILY !== 'Windows', 'SIGKILL-style process termination requires POSIX signal semantics');
 
     $directory = sys_get_temp_dir() . '/ithink-al27293-' . bin2hex(random_bytes(8));
     al27293Assert(mkdir($directory, 0700), 'temporary directory creation failed');
@@ -96,6 +97,8 @@ function al27293RunScenario(string $mode, string $journalMode): array
             usleep(1000);
         }
 
+        $workerStatusAtCheckpoint = proc_get_status($process);
+        al27293Assert(($workerStatusAtCheckpoint['running'] ?? false) === true, 'worker must still be blocked at the requested crash checkpoint');
         $markerJson = file_get_contents($markerPath);
         $marker = json_decode((string) $markerJson, true, 512, JSON_THROW_ON_ERROR);
         al27293Assert(($marker['pid'] ?? null) === proc_get_status($process)['pid'], 'marker PID does not match child process');
