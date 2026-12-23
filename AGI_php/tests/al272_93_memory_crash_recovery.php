@@ -104,6 +104,7 @@ function al27293RunScenario(string $mode, string $journalMode): array
         al27293Assert(($marker['pid'] ?? null) === proc_get_status($process)['pid'], 'marker PID does not match child process');
         al27293Assert(($marker['database_path'] ?? null) === $canonicalPath, 'worker marker database identity mismatch');
         al27293Assert(($marker['journal_mode'] ?? null) === $journalMode, 'worker observed a different SQLite journal mode');
+        al27293Assert(($marker['synchronous'] ?? null) === 2, 'worker did not observe SQLite synchronous=FULL (2)');
 
         $phaseExpected = [
             'AFTER_FIRST_WRITE' => 'FIRST_WRITE_STAGED_INSIDE_UNCOMMITTED_SQLITE_TRANSACTION',
@@ -163,10 +164,16 @@ function al27293RunScenario(string $mode, string $journalMode): array
             'journal_mode' => $journalMode,
             'observed_phase' => $marker['phase'],
             'worker_pid' => $marker['pid'],
+            'worker_synchronous' => $marker['synchronous'],
             'worker_close_code' => $closeCode,
             'expected_outcome' => $expectedOutcome,
             'observed_outcome' => 'VERIFIED_BY_FRESH_CONNECTION',
             'sqlite_integrity' => $integrity,
+            'php_version' => PHP_VERSION,
+            'sqlite_version' => (string) $verifyPdo->query('SELECT sqlite_version()')->fetchColumn(),
+            'pdo_client_version' => $verifyPdo->getAttribute(PDO::ATTR_CLIENT_VERSION),
+            'os_family' => PHP_OS_FAMILY,
+            'source_revision' => getenv('GITHUB_SHA') ?: null,
             'event_count' => $eventCount,
             'external_adapter_calls' => 'NOT_PERFORMED',
             'automatic_replay' => 'FORBIDDEN',
