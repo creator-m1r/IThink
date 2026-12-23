@@ -345,3 +345,5 @@ Research index registration
 - [Research 190 — Verification and validation semantics, model credibility, independence and objective evidence](190_VERIFICATION_VALIDATION_SEMANTICS_MODEL_CREDIBILITY_INDEPENDENCE_OBJECTIVE_EVIDENCE.md) — 11 sources including NASA systems engineering and IV&V, NASA-STD-7009B, FDA computational-model credibility guidance, ASME V&V 40, ISO/IEC 17025, NIST AI RMF and NIST systems/software assurance guidance; AL-AR04-602.
 
 | [191_ARGUMENT_STRUCTURE_DEFEASIBLE_REASONING_BURDEN_AND_CRITICAL_QUESTIONS.md](191_ARGUMENT_STRUCTURE_DEFEASIBLE_REASONING_BURDEN_AND_CRITICAL_QUESTIONS.md) | структура аргумента, опровержения и undercutters, defeasible reasoning, argumentation schemes, critical questions и burden of proof; AL-AR04-603 |
+
+- [Research 192 — Argument interchange, formal argumentation semantics, graph serialization and provenance](192_ARGUMENT_INTERCHANGE_ARGUMENTATION_SEMANTICS_GRAPH_SERIALIZATION_PROVENANCE.md) — 12 sources on AIF, Dung argumentation frameworks, ASPIC+, argumentation semantics, W3C PROV-DM/PROV-O, RDF, JSON-LD and SHACL; AL-AR04-604.
