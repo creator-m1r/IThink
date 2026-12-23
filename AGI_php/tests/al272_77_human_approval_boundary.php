@@ -58,4 +58,4 @@ $notReady['status']='ROUTE_PROPOSAL_BLOCKED';
 $blocked=$boundary->evaluate($notReady,['opaque'=>'signed-envelope']);
 al27277ApprovalCheck($blocked['diagnostics'][0]['code']==='ROUTE_PROPOSAL_NOT_READY','blocked proposal cannot be approved for dispatch');
 
-echo "AL-272-77 HumanApprovalBoundary: PASS (5 assertions)\\n";
+echo "AL-272-77 HumanApprovalBoundary: PASS (5 assertions)\n";
