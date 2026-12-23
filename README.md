@@ -1176,3 +1176,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Границы владельцев: AL-023 — memory consolidation/retrieval/spacing/controlled forgetting; AL-019 — skill lifecycle; AL-216 — human learner retrieval; AL-250 — transferability estimator/calibration; AL-331 — assessment instruments and longitudinal comparability; AL-272-56 — capability/self-model interpretation; AL-330 — governed revision. AL-338 не создаёт memory store, skill registry, scheduler, transfer estimator, optimizer или SQL ledger; не изменяет память/модели/capability.
 - Research 37: `docs/sources/37_LONGITUDINAL_RETENTION_INTERFERENCE_TRANSFER_AND_CONTINUAL_LEARNING_EVALUATION.md`.
 - EXP-250: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-339 — Contextual Knowledge Retrieval, Semantic Disambiguation & Reconstruction Integrity Governance
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-339_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_SEMANTIC_DISAMBIGUATION_AND_RECONSTRUCTION_INTEGRITY_GOVERNANCE.md`.
+- 36 алгоритмов AL339.01–AL339.36; 44 инварианта INV339-01–INV339-44; 10 transient read-only projections; EXP-251 содержит 84 сценария T251-001–T251-084.
+- AL-339 проверяет контекстное извлечение и разрешение неоднозначности: canonical identity vs candidate, aliases, local/global context, concept boundaries, applicability, exact versions, provenance, contradictions and reconstruction dependencies. Поддерживает multiple plausible candidates, abstention and targeted clarification.
+- Границы владельцев: AL-023 — canonical memory retrieval; AL-243 — World Model entities/relations/admission; AL-201 — conceptual diagnosis; AL-050/AL-074 — provenance/persistence; AL-207/AL-149 — temporal semantics; AL-330/AL-335 — revision/version compatibility; AL-274 — final response and claim-to-text binding. AL-339 не создаёт search engine, vector store, ontology, entity registry, provenance graph, SQL ledger и не меняет каноническую память.
+- Research 38: `docs/sources/38_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_ENTITY_DISAMBIGUATION_AND_PROVENANCE.md`.
+- EXP-251: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.

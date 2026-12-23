@@ -77,3 +77,5 @@
 5. Добавить запись в соответствующий файл или создать карточку.
 
 - [37_LONGITUDINAL_RETENTION_INTERFERENCE_TRANSFER_AND_CONTINUAL_LEARNING_EVALUATION.md](37_LONGITUDINAL_RETENTION_INTERFERENCE_TRANSFER_AND_CONTINUAL_LEARNING_EVALUATION.md) — долговременное сохранение, интерференция, перенос и оценка непрерывного обучения; AL-AR04-338.
+
+- [38_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_ENTITY_DISAMBIGUATION_AND_PROVENANCE.md](38_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_ENTITY_DISAMBIGUATION_AND_PROVENANCE.md) — контекстное извлечение, разрешение сущностей и происхождение знаний; AL-AR04-339.
