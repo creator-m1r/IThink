@@ -35,6 +35,7 @@
 | [20_CAUSAL_MECHANISM_TRANSFER_AND_CROSS_DOMAIN_VALIDATION.md](20_CAUSAL_MECHANISM_TRANSFER_AND_CROSS_DOMAIN_VALIDATION.md) | междоменный перенос причинных механизмов, causal abstraction, invariant mechanisms, domain shifts, отрицательные эмпирические результаты и проверка переносимости; AL-AR04-249 |
 | [21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md](21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md) | transferability estimation, source-free/source-dependent постановки, метакалибровка, отрицательный перенос, task confounders и независимая оценка доменов/задач; AL-AR04-250 |
 | [22_DISTRIBUTED_LOCAL_PROCESSING_CROSS_SCALE_COORDINATION_AND_NAVIGATION.md](22_DISTRIBUTED_LOCAL_PROCESSING_CROSS_SCALE_COORDINATION_AND_NAVIGATION.md) | сравнительная нейронаука локальной обработки у осьминогов, птиц и насекомых; межмасштабная координация, мультимодальные ориентиры, pattern separation и навигационные представления; AL-AR04-323 |
+| [23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md](23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md) | hippocampal replay, forward/reverse and compositional recall, offline learning, temporal credit assignment, lineage-safe evidence accounting; AL-AR04-324 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
