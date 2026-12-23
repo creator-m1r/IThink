@@ -51,8 +51,8 @@ final class RecoveryReceiptSnapshotReader
 
         $pdo->beginTransaction();
         try {
-            // The first SELECT establishes SQLite's read snapshot. Every
-            // subsequent SELECT below runs in this same transaction.
+            // Metadata probes precede the first data-table SELECT. The Receipt read
+            // establishes the SQLite data snapshot; all later table reads share it.
             self::beforeRead($faultInjector, 'snapshot.journal_mode');
             $journalMode = strtoupper((string) $pdo->query('PRAGMA journal_mode')->fetchColumn());
             self::beforeRead($faultInjector, 'snapshot.sqlite_version');
@@ -85,8 +85,7 @@ final class RecoveryReceiptSnapshotReader
                 ];
             }
 
-            self::beforeRead($faultInjector, 'events.expected_candidates');
-            $observedEvents = self::readExpectedEventCandidates($pdo, $manifest['expected_events']);
+            $observedEvents = self::readExpectedEventCandidates($pdo, $manifest['expected_events'], $faultInjector);
             self::beforeRead($faultInjector, 'snapshot.data_version_after');
             $dataVersionAfter = (int) $pdo->query('PRAGMA data_version')->fetchColumn();
             if ($dataVersionAfter !== $dataVersionBefore) {
@@ -245,7 +244,7 @@ final class RecoveryReceiptSnapshotReader
      * Duplicate candidates are preserved so the reconciler can classify
      * ambiguity rather than silently deduplicating it.
      */
-    private static function readExpectedEventCandidates(PDO $pdo, array $expectedEvents): array
+    private static function readExpectedEventCandidates(PDO $pdo, array $expectedEvents, ?RecoverySnapshotReadFaultInjector $faultInjector): array
     {
         $stmt = $pdo->prepare(
             'SELECT event_id,event_type,entity_type,entity_id,actor_id,reason,payload_json,payload_hash
@@ -256,7 +255,8 @@ final class RecoveryReceiptSnapshotReader
              LIMIT 10001'
         );
         $eventsById = [];
-        foreach ($expectedEvents as $expected) {
+        foreach ($expectedEvents as $expectedIndex => $expected) {
+            self::beforeRead($faultInjector, 'events.expected_candidate:' . $expectedIndex);
             $stmt->execute([
                 ':event_type' => $expected['event_type'],
                 ':entity_type' => $expected['entity_type'],
