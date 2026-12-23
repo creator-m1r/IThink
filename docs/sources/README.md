@@ -489,3 +489,7 @@ Research index registration
 ## Research 224 — Unified Cognitive Coordination, Shared Context and Distributed-State Integrity
 
 - [Research 224](224_UNIFIED_COGNITIVE_COORDINATION_SHARED_CONTEXT_AND_DISTRIBUTED_STATE_INTEGRITY.md) — 9 sources on blackboard/knowledge-source coordination, parallel transactions, distributed cognition, causal event ordering, replicated state convergence and the limits of semantic merge; AL-AR04-632 procedures AL632.01–08.
+
+## Research 225 — Executive Control, Task Switching, Metacognition and Calibration
+
+- [Research 225](225_EXECUTIVE_CONTROL_TASK_SWITCHING_METACOGNITION_AND_CALIBRATION.md) — 8 sources on cognitive control, task-set stability/flexibility, expected value of control, confidence, metacognitive integration and attention-control measurement; AL-AR04-633.
