@@ -988,3 +988,11 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - EXP-228 and the AL-AR04-273-04 architecture specification document the scope. 39 assertion executions are expected.
 - Runtime NOT_RUN because PHP has no pdo_sqlite in the current environment. CI NOT_INVOKED. No runtime pass is claimed.
 - Cross-process WAL contention, checkpoint interruption, multi-event stress, and external signed checkpoints remain deferred to AL-273-05 or later.
+
+### AL-273-05 — Cross-Process WAL Concurrency and Checkpoint Verification
+
+- Added a file-backed SQLite WAL test with an independent reader child process and writer parent process. The reader pins revision 2 while the writer commits revision 3; the reader must continue seeing revision 2 inside its original transaction.
+- While the reader holds its snapshot, PRAGMA wal_checkpoint(TRUNCATE) must report a busy reader. After the reader commits, the checkpoint is retried and must complete; SQLite integrity is checked afterward.
+- Reopens through the production RecoveryReceiptSnapshotReader with three expected event descriptors. Verifies all three event candidates, exact historical revision 2, separately reported current heads, unchanged content hashes, and exact Receipt hash.
+- Added EXP-229 and the AL-AR04-273-05 architecture specification. Requires pdo_sqlite, pcntl, and WAL support. The test fails closed rather than silently degrading to same-process behavior.
+- Runtime NOT_RUN; CI NOT_INVOKED. No runtime pass is claimed. This is not a physical checkpoint interruption or power-loss simulation.
