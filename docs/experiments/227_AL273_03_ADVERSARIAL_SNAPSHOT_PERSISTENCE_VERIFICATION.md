@@ -42,3 +42,6 @@ NOT_RUN because pdo_sqlite is not available in the current PHP environment. CI N
 ## Boundaries
 
 This experiment does not test AL-182 signatures, approval certificate provenance, transaction authorization, external database checkpoints, or every individual SQL read boundary. The signed fixture extraction and detailed read-fault seam are AL-273-04 work.
+
+
+The corrupted-hash case inserts a second event with a distinct ID and a forged payload_hash; it does not UPDATE the append-only memory_events table.
