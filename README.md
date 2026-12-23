@@ -1352,3 +1352,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт второй runtime, scheduler, orchestrator, state machine, event bus, task registry, trace store, cancellation service или recovery engine. Проверяет композицию владельцев AL-008/028/029/076/129/130/187/322/012/073.
 - Research 55: `docs/sources/55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md`.
 - EXP-268: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-357 — Cross-Temporal Intention Persistence, Reconsideration & Return-to-Pursuit Fidelity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-357_CROSS_TEMPORAL_INTENTION_PERSISTENCE_RECONSIDERATION_AND_RETURN_TO_PURSUIT_FIDELITY_AUDIT.md`.
+- 36 алгоритмов AL357.01–AL357.36; 44 инварианта INV357-01–INV357-44; 10 transient read-only projections; EXP-269 содержит 84 сценария T269-001–T269-084.
+- AL-357 — read-only cross-owner audit of goal/intention/commitment identity and validity across pursuit episodes, interruptions, attention displacement, suspension, memory retrieval, context restoration, reconsideration and return-to-pursuit. Проверяет accidental abandonment, stale resurrection, unjustified reconsideration, sunk-cost contamination, absent-reward abandonment, progress/evidence continuity, external commitments and temporal observability.
+- Не создаёт второй goal manager, attention scheduler, reminder/prospective-memory service, working-memory store, episodic-memory store, plan executor или lifecycle state machine. Использует канонических владельцев AL-078/077/272-57/023/178/219/222/081/335/356.
+- Research 56: `docs/sources/56_INTENTION_STABILITY_GOAL_PERSISTENCE_EPISODIC_RETURN_AND_RATIONAL_RECONSIDERATION.md`.
+- EXP-269: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.

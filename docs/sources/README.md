@@ -113,3 +113,5 @@
 - [54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md](54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md) — incremental Datalog maintenance, dependency scheduling, observed input reads, typed information graphs and provenance-guided localization; AL-AR04-355.
 
 - [55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md](55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md) — формальная семантика workflow, structured concurrency, cooperative cancellation, deterministic execution and runtime verification; AL-AR04-356.
+
+- [56_INTENTION_STABILITY_GOAL_PERSISTENCE_EPISODIC_RETURN_AND_RATIONAL_RECONSIDERATION.md](56_INTENTION_STABILITY_GOAL_PERSISTENCE_EPISODIC_RETURN_AND_RATIONAL_RECONSIDERATION.md) — intention stability, rational reconsideration, episodic goal persistence, interruption and return-to-pursuit; AL-AR04-357.
