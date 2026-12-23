@@ -240,7 +240,10 @@ Apply explicit domain standards for evidence thresholds, source requirements, un
 ### AL435.35 — Metacognitive governance and integration
 Integrate self-evaluation with AL-421 quality assessment, AL-413 knowledge governance, AL-422 learning, AL-420 orchestration and AL-386 risk authority.
 
-## 12. Invariants INV435-01–INV435-64
+### AL435.36 — Metacognitive report synthesis and handoff
+Assemble a task-scoped epistemic report containing claim statuses, evidence lineage, uncertainty dimensions, competence limits, unresolved disputes, checks performed, stopping rationale and required governance handoffs.
+
+## 12. Invariants INV435-01–INV435-65
 
 1. **INV435-01:** Every epistemic claim has a stable identifier and version.
 2. **INV435-02:** Claim proposition, scope, polarity, modality and temporal qualification are explicit.
@@ -323,7 +326,64 @@ Integrate self-evaluation with AL-421 quality assessment, AL-413 knowledge gover
 
 ## 14. Verdict vocabulary
 
-- `undefined`
+- `SOURCE_NOT_ACCEPTED`
+- `OBSERVATION_AS_CAUSE`
+- `PASS`
+- `CLAIM_SCOPE_MISSING`
+- `QUOTATION_AS_COMMITMENT`
+- `SOURCE_VERSION_MISSING`
+- `HYPOTHESIS_AS_FACT`
+- `MISSING_AS_NEGATION`
+- `ASSUMPTION_UNBOUNDED`
+- `LINEAGE_BROKEN`
+- `DEPENDENT_AS_INDEPENDENT`
+- `SCOPE_TRANSFER_UNJUSTIFIED`
+- `REPUTATION_AS_PROOF`
+- `FALSE_PRECISION`
+- `CORRELATED_AS_INDEPENDENT`
+- `LIMITATIONS_OMITTED`
+- `ANECDOTE_AS_UNIVERSAL`
+- `CONFLICT_AVERAGED`
+- `CONFIDENCE_AS_PROBABILITY`
+- `CALIBRATION_SAMPLE_INSUFFICIENT`
+- `CALIBRATION_SCOPE_LEAK`
+- `CALIBRATION_DRIFT_IGNORED`
+- `UNKNOWN_UNKNOWN_EXHAUSTIVE`
+- `COMPETENCE_SCOPE_MISSING`
+- `COMPETENCE_STALE`
+- `UNCERTAINTY_COLLAPSED`
+- `PARAPHRASE_WITHOUT_UNDERSTANDING`
+- `PREMISE_OMITTED`
+- `CIRCULAR_SUPPORT`
+- `DEFINITIONAL_CONFLICT_MISCLASSIFIED`
+- `BOUNDED_SEARCH_AS_PROOF`
+- `STALE_PREMISE`
+- `TRACE_AS_CAUSE`
+- `BOUNDARY_OMITTED`
+- `TRANSFER_OVERCLAIM`
+- `HISTORY_OVERWRITTEN`
+- `REPETITION_AS_MASTERY`
+- `SELF_CONFIRMATION`
+- `EVALUATION_LEAKAGE`
+- `ERROR_CAUSE_UNSUPPORTED`
+- `REVIEW_UNBOUNDED`
+- `CLARIFICATION_NOT_MINIMAL`
+- `OVERCHECKING`
+- `CHECK_REQUIRED_MISSING`
+- `OVERCLAIM_LANGUAGE`
+- `INTERVENTION_AS_AUTHORITY`
+- `EVALUATOR_SELF_MUTATION`
+- `OWNERSHIP_COLLISION`
+- `ATTENTION_AS_CONFIDENCE`
+- `LEARNING_GOVERNANCE_BYPASS`
+- `RISK_AUTHORITY_BYPASS`
+- `CONSENSUS_AS_PROOF`
+- `SOURCE_FORGERY_ACCEPTED`
+- `RELEVANCE_MISMATCH`
+- `LUCK_AS_VALIDITY`
+- `NO_COUNTEREXAMPLE_AS_CERTAINTY`
+- `TEMPORAL_SCOPE_ERROR`
+- `UNTRUSTED_TEXT_AS_POLICY`
 
 ## 15. Research dossier 134
 

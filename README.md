@@ -2125,7 +2125,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-435 — Metacognitive Intelligence, Epistemic State & Self-Evaluation
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-435_METACOGNITIVE_INTELLIGENCE_EPISTEMIC_STATE_AND_SELF_EVALUATION.md`.
-- 36 algorithms AL435.01–AL435.36; 64 invariants INV435-01–INV435-64; 10 transient read-only projections; EXP-348 contains 96 authored scenarios T348-001–T348-096 (8 groups × 12).
+- 36 algorithms AL435.01–AL435.36; 65 invariants INV435-01–INV435-65; 10 transient read-only projections; EXP-348 contains 96 authored scenarios T348-001–T348-096 (8 groups × 12).
 - Research dossier 134: metacognition and confidence (Fleming 2024, 2026), W3C PROV-DM, PROV-O, PROV Constraints and PROV Primer.
 - Scope: epistemic claim model, evidence lineage, uncertainty decomposition, confidence calibration, knowledge boundaries, competence scope, understanding coverage, contradiction/defeater search, abstention, self-error review and governed revision.
 - Owner review NOT_STARTED; epistemic registry/evidence graph/calibration evaluator NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.

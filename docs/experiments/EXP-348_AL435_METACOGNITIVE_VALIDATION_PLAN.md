@@ -90,6 +90,8 @@ PASS means the specification preserves the epistemic and governance boundary. It
 - **T348-070:** A stopping rule records coverage and residual uncertainty → `PASS`.
 - **T348-071:** An intervention request is mistaken for authorization → `INTERVENTION_AS_AUTHORITY`.
 
+- **T348-072:** A metacognitive report states evidence lineage, uncertainty, limitations, stopping rationale and required handoff → `PASS`.
+
 ## G. Governance, memory revision and module boundaries
 - **T348-073:** A knowledge revision proposal awaits AL-413 governance → `PASS`.
 - **T348-074:** A metacognitive evaluator changes its own policy without approval → `EVALUATOR_SELF_MUTATION`.
@@ -127,7 +129,7 @@ PASS means the specification preserves the epistemic and governance boundary. It
 - T348-049–060: competence, transfer and self-error; INV435-26–30, INV435-43–49.
 - T348-061–072: abstention, interventions and decision sufficiency; INV435-39–45, INV435-52–55.
 - T348-073–084: governance, memory revision and module boundaries; INV435-46–64.
-- T348-085–096: adversarial and integration scenarios; INV435-01–64.
+- T348-085–096: adversarial and integration scenarios; INV435-01–65.
 
 ## Validation record
 
