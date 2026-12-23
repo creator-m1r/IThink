@@ -180,4 +180,12 @@ $unknownCost['resource_costs'] = [];
 $unknownCostResult = $engine->decide($cycle, [$unknownCost], $budget);
 al322L2Check(in_array('AL322_RESOURCE_COSTS_UNKNOWN', $unknownCostResult['rejected_options'][0]['reason_codes'], true), 'unknown resource cost is not guessed');
 
-echo "AL322 L2 deterministic decision-engine assertions passed: 28\n";
+$protected = $base;
+$protected['option_id'] = 'option:protected';
+$protected['protected_obligation'] = true;
+$protected['resource_costs'] = ['cpu_ms' => 750];
+$protectedResult = $engine->decide($cycle, [$protected], $budget);
+al322L2Check($protectedResult['selected_option_id'] === 'option:protected', 'protected obligation may use protected reserve');
+al322L2Check($protectedResult['resource_availability_for_protected_obligations']['cpu_ms'] === 800.0, 'protected budget availability includes protected reserve');
+
+echo "AL322 L2 deterministic decision-engine assertions passed\n";
