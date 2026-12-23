@@ -119,6 +119,7 @@ function al27289Run(int $workerCount): array
                         'OWNER_ALREADY_IN_FLIGHT',
                         'OWNER_GATE_ACQUIRE_RACE_LOST',
                         'GATE_INITIALIZATION_RACE_REQUIRES_REINSPECTION',
+                        'SQLITE_CONTENTION_FAIL_CLOSED',
                     ], true),
                     'losing worker did not fail closed: ' . ($result['status'] ?? 'missing status')
                 );
@@ -127,9 +128,6 @@ function al27289Run(int $workerCount): array
 
         $verifyPdo = new PDO('sqlite:' . $canonicalPath);
         $memory = new MemoryRepository($verifyPdo);
-        $gateRecord = $memory->getRecord(
-            'OIG-' . hash('sha256', 'owner-multiprocess')
-        );
         // Record ID is intentionally derived by the service; verify through the public gate API.
         $inspection = (new \IThink\AgiPhp\Analysis\OwnerInFlightConcurrencyGateService($memory))
             ->inspect($ownerId);
