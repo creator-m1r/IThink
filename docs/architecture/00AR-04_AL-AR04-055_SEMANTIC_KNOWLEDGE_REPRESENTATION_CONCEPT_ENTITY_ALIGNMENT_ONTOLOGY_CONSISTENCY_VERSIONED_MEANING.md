@@ -549,3 +549,8 @@ AL-055 remains owner of canonical semantic entities, concepts, typed relations, 
 ## AL-513 interface contract — cross-representation identity and invariance
 
 AL-055 remains owner of canonical concepts, semantic entities, ontology mappings and versioned meaning. AL-513 consumes typed concept/entity/property mapping receipts and distinguishes semantic equivalence from referent identity, geometry and function. It creates no alternate semantic registry and cannot promote lexical or embedding similarity to canonical identity.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-055 remains owner of canonical property concepts, semantic types, units/quantity concepts, ontology constraints and versioned meaning. AL-514 consumes canonical property references and typed relations, distinguishing characteristics, properties, state variables, outcomes, requirements and measurements at the assessment boundary. It creates no alternate property ontology or canonical registry. Unknown or conflicting property semantics remain unresolved and are routed to AL-055.
