@@ -124,7 +124,7 @@ A dimensionally valid equation, converged solver, plausible force diagram or suc
 83. **T363-083:** Check model transfer to a different scale or material as unvalidated. — **Status:** `NOT_STARTED`.
 84. **T363-084:** Report solver discretization and tolerance limits in the explanation. — **Status:** `NOT_STARTED`.
 
-## Group H — Experiments, safety and governance
+## Group H — Experiments, safety, reproducibility and transfer
 
 85. **T363-085:** Propose a measurement that distinguishes friction from geometric jamming. — **Status:** `NOT_STARTED`.
 86. **T363-086:** Design a controlled load test with calibration and safety dependencies. — **Status:** `NOT_STARTED`.
@@ -134,25 +134,10 @@ A dimensionally valid equation, converged solver, plausible force diagram or suc
 90. **T363-090:** Escalate stored-energy and pinch-point hazards for competent review. — **Status:** `NOT_STARTED`.
 91. **T363-091:** Distinguish nominal operating capacity from uncertainty-bounded margin. — **Status:** `NOT_STARTED`.
 92. **T363-092:** Route a candidate material-property update through AL-413 governance. — **Status:** `NOT_STARTED`.
-93. **T363-093:** Route dependent belief revisions through AL-443. — **Status:** `NOT_STARTED`.
-94. **T363-094:** Preserve the previous canonical mechanism model version. — **Status:** `NOT_STARTED`.
-95. **T363-095:** Do not certify machine safety from simulation alone. — **Status:** `NOT_STARTED`.
-96. **T363-096:** Record an experiment as NOT_STARTED until evidence of execution exists. — **Status:** `NOT_STARTED`.
-
-## Group undefined — Reproducibility, explanation and transfer
-
-97. **T363-097:** Reproduce a force balance from source measurements and sign conventions. — **Status:** `NOT_STARTED`.
-98. **T363-098:** Detect missing system-boundary information in a model record. — **Status:** `NOT_STARTED`.
-99. **T363-099:** Verify every physical quantity retains its unit and dimension lineage. — **Status:** `NOT_STARTED`.
-100. **T363-100:** Detect a silent change in material-property source between runs. — **Status:** `NOT_STARTED`.
-101. **T363-101:** Explain a contact-mode transition from synchronized evidence. — **Status:** `NOT_STARTED`.
-102. **T363-102:** Distinguish observed force from model-inferred force in the report. — **Status:** `NOT_STARTED`.
-103. **T363-103:** Audit all ten projections for non-mutation. — **Status:** `NOT_STARTED`.
-104. **T363-104:** Detect a stale model after a geometry or boundary revision. — **Status:** `NOT_STARTED`.
-105. **T363-105:** Verify parameter ranges are tied to the correct material condition. — **Status:** `NOT_STARTED`.
-106. **T363-106:** Test transfer of a friction model to a different surface pair. — **Status:** `NOT_STARTED`.
-107. **T363-107:** Preserve negative and inconclusive validation outcomes. — **Status:** `NOT_STARTED`.
-108. **T363-108:** Close the episode with unresolved assumptions and applicability limits. — **Status:** `NOT_STARTED`.
+93. **T363-093:** Reproduce a force balance from source measurements and sign conventions. — **Status:** `NOT_STARTED`.
+94. **T363-094:** Distinguish observed force from model-inferred force in the report. — **Status:** `NOT_STARTED`.
+95. **T363-095:** Test transfer of a friction model to a different surface pair. — **Status:** `NOT_STARTED`.
+96. **T363-096:** Close the episode with unresolved assumptions and applicability limits. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
