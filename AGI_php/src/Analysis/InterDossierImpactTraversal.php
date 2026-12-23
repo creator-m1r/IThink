@@ -108,7 +108,7 @@ final class InterDossierImpactTraversal
                 $targetKey = ExactDependencyIndex::objectRefKey($targetRef);
                 $manifestDossierHash = $binding['dossier_content_hash'] ?? null;
                 if ($manifestDossierHash !== null
-                    && (!is_string($manifestDossierHash) || preg_match('/\\A[a-f0-9]{64}\\z/', $manifestDossierHash) !== 1)) {
+                    && (!is_string($manifestDossierHash) || preg_match('/\A[a-f0-9]{64}\z/', $manifestDossierHash) !== 1)) {
                     $diagnostics[] = ['code'=>'DOSSIER_CONTENT_HASH_FORMAT_INVALID','object_ref_key'=>$targetKey];
                     $truncated = true;
                     continue;
