@@ -536,3 +536,8 @@ Research index registration
 ## Research 237 — JSON Schema Validation Vocabularies and Safe Evaluation
 
 - [Research 237](237_JSON_SCHEMA_VALIDATION_VOCABULARIES_AND_SAFE_EVALUATION.md) — primary JSON Schema Draft 2020-12 sources on Core/Validation, format vocabularies, allOf/unevaluatedProperties evaluation and pinned schema resolution; supports AL-AR04-083-SW-VALIDATOR.
+
+
+## Research 238 — Policy-as-Code Decision Separation and Authority Governance
+
+- [Research 238](238_POLICY_AS_CODE_DECISION_SEPARATION_AND_AUTHORITY_GOVERNANCE.md) — OPA's separation of policy decision from enforcement, declarative structured policy and decision logs; NIST SP 800-53 Rev. 5 AC-5 separation of duties and AC-6 least privilege. Supports AL-AR04-083-SW-POLICY; no policy engine selected.
