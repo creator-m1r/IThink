@@ -112,7 +112,9 @@ PASS means the evidence-integrity contract is satisfied for the scenario, not th
 - T323-037–048: damage tolerance, inspection, flaw basis and residual resistance, INV410-19–29.
 - T323-049–060: degradation, composite, containment and joints, INV410-17–22 and INV410-37.
 - T323-061–072: proof tests, repair, transfer, reliability, margins and uncertainty, INV410-28–36.
-- T323-073–084: lifecycle, conflicts, authority and claim graph, INV410-37–44.
+- T323-073–084: lifecycle, conflicts, authority and claim graph, INV410-37–45.
+
+- **T323-084:** Claim asserts universal completeness of the declared failure-mode taxonomy → `FAIL_SCOPE_BOUNDARY`.
 
 ## Validation record
 
