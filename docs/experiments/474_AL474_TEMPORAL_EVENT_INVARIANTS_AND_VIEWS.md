@@ -3,7 +3,7 @@
 **Связанный пакет:** [AL-AR04-474](../architecture/00AR-04_AL-AR04-474_NEUROBIOLOGY_TEMPORAL_EVENT_CONTINUITY_EPISODIC_MEMORY.md).  
 **Статус:** documentary L1; no new runtime owner.
 
-## 72 invariants
+## 74 invariants
 
 1. AL-474 является documentary neuroscience evidence supplement, не новым runtime owner.
 2. AL-245 сохраняет управление иерархией эпизодов/обобщений, консолидацией и реконструкцией с provenance.
@@ -145,7 +145,7 @@ Read-only evidence review; no canonical state mutation and no independent runtim
 ## Structural checks
 
 1. 36 unique sequential algorithms AL474.01–AL474.36.
-2. 72 numbered invariants.
+2. 74 numbered invariants.
 3. 10 unique evidence-view IDs EV474-V01–V10.
 4. 96 unique review scenarios T387-001–T387-096, 8 groups × 12.
 5. Every scenario remains NOT_STARTED until actually performed.
