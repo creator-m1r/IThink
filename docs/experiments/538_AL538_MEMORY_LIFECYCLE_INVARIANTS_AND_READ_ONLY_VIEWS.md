@@ -249,3 +249,31 @@
 | deletion_authority_view | request_ref, requester_authority, owner, legal_hold, status |
 | deletion_propagation_view | target_scope, derivatives, replicas, backups, verification |
 | memory_quality_metrics_view | precision, stale_reuse, forgetting_error, recovery, audit_coverage |
+
+## Cross-system integration and audit invariants
+
+- **INV-538-226** [Cross-system integration and audit] Every lifecycle decision can be explained in terms of its declared policy and evidence.
+- **INV-538-227** [Cross-system integration and audit] Policy versions are immutable references for historical transitions.
+- **INV-538-228** [Cross-system integration and audit] Policy changes do not retroactively rewrite prior audit events.
+- **INV-538-229** [Cross-system integration and audit] Conflicting jurisdictional retention requirements are escalated to authorized review.
+- **INV-538-230** [Cross-system integration and audit] Data minimization is evaluated independently from retention duration.
+- **INV-538-231** [Cross-system integration and audit] Purpose limitation is preserved across derived representations.
+- **INV-538-232** [Cross-system integration and audit] Consent withdrawal is routed to the applicable data owner and policy.
+- **INV-538-233** [Cross-system integration and audit] Access restriction propagates to permitted derivatives and indexes.
+- **INV-538-234** [Cross-system integration and audit] Exported copies are included in lifecycle scope when technically and legally addressable.
+- **INV-538-235** [Cross-system integration and audit] External connector copies are not assumed deleted without provider confirmation.
+- **INV-538-236** [Cross-system integration and audit] An unavailable downstream owner is reported as an unresolved propagation dependency.
+- **INV-538-237** [Cross-system integration and audit] Lifecycle orchestration does not bypass subsystem authorization.
+- **INV-538-238** [Cross-system integration and audit] Cross-subsystem transactions define partial-failure handling.
+- **INV-538-239** [Cross-system integration and audit] Retry behavior cannot duplicate destructive side effects.
+- **INV-538-240** [Cross-system integration and audit] Idempotency keys are scoped to owner and operation.
+- **INV-538-241** [Cross-system integration and audit] Concurrent revisions are detected rather than last-write-wins silently.
+- **INV-538-242** [Cross-system integration and audit] Optimistic version checks prevent stale lifecycle updates.
+- **INV-538-243** [Cross-system integration and audit] Rollback is available only for reversible transitions.
+- **INV-538-244** [Cross-system integration and audit] Deletion cannot be rolled back by restoring a prohibited payload.
+- **INV-538-245** [Cross-system integration and audit] Restoration from backup re-applies applicable deletion and restriction tombstones.
+- **INV-538-246** [Cross-system integration and audit] Audit exports respect access controls and data minimization.
+- **INV-538-247** [Cross-system integration and audit] Metrics disclose denominator, cohort, time window and exclusions.
+- **INV-538-248** [Cross-system integration and audit] Evaluation separates data loss from model capability regression.
+- **INV-538-249** [Cross-system integration and audit] Policy exceptions have an owner, rationale, scope and expiry/review condition.
+- **INV-538-250** [Cross-system integration and audit] Human review is required wherever the governing policy assigns a human authority.
