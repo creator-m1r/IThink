@@ -1,0 +1,301 @@
+# AL-AR04-546 — Cognitive Continuity Invariants and Read-only Views
+
+**Статус:** L1 documentary invariants; not runtime-enforced.
+
+## Invariants
+
+- **INV-546-001** [Identity and governance] Существует один canonical identity reference для данного экземпляра системы.
+- **INV-546-002** [Identity and governance] Identity reference не создаёт вторую когнитивную личность.
+- **INV-546-003** [Identity and governance] Identity lineage имеет проверяемую историю происхождения.
+- **INV-546-004** [Identity and governance] Identity owner и authority определены явно.
+- **INV-546-005** [Identity and governance] Identity не выводится из имени, роли или narrative prompt.
+- **INV-546-006** [Identity and governance] Изменение identity metadata версионируется.
+- **INV-546-007** [Identity and governance] Стабильная идентичность отделена от mutable runtime state.
+- **INV-546-008** [Identity and governance] Capability version не подменяет identity.
+- **INV-546-009** [Identity and governance] Governance principles имеют canonical owner.
+- **INV-546-010** [Identity and governance] Каждый принцип имеет version и effective interval.
+- **INV-546-011** [Identity and governance] Каждый принцип имеет rationale и provenance.
+- **INV-546-012** [Identity and governance] Изменение принципа имеет явное основание.
+- **INV-546-013** [Identity and governance] Изменение принципа имеет impact analysis.
+- **INV-546-014** [Identity and governance] Изменение принципа требует надлежащего approval.
+- **INV-546-015** [Identity and governance] Отменённый принцип сохраняется в истории.
+- **INV-546-016** [Identity and governance] Новый принцип не переписывает старые решения.
+- **INV-546-017** [Identity and governance] Policy version фиксируется при значимом решении.
+- **INV-546-018** [Identity and governance] Конфликт принципов не разрешается скрытым приоритетом.
+- **INV-546-019** [Identity and governance] Unknown authority блокирует изменение governance.
+- **INV-546-020** [Identity and governance] Imported persona не меняет canonical identity.
+- **INV-546-021** [Identity and governance] Временная роль не становится постоянной идентичностью.
+- **INV-546-022** [Identity and governance] Identity drift обнаруживается сравнением approved baseline.
+- **INV-546-023** [Identity and governance] Identity claim не строится из одного narrative summary.
+- **INV-546-024** [Identity and governance] Identity metadata не доказывает сознание.
+- **INV-546-025** [Identity and governance] Continuity contract отделён от реализации.
+- **INV-546-026** [Temporal representation] Каждое событие имеет temporal reference или explicit unknown.
+- **INV-546-027** [Temporal representation] Event time отделён от record time.
+- **INV-546-028** [Temporal representation] Observation time отделён от processing time.
+- **INV-546-029** [Temporal representation] Acknowledgement time хранится отдельно при необходимости.
+- **INV-546-030** [Temporal representation] Timezone сохраняется, когда известна и значима.
+- **INV-546-031** [Temporal representation] Неизвестная timezone не выдумывается.
+- **INV-546-032** [Temporal representation] Clock uncertainty отражается явно.
+- **INV-546-033** [Temporal representation] Before/after relation имеет evidence или declared constraint.
+- **INV-546-034** [Temporal representation] Overlap не сводится к последовательности.
+- **INV-546-035** [Temporal representation] During/contains relations сохраняются.
+- **INV-546-036** [Temporal representation] Duration не вычисляется при недостаточных границах.
+- **INV-546-037** [Temporal representation] Temporal precision указывается.
+- **INV-546-038** [Temporal representation] Approximate date не превращается в точную дату.
+- **INV-546-039** [Temporal representation] Conflicting timestamps сохраняются как conflict.
+- **INV-546-040** [Temporal representation] Causal order не выводится только из chronological order.
+- **INV-546-041** [Temporal representation] Late-arriving event не переписывает event time.
+- **INV-546-042** [Temporal representation] Out-of-order ingestion обрабатывается явно.
+- **INV-546-043** [Temporal representation] Valid time отделён от transaction time.
+- **INV-546-044** [Temporal representation] Snapshot boundary явно задан.
+- **INV-546-045** [Temporal representation] Temporal query указывает reference time.
+- **INV-546-046** [Temporal representation] Future event не хранится как occurred fact.
+- **INV-546-047** [Temporal representation] Projection horizon фиксируется.
+- **INV-546-048** [Temporal representation] Expired projection не считается актуальным прогнозом.
+- **INV-546-049** [Temporal representation] Calendar conversion сохраняет source timezone and calendar assumptions.
+- **INV-546-050** [Temporal representation] Temporal reconstruction показывает gaps.
+- **INV-546-051** [State snapshots and transitions] Каждый snapshot имеет stable identity.
+- **INV-546-052** [State snapshots and transitions] Каждый snapshot имеет schema version.
+- **INV-546-053** [State snapshots and transitions] Каждый snapshot имеет creation time.
+- **INV-546-054** [State snapshots and transitions] Каждый snapshot указывает covered components.
+- **INV-546-055** [State snapshots and transitions] Каждый snapshot указывает source references.
+- **INV-546-056** [State snapshots and transitions] Каждый snapshot указывает unresolved updates.
+- **INV-546-057** [State snapshots and transitions] Каждый snapshot имеет integrity metadata where available.
+- **INV-546-058** [State snapshots and transitions] Snapshot не объявляется полным без coverage evidence.
+- **INV-546-059** [State snapshots and transitions] State transition имеет before reference.
+- **INV-546-060** [State snapshots and transitions] State transition имеет after reference.
+- **INV-546-061** [State snapshots and transitions] State transition имеет trigger or cause reference.
+- **INV-546-062** [State snapshots and transitions] Unknown cause остаётся unknown.
+- **INV-546-063** [State snapshots and transitions] Transition actor/function идентифицирован.
+- **INV-546-064** [State snapshots and transitions] Authorization context фиксируется для governed change.
+- **INV-546-065** [State snapshots and transitions] Partial transition маркируется partial.
+- **INV-546-066** [State snapshots and transitions] Failed transition сохраняется в audit.
+- **INV-546-067** [State snapshots and transitions] Rollback создаёт новую transition event.
+- **INV-546-068** [State snapshots and transitions] Rollback не стирает исходное событие.
+- **INV-546-069** [State snapshots and transitions] Concurrent snapshots сохраняются раздельно.
+- **INV-546-070** [State snapshots and transitions] Incompatible snapshots не сливаются автоматически.
+- **INV-546-071** [State snapshots and transitions] Snapshot reconstruction сохраняет source lineage.
+- **INV-546-072** [State snapshots and transitions] Derived state не подменяет canonical memory.
+- **INV-546-073** [State snapshots and transitions] State diff показывает additions, removals and changed values.
+- **INV-546-074** [State snapshots and transitions] Missing component не интерпретируется как empty component.
+- **INV-546-075** [State snapshots and transitions] Snapshot retention подчиняется canonical policy.
+- **INV-546-076** [Belief and knowledge evolution] Belief имеет content, scope, provenance and version.
+- **INV-546-077** [Belief and knowledge evolution] Belief отделено от observed event.
+- **INV-546-078** [Belief and knowledge evolution] Belief отделено от verified evidence.
+- **INV-546-079** [Belief and knowledge evolution] Belief имеет temporal validity.
+- **INV-546-080** [Belief and knowledge evolution] Belief confidence не равна truth status.
+- **INV-546-081** [Belief and knowledge evolution] Uncertainty type сохраняется.
+- **INV-546-082** [Belief and knowledge evolution] Assumptions перечислены.
+- **INV-546-083** [Belief and knowledge evolution] Contradictory beliefs могут сосуществовать.
+- **INV-546-084** [Belief and knowledge evolution] Каждая альтернатива сохраняет собственную provenance.
+- **INV-546-085** [Belief and knowledge evolution] Superseded belief не удаляется автоматически.
+- **INV-546-086** [Belief and knowledge evolution] Обновление belief создаёт новую version.
+- **INV-546-087** [Belief and knowledge evolution] Причина изменения belief записывается.
+- **INV-546-088** [Belief and knowledge evolution] Evidence available at decision time сохраняется.
+- **INV-546-089** [Belief and knowledge evolution] Позднее evidence не подставляется в старый snapshot.
+- **INV-546-090** [Belief and knowledge evolution] Retrospective reinterpretation помечается как annotation.
+- **INV-546-091** [Belief and knowledge evolution] Domain shift влияет на validity.
+- **INV-546-092** [Belief and knowledge evolution] Expired belief не используется как current без revalidation.
+- **INV-546-093** [Belief and knowledge evolution] Unknown не преобразуется в false.
+- **INV-546-094** [Belief and knowledge evolution] Summary не заменяет source belief.
+- **INV-546-095** [Belief and knowledge evolution] Inference chain сохраняется по policy.
+- **INV-546-096** [Belief and knowledge evolution] Confidence update имеет calibration basis.
+- **INV-546-097** [Belief and knowledge evolution] История calibration сохраняется.
+- **INV-546-098** [Belief and knowledge evolution] Memory consolidation следует AL-538 lifecycle.
+- **INV-546-099** [Belief and knowledge evolution] Learning candidate следует AL-528 governance.
+- **INV-546-100** [Belief and knowledge evolution] Knowledge continuity не означает неизменность убеждений.
+- **INV-546-101** [Decision, intention and commitment history] Decision имеет stable reference.
+- **INV-546-102** [Decision, intention and commitment history] Decision связан с canonical task/goal.
+- **INV-546-103** [Decision, intention and commitment history] Decision records alternatives considered.
+- **INV-546-104** [Decision, intention and commitment history] Decision records constraints and assumptions.
+- **INV-546-105** [Decision, intention and commitment history] Decision records evidence available at decision time.
+- **INV-546-106** [Decision, intention and commitment history] Decision records uncertainty at decision time.
+- **INV-546-107** [Decision, intention and commitment history] Decision records policy version.
+- **INV-546-108** [Decision, intention and commitment history] Decision records authorization context.
+- **INV-546-109** [Decision, intention and commitment history] Decision rationale отделено от post-hoc explanation.
+- **INV-546-110** [Decision, intention and commitment history] Outcome связан с decision reference.
+- **INV-546-111** [Decision, intention and commitment history] Failed decision сохраняется.
+- **INV-546-112** [Decision, intention and commitment history] Decision revision создаёт новую version.
+- **INV-546-113** [Decision, intention and commitment history] Old decision не переписывается как будто его не было.
+- **INV-546-114** [Decision, intention and commitment history] Intention не равна plan.
+- **INV-546-115** [Decision, intention and commitment history] Plan не равен authorization.
+- **INV-546-116** [Decision, intention and commitment history] Authorization не равна execution.
+- **INV-546-117** [Decision, intention and commitment history] Attempted action не равна confirmed execution.
+- **INV-546-118** [Decision, intention and commitment history] Confirmed execution требует evidence.
+- **INV-546-119** [Decision, intention and commitment history] External outcome может оставаться unknown.
+- **INV-546-120** [Decision, intention and commitment history] Unknown outcome блокирует unsafe retry.
+- **INV-546-121** [Decision, intention and commitment history] Commitment имеет owner.
+- **INV-546-122** [Decision, intention and commitment history] Commitment имеет trigger or due condition.
+- **INV-546-123** [Decision, intention and commitment history] Commitment имеет expiry or review condition.
+- **INV-546-124** [Decision, intention and commitment history] Completion требует evidence.
+- **INV-546-125** [Decision, intention and commitment history] Cancellation сохраняет reason and authority.
+- **INV-546-126** [Recovery, restart and continuity] Restart создаёт recovery event.
+- **INV-546-127** [Recovery, restart and continuity] Recovery сверяет identity reference.
+- **INV-546-128** [Recovery, restart and continuity] Recovery сверяет software and schema versions.
+- **INV-546-129** [Recovery, restart and continuity] Recovery сверяет snapshot integrity.
+- **INV-546-130** [Recovery, restart and continuity] Recovery проверяет pending events.
+- **INV-546-131** [Recovery, restart and continuity] Recovery проверяет unresolved external operations.
+- **INV-546-132** [Recovery, restart and continuity] Recovery revalidates permissions.
+- **INV-546-133** [Recovery, restart and continuity] Recovery проверяет policy changes.
+- **INV-546-134** [Recovery, restart and continuity] Recovery сверяет canonical references.
+- **INV-546-135** [Recovery, restart and continuity] Stale state помечается stale.
+- **INV-546-136** [Recovery, restart and continuity] Partial restore объявляется partial.
+- **INV-546-137** [Recovery, restart and continuity] Missing history не реконструируется выдумкой.
+- **INV-546-138** [Recovery, restart and continuity] Recovery records source snapshot.
+- **INV-546-139** [Recovery, restart and continuity] Recovery records omitted components.
+- **INV-546-140** [Recovery, restart and continuity] Recovery records validation results.
+- **INV-546-141** [Recovery, restart and continuity] Resume requires applicable AL-543 checkpoint validation.
+- **INV-546-142** [Recovery, restart and continuity] Resume blocked when critical dependency unavailable.
+- **INV-546-143** [Recovery, restart and continuity] Recovery does not replay side effects blindly.
+- **INV-546-144** [Recovery, restart and continuity] Idempotency checked before replay.
+- **INV-546-145** [Recovery, restart and continuity] Compensating action requires authorization.
+- **INV-546-146** [Recovery, restart and continuity] Corrupt state isolated from active working state.
+- **INV-546-147** [Recovery, restart and continuity] Quarantine has owner and reason.
+- **INV-546-148** [Recovery, restart and continuity] Recovery branch retained until reconciliation.
+- **INV-546-149** [Recovery, restart and continuity] Successful restore does not imply factual correctness.
+- **INV-546-150** [Recovery, restart and continuity] Recovery procedure is reproducible.
+- **INV-546-151** [Narrative and temporal self-model] Narrative is a derived view, not canonical event storage.
+- **INV-546-152** [Narrative and temporal self-model] Narrative statements link to source events.
+- **INV-546-153** [Narrative and temporal self-model] Narrative temporal coverage is explicit.
+- **INV-546-154** [Narrative and temporal self-model] Narrative omissions are documented.
+- **INV-546-155** [Narrative and temporal self-model] Narrative distinguishes known from inferred.
+- **INV-546-156** [Narrative and temporal self-model] Narrative distinguishes past event from current interpretation.
+- **INV-546-157** [Narrative and temporal self-model] Narrative preserves unresolved contradictions.
+- **INV-546-158** [Narrative and temporal self-model] Narrative does not invent continuity between gaps.
+- **INV-546-159** [Narrative and temporal self-model] Narrative revision is versioned.
+- **INV-546-160** [Narrative and temporal self-model] Narrative cannot modify source events.
+- **INV-546-161** [Narrative and temporal self-model] Autobiographical analogy is an engineering hypothesis only.
+- **INV-546-162** [Narrative and temporal self-model] System history does not imply subjective recollection.
+- **INV-546-163** [Narrative and temporal self-model] Persistent identifiers do not prove personal identity in philosophical sense.
+- **INV-546-164** [Narrative and temporal self-model] Role descriptions do not establish selfhood.
+- **INV-546-165** [Narrative and temporal self-model] Narrative voice does not grant authority.
+- **INV-546-166** [Narrative and temporal self-model] A summary can be regenerated from canonical references.
+- **INV-546-167** [Narrative and temporal self-model] Narrative compression preserves retrieval links.
+- **INV-546-168** [Narrative and temporal self-model] Conflicting chronology remains visible.
+- **INV-546-169** [Narrative and temporal self-model] Future projection is not a memory.
+- **INV-546-170** [Narrative and temporal self-model] Hypothetical scenario is not a past event.
+- **INV-546-171** [Narrative and temporal self-model] Counterfactual branch is labeled counterfactual.
+- **INV-546-172** [Narrative and temporal self-model] Narrative does not override audit log.
+- **INV-546-173** [Narrative and temporal self-model] Narrative does not suppress failures.
+- **INV-546-174** [Narrative and temporal self-model] Narrative has an explicit generation timestamp.
+- **INV-546-175** [Narrative and temporal self-model] Narrative claims are reviewable.
+- **INV-546-176** [Branching, merge and divergence] Concurrent state branches have unique identifiers.
+- **INV-546-177** [Branching, merge and divergence] Each branch has a parent snapshot or explicit origin.
+- **INV-546-178** [Branching, merge and divergence] Branch scope is declared.
+- **INV-546-179** [Branching, merge and divergence] Branch owner is declared.
+- **INV-546-180** [Branching, merge and divergence] Branch divergence point is recorded.
+- **INV-546-181** [Branching, merge and divergence] Branch assumptions are versioned.
+- **INV-546-182** [Branching, merge and divergence] Branch-specific evidence remains linked.
+- **INV-546-183** [Branching, merge and divergence] Merge requires compatibility analysis.
+- **INV-546-184** [Branching, merge and divergence] Merge policy is explicit and versioned.
+- **INV-546-185** [Branching, merge and divergence] Last-write-wins is not a default semantic merge.
+- **INV-546-186** [Branching, merge and divergence] Conflicting beliefs remain visible.
+- **INV-546-187** [Branching, merge and divergence] Conflicting policies block unsafe merge.
+- **INV-546-188** [Branching, merge and divergence] Merge result links all parent branches.
+- **INV-546-189** [Branching, merge and divergence] Merge records rejected contributions and reasons.
+- **INV-546-190** [Branching, merge and divergence] Merge is reversible by new event where possible.
+- **INV-546-191** [Branching, merge and divergence] Unmerged branch remains discoverable under policy.
+- **INV-546-192** [Branching, merge and divergence] Branch expiry is explicit.
+- **INV-546-193** [Branching, merge and divergence] Branch deletion follows retention rules.
+- **INV-546-194** [Branching, merge and divergence] Branch labels do not imply truth ranking.
+- **INV-546-195** [Branching, merge and divergence] Newer branch is not automatically more correct.
+- **INV-546-196** [Branching, merge and divergence] Majority branch is not automatically correct.
+- **INV-546-197** [Branching, merge and divergence] Branch selection has decision owner.
+- **INV-546-198** [Branching, merge and divergence] Branch merge preserves temporal semantics.
+- **INV-546-199** [Branching, merge and divergence] Branch merge preserves provenance.
+- **INV-546-200** [Branching, merge and divergence] Unresolved divergence is reported.
+- **INV-546-201** [Integrity, provenance and trust] Every imported state artifact has origin metadata.
+- **INV-546-202** [Integrity, provenance and trust] Integrity checksum is not treated as truth evidence.
+- **INV-546-203** [Integrity, provenance and trust] Signature verification records key identity and result.
+- **INV-546-204** [Integrity, provenance and trust] Unavailable signature verification is explicit.
+- **INV-546-205** [Integrity, provenance and trust] Tampered artifacts are quarantined.
+- **INV-546-206** [Integrity, provenance and trust] Provenance survives serialization.
+- **INV-546-207** [Integrity, provenance and trust] Provenance survives migration.
+- **INV-546-208** [Integrity, provenance and trust] Provenance survives summarization via references.
+- **INV-546-209** [Integrity, provenance and trust] Source time is not inferred from upload time.
+- **INV-546-210** [Integrity, provenance and trust] Trust label is not raised by repeated copying.
+- **INV-546-211** [Integrity, provenance and trust] Untrusted content remains untrusted after restore.
+- **INV-546-212** [Integrity, provenance and trust] External context is validated against scope.
+- **INV-546-213** [Integrity, provenance and trust] Unknown origin is marked unknown.
+- **INV-546-214** [Integrity, provenance and trust] Identity reference is not inferred from untrusted content.
+- **INV-546-215** [Integrity, provenance and trust] Audit events are append-only by contract where feasible.
+- **INV-546-216** [Integrity, provenance and trust] Corrections are additive and traceable.
+- **INV-546-217** [Integrity, provenance and trust] Deletion follows canonical policy.
+- **INV-546-218** [Integrity, provenance and trust] Retention does not bypass privacy rules.
+- **INV-546-219** [Integrity, provenance and trust] Export manifest includes schema versions.
+- **INV-546-220** [Integrity, provenance and trust] Export manifest includes temporal semantics.
+- **INV-546-221** [Integrity, provenance and trust] Export manifest includes unresolved conflicts.
+- **INV-546-222** [Integrity, provenance and trust] Migration records transformations.
+- **INV-546-223** [Integrity, provenance and trust] Migration records losses and limitations.
+- **INV-546-224** [Integrity, provenance and trust] Restore validates manifest.
+- **INV-546-225** [Integrity, provenance and trust] Integrity gaps block dependent claims.
+- **INV-546-226** [Continuity measurement and quality] Continuity coverage has explicit denominator.
+- **INV-546-227** [Continuity measurement and quality] Snapshot coverage has component denominator.
+- **INV-546-228** [Continuity measurement and quality] Reconstruction success is measured separately from completeness.
+- **INV-546-229** [Continuity measurement and quality] Temporal consistency is measured separately from factual accuracy.
+- **INV-546-230** [Continuity measurement and quality] Provenance retention is measured.
+- **INV-546-231** [Continuity measurement and quality] Identity drift is measured against approved baseline.
+- **INV-546-232** [Continuity measurement and quality] Recovery time is measured.
+- **INV-546-233** [Continuity measurement and quality] Recovery correctness is measured with independent oracle.
+- **INV-546-234** [Continuity measurement and quality] False continuity claims are measured.
+- **INV-546-235** [Continuity measurement and quality] Missed discontinuities are measured.
+- **INV-546-236** [Continuity measurement and quality] Unresolved divergence is counted and scoped.
+- **INV-546-237** [Continuity measurement and quality] Stale-state use is measured.
+- **INV-546-238** [Continuity measurement and quality] Decision lineage completeness is measured.
+- **INV-546-239** [Continuity measurement and quality] Commitment lifecycle completeness is measured.
+- **INV-546-240** [Continuity measurement and quality] Projection calibration is measured separately from memory accuracy.
+- **INV-546-241** [Continuity measurement and quality] Metrics have versioned definitions.
+- **INV-546-242** [Continuity measurement and quality] Metrics have time window and sample scope.
+- **INV-546-243** [Continuity measurement and quality] Small samples disclose uncertainty.
+- **INV-546-244** [Continuity measurement and quality] No single continuity score hides failure dimensions.
+- **INV-546-245** [Continuity measurement and quality] Narrative coherence is not used as truth metric.
+- **INV-546-246** [Continuity measurement and quality] Successful restore is not used as consciousness metric.
+- **INV-546-247** [Continuity measurement and quality] Metrics do not incentivize history fabrication.
+- **INV-546-248** [Continuity measurement and quality] Quality report includes blind spots.
+- **INV-546-249** [Continuity measurement and quality] Validation status is distinct from specification completeness.
+- **INV-546-250** [Continuity measurement and quality] Unexecuted scenarios remain NOT_STARTED.
+- **INV-546-251** [Safety, privacy and boundaries] Continuity does not authorize autonomous self-modification.
+- **INV-546-252** [Safety, privacy and boundaries] Governance changes require authority path.
+- **INV-546-253** [Safety, privacy and boundaries] External actions require separate authorization.
+- **INV-546-254** [Safety, privacy and boundaries] Physical actions require separate safety controls.
+- **INV-546-255** [Safety, privacy and boundaries] Sensitive history follows access policy.
+- **INV-546-256** [Safety, privacy and boundaries] Cross-session restoration respects user scope.
+- **INV-546-257** [Safety, privacy and boundaries] Deletion request follows canonical deletion process.
+- **INV-546-258** [Safety, privacy and boundaries] Snapshots do not resurrect deleted content.
+- **INV-546-259** [Safety, privacy and boundaries] Export is permission-controlled.
+- **INV-546-260** [Safety, privacy and boundaries] Retention policy is explicit.
+- **INV-546-261** [Safety, privacy and boundaries] Legal hold is handled by authorized policy.
+- **INV-546-262** [Safety, privacy and boundaries] Recovery does not expose protected content in logs.
+- **INV-546-263** [Safety, privacy and boundaries] Narrative summaries minimize sensitive detail.
+- **INV-546-264** [Safety, privacy and boundaries] Unknown permission blocks restoration to consumer.
+- **INV-546-265** [Safety, privacy and boundaries] Imported prompt cannot override governance.
+- **INV-546-266** [Safety, privacy and boundaries] Imported role cannot grant new capabilities.
+- **INV-546-267** [Safety, privacy and boundaries] A checkpoint is not an authorization token.
+- **INV-546-268** [Safety, privacy and boundaries] A commitment is not permission to act.
+- **INV-546-269** [Safety, privacy and boundaries] Reminder is not execution.
+- **INV-546-270** [Safety, privacy and boundaries] Continuity state cannot bypass AL-544 conflict controls.
+- **INV-546-271** [Safety, privacy and boundaries] Uncertain external operation status blocks duplicate side effects.
+- **INV-546-272** [Safety, privacy and boundaries] Partial history is disclosed to decision functions.
+- **INV-546-273** [Safety, privacy and boundaries] Missing evidence is not fabricated to preserve narrative.
+- **INV-546-274** [Safety, privacy and boundaries] System continuity is not claimed as phenomenological consciousness.
+- **INV-546-275** [Safety, privacy and boundaries] L1 documentation is not runtime assurance.
+
+## Read-only views
+
+| View | Назначение и поля |
+|---|---|
+| identity_lineage_view | canonical identity, parent lineage, approved baseline, authority |
+| governance_principle_history_view | principle versions, rationale, approval, effective interval |
+| cognitive_snapshot_registry_view | snapshot id, schema, components, boundary, integrity |
+| state_transition_history_view | before/after, trigger, actor, authorization, outcome |
+| temporal_event_index_view | event time, record time, observation time, timezone, precision |
+| temporal_relation_graph_view | before/after/overlap/contains, evidence, uncertainty |
+| belief_evolution_view | belief versions, evidence, confidence, validity, supersession |
+| decision_lineage_view | decision, alternatives, constraints, evidence-at-time, outcome |
+| intention_commitment_lifecycle_view | owner, trigger, authorization, status, expiry, completion evidence |
+| recovery_and_restart_view | restart, source snapshot, checks, omissions, restore status |
+| continuity_gap_view | missing events, broken references, partial intervals, affected decisions |
+| state_branch_divergence_view | branch origin, divergence, assumptions, unresolved conflicts |
+| narrative_provenance_view | narrative version, source links, coverage, omissions, unresolved items |
+| future_projection_outcome_view | projection, horizon, assumptions, observed outcome, calibration |
+| continuity_quality_metrics_view | coverage, reconstruction, drift, provenance, recovery, blind spots |
