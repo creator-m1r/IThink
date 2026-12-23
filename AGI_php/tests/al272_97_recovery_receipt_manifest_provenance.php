@@ -233,7 +233,7 @@ $verified = RecoveryReceiptManifestProvenanceVerifier::verify(
     base64_encode($rootPublic)
 );
 
-$assert(($verified['status'] ?? null) === 'PROVENANCE_CRYPTOGRAPHIC_BINDINGS_VERIFIED_SCOPE_AND_REVOCATION_PENDING', 'origin and signed approval provenance must be verified');
+$assert(($verified['status'] ?? null) === 'PROVENANCE_CRYPTOGRAPHIC_BINDINGS_VERIFIED_SCOPE_REVOCATION_AND_TRUSTED_TIME_PENDING', 'origin and signed approval provenance must be verified');
 $assert(($verified['origin']['exact_revision_verified'] ?? null) === true, 'exact origin revision must be verified');
 $assert(($verified['human_approval']['certificate_signature_verified'] ?? null) === true, 'root certificate signature must be reverified');
 $assert(($verified['human_approval']['decision_signature_verified'] ?? null) === true, 'human decision signature must be reverified');
