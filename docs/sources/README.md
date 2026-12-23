@@ -313,3 +313,6 @@ Research index registration
 
 
 | [179_ENGINEERING_VERIFICATION_VALIDATION_VIRTUAL_PROTOTYPING_AND_METROLOGY.md](179_ENGINEERING_VERIFICATION_VALIDATION_VIRTUAL_PROTOTYPING_AND_METROLOGY.md) | engineering verification and validation, computational model credibility, metrology, uncertainty, virtual prototyping, machinery safety and lifecycle evidence; AL-AR04-591 |
+
+
+| [180_PRODUCTION_ENGINEERING_MANUFACTURING_PROCESS_PLANNING_QUALITY_CONTROL_LIFECYCLE_OPTIMIZATION.md](180_PRODUCTION_ENGINEERING_MANUFACTURING_PROCESS_PLANNING_QUALITY_CONTROL_LIFECYCLE_OPTIMIZATION.md) | production engineering, manufacturing process planning, machine/tooling capability, measurement, SPC, process capability, control plans, manufacturing KPIs, maintenance and lifecycle optimization; AL-AR04-592 |
