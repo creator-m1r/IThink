@@ -122,36 +122,3 @@
 94. **T371-094:** Distinguish a fitted signaling model from a validated mechanism. — **Status:** `NOT_STARTED`.
 95. **T371-095:** Preserve negative observations with assay detection limits. — **Status:** `NOT_STARTED`.
 96. **T371-096:** Trace a cell-level claim to image, assay, ontology and literature sources. — **Status:** `NOT_STARTED`.
-
-## Group I — Unified cognition, governance and safe boundaries
-
-97. **T371-097:** Reuse AL-423 as the sole canonical cellular and physical World Model. — **Status:** `NOT_STARTED`.
-98. **T371-098:** Reuse AL-457 biochemical mechanisms rather than duplicating enzyme semantics. — **Status:** `NOT_STARTED`.
-99. **T371-099:** Reuse AL-456 reaction mechanisms rather than creating cell-specific chemistry engine. — **Status:** `NOT_STARTED`.
-100. **T371-100:** Reuse AL-449 spatial-temporal representation and AL-450 mechanics. — **Status:** `NOT_STARTED`.
-101. **T371-101:** Reconcile cellular energy accounting with AL-452. — **Status:** `NOT_STARTED`.
-102. **T371-102:** Preserve optical observation physics through AL-454. — **Status:** `NOT_STARTED`.
-103. **T371-103:** Route molecular state interpretation through AL-455 where relevant. — **Status:** `NOT_STARTED`.
-104. **T371-104:** Route scientific experiment design through AL-429. — **Status:** `NOT_STARTED`.
-105. **T371-105:** Route formal derivation and belief revision through AL-442 and AL-443. — **Status:** `NOT_STARTED`.
-106. **T371-106:** Promote durable cell knowledge only through AL-413. — **Status:** `NOT_STARTED`.
-107. **T371-107:** Require AL-417 authorization for real-world biological interventions. — **Status:** `NOT_STARTED`.
-108. **T371-108:** Do not mark any scenario complete without an execution record. — **Status:** `NOT_STARTED`.
-
-## Execution record requirements
-
-Record scenario ID, specification version, organism and sample context, cell type and lineage, observation modality, acquisition/calibration metadata, spatial and temporal resolution, preprocessing/normalization, raw data/input hashes, model assumptions, uncertainty, evidence attribution, alternative explanations, authorization, deviations, outcome and independent reproduction status. A scenario cannot be marked complete from a narrative assertion alone.
-
-## Acceptance criteria
-
-- Cell identity, cell state and sample provenance remain distinct.
-- Membrane topology, compartment boundaries and transport mechanisms are explicit.
-- Organelle state, dynamics and contact sites preserve uncertainty.
-- Vesicular trafficking is distinct from diffusion, motor transport and contact-site transfer.
-- Signaling networks preserve temporal, spatial and causal evidence.
-- Cell cycle, division and differentiation preserve heterogeneous trajectories.
-- Homeostasis, stress adaptation, damage and cell death remain distinct states.
-- Population and single-cell evidence preserve different estimands and uncertainty.
-- Imaging and omics retain modality-specific limitations.
-- Cross-scale explanations include intermediate mechanisms and owner links.
-- All scenarios remain NOT_STARTED until executed and documented.
