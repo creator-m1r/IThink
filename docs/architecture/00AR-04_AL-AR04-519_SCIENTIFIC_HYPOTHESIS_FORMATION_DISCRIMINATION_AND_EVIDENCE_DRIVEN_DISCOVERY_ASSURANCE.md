@@ -391,3 +391,8 @@ AL-519 does not create a second truth engine, autonomous causal discovery author
 ## 16. Maturity and verification boundary
 
 This is an L1 documentary architecture specification. The 100 invariants and 72 scenarios are proposed assurance obligations, not evidence of runtime correctness. No experiment, laboratory work, human-subject study, physical validation, causal discovery run, SQL execution, runtime integration, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-520 interface — hypothesis and test lifecycle
+
+AL-519 owns hypothesis generation, competing explanations, predictions, test design and revision. AL-520 consumes AL-519 hypothesis/test records and evaluates the accumulated body of eligible evidence across studies and reports. When synthesis reveals unresolved contradictions, dependence uncertainty or scope gaps, AL-520 returns explicit research questions and candidate discrimination needs to AL-519; it does not duplicate hypothesis generation.
