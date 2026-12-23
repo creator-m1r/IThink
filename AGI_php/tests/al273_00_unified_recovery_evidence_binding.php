@@ -153,6 +153,13 @@ $assert($throws(
     'AL27300_REGISTRATION_RESULT_INVALID'
 ), 'registration must never be promoted into execution authorization');
 
+$wrongIntent = $rebuiltIntent;
+$wrongIntent['intent_hash'] = str_repeat('f', 64);
+$assert($throws(
+    static fn() => UnifiedRecoveryEvidenceBinding::verifyCommittedSnapshot($contract, $wrongIntent, $snapshot),
+    'AL27300_INTENT_CONTRACT_MISMATCH'
+), 'Receipt verifier must independently bind intent commitment to final contract');
+
 $mutatedSnapshot = $snapshot;
 $mutatedSnapshot['receipt']['content']['participant_results'][0]['version_no'] = 9;
 $assert($throws(
