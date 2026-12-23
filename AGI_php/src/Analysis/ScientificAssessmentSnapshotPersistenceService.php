@@ -292,7 +292,7 @@ final class ScientificAssessmentSnapshotPersistenceService
                 || !isset($nodes[ExactDependencyIndex::objectRefKey($edge['from_object_ref'])])
                 || !isset($nodes[ExactDependencyIndex::objectRefKey($edge['to_object_ref'])])
                 || !is_string($edge['edge_id'] ?? null)
-                || preg_match('/\\A[a-f0-9]{64}\\z/', $edge['edge_id']) !== 1
+                || preg_match('/\A[a-f0-9]{64}\z/', $edge['edge_id']) !== 1
                 || isset($edgeIds[$edge['edge_id']])) {
                 throw new InvalidArgumentException('AL27281_GRAPH_EDGE_INVALID');
             }
