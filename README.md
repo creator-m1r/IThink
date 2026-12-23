@@ -944,3 +944,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - The pure proof helpers are explicitly non-authoritative when used with caller-supplied structures; only `reconcile()` establishes the AL-182 lookup path.
 - No writes, operation execution, retries, repair, replay, or release authority. AL-257 remains non-authorizing; revocation, trusted-time, AL-255/AL-256 re-execution, and external database authenticity remain unresolved.
 - Added EXP-224 and 17 authored assertions. Runtime NOT_RUN; CI NOT_INVOKED.
+
+
+### AL-273-01 — End-to-End Recovery Evidence Integration
+
+- Added an end-to-end SQLite fixture that reuses the AL-272-98 signed provenance/approval setup, registers a second exact contract through the production registry, and reconciles it against a separate Memory Core SQLite database and PDO connection.
+- Added a process worker that performs participant CAS plus Receipt creation inside one `MemoryRepository::transaction()`, then blocks at three deterministic crash checkpoints.
+- Six SIGKILL-style scenarios cover DELETE and WAL journal modes: after first write, after all writes before COMMIT, and after COMMIT before acknowledgement. A fresh connection checks SQLite integrity and invokes the real AL-273-00 reconciliation path.
+- Added fixtures for `COMMIT_PARTIAL_OR_CORRUPT` (participant revision without Receipt) and `COMMIT_UNKNOWN` (snapshot acquisition failure). AL-273-00 now preserves read failures as uncertainty instead of treating them as proof of non-commit.
+- The Receipt creation event is deliberately excluded from the pre-Receipt intent event manifest because its payload contains the Receipt content hash; including it would recreate the AL-272-99 hash cycle. Receipt identity, version, canonical content hash, and intent binding are checked separately.
+- Added EXP-225. 15 assertion call sites yield 50 AL-273-01 assertion executions across the six crash runs and one-time classifications; the included AL-272-98 prerequisite fixture has 31 additional assertions.
+- Runtime NOT_RUN: PHP 8.4.24 has PDO and Sodium but lacks pdo_sqlite. CI NOT_INVOKED. No runtime pass is claimed.
