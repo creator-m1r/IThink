@@ -9,63 +9,62 @@
 5. Tissue composition and extracellular matrix remain part of tissue function.
 6. Organ identity is distinct from organ-system membership.
 7. Organs may participate in multiple overlapping functional systems.
-8. Organ-system maps are explanatory views, not exclusive anatomical partitions.
-9. Tissue vascularization and innervation preserve spatial and temporal context.
-10. Microcirculatory exchange distinguishes filtration, reabsorption and diffusion.
-11. Blood flow, pressure, resistance and compliance remain distinct variables.
-12. Cardiac output is not equated with tissue perfusion at every site.
-13. Respiratory ventilation is distinct from alveolar or surface gas exchange.
-14. Gas partial pressure is distinct from total gas content.
-15. Oxygen content, delivery and tissue utilization remain distinct.
-16. Carrier saturation does not alone establish tissue oxygen availability.
-17. Renal filtration is distinct from tubular reabsorption and secretion.
-18. Clearance estimates preserve assumptions, units and sampling interval.
-19. Digestion, absorption and systemic availability remain distinct.
-20. Hepatic storage, transformation, synthesis and clearance remain distinct.
-21. Endocrine concentration preserves free/bound forms and temporal pattern.
-22. Hormone level is not equated with target-tissue response.
-23. Neural electrical activity is distinct from circuit-level and organ response.
-24. Autonomic regulation preserves pathway and effector context.
-25. Immune state is not inferred from one cell marker or circulating mediator.
-26. Lymphatic return and immune surveillance remain distinct but coupled.
-27. Musculoskeletal function preserves force, geometry and neural control.
-28. External barriers and exchange surfaces are species-specific.
-29. Reproductive models preserve life-cycle and species diversity.
-30. Thermoregulation declares heat production, transfer, storage and dissipation.
-31. Fluid compartments and electrolyte concentrations preserve compartment identity.
-32. Osmolality, osmolarity and concentration units are not interchanged silently.
-33. Acid-base models distinguish primary disturbance from compensation.
-34. Compensation is not assumed to normalize the initiating cause.
-35. Energy balance declares boundary, intake, storage, expenditure and time interval.
-36. Substrate intake is distinct from absorption and oxidation.
-37. Fed, fasted, active and resting states preserve timing and context.
-38. Feedback, feedforward and local autoregulation remain distinct.
-39. Set/reference ranges are context-dependent, not universal constants.
-40. Inter-organ communication preserves source, route, target and delay.
-41. Stress adaptation is distinct from disease or irreversible injury.
-42. Exercise response preserves intensity, duration, training and environment.
-43. Development, maturation and aging are not represented as a single linear clock.
-44. Regeneration and repair preserve tissue- and species-specific capacity.
-45. Acclimation, developmental plasticity and evolutionary adaptation remain distinct.
-46. Organism-level transport networks preserve conservation and boundary conditions.
-47. Compensatory reserve is distinct from normal baseline function.
-48. Multi-organ failure hypotheses preserve causal uncertainty and alternative paths.
-49. Measurements preserve instrument, calibration, sampling site and units.
-50. Reference intervals are not automatically individualized targets or diagnoses.
-51. Population associations do not establish causal physiological mechanisms.
-52. Model fit is not equivalent to independent validation.
-53. Cross-scale explanations declare intermediate tissue and organ mechanisms.
-54. Canonical organism state remains under AL-423.
-55. Cell-level mechanisms remain under AL-458 and biochemical mechanisms under AL-457.
-56. Energy and reaction accounting reuse AL-452 and AL-456 without double counting.
-57. Formal inference and belief revision remain under AL-442 and AL-443.
-58. Scientific experiment design remains under AL-429.
-59. Evidence quality and calibration remain under AL-421.
-60. Durable knowledge promotion remains under AL-413.
-61. Real-world intervention and clinical action authorization remain outside AL-459 under AL-417.
-62. AL-459 does not create a duplicate organ registry or canonical physiology database.
-63. All validation scenarios remain NOT_STARTED until actually executed.
-64. No clinical diagnosis, treatment, runtime validation or CI run is implied.
+8. Tissue vascularization and innervation preserve spatial and temporal context.
+9. Microcirculatory exchange distinguishes filtration, reabsorption and diffusion.
+10. Blood flow, pressure, resistance and compliance remain distinct variables.
+11. Cardiac output is not equated with tissue perfusion at every site.
+12. Respiratory ventilation is distinct from alveolar or surface gas exchange.
+13. Gas partial pressure is distinct from total gas content.
+14. Oxygen content, delivery and tissue utilization remain distinct.
+15. Carrier saturation does not alone establish tissue oxygen availability.
+16. Renal filtration is distinct from tubular reabsorption and secretion.
+17. Clearance estimates preserve assumptions, units and sampling interval.
+18. Digestion, absorption and systemic availability remain distinct.
+19. Hepatic storage, transformation, synthesis and clearance remain distinct.
+20. Endocrine concentration preserves free/bound forms and temporal pattern.
+21. Hormone level is not equated with target-tissue response.
+22. Neural electrical activity is distinct from circuit-level and organ response.
+23. Autonomic regulation preserves pathway and effector context.
+24. Immune state is not inferred from one cell marker or circulating mediator.
+25. Lymphatic return and immune surveillance remain distinct but coupled.
+26. Musculoskeletal function preserves force, geometry and neural control.
+27. External barriers and exchange surfaces are species-specific.
+28. Reproductive models preserve life-cycle and species diversity.
+29. Thermoregulation declares heat production, transfer, storage and dissipation.
+30. Fluid compartments and electrolyte concentrations preserve compartment identity.
+31. Osmolality, osmolarity and concentration units are not interchanged silently.
+32. Acid-base models distinguish primary disturbance from compensation.
+33. Compensation is not assumed to normalize the initiating cause.
+34. Energy balance declares boundary, intake, storage, expenditure and time interval.
+35. Substrate intake is distinct from absorption and oxidation.
+36. Fed, fasted, active and resting states preserve timing and context.
+37. Feedback, feedforward and local autoregulation remain distinct.
+38. Set/reference ranges are context-dependent, not universal constants.
+39. Inter-organ communication preserves source, route, target and delay.
+40. Stress adaptation is distinct from disease or irreversible injury.
+41. Exercise response preserves intensity, duration, training and environment.
+42. Development, maturation and aging are not represented as a single linear clock.
+43. Regeneration and repair preserve tissue- and species-specific capacity.
+44. Acclimation, developmental plasticity and evolutionary adaptation remain distinct.
+45. Organism-level transport networks preserve conservation and boundary conditions.
+46. Compensatory reserve is distinct from normal baseline function.
+47. Multi-organ failure hypotheses preserve causal uncertainty and alternative paths.
+48. Measurements preserve instrument, calibration, sampling site and units.
+49. Reference intervals are not automatically individualized targets or diagnoses.
+50. Population associations do not establish causal physiological mechanisms.
+51. Model fit is not equivalent to independent validation.
+52. Cross-scale explanations declare intermediate tissue and organ mechanisms.
+53. Canonical organism state remains under AL-423.
+54. Cell-level mechanisms remain under AL-458 and biochemical mechanisms under AL-457.
+55. Energy and reaction accounting reuse AL-452 and AL-456 without double counting.
+56. Formal inference and belief revision remain under AL-442 and AL-443.
+57. Scientific experiment design remains under AL-429.
+58. Evidence quality and calibration remain under AL-421.
+59. Durable knowledge promotion remains under AL-413.
+60. Real-world intervention and clinical action authorization remain outside AL-459 under AL-417.
+61. AL-459 does not create a duplicate organ registry or canonical physiology database.
+62. All validation scenarios remain NOT_STARTED until actually executed.
+63. No clinical diagnosis, treatment, runtime validation or CI run is implied.
 
 ## 10 read-only projections
 
