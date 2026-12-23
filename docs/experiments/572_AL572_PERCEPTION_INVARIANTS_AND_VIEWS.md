@@ -400,607 +400,607 @@ identity confidence is not world truth
 
 association decisions are replayable
 
-### INV-572-101 — Fusion and uncertainty
+### INV-572-100 — Fusion and uncertainty
 
 modality reliability is estimated
 
-### INV-572-102 — Fusion and uncertainty
+### INV-572-101 — Fusion and uncertainty
 
 uncertainty components remain separate
 
-### INV-572-103 — Fusion and uncertainty
+### INV-572-102 — Fusion and uncertainty
 
 fusion requires source compatibility
 
-### INV-572-104 — Fusion and uncertainty
+### INV-572-103 — Fusion and uncertainty
 
 fusion requires temporal compatibility
 
-### INV-572-105 — Fusion and uncertainty
+### INV-572-104 — Fusion and uncertainty
 
 fusion requires spatial compatibility
 
-### INV-572-106 — Fusion and uncertainty
+### INV-572-105 — Fusion and uncertainty
 
 fusion requires causal compatibility
 
-### INV-572-107 — Fusion and uncertainty
+### INV-572-106 — Fusion and uncertainty
 
 conflicting modalities are not averaged blindly
 
-### INV-572-108 — Fusion and uncertainty
+### INV-572-107 — Fusion and uncertainty
 
 missing modality is not zero evidence
 
-### INV-572-109 — Fusion and uncertainty
+### INV-572-108 — Fusion and uncertainty
 
 prior influence is declared
 
-### INV-572-110 — Fusion and uncertainty
+### INV-572-109 — Fusion and uncertainty
 
 prior cannot erase observation
 
-### INV-572-111 — Fusion and uncertainty
+### INV-572-110 — Fusion and uncertainty
 
 posterior assumptions are recorded
 
-### INV-572-112 — Fusion and uncertainty
+### INV-572-111 — Fusion and uncertainty
 
 calibration is task-specific
 
-### INV-572-113 — Fusion and uncertainty
+### INV-572-112 — Fusion and uncertainty
 
 confidence is not probability unless defined
 
-### INV-572-114 — Fusion and uncertainty
+### INV-572-113 — Fusion and uncertainty
 
 interval bounds preserve units
 
-### INV-572-115 — Fusion and uncertainty
+### INV-572-114 — Fusion and uncertainty
 
 correlated modalities are not double-counted
 
-### INV-572-116 — Fusion and uncertainty
+### INV-572-115 — Fusion and uncertainty
 
 shared upstream sensor data is detected
 
-### INV-572-117 — Fusion and uncertainty
+### INV-572-116 — Fusion and uncertainty
 
 model uncertainty is distinct from noise
 
-### INV-572-118 — Fusion and uncertainty
+### INV-572-117 — Fusion and uncertainty
 
 association uncertainty is propagated
 
-### INV-572-119 — Fusion and uncertainty
+### INV-572-118 — Fusion and uncertainty
 
 uncertainty grows under unsupported extrapolation
 
-### INV-572-120 — Fusion and uncertainty
+### INV-572-119 — Fusion and uncertainty
 
 fusion can be reversed to component estimates
 
-### INV-572-121 — Fusion and uncertainty
+### INV-572-120 — Fusion and uncertainty
 
 segregation remains a valid result
 
-### INV-572-122 — Fusion and uncertainty
+### INV-572-121 — Fusion and uncertainty
 
 abstention is allowed
 
-### INV-572-123 — Fusion and uncertainty
+### INV-572-122 — Fusion and uncertainty
 
 uncertainty calibration is evaluated
 
-### INV-572-124 — Fusion and uncertainty
+### INV-572-123 — Fusion and uncertainty
 
 fusion rationale is stored
 
-### INV-572-125 — Fusion and uncertainty
+### INV-572-124 — Fusion and uncertainty
 
 integration policy is versioned
 
-### INV-572-126 — Objects, events and scene structure
+### INV-572-125 — Objects, events and scene structure
 
 object proposal links source evidence
 
-### INV-572-127 — Objects, events and scene structure
+### INV-572-126 — Objects, events and scene structure
 
 event proposal links source evidence
 
-### INV-572-128 — Objects, events and scene structure
+### INV-572-127 — Objects, events and scene structure
 
 attributes have temporal validity
 
-### INV-572-129 — Objects, events and scene structure
+### INV-572-128 — Objects, events and scene structure
 
 relations are typed
 
-### INV-572-130 — Objects, events and scene structure
+### INV-572-129 — Objects, events and scene structure
 
 relation direction is preserved
 
-### INV-572-131 — Objects, events and scene structure
+### INV-572-130 — Objects, events and scene structure
 
 spatial relation has frame
 
-### INV-572-132 — Objects, events and scene structure
+### INV-572-131 — Objects, events and scene structure
 
 temporal relation has interval
 
-### INV-572-133 — Objects, events and scene structure
+### INV-572-132 — Objects, events and scene structure
 
 event boundaries have uncertainty
 
-### INV-572-134 — Objects, events and scene structure
+### INV-572-133 — Objects, events and scene structure
 
 scene graph is versioned
 
-### INV-572-135 — Objects, events and scene structure
+### INV-572-134 — Objects, events and scene structure
 
 graph edges have provenance
 
-### INV-572-136 — Objects, events and scene structure
+### INV-572-135 — Objects, events and scene structure
 
 unknown attribute is distinct from false
 
-### INV-572-137 — Objects, events and scene structure
+### INV-572-136 — Objects, events and scene structure
 
 not detected is distinct from absent
 
-### INV-572-138 — Objects, events and scene structure
+### INV-572-137 — Objects, events and scene structure
 
 occluded is distinct from absent
 
-### INV-572-139 — Objects, events and scene structure
+### INV-572-138 — Objects, events and scene structure
 
 negative evidence has observation protocol
 
-### INV-572-140 — Objects, events and scene structure
+### INV-572-139 — Objects, events and scene structure
 
 entity state has valid time
 
-### INV-572-141 — Objects, events and scene structure
+### INV-572-140 — Objects, events and scene structure
 
 state transition has supporting event
 
-### INV-572-142 — Objects, events and scene structure
+### INV-572-141 — Objects, events and scene structure
 
 physical units are preserved
 
-### INV-572-143 — Objects, events and scene structure
+### INV-572-142 — Objects, events and scene structure
 
 geometry resolution is declared
 
-### INV-572-144 — Objects, events and scene structure
+### INV-572-143 — Objects, events and scene structure
 
 topology is distinct from metric geometry
 
-### INV-572-145 — Objects, events and scene structure
+### INV-572-144 — Objects, events and scene structure
 
 reconstruction uncertainty is retained
 
-### INV-572-146 — Objects, events and scene structure
+### INV-572-145 — Objects, events and scene structure
 
 language grounding preserves ambiguity
 
-### INV-572-147 — Objects, events and scene structure
+### INV-572-146 — Objects, events and scene structure
 
 negation is preserved
 
-### INV-572-148 — Objects, events and scene structure
+### INV-572-147 — Objects, events and scene structure
 
 quantifier scope is preserved
 
-### INV-572-149 — Objects, events and scene structure
+### INV-572-148 — Objects, events and scene structure
 
 scene summary links detailed graph
 
-### INV-572-150 — Objects, events and scene structure
+### INV-572-149 — Objects, events and scene structure
 
 graph consistency does not prove reality
 
-### INV-572-151 — World-state and situatedness
+### INV-572-150 — World-state and situatedness
 
 world state has revision
 
-### INV-572-152 — World-state and situatedness
+### INV-572-151 — World-state and situatedness
 
 state estimate has timestamp
 
-### INV-572-153 — World-state and situatedness
+### INV-572-152 — World-state and situatedness
 
 state estimate has scope
 
-### INV-572-154 — World-state and situatedness
+### INV-572-153 — World-state and situatedness
 
 state provenance is complete
 
-### INV-572-155 — World-state and situatedness
+### INV-572-154 — World-state and situatedness
 
 prediction is not observation
 
-### INV-572-156 — World-state and situatedness
+### INV-572-155 — World-state and situatedness
 
 simulation is not observation
 
-### INV-572-157 — World-state and situatedness
+### INV-572-156 — World-state and situatedness
 
 counterfactual is not historical fact
 
-### INV-572-158 — World-state and situatedness
+### INV-572-157 — World-state and situatedness
 
 self-generated action is attributed
 
-### INV-572-159 — World-state and situatedness
+### INV-572-158 — World-state and situatedness
 
 external event is source-attributed
 
-### INV-572-160 — World-state and situatedness
+### INV-572-159 — World-state and situatedness
 
 agent pose has explicit source
 
-### INV-572-161 — World-state and situatedness
+### INV-572-160 — World-state and situatedness
 
 system identity is not inferred from scene
 
-### INV-572-162 — World-state and situatedness
+### INV-572-161 — World-state and situatedness
 
 state transition model is versioned
 
-### INV-572-163 — World-state and situatedness
+### INV-572-162 — World-state and situatedness
 
 state decay policy is explicit
 
-### INV-572-164 — World-state and situatedness
+### INV-572-163 — World-state and situatedness
 
 stale state is flagged
 
-### INV-572-165 — World-state and situatedness
+### INV-572-164 — World-state and situatedness
 
 contradictory state branches can coexist
 
-### INV-572-166 — World-state and situatedness
+### INV-572-165 — World-state and situatedness
 
 world state does not overwrite raw evidence
 
-### INV-572-167 — World-state and situatedness
+### INV-572-166 — World-state and situatedness
 
 unknown state is represented
 
-### INV-572-168 — World-state and situatedness
+### INV-572-167 — World-state and situatedness
 
 unobserved region is represented
 
-### INV-572-169 — World-state and situatedness
+### INV-572-168 — World-state and situatedness
 
 not applicable is distinct from unknown
 
-### INV-572-170 — World-state and situatedness
+### INV-572-169 — World-state and situatedness
 
 state confidence is calibrated
 
-### INV-572-171 — World-state and situatedness
+### INV-572-170 — World-state and situatedness
 
 state update is replayable
 
-### INV-572-172 — World-state and situatedness
+### INV-572-171 — World-state and situatedness
 
 world model is task-conditioned
 
-### INV-572-173 — World-state and situatedness
+### INV-572-172 — World-state and situatedness
 
 world model is not canonical memory
 
-### INV-572-174 — World-state and situatedness
+### INV-572-173 — World-state and situatedness
 
 world revision handoff is traceable
 
-### INV-572-175 — World-state and situatedness
+### INV-572-174 — World-state and situatedness
 
 state closure accounts for pending observations
 
-### INV-572-176 — Prediction, action and active perception
+### INV-572-175 — Prediction, action and active perception
 
 prediction carries horizon
 
-### INV-572-177 — Prediction, action and active perception
+### INV-572-176 — Prediction, action and active perception
 
 prediction carries model version
 
-### INV-572-178 — Prediction, action and active perception
+### INV-572-177 — Prediction, action and active perception
 
 prediction carries assumptions
 
-### INV-572-179 — Prediction, action and active perception
+### INV-572-178 — Prediction, action and active perception
 
 counterfactual carries intervention definition
 
-### INV-572-180 — Prediction, action and active perception
+### INV-572-179 — Prediction, action and active perception
 
 forecast uncertainty grows with horizon where justified
 
-### INV-572-181 — Prediction, action and active perception
+### INV-572-180 — Prediction, action and active perception
 
 predicted event is not asserted as occurred
 
-### INV-572-182 — Prediction, action and active perception
+### INV-572-181 — Prediction, action and active perception
 
 active sensing has stated objective
 
-### INV-572-183 — Prediction, action and active perception
+### INV-572-182 — Prediction, action and active perception
 
 information gain estimate has basis
 
-### INV-572-184 — Prediction, action and active perception
+### INV-572-183 — Prediction, action and active perception
 
 sensing cost is recorded
 
-### INV-572-185 — Prediction, action and active perception
+### INV-572-184 — Prediction, action and active perception
 
 sensing risk is assessed
 
-### INV-572-186 — Prediction, action and active perception
+### INV-572-185 — Prediction, action and active perception
 
 action permission is separate
 
-### INV-572-187 — Prediction, action and active perception
+### INV-572-186 — Prediction, action and active perception
 
 observation request is authorized
 
-### INV-572-188 — Prediction, action and active perception
+### INV-572-187 — Prediction, action and active perception
 
 sensor actuation is separately authorized
 
-### INV-572-189 — Prediction, action and active perception
+### INV-572-188 — Prediction, action and active perception
 
 failed sensing attempt is retained
 
-### INV-572-190 — Prediction, action and active perception
+### INV-572-189 — Prediction, action and active perception
 
 re-observation targets named uncertainty
 
-### INV-572-191 — Prediction, action and active perception
+### INV-572-190 — Prediction, action and active perception
 
 sampling policy is versioned
 
-### INV-572-192 — Prediction, action and active perception
+### INV-572-191 — Prediction, action and active perception
 
 adaptive resolution has budget
 
-### INV-572-193 — Prediction, action and active perception
+### INV-572-192 — Prediction, action and active perception
 
 safety reserve is maintained
 
-### INV-572-194 — Prediction, action and active perception
+### INV-572-193 — Prediction, action and active perception
 
 prediction error is measured
 
-### INV-572-195 — Prediction, action and active perception
+### INV-572-194 — Prediction, action and active perception
 
 model update is not self-authorized
 
-### INV-572-196 — Prediction, action and active perception
+### INV-572-195 — Prediction, action and active perception
 
 policy update is reviewed
 
-### INV-572-197 — Prediction, action and active perception
+### INV-572-196 — Prediction, action and active perception
 
 sensing feedback preserves actual observation
 
-### INV-572-198 — Prediction, action and active perception
+### INV-572-197 — Prediction, action and active perception
 
 action outcome is observed separately
 
-### INV-572-199 — Prediction, action and active perception
+### INV-572-198 — Prediction, action and active perception
 
 active perception is auditable
 
-### INV-572-200 — Prediction, action and active perception
+### INV-572-199 — Prediction, action and active perception
 
 cancelled sensing does not imply no event
 
-### INV-572-201 — Causality, anomaly and novelty
+### INV-572-200 — Causality, anomaly and novelty
 
 correlation is not causation
 
-### INV-572-202 — Causality, anomaly and novelty
+### INV-572-201 — Causality, anomaly and novelty
 
 co-occurrence is not mechanism
 
-### INV-572-203 — Causality, anomaly and novelty
+### INV-572-202 — Causality, anomaly and novelty
 
 temporal order alone is insufficient causal proof
 
-### INV-572-204 — Causality, anomaly and novelty
+### INV-572-203 — Causality, anomaly and novelty
 
 intervention evidence is distinguished
 
-### INV-572-205 — Causality, anomaly and novelty
+### INV-572-204 — Causality, anomaly and novelty
 
 mechanism hypothesis is labeled
 
-### INV-572-206 — Causality, anomaly and novelty
+### INV-572-205 — Causality, anomaly and novelty
 
 anomaly is not auto-corrected
 
-### INV-572-207 — Causality, anomaly and novelty
+### INV-572-206 — Causality, anomaly and novelty
 
 sensor fault is distinguished from world anomaly
 
-### INV-572-208 — Causality, anomaly and novelty
+### INV-572-207 — Causality, anomaly and novelty
 
 novelty is not error by default
 
-### INV-572-209 — Causality, anomaly and novelty
+### INV-572-208 — Causality, anomaly and novelty
 
 domain shift is explicit
 
-### INV-572-210 — Causality, anomaly and novelty
+### INV-572-209 — Causality, anomaly and novelty
 
 out-of-distribution state is flagged
 
-### INV-572-211 — Causality, anomaly and novelty
+### INV-572-210 — Causality, anomaly and novelty
 
 causal graph edge has evidence
 
-### INV-572-212 — Causality, anomaly and novelty
+### INV-572-211 — Causality, anomaly and novelty
 
 causal confidence is calibrated
 
-### INV-572-213 — Causality, anomaly and novelty
+### INV-572-212 — Causality, anomaly and novelty
 
 alternative causes are retained
 
-### INV-572-214 — Causality, anomaly and novelty
+### INV-572-213 — Causality, anomaly and novelty
 
 contradiction is preserved
 
-### INV-572-215 — Causality, anomaly and novelty
+### INV-572-214 — Causality, anomaly and novelty
 
 impossible transition is flagged not silently fixed
 
-### INV-572-216 — Causality, anomaly and novelty
+### INV-572-215 — Causality, anomaly and novelty
 
 residual definition is versioned
 
-### INV-572-217 — Causality, anomaly and novelty
+### INV-572-216 — Causality, anomaly and novelty
 
 threshold is calibrated
 
-### INV-572-218 — Causality, anomaly and novelty
+### INV-572-217 — Causality, anomaly and novelty
 
 environment change is considered
 
-### INV-572-219 — Causality, anomaly and novelty
+### INV-572-218 — Causality, anomaly and novelty
 
 material change is considered
 
-### INV-572-220 — Causality, anomaly and novelty
+### INV-572-219 — Causality, anomaly and novelty
 
 viewpoint change is considered
 
-### INV-572-221 — Causality, anomaly and novelty
+### INV-572-220 — Causality, anomaly and novelty
 
 lighting change is considered
 
-### INV-572-222 — Causality, anomaly and novelty
+### INV-572-221 — Causality, anomaly and novelty
 
 language/domain shift is considered
 
-### INV-572-223 — Causality, anomaly and novelty
+### INV-572-222 — Causality, anomaly and novelty
 
 novelty review is traceable
 
-### INV-572-224 — Causality, anomaly and novelty
+### INV-572-223 — Causality, anomaly and novelty
 
 causal hypothesis enters AL-564 governance
 
-### INV-572-225 — Causality, anomaly and novelty
+### INV-572-224 — Causality, anomaly and novelty
 
 unresolved anomaly has owner
 
-### INV-572-226 — Memory, privacy and governance
+### INV-572-225 — Memory, privacy and governance
 
 perceptual episode is a candidate
 
-### INV-572-227 — Memory, privacy and governance
+### INV-572-226 — Memory, privacy and governance
 
 canonical memory update is owner-gated
 
-### INV-572-228 — Memory, privacy and governance
+### INV-572-227 — Memory, privacy and governance
 
 source links survive consolidation
 
-### INV-572-229 — Memory, privacy and governance
+### INV-572-228 — Memory, privacy and governance
 
 memory abstraction retains evidence pointers
 
-### INV-572-230 — Memory, privacy and governance
+### INV-572-229 — Memory, privacy and governance
 
 sensitive data is minimized
 
-### INV-572-231 — Memory, privacy and governance
+### INV-572-230 — Memory, privacy and governance
 
 purpose limitation is checked
 
-### INV-572-232 — Memory, privacy and governance
+### INV-572-231 — Memory, privacy and governance
 
 biometric inference restrictions are enforced
 
-### INV-572-233 — Memory, privacy and governance
+### INV-572-232 — Memory, privacy and governance
 
 access labels propagate to features
 
-### INV-572-234 — Memory, privacy and governance
+### INV-572-233 — Memory, privacy and governance
 
 retention policy is explicit
 
-### INV-572-235 — Memory, privacy and governance
+### INV-572-234 — Memory, privacy and governance
 
 expiry does not erase audit obligations
 
-### INV-572-236 — Memory, privacy and governance
+### INV-572-235 — Memory, privacy and governance
 
 human correction is attributed
 
-### INV-572-237 — Memory, privacy and governance
+### INV-572-236 — Memory, privacy and governance
 
 correction does not overwrite original output
 
-### INV-572-238 — Memory, privacy and governance
+### INV-572-237 — Memory, privacy and governance
 
 review disagreement is preserved
 
-### INV-572-239 — Memory, privacy and governance
+### INV-572-238 — Memory, privacy and governance
 
 license restrictions propagate
 
-### INV-572-240 — Memory, privacy and governance
+### INV-572-239 — Memory, privacy and governance
 
 data export is access-controlled
 
-### INV-572-241 — Memory, privacy and governance
+### INV-572-240 — Memory, privacy and governance
 
 restricted image/audio is not broadly broadcast
 
-### INV-572-242 — Memory, privacy and governance
+### INV-572-241 — Memory, privacy and governance
 
 declassification requires approval
 
-### INV-572-243 — Memory, privacy and governance
+### INV-572-242 — Memory, privacy and governance
 
 memory candidate has scope
 
-### INV-572-244 — Memory, privacy and governance
+### INV-572-243 — Memory, privacy and governance
 
 memory candidate has uncertainty
 
-### INV-572-245 — Memory, privacy and governance
+### INV-572-244 — Memory, privacy and governance
 
 memory candidate has temporal validity
 
-### INV-572-246 — Memory, privacy and governance
+### INV-572-245 — Memory, privacy and governance
 
 learning proposal is separate from policy activation
 
-### INV-572-247 — Memory, privacy and governance
+### INV-572-246 — Memory, privacy and governance
 
 regression evidence is required
 
-### INV-572-248 — Memory, privacy and governance
+### INV-572-247 — Memory, privacy and governance
 
 rollback preserves history
 
-### INV-572-249 — Memory, privacy and governance
+### INV-572-248 — Memory, privacy and governance
 
 audit views are read-only
 
-### INV-572-250 — Memory, privacy and governance
+### INV-572-249 — Memory, privacy and governance
 
 governance owner is resolvable
 
-### INV-572-251 — Memory, privacy and governance
+### INV-572-250 — Memory, privacy and governance
 
 privacy incident is traceable
 
