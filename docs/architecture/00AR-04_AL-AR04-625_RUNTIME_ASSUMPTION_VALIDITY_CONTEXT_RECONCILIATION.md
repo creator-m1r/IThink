@@ -175,7 +175,7 @@ AL-625 is read-only and does not connect to machinery, safety PLCs, actuators or
 
 AL-625 does not create an assumption registry, context database, ODD ontology, evidence store, provenance graph, telemetry bus, monitor, sensor, alert engine, scheduler, safety controller, change manager, dependency graph, risk calculator, assurance-case engine, state estimator, memory, permission service or autonomous agent. It does not assign SIL/ASIL, calculate PFD/PFH, certify safety, prove an assumption universally true, accept residual risk or authorize operation.
 
-## 12. Twenty-six detailed procedures
+## 12. Twenty-seven detailed procedures
 
 ### AL625.01 — Inventory canonical assumptions and implicit conditions
 
@@ -557,7 +557,7 @@ AL-625 does not create an assumption registry, context database, ODD ontology, e
 
 ## 13. Maturity and acceptance
 
-L1 documentary architecture only. Structural acceptance requires 26 detailed procedures with all six mandatory sections, 260 unique invariants, 26 read-only projections, 104 validation scenarios, ten research sources and README/source-index registration. No executable assumption monitor, SQL migration, live telemetry, runtime integration, sensor deployment, physical actuation, hazard detection, risk calculation, formal proof, statistical validation, certification, benchmark, CI or GitHub Actions run is included. All 104 scenarios remain NOT_STARTED.
+L1 documentary architecture only. Structural acceptance requires 27 detailed procedures with all six mandatory sections, 260 unique invariants, 26 read-only projections, 104 validation scenarios, ten research sources and README/source-index registration. No executable assumption monitor, SQL migration, live telemetry, runtime integration, sensor deployment, physical actuation, hazard detection, risk calculation, formal proof, statistical validation, certification, benchmark, CI or GitHub Actions run is included. All 104 scenarios remain NOT_STARTED.
 
 ## 14. Research interpretation and limits
 
