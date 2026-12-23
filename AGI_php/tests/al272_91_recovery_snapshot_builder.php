@@ -75,7 +75,7 @@ try {
     echo json_encode([
         'status' => 'AUTHORED_ASSERTIONS_PASS',
         'experiment' => 'AL-272-91-READ-ONLY-SNAPSHOT-BUILDER',
-        'assertion_count' => 15,
+        'assertion_count' => 16,
         'runtime_execution' => 'NOT_RUN',
         'network_call' => 'NOT_PERFORMED',
         'memory_mutation' => 'NOT_PERFORMED',
