@@ -1342,3 +1342,8 @@ AL-041 remains canonical owner of model-adequacy evaluation, interpretation of r
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-041 remains owner of model adequacy and scientific-result interpretation. AL-512 routes model-structure, predictive and causal claims to AL-041 or the relevant causal owner, and consumes their exact adequacy/limitation receipts. AL-512 does not define a competing model score or declare scientific adequacy.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-041 remains owner of model adequacy and scientific-result interpretation. AL-513 routes geometry/model/measurement equivalence claims to AL-041 or the relevant domain validator and consumes exact adequacy/limitation receipts. A correspondence dossier is not evidence that a digital model is empirically adequate.
