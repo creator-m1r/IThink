@@ -1,6 +1,6 @@
 # AL-610 — Evidence dependency graph interoperability invariants and read-only views
 
-**Parent:** AL-AR04-610. **Procedures:** 28. **Invariants:** 280. **Read-only views:** 28. **Maturity:** L1 documentary specification.
+**Parent:** AL-AR04-610. **Procedures:** 29. **Invariants:** 290. **Read-only views:** 29. **Maturity:** L1 documentary specification.
 
 - **INV-610-001 — AL610.01 / authority:** Establish cross-owner graph contract MUST preserve owner-native evidence dependency semantics. The procedure "Establish cross-owner graph contract" MUST preserve the canonical owner of every referenced object and MUST NOT create a replacement record.
 - **INV-610-002 — AL610.01 / identity:** Establish cross-owner graph contract MUST preserve owner-native evidence dependency semantics. The procedure "Establish cross-owner graph contract" MUST distinguish object identity from matching labels, URLs, titles, hashes of derivatives or organizational similarity.
