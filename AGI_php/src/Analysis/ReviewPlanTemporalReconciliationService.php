@@ -362,6 +362,7 @@ final class ReviewPlanTemporalReconciliationService
             || !array_is_list($plan['unroutable_dossiers'])) {
             throw new InvalidArgumentException($errorCode);
         }
+        $unroutableSeen = [];
         foreach ($plan['unroutable_dossiers'] as $position => $unroutable) {
             if (!is_array($unroutable)
                 || !is_array($unroutable['object_ref'] ?? null)
@@ -377,6 +378,11 @@ final class ReviewPlanTemporalReconciliationService
                 || trim($unroutable['reason']) === '') {
                 throw new InvalidArgumentException($errorCode . ':UNROUTABLE_DOSSIER:' . $position);
             }
+            $unroutableKey = ExactDependencyIndex::objectRefKey($unroutable['object_ref']);
+            if (isset($unroutableSeen[$unroutableKey])) {
+                throw new InvalidArgumentException($errorCode . ':UNROUTABLE_DOSSIER_DUPLICATE:' . $position);
+            }
+            $unroutableSeen[$unroutableKey] = true;
         }
         foreach ($plan['obligations'] as $position => $obligation) {
             if (!is_array($obligation)
