@@ -529,4 +529,4 @@
 
 ## Interpretation
 
-The 280 invariants are documentary design constraints, not evidence of runtime enforcement. The 28 views are read-only projections over AL-520, AL-566, AL-512, AL-524, AL-607, provenance and revision receipts; they are not new canonical storage.
+The 290 invariants are documentary design constraints, not evidence of runtime enforcement. The 28 views are read-only projections over AL-520, AL-566, AL-512, AL-524, AL-607, provenance and revision receipts; they are not new canonical storage.
