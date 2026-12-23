@@ -1452,3 +1452,11 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не дублирует AL-065/AL-272-76/77/AL-355 (dependency closure and impact routing), AL-131 (belief revision), AL-330 (governed revision lifecycle), AL-335 (consumer compatibility), AL-340 (claim/status handoff continuity), AL-336 (historical decision explanation), AL-274 (response generation/correction), AL-356 (execution semantics), AL-359 (goal/action/outcome trace) и AL-348 (skill impact). AL-367 не строит dependency graph, не меняет claims, не генерирует/не отправляет corrections, не контактирует recipients и не отменяет/не обращает actions.
 - Research 66: `docs/sources/66_TRUTH_MAINTENANCE_BELIEF_REVISION_AND_HISTORICAL_EXPOSURE.md`.
 - EXP-280: 84 сценария, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+
+## Понимание смысла и медицинское образование
+
+- [AL-AR04-368 — контекстное построение значения слова и проверяемое понимание](docs/architecture/00AR-04_AL-AR04-368_CONTEXTUAL_WORD_MEANING_AND_DEMONSTRABLE_UNDERSTANDING.md) — 24 алгоритма, контекстная семантика, композиция предложений, проверка понимания и корректировка выводов.
+- [Research 67 — нейрокогнитивные механизмы понимания слов](docs/sources/67_NEUROCOGNITIVE_MECHANISMS_OF_WORD_UNDERSTANDING.md) — распределённая семантическая сеть, controlled semantic cognition, контекстная динамика и N400.
+- [EXP-279 — проверка AL-368](docs/experiments/279_AL368_CONTEXTUAL_UNDERSTANDING_VALIDATION_PLAN.md) — матрица минимум из 100 сценариев; все NOT_STARTED.
+- [CMP-MED-001 — медицинская научная грамотность и системное понимание медицины](skills/medicine/CMP-MED-001_MEDICAL_SCIENTIFIC_LITERACY_AND_SYSTEMATIC_MEDICINE.md) — предметная компетенция и спиральная программа медицинского образования Риты с границами клинической безопасности.
