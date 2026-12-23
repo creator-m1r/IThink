@@ -25,6 +25,12 @@ final class OwnerResolutionAdapterRegistry implements ExactObjectRevisionReader
     public const SERVICE_ID = 'AL-AR04-272-84';
     public const MAX_RESPONSE_BYTES = 8388608;
 
+    private const SAFE_FAILURE_STATUSES = [
+        'EXACT_REVISION_NOT_FOUND', 'OWNER_NOT_SUPPORTED', 'OWNER_UNREACHABLE',
+        'TIMEOUT', 'FORBIDDEN', 'UNSUPPORTED_RESOLVER', 'TEMPORARILY_UNAVAILABLE',
+        'NOT_FOUND', 'GONE', 'MALFORMED_RESPONSE',
+    ];
+
     /** @param array<string,ExactObjectRevisionReader> $adapters owner_id => adapter */
     public function __construct(private readonly array $adapters)
     {
@@ -62,8 +68,10 @@ final class OwnerResolutionAdapterRegistry implements ExactObjectRevisionReader
         }
 
         if (!is_array($response) || ($response['status'] ?? null) !== 'EXACT_REVISION_READ') {
-            $status = is_array($response) && is_string($response['status'] ?? null)
-                ? $response['status'] : 'OWNER_ADAPTER_RESPONSE_INVALID';
+            $reportedStatus = is_array($response) && is_string($response['status'] ?? null)
+                ? $response['status'] : null;
+            $status = $reportedStatus !== null && in_array($reportedStatus, self::SAFE_FAILURE_STATUSES, true)
+                ? $reportedStatus : 'OWNER_ADAPTER_RESPONSE_INVALID';
             return $this->failure($status, $objectRef);
         }
 
