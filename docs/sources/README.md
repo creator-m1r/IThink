@@ -199,3 +199,8 @@ Research index registration
 ## Research 114 — Goal Formation, Hierarchical Planning and Executive Control
 
 - [Research 114 — Goal Formation, Hierarchical Planning and Executive Control](114_GOAL_FORMATION_HIERARCHICAL_PLANNING_AND_EXECUTIVE_CONTROL.md) — 12 references on cognitive control, goal pursuit, hierarchical/automated planning, task switching, metareasoning and plan evaluation.
+
+
+## Research 115 — Decision Making, Deliberation and Choice Governance
+
+- [Research 115 — Decision Making, Deliberation and Choice Governance](115_DECISION_MAKING_DELIBERATION_AND_CHOICE_GOVERNANCE.md) — 12 references on bounded rationality, heuristics and biases, prospect theory, adaptive choice, multi-criteria decision analysis, preference elicitation and cognitive burden.
