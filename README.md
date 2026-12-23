@@ -819,3 +819,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Default worker counts: 2, 4, 8; configurable up to 32.
 - PHP lint/runtime: NOT_RUN; EXP-213 execution: NOT_STARTED; GitHub Actions / CI: NOT_INVOKED.
 - WAL, crash injection, real supervisor integration, production key lifecycle and remote fencing remain NOT_IMPLEMENTED.
+
+
+### AL-272-89 harness correction and WAL mode
+
+- Corrected worker argv contract: the worker receives 8 argv entries including the script path; database path and all following identities are now unpacked at their actual positions.
+- Added explicit worker-side SQLite journal-mode reporting and parent-side verification.
+- Harness accepts `php AGI_php/tests/al272_89_owner_gate_multiprocess.php [2,4,8,16,32] [DELETE|WAL]`.
+- WAL is marked PASS only if SQLite activates WAL and every worker independently observes WAL; otherwise the harness fails closed.
+- Runtime remains NOT_RUN; no assertion that DELETE or WAL concurrency has passed.
