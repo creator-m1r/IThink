@@ -356,3 +356,8 @@ AL-518 does not create a new general understanding engine, autonomous scientific
 ## 16. Maturity and verification boundary
 
 This is an L1 documentary architecture specification. The 100 invariants and 72 scenarios are proposed assurance obligations, not evidence of runtime correctness. No implementation, learner study, physical experiment, validated causal model, SQL execution, runtime integration, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-519 interface — transfer and counterfactual test integration
+
+AL-518 remains owner of transfer, generalization assurance and counterfactual semantics. AL-519 may request transfer, boundary and counterfactual tests to discriminate hypotheses; it must consume AL-518 validity receipts and keep hypothetical branches separate from factual state. A counterfactual or simulation output is not an empirical observation.

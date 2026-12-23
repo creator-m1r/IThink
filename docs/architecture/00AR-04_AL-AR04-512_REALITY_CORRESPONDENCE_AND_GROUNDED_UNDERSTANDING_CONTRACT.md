@@ -475,3 +475,8 @@ AL-512 remains owner of claim–target–evidence correspondence qualification a
 ## AL-514 interface contract — context-dependent property significance
 
 AL-512 remains owner of claim–target–evidence correspondence qualification and reality-grounded claim routes. AL-514 consumes AL-512's exact evidence-route and correspondence receipts when a property-significance assessment relies on a claim about a real target, measured condition or model correspondence. AL-514 adds the task/context-scoped property role and consequence trace; it does not reclassify claims, qualify reality status or substitute relevance for evidence support.
+
+
+## AL-519 interface — reality correspondence and evidence qualification
+
+AL-512 retains authority over reality correspondence and claim/evidence qualification. AL-519 submits versioned hypothesis, prediction, test-design, execution and evaluation records. Observations, interpretations, simulations, reports and hypotheses remain distinct evidence classes. A generated hypothesis cannot become a factual claim without the required evidence qualification and owner receipt.
