@@ -165,3 +165,5 @@
 - [80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md](80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md) — эмерджентные свойства, локальные уровни механизмов, различие агрегирования и организации, причинная эмерджентность, композиционная ошибка абстракции и границы AL-AR04-381.
 
 - [81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md](81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md) — cross-scale intervention correspondence vs. actual realization, implementation fidelity, treatment versions, delivery/receipt/adherence, interference and effect-attribution limits (AL-AR04-382).
+
+- [82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md](82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md) — joint intervention strategies, repeated/time-varying treatment, interaction scale, time-varying confounding, interference and estimand continuity (AL-AR04-383).
