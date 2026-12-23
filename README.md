@@ -501,3 +501,5 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [AL-AR04-501 — реконструкция структуры научной теории на масштабе целого документа](docs/architecture/00AR-04_AL-AR04-501_DOCUMENT_SCALE_THEORY_STRUCTURE_RECONSTRUCTION.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-415 (96 сценариев), Research 89 (16 источников).
 
 - [AL-AR04-502 — синтез принципов на основе реконструированных теорий из нескольких источников](docs/architecture/00AR-04_AL-AR04-502_THEORY_GROUNDED_CROSS_SOURCE_PRINCIPLE_SYNTHESIS.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-416 (96 сценариев), Research 90 (16 источников).
+
+- [AL-AR04-503 — диагностика объяснительной достаточности теорий и карта необъяснённых обязательств](docs/architecture/00AR-04_AL-AR04-503_EXPLANATORY_ADEQUACY_GAP_DIAGNOSIS.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-417 (96 сценариев), Research 91 (16 источников).
