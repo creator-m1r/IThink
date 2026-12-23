@@ -69,9 +69,6 @@
    URL: https://doi.org/10.1017/9781009672863.005  
    **Релевантность:** Recent discussion of theory-dependent observation, auxiliary assumptions, limits of simple falsification and Bayesian alternatives.
 
-17. **Stanford Encyclopedia of Philosophy. Scientific Method.**  
-   URL: https://plato.stanford.edu/entries/scientific-method/  
-   **Релевантность:** Scientific methods vary; theory building, models, experiments and inference are plural rather than a single fixed recipe.
 
 ## Synthesis records
 
