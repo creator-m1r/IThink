@@ -1218,3 +1218,8 @@ AL-113 remains owner of its defined cognitive-state, situation-awareness, state-
 ## AL-511 interface adoption — epistemic boundary assurance
 
 AL-113 remains owner of the unified cognitive state and World Model representation/synchronization contracts. AL-511 reads version-pinned world-model snapshots and their declared scope; it does not create a second world model, estimate state or write canonical model data. A coverage statement is always tied to the exact snapshot and cannot be carried forward after a relevant model revision without review.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-113 remains owner of observations, state estimation, situation representation and World Model synchronization. AL-512 consumes exact state/observation revisions, uncertainty, temporal scope and owner receipts when an empirical or measurement claim refers to the current world. AL-512 must not estimate state, infer missing observations or write canonical world-state facts.
