@@ -422,6 +422,7 @@ Emit reproducible findings, unresolved assumptions, downstream restrictions and 
 - **INV351-41:** An attribution-supported outcome may still rely on a contaminated or misaligned feedback channel.
 - **INV351-42:** Feedback-signal corrections remain with their statistical, sensor or domain owner.
 - **INV351-43:** AL-351 does not autonomously change learning rate, reward weights, model parameters or policy.
+- **INV351-44:** A single aggregate feedback-integrity score cannot override a blocking provenance, objective, exposure, evaluator or circularity finding.
 
 ## 12. Десять временных read-only projections
 
