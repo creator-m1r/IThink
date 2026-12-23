@@ -325,3 +325,6 @@ Research index registration
 
 
 | [183_TEMPORAL_INTELLIGENCE_EVENT_TIME_DISTRIBUTED_CLOCKS_CAUSALITY_FORECASTING.md](183_TEMPORAL_INTELLIGENCE_EVENT_TIME_DISTRIBUTED_CLOCKS_CAUSALITY_FORECASTING.md) | временные шкалы, ISO 8601, часовые домены, синхронизация распределённых часов, event-time/processing-time, bitemporal databases, event sourcing, interval algebra, причинность, forecasting, replay и temporal validation; AL-AR04-595 |
+
+
+| [184_MULTIMODAL_PERCEPTION_SENSOR_FUSION_ATTENTION_REALITY_GROUNDING.md](184_MULTIMODAL_PERCEPTION_SENSOR_FUSION_ATTENTION_REALITY_GROUNDING.md) | сенсорные модели и калибровка, ROS 2 sensor messages/time synchronization, coordinate frames, camera/IMU calibration, point clouds, cross-modal association, fusion, uncertainty, active perception, attention, object grounding, tactile/audio/vision, benchmark limitations; AL-AR04-596 |
