@@ -294,8 +294,6 @@ Return claim-level support, gaps, contradictions, defeaters, dependency concerns
 45. **INV411-45:** Case completeness is always relative to a declared scope, taxonomy and requirement baseline.
 46. **INV411-46:** AL-411 audits assurance-case integrity; it does not authoritatively determine the truth of physical or regulatory claims.
 
-46. **INV411-46:** The audit never equates structural completeness of a case with truth or adequacy of the underlying engineering proposition.
-
 ## 10. Transient read-only projections
 
 1. **`AssuranceCaseIdentityProjection`** — System-of-interest, configuration epoch, lifecycle, context, audience and intended decision.
@@ -313,6 +311,9 @@ Each projection is derived from source receipts and a fixed case revision. It is
 
 ## 11. Verdict vocabulary
 
+- `PASS` — the specific integrity obligation is satisfied for this scenario; no physical truth or certification is implied.
+- `CASE_VIEW_MUTATES_SOURCE` — an audience-specific report changes the authoritative case graph.
+- `WARRANT_APPLICABILITY_INCOMPLETE` — inference warrant lacks stated applicability conditions.
 - `ASSURANCE_CASE_SUPPORTED_WITHIN_SCOPE` — case structure and evidence support the stated bounded assurance argument; not a certification.
 - `ASSURANCE_CASE_CONDITIONAL` — support is bounded by explicit limitations, conditions or open findings.
 - `ASSURANCE_CASE_NOT_SUPPORTED` — material gaps, contradictions or invalid reasoning prevent support.
