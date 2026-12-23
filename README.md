@@ -659,3 +659,6 @@ README roadmap registration
 
 ## AL-AR04-549 — Hierarchical Planning and Adaptive Plan Repair
 - [AL-AR04-549 — иерархическое планирование, контрфактическая симуляция и адаптивный ремонт планов](docs/architecture/00AR-04_AL-AR04-549_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_ADAPTIVE_PLAN_REPAIR.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-549 (84 сценария, все NOT_STARTED), Research 137 (15 источников). Hierarchical decomposition, counterfactual branches, prediction uncertainty, robustness, execution monitoring and plan repair/replanning; L1 documentary specification; depends on AL-548.
+
+## AL-AR04-550 — Predictive World Modeling and Reality Synchronization
+- [AL-AR04-550 — предиктивная модель мира, причинное открытие и синхронизация с реальностью](docs/architecture/00AR-04_AL-AR04-550_PREDICTIVE_WORLD_MODELING_CAUSAL_DISCOVERY_REALITY_SYNCHRONIZATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-550 (84 сценария, все NOT_STARTED), Research 138 (15 источников). Evidence provenance, temporal belief states, causal identifiability, predictive dynamics, drift detection and governed reality synchronization; L1 documentary specification; depends on AL-549.
