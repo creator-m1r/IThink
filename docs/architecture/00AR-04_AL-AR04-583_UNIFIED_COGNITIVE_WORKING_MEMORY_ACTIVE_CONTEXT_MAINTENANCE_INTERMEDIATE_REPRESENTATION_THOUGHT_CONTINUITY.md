@@ -218,6 +218,10 @@ Define reproducible workloads for retention, updating, binding, interference, mu
 
 Certify working-memory behavior only within declared workload, capacity, concurrency, privacy, latency and recovery envelope.
 
+### AL583.40 — Lifecycle and readiness certification
+
+Certify working-memory behavior only within declared workload, capacity, concurrency, privacy, latency, retrieval and recovery envelopes. Re-certification is required when schemas, policies, storage backends, task domains or resource platforms change outside the validated scope.
+
 ## 11. Integration contracts
 
 - AL-582 provides focus, priority, interruption and resource-allocation signals; working memory reports pressure and switch readiness without overriding attention policy.
