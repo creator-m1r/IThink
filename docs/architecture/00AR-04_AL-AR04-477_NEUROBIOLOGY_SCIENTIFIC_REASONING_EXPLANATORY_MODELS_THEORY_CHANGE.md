@@ -482,3 +482,8 @@ AL-526 may use scientific models to evaluate plan feasibility and consequences. 
 ## AL-527 interface — scientific validity of decision models
 
 AL-527 may use scientific models to predict consequences, but AL-477 retains scientific and mechanistic validity review. Formal decision-analysis methods and behavioral findings have domain limits; they do not prove a universal model of human judgment or normative correctness.
+
+
+## AL-527 interface — scientific validity of decision models
+
+AL-527 may use scientific models to predict consequences, but AL-477 retains scientific and mechanistic validity review. Formal decision-analysis methods and behavioral findings have domain limits; they do not prove a universal model of human judgment or normative correctness.
