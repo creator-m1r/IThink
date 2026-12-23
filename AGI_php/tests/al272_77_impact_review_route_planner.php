@@ -1,0 +1,112 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/autoload.php';
+
+use IThink\AgiPhp\Analysis\CanonicalOwnerResolver;
+use IThink\AgiPhp\Analysis\CompetencyRequirementResolver;
+use IThink\AgiPhp\Analysis\ImpactReviewRoutePlanner;
+use IThink\AgiPhp\Analysis\ReviewObligationBuilder;
+use IThink\AgiPhp\Analysis\ReviewRouteConflictAnalyzer;
+
+function al27277Check(bool $condition,string $message):void
+{
+    if(!$condition) throw new RuntimeException('AL-272-77 ROUTE PLANNER TEST FAIL: '.$message);
+}
+
+$ref=['owner_id'=>'memory_core','object_type'=>'derived_insight_dossier','stable_id'=>'DID-ROUTE-01','revision_id'=>4];
+$hash=str_repeat('a',64);
+$declaration=[
+    'status'=>'DECLARED',
+    'declaration'=>[
+        'schema_version'=>'1.0.0',
+        'canonical_owner_id'=>'owner-causal-lab',
+        'requirements'=>[
+            [
+                'requirement_id'=>'REQ-CAUSAL-01',
+                'review_type'=>'CAUSAL_REVIEW',
+                'competency_ids'=>['causal-inference','experimental-design'],
+                'reason_code'=>'CAUSAL_DERIVATION_DEPENDENCY',
+            ],
+        ],
+    ],
+];
+$assessment=[
+    'status'=>'DEPENDENCY_IMPACT_ASSESSMENT_COMPLETE',
+    'claim_truth_changed'=>false,
+    'graph'=>[
+        'paths'=>[[
+            'seed_object_ref'=>$ref,
+            'dependent_object_ref'=>$ref,
+            'edge_ids'=>['edge-1'],
+        ]],
+    ],
+    'counts'=>['discovered_dossiers'=>1],
+    'verified_dossiers'=>[[
+        'object_ref'=>$ref,
+        'content_hash'=>$hash,
+        'review_routing_declaration'=>$declaration,
+    ]],
+    'unresolved_dossiers'=>[],
+];
+$owners=[
+    'owner-causal-lab'=>[
+        'owner_id'=>'owner-causal-lab',
+        'owner_type'=>'RESEARCH_GROUP',
+        'authority_ref'=>'registry://owners/owner-causal-lab',
+        'status'=>'ACTIVE',
+    ],
+];
+$competencies=[
+    'causal-inference'=>[
+        'competency_id'=>'causal-inference',
+        'taxonomy_version'=>'1.2.0',
+        'definition_ref'=>'taxonomy://competencies/causal-inference',
+        'status'=>'ACTIVE',
+    ],
+    'experimental-design'=>[
+        'competency_id'=>'experimental-design',
+        'taxonomy_version'=>'1.2.0',
+        'definition_ref'=>'taxonomy://competencies/experimental-design',
+        'status'=>'ACTIVE',
+    ],
+];
+$planner=new ImpactReviewRoutePlanner(
+    new CanonicalOwnerResolver(),
+    new CompetencyRequirementResolver(),
+    new ReviewObligationBuilder(),
+    new ReviewRouteConflictAnalyzer()
+);
+$result=$planner->plan($assessment,$owners,$competencies);
+al27277Check($result['status']==='REVIEW_ROUTE_PLAN_COMPLETE','complete exact assessment and explicit registries produce complete route plan');
+al27277Check($result['counts']['obligations']===1 && $result['counts']['ready_proposals']===1,'one declared review requirement produces one ready proposal');
+al27277Check($result['obligations'][0]['canonical_owner']['owner_id']==='owner-causal-lab','canonical owner is resolved from explicit owner directory');
+al27277Check(count($result['obligations'][0]['competencies'])===2,'all declared active competencies are resolved');
+al27277Check($result['obligations'][0]['impact_path_ids']!==[],'exact impact path evidence is attached');
+al27277Check($result['dispatch_status']==='NOT_DISPATCHED' && $result['approval_status']==='NOT_REQUESTED','route planning neither dispatches nor requests approval');
+al27277Check($result['execution_authorized']===false && $result['claim_truth_changed']===false,'route planning grants no execution authority and changes no truth');
+$repeat=$planner->plan($assessment,$owners,$competencies);
+al27277Check($repeat['obligations'][0]['obligation_id']===$result['obligations'][0]['obligation_id'],'obligation identity is deterministic');
+
+$missingOwner=$planner->plan($assessment,[],$competencies);
+al27277Check($missingOwner['status']==='REVIEW_ROUTE_PLAN_INCOMPLETE' && $missingOwner['counts']['unroutable_dossiers']===1,'missing canonical owner blocks route creation');
+
+$missingCompetency=$planner->plan($assessment,$owners,[]);
+al27277Check($missingCompetency['counts']['blocked_proposals']===1 && $missingCompetency['obligations'][0]['status']==='ROUTE_PROPOSAL_BLOCKED','unknown competency blocks proposal readiness');
+
+$noDeclaration=$assessment;
+$noDeclaration['verified_dossiers'][0]['review_routing_declaration']=['status'=>'NOT_DECLARED','declaration'=>null];
+$noRoute=$planner->plan($noDeclaration,$owners,$competencies);
+al27277Check($noRoute['counts']['unroutable_dossiers']===1 && $noRoute['obligations']===[],'undeclared routing requirements are not guessed');
+
+$partial=$assessment;
+$partial['status']='DEPENDENCY_IMPACT_ASSESSMENT_INCOMPLETE';
+$partialResult=$planner->plan($partial,$owners,$competencies);
+al27277Check($partialResult['status']==='REVIEW_ROUTE_PLAN_INCOMPLETE','incomplete impact closure cannot produce complete route plan');
+
+$conflictAnalyzer=new ReviewRouteConflictAnalyzer();
+$duplicate=$result['obligations'][0];
+$conflict=$conflictAnalyzer->analyze([$duplicate,$duplicate]);
+al27277Check($conflict['conflicts_present']===true,'duplicate obligation records are surfaced as conflicts');
+
+echo "AL-272-77 ImpactReviewRoutePlanner: PASS (12 assertions)\\n";
