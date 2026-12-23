@@ -1745,3 +1745,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of declared multi-sensor redundancy and voter contracts: truth table, input eligibility, stale/invalid/abstaining states, quorum, tie, timing, common-cause assumptions, disagreement preservation and downstream claim scope.
 - Non-duplication: AL-115 retains multisensory fusion/source segregation; AL-233 retains general dependency graphs and minimal cut sets; AL-345 retains cross-model shared-cause diagnosis; AL-397 retains sensor diagnostic coverage. AL-398 does not implement a voter, fuse data, diagnose faults, reconfigure channels, authorize action or certify safety.
 - EXP-311: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-399 — Sensor Channel Lifecycle, Requalification & Return-to-Service Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-399_SENSOR_CHANNEL_LIFECYCLE_REQUALIFICATION_AND_RETURN_TO_SERVICE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL399.01–AL399.36; 44 invariants INV399-01–INV399-44; 10 transient read-only projections; EXP-312 contains 84 scenarios T312-001–T312-084.
+- Research 98: IEC 61511 maintenance/bypass/operation requirements, lifecycle guidance, change management, revalidation after maintenance/replacement, bypass indication and compensating measures.
+- Scope: read-only audit of sensor-channel identity and lifecycle from fault suspicion/isolation/bypass through maintenance, repair/replacement, requalification, authority, realized consumer re-entry and first fresh post-event observations.
+- Non-duplication: AL-396 owns acquisition/sampling/source substitution; AL-397 owns diagnostic coverage and diagnostic restoration; AL-361 owns source epoch bridging and first fresh evidence; AL-398 owns voter semantics and per-event input eligibility; AL-145 owns diagnosis and repair governance; AL-360 owns cognitive/runtime re-entry.
+- AL-399 does not isolate, repair, calibrate, reconfigure, requalify, authorize or return a live channel to service.
+- EXP-312: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
