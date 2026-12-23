@@ -22,6 +22,11 @@ AL-460 is a capability of the one unified cognitive identity (AL-073), not a sec
 - AL-103/436 specify language grounding and semantic integration.
 - AL-423 remains the sole canonical World Model.
 - AL-418 owns episodic memory governance; AL-413 owns durable knowledge governance.
+- AL-459 owns organism-level physiology and inter-organ integration; AL-460 models neural systems and neural mechanisms without duplicating whole-organism physiology.
+- AL-458 owns cellular systems; AL-457 owns biomolecular and enzyme mechanisms; AL-450 owns mechanics and physical movement.
+- AL-421 owns claim quality and evidence calibration; AL-429 owns scientific experiment design; AL-443 owns belief revision and contradiction reconciliation.
+- AL-434 owns cognitive/runtime homeostasis and resource regulation; AL-460's neural homeostasis is biological subject matter, not a second runtime regulator.
+- AL-417 owns real-world action authorization and intervention boundaries.
 - AL-460 may inform cognitive design hypotheses but cannot silently replace, duplicate or biologize existing cognitive algorithms.
 
 A neuron is not a software object with one fixed semantic role. A synapse is not a database edge. Neural firing is not equivalent to a proposition, belief, thought or conscious experience. Biological similarity is a hypothesis source, not proof of computational equivalence.
