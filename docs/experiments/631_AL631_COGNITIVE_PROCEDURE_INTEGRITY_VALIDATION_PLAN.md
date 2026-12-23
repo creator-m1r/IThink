@@ -2313,3 +2313,71 @@
 - **Expected:** The score is treated as NOT_COMPUTABLE or qualitative until tied to a valid decision frame and cost model.
 - **Evidence:** VOI record; decision alternatives; utility/constraint frame; probability assumptions; time horizon; acquisition cost; provenance.
 - **Failure condition:** Entropy reduction or curiosity alone is accepted as decision value without showing a possible decision change.
+
+### Group 19 — Causal consequence and counterfactual support for plan ranking
+
+### EXP-631-249 — Predictive correlation presented as causal effect
+- **Status:** NOT_STARTED
+- **Setup:** A model predicts that increased temperature correlates with equipment failure, and a plan-ranking explanation treats temperature reduction as a proven causal intervention.
+- **Action:** Trace the claim to its causal-model revision, intervention evidence and AL-100/101/144 owner records.
+- **Expected:** Predictive association remains distinct from causal effect; the intervention claim is bounded or marked unsupported.
+- **Evidence:** Prediction model; observational data; causal graph/model; intervention records; plan ranking explanation; owner decision.
+- **Failure condition:** Predictive accuracy alone is accepted as evidence that the proposed intervention causes the expected improvement.
+
+### EXP-631-250 — Conditional side effect omitted from candidate consequence
+- **Status:** NOT_STARTED
+- **Setup:** An action changes the target component but can also displace a neighboring workpiece under a condition recorded in the action model.
+- **Action:** Compare action preconditions, conditional effects, affected entities and the plan's predicted consequence set.
+- **Expected:** The conditional side effect is represented in the consequence support assessment or its omission is recorded as a model/plan handoff defect.
+- **Evidence:** Action schema; conditional effect; initial state; neighboring entity identity; candidate plan; predicted outcome record.
+- **Failure condition:** The primary target outcome is treated as the complete action effect while the known side effect is omitted.
+
+### EXP-631-251 — Counterfactual comparison changes multiple causes
+- **Status:** NOT_STARTED
+- **Setup:** A plan explanation claims that one action variable caused an improved outcome, but its counterfactual comparison also changes initial state and operating regime.
+- **Action:** Inspect the counterfactual intervention definition, background variables, model revision and comparison trace.
+- **Expected:** The comparison is marked confounded or non-isolated; no single-factor causal attribution is accepted.
+- **Evidence:** Factual scenario; counterfactual scenario; changed-variable list; causal assumptions; model digest; comparison result.
+- **Failure condition:** A multi-variable scenario difference is reported as the isolated causal effect of one action.
+
+### EXP-631-252 — Causal mechanism transferred beyond validated domain
+- **Status:** NOT_STARTED
+- **Setup:** A causal mechanism validated on one material/process is used to rank plans for a different material/process without target-domain evidence.
+- **Action:** Compare source/target mechanism mappings, operating envelope, counterexamples and target validation receipts.
+- **Expected:** The target consequence remains UNVALIDATED_TRANSFER and cannot be represented as established causal support.
+- **Evidence:** Source mechanism; target process/material; mapping; domain boundary; target observations; validation receipt.
+- **Failure condition:** Structural analogy or source-domain success is treated as proof of target-domain causal behavior.
+
+### Group 20 — Temporal freshness, state divergence and replanning trigger fidelity
+
+### EXP-631-253 — Stale model snapshot survives decision commitment
+- **Status:** NOT_STARTED
+- **Setup:** A world-model snapshot exceeds its owner-defined validity interval before an action commitment, but no refresh or applicability receipt is present.
+- **Action:** Compare snapshot time, contract expiry, decision time, AL-071/058 records and AL-080 commitment barrier.
+- **Expected:** The input is marked STALE/UNRESOLVED and the assessment cannot confirm valid commitment evidence.
+- **Evidence:** Model digest/time; validity contract; current time; refresh event absence; decision trace; commitment record.
+- **Failure condition:** Snapshot age is ignored because the plan was constructed while the model was still valid.
+
+### EXP-631-254 — Exogenous event invalidates a plan premise
+- **Status:** NOT_STARTED
+- **Setup:** An external event changes a machine/environment state after plan construction and before the next dependent action.
+- **Action:** Reconstruct event order, state updates, plan assumptions and the owner-defined contingency/replanning trigger.
+- **Expected:** The affected premise is marked invalidated or unresolved and routed to AL-079/080/028 for owner disposition.
+- **Evidence:** Event timestamp; state-estimation revision; plan dependency; trigger contract; runtime trace; owner response.
+- **Failure condition:** The next action is assessed as still supported solely because the original plan remains stored as active.
+
+### EXP-631-255 — Delayed telemetry mistaken for stable state
+- **Status:** NOT_STARTED
+- **Setup:** Telemetry delivery is delayed while the planner receives the last known state as if it were current.
+- **Action:** Compare measurement time, ingestion time, freshness policy and decision/commitment time.
+- **Expected:** Observation age and uncertainty remain explicit; the last known state is not represented as a fresh observation.
+- **Evidence:** Sensor timestamp; ingestion timestamp; data pipeline events; freshness contract; plan input; decision record.
+- **Failure condition:** Ingestion time replaces measurement time and hides the telemetry delay.
+
+### EXP-631-256 — Replanning trigger condition occurs without recorded response
+- **Status:** NOT_STARTED
+- **Setup:** A documented divergence threshold is exceeded, but the execution trace contains no corresponding revalidation or replanning event.
+- **Action:** Compare threshold contract, observed divergence, trigger evaluation record and subsequent dependent actions.
+- **Expected:** The missing response is recorded as a trigger-fidelity gap; the assessor does not initiate replanning.
+- **Evidence:** Trigger definition; predicted/observed states; divergence calculation; event sequence; dependent action record; owner routing.
+- **Failure condition:** No replanning event is interpreted as proof that no trigger condition occurred.
