@@ -804,3 +804,7 @@ README roadmap registration
 
 ## AL-AR04-588 — Unified Cognitive Learning
 - [AL-AR04-588 — experience integration, knowledge acquisition and governed adaptation](docs/architecture/00AR-04_AL-AR04-588_UNIFIED_COGNITIVE_LEARNING_EXPERIENCE_INTEGRATION_KNOWLEDGE_ACQUISITION_GOVERNED_ADAPTATION.md) — 40 процедур, 275 уникальных последовательных инвариантов, 15 read-only views, EXP-588 (120 сценариев, все NOT_STARTED), Research 176 (28 источников). L1 documentary specification; candidate learning and canonical promotion remain separate.
+
+
+## AL-AR04-589 — Unified Cognitive Scientific Inquiry
+- [AL-AR04-589 — active discovery, experiment design and evidence synthesis](docs/architecture/00AR-04_AL-AR04-589_UNIFIED_COGNITIVE_SCIENTIFIC_INQUIRY_ACTIVE_DISCOVERY_EXPERIMENT_DESIGN_EVIDENCE_SYNTHESIS.md) — 40 процедур, 275 уникальных последовательных инвариантов, 15 read-only views, EXP-589 (120 сценариев, все NOT_STARTED), Research 177 (28 источников). L1 documentary specification; research protocols do not authorize execution.
