@@ -1635,3 +1635,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of episode identity, action/exposure, delayed and unintended outcomes, prediction/outcome alignment, temporal credit ambiguity, causal claim boundaries, evidence independence, generalization limits and routing of experience-derived candidates to canonical knowledge owners.
 - Strict non-duplication: AL-370 owns metacognitive control/feedback handoff; AL-382 owns actual intervention realization/fidelity; AL-327/214 own causal identification/counterfactual simulation; AL-131 owns belief revision; AL-243 owns candidate extraction/admission/World Model projection; AL-245 owns memory consolidation; AL-330 owns governed revision; AL-374/375 own historical as-of knowledge/self-knowledge; AL-367 owns downstream correction obligations. AL-387 admits no knowledge and updates no memory, belief, model or policy.
 - EXP-300: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-388 — Counterfactual Past Reconstruction, Regret Reasoning & Source-Separation Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-388_COUNTERFACTUAL_PAST_RECONSTRUCTION_REGRET_REASONING_AND_SOURCE_SEPARATION_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL388.01–AL388.36; 44 invariants INV388-01–INV388-44; 10 transient read-only projections; EXP-301 contains 84 scenarios T301-001–T301-084.
+- Research 87: `docs/sources/87_EPISODIC_COUNTERFACTUAL_THINKING_CONSTRUCTIVE_MEMORY_SOURCE_MONITORING_HINDSIGHT_AND_REGRET.md`.
+- Scope: read-only audit of factual episode anchoring, decision-time vs hindsight information, alternative branch identity/mutations, baseline and simulation provenance, observed vs hypothetical outcomes, regret semantics, source monitoring and safe transfer of lessons to future planning.
+- Strict non-duplication: AL-214 owns counterfactual world construction/simulation; AL-218 owns counterfactual memory/source monitoring/consolidation; AL-378 owns cross-formalism semantic equivalence; AL-327 owns causal estimands/identification; AL-387 owns consequence and experience-to-knowledge audit; AL-386 owns evidence-to-decision governance. AL-388 does not simulate, calculate regret, rewrite memory, revise beliefs or choose actions.
+- EXP-301: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
