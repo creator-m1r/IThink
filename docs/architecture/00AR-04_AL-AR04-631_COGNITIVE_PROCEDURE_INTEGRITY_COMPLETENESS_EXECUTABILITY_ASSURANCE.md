@@ -520,7 +520,7 @@ The assessment may revisit a procedure when a previously unresolved definition b
 
 The assessment may expose 26 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt.
 
-Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs.
+Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs. The complete invariant catalogue and projection identifiers are defined in [AL-631 integrity invariants and projections](../experiments/631_AL631_PROCEDURE_INTEGRITY_INVARIANTS_AND_PROJECTIONS.md); the scenario-specific validation designs are in [EXP-631](../experiments/631_AL631_COGNITIVE_PROCEDURE_INTEGRITY_VALIDATION_PLAN.md).
 
 ## 11. Explicit non-goals
 
