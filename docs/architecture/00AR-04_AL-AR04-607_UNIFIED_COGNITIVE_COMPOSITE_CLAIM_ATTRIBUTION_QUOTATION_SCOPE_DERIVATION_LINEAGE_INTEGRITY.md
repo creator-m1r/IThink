@@ -67,7 +67,7 @@ These are audit projections over owner-native records, not new canonical storage
 - **AttributionManifest:** covered_output_spans[], uncovered_spans[], source versions, derivation edges, role bindings, scope deltas, access decisions, owner receipts, unresolved gaps and explicit non-claims.
 - **AttributionClosureReceipt:** audit_id, covered_scope, manifest_ref, findings[], owner_request_refs[], unresolved_items[], closure_class and closure_time.
 
-## 6. Thirty-six detailed procedures
+## 6. Thirty-eight detailed procedures
 
 ### AL607.01 — Establish bounded attribution audit
 
@@ -842,7 +842,7 @@ These are audit projections over owner-native records, not new canonical storage
 
 ## 8. Maturity and verification boundary
 
-L1 documentary architecture only. The 36 procedures, 360 invariants, 36 read-only projections and 144 validation scenarios are authored design artifacts. All scenarios are NOT_STARTED. No runtime span aligner, source repository, provenance database, quote detector, translation evaluator, semantic rewriting engine, database migration or production integration is implemented or claimed. No GitHub Actions workflow is added or invoked.
+L1 documentary architecture only. The 38 procedures, 380 invariants, 38 read-only projections and 152 validation scenarios are authored design artifacts. All scenarios are NOT_STARTED. No runtime span aligner, source repository, provenance database, quote detector, translation evaluator, semantic rewriting engine, database migration or production integration is implemented or claimed. No GitHub Actions workflow is added or invoked.
 
 ## 9. Research limitations
 
