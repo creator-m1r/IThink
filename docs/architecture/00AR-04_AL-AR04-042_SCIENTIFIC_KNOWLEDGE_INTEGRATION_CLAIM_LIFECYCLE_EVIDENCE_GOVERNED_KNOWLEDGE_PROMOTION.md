@@ -1341,3 +1341,8 @@ AL-AR04-042 описан как L1 инженерная спецификация
 ## AL-510 interface adoption — cross-representation change coordination
 
 AL-042 remains the canonical owner of claim identity, revision, evidence admission, lifecycle status, promotion/demotion, supersession, retraction and intended-use authorization for claims. AL-510 does not duplicate these state machines or promotion criteria. It submits owner-specific claim change requests with exact discovery package, before-state snapshot, typed delta, dependency impact, applicability and verification obligations. AL-042 decides whether a claim is admitted, revised, promoted, restricted, superseded or retracted. A completed AL-510 dossier cannot override a blocked or rejected AL-042 claim transition.
+
+
+## AL-510 interface adoption — discovery-to-world-model evolution
+
+AL-042 remains the canonical owner of claim identity, revision, evidence admission, lifecycle status, promotion/demotion, supersession, retraction and intended-use authorization for claims. AL-510 does not duplicate these state machines or promotion criteria. It submits owner-specific claim change requests with exact discovery package, before-state snapshot, typed delta, dependency impact, applicability and verification obligations. AL-042 decides whether a claim is admitted, revised, promoted, restricted, superseded or retracted. A completed AL-510 dossier cannot override a blocked or rejected AL-042 claim transition.
