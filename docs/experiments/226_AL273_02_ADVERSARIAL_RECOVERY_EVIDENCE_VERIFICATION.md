@@ -32,3 +32,8 @@ Snapshot participant advancement, duplicate physical Memory Core events, WAL reo
 ## Runtime
 
 NOT_RUN because pdo_sqlite is absent from the current PHP environment. CI NOT_INVOKED. No test pass is claimed.
+
+
+## Expected assertions
+
+12 negative-case helper invocations plus 5 direct positive-state assertions yield 17 expected AL-273-02 assertion executions when every tampering attempt is rejected with its exact expected error.
