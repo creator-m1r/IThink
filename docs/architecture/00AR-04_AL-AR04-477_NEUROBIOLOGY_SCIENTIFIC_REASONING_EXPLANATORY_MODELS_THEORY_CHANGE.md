@@ -447,3 +447,8 @@ AL-477 retains scientific reasoning, mechanistic model validity and theory-chang
 ## AL-521 interface — theory conflict and mechanistic review
 
 AL-477 retains scientific/mechanistic model validity and theory-change review. AL-521 detects incompatibilities among model assertions, assumptions, predictions and observations, and localizes the shared comparison scope. AL-477 evaluates model implications; a conflict episode or four-valued state does not establish a theory's falsity.
+
+
+## AL-522 interface — mechanism and theory validity
+
+AL-477 retains scientific/mechanistic model validity and theory review. AL-522 provides traceable mechanism representations, intermediate signatures, causal graphs and competing structural models. AL-477 evaluates explanatory adequacy and scientific validity; mechanistic narrative plausibility alone is insufficient.
