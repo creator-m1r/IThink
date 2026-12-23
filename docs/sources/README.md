@@ -435,3 +435,8 @@ Research index registration
 ## Research 212 — Requirement-level runtime safety evidence closure
 
 - [Research 212](212_REQUIREMENT_RUNTIME_SAFETY_EVIDENCE_CLOSURE.md) — 10 CLESA, NASA, STPA, IEC, ISO, NIST, W3C PROV-O, GSN, assurance-case engineering and ModelPlex sources; AL-AR04-624.
+
+
+## Research 213 — Runtime Assumption Validity and Context Reconciliation
+
+- [Research 213](213_RUNTIME_ASSUMPTION_VALIDITY_CONTEXT_RECONCILIATION.md) — 10 sources on safety condition monitoring, runtime safety contracts, dynamic assurance cases, evidence invalidation, operational design domains and continuous assurance; AL-AR04-625.
