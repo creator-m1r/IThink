@@ -102,7 +102,7 @@ Authored assertions are not executed test results. PHP runtime is NOT_RUN; CI is
 
 - Execute the test script with PDO SQLite enabled.
 - Add file-backed DELETE and WAL integration runs with concurrent writer processes.
-- Define a durable, versioned Recovery Receipt manifest schema and verify that the expected participant/event manifest is itself authenticated and immutable.
+- AL-272-96 now defines the versioned Recovery Receipt Manifest Contract and canonical integrity hash. Persisting the sealed contract before execution, authenticating its AL-182/AL-257 provenance, and binding it into the immutable Receipt content remain pending.
 - Bind database identity to a trusted local installation/database-file identity mechanism; a caller-supplied string alone is not proof.
 - Add explicit maximum manifest/event bounds and query-plan measurements for large ledgers.
 - Test behavior under SQLITE_BUSY, process termination during snapshot acquisition, and database replacement between connection creation and read.
