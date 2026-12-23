@@ -84,7 +84,10 @@ final class OwnerCircuitBreakerStateService
         if ($state['state'] === 'HALF_OPEN') {
             foreach ($state['probe_claims'] as $claim) {
                 if (($claim['request_id'] ?? null) === $requestId) {
-                    return $this->authorizationResult('PERMITTED_HALF_OPEN_PROBE', $ownerId, $state, $requestId);
+                    $status = ($claim['status'] ?? 'CLAIMED') === 'CLAIMED'
+                        ? 'PERMITTED_HALF_OPEN_PROBE'
+                        : 'BLOCKED_PROBE_ALREADY_COMPLETED';
+                    return $this->authorizationResult($status, $ownerId, $state, $requestId);
                 }
             }
             if (count($state['probe_claims']) >= $p['half_open_max_probes']) {
@@ -97,6 +100,7 @@ final class OwnerCircuitBreakerStateService
                 'request_id' => $requestId,
                 'claimed_at' => $nowUtc->format('Y-m-d\TH:i:s\Z'),
                 'claimed_by' => $actor,
+                'status' => 'CLAIMED',
             ];
             $state = $this->appendEvent($ownerId, $state, [
                 'event_kind' => 'HALF_OPEN_PROBE_CLAIMED',
@@ -198,7 +202,7 @@ final class OwnerCircuitBreakerStateService
                 $next['event_kind'] = 'HALF_OPEN_FAILED_REOPENED';
             } else {
                 $next['half_open_successes'] = $state['half_open_successes'] + 1;
-                $next['probe_claims'] = $this->removeClaim($state['probe_claims'], $requestId);
+                $next['probe_claims'] = $this->completeClaim($state['probe_claims'], $requestId, 'COMPLETED_SUCCESS');
                 if ($next['half_open_successes'] >= $p['half_open_successes_to_close']) {
                     $next['state'] = 'CLOSED';
                     $next['consecutive_failures'] = 0;
@@ -353,11 +357,18 @@ final class OwnerCircuitBreakerStateService
             }
             $event = $record['content'];
             if (($event['owner_id'] ?? null) !== $ownerId
-                || ($event['sequence'] ?? null) !== count($events) + 1
+                || !is_int($event['sequence'] ?? null)
                 || ($event['event_id'] ?? null) !== $record['record_id']) {
                 throw new InvalidArgumentException('AL27286_EVENT_SEQUENCE_INVALID');
             }
             $events[] = $event;
+        }
+
+        usort($events, static fn (array $a, array $b): int => $a['sequence'] <=> $b['sequence']);
+        foreach ($events as $index => $event) {
+            if ($event['sequence'] !== $index + 1) {
+                throw new InvalidArgumentException('AL27286_EVENT_SEQUENCE_GAP');
+            }
         }
 
         $state = $this->initialState();
@@ -498,12 +509,15 @@ final class OwnerCircuitBreakerStateService
     /** @param list<array<string,mixed>> $claims
      *  @return list<array<string,mixed>>
      */
-    private function removeClaim(array $claims, string $requestId): array
+    private function completeClaim(array $claims, string $requestId, string $status): array
     {
-        return array_values(array_filter(
-            $claims,
-            static fn (array $claim): bool => ($claim['request_id'] ?? null) !== $requestId
-        ));
+        foreach ($claims as &$claim) {
+            if (($claim['request_id'] ?? null) === $requestId) {
+                $claim['status'] = $status;
+            }
+        }
+        unset($claim);
+        return $claims;
     }
 
     /** @return array<string,int> */
