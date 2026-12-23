@@ -53,6 +53,7 @@
 | [34_COGNITIVE_SKILL_ACQUISITION_PROCEDURAL_LEARNING_TRANSFER.md](34_COGNITIVE_SKILL_ACQUISITION_PROCEDURAL_LEARNING_TRANSFER.md) | cognitive skill acquisition, declarative-to-procedural learning, worked examples, action-model induction, demonstration learning, transfer and competence calibration; AL-AR04-446 |
 | [35_META_LEARNING_SELF_REGULATED_LEARNING_STRATEGY_ADAPTATION.md](35_META_LEARNING_SELF_REGULATED_LEARNING_STRATEGY_ADAPTATION.md) | self-regulated learning, meta-learning, strategy selection/adaptation, monitoring, causal attribution and transfer; AL-AR04-447 |
 | [36_PREDICTIVE_PROCESSING_WORLD_MODELS_COUNTERFACTUAL_SIMULATION.md](36_PREDICTIVE_PROCESSING_WORLD_MODELS_COUNTERFACTUAL_SIMULATION.md) | predictive processing, predictive world models, counterfactual simulation, model validation and structural coherence; AL-AR04-448 |
+| [37_SPATIOTEMPORAL_REASONING_EVENT_CALCULI_DYNAMIC_SCENES.md](37_SPATIOTEMPORAL_REASONING_EVENT_CALCULI_DYNAMIC_SCENES.md) | spatiotemporal reasoning, temporal interval/event calculi, spatial relations, dynamic scenes and motion; AL-AR04-449 |
 
 
 - [Принцип преобразования исторического опыта человечества в проверяемые созидательные знания](../principles/HUMANITY_KNOWLEDGE_CONVERSION_PRINCIPLE.md) — обязательная трассировка источника, метода и гражданского применения; оценка риска, доказательств, контрпримеров и независимая валидация.
