@@ -1407,3 +1407,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт forecast engine, prediction-error engine, change-point detector, causal diagnosis engine, hypothesis manager или World Model. Переиспользует AL-095/107/113/130/131/145/146/176/217/237/272-37/330/357/358/359/360/361.
 - Research 61: `docs/sources/61_POST_RECOVERY_FORECAST_VALIDITY_PROPER_SCORING_OBSERVATION_QUALITY_AND_PREDICTION_ERROR_INTERPRETATION.md`.
 - EXP-275: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-363 — Post-Recovery Research Episode Continuity & Protocol Integrity Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-363_POST_RECOVERY_RESEARCH_EPISODE_CONTINUITY_AND_PROTOCOL_INTEGRITY_AUDIT.md`.
+- 36 алгоритмов AL363.01–AL363.36; 44 инварианта INV363-01–INV363-44; 10 transient read-only projections; EXP-276 содержит 84 сценария T276-001–T276-084.
+- AL-363 — read-only cross-owner audit of whether an interrupted scientific inquiry can continue after recovery without silently changing its research question, hypothesis/assumption lineage, evidence frontiers, preregistration, protocol amendments, experiment run, outcome exposure, analysis history or open questions. Separates continuation from independent replication and verifies execution idempotency/checkpoint state before any owner considers resumption.
+- Не создаёт второй research workflow, hypothesis ledger, experiment runner, evidence store, protocol manager, belief revision engine, executor или approval gate. Переиспользует AL-040/036/130/131/137/231/272-39/360/361/362 и ALG-LOGIC-004.
+- Research 62: `docs/sources/62_RESEARCH_EPISODE_CONTINUITY_PREREGISTRATION_AND_BELIEF_MAINTENANCE.md`.
+- EXP-276: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
