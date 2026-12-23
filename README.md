@@ -1416,3 +1416,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Не создаёт второй research workflow, hypothesis ledger, experiment runner, evidence store, protocol manager, belief revision engine, executor или approval gate. Переиспользует AL-040/036/130/131/137/231/272-39/360/361/362 и ALG-LOGIC-004.
 - Research 62: `docs/sources/62_RESEARCH_EPISODE_CONTINUITY_PREREGISTRATION_AND_BELIEF_MAINTENANCE.md`.
 - EXP-276: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-364 — Research Action Selection Fidelity & Information-Value Alignment Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-364_RESEARCH_ACTION_SELECTION_FIDELITY_AND_INFORMATION_VALUE_ALIGNMENT_AUDIT.md`.
+- 36 алгоритмов AL364.01–AL364.36; 44 инварианта INV364-01–INV364-44; 10 transient read-only projections; EXP-277 содержит 84 сценария T277-001–T277-084.
+- AL-364 — read-only cross-owner audit of alignment among canonical research question, knowledge gap, declared information target, candidate manifest, acquisition criterion, expected outcomes, cost/risk/authority envelope, actual acquisition and downstream relevance. Detects target drift, EIG/VOI conflation, parameter-vs-predictive target mismatch, candidate omissions, source dependence, hidden scalarization, convenience/confirmation bias, plan/dispatch divergence and unjustified stopping.
+- Не создаёт curiosity engine, question manager, gap registry, EIG/VOI calculator, active-learning policy, experiment designer, search engine, source evaluator, acquisition executor, evidence store, belief updater или approval gate. Переиспользует AL-234/272-63/040/096/039/353/363/355/359/130/131.
+- Research 63: `docs/sources/63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md`.
+- EXP-277: 84 scenarios, NOT_STARTED. Owner review, implementation, fixtures, tests and independent validation не выполнены. Runtime API/schema inspection remains partial. GitHub Actions/CI не запускались.
