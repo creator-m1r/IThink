@@ -110,7 +110,7 @@ A verified snapshot means that the stored assessment envelope and its declared p
 - tests/al272_81_scientific_assessment_snapshot.php
 - docs/experiments/205_AL272_81_SCIENTIFIC_ASSESSMENT_SNAPSHOT_VALIDATION_PLAN.md
 
-The focused harness contains 20 authored assertions (NOT_RUN). EXP-205 contains 25 planned scenarios (NOT_STARTED).
+The focused harness contains 32 authored assertions (NOT_RUN). EXP-205 contains 25 planned scenarios (NOT_STARTED).
 
 ## 9. Acceptance invariants
 
@@ -137,8 +137,9 @@ The focused harness contains 20 authored assertions (NOT_RUN). EXP-205 contains 
 21. Deterministic identity collisions are never overwritten.
 22. Exact reads never fall back to latest revision.
 23. Oversized snapshots are rejected.
-24. No scientific truth, approval, dispatch or execution authority is changed.
-25. Stored verification is not represented as scientific validation or publisher authentication.
+24. Exact revision one remains readable after a later revision is appended.
+25. No scientific truth, approval, dispatch or execution authority is changed.
+26. Stored verification is not represented as scientific validation or publisher authentication.
 
 ## 10. Verification state
 
