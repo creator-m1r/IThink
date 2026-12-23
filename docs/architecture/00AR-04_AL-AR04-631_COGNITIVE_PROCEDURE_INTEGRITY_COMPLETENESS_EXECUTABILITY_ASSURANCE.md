@@ -510,17 +510,135 @@ Each procedure below has an independent purpose, exact input focus, operational 
 
 **Verification obligation:** An independent reviewer reconstructs the disposition from the receipt and linked findings without relying on assessor memory or hidden state.
 
+## 8A. End-to-end derivation-chain integrity extension
+
+The following procedures extend the original 27-procedure catalogue. They assess the lineage of final cognitive answer claims without introducing a second provenance store, evidence graph, causal graph, verifier or epistemic revision mechanism. All source, event, operation, correction, dependency and verification records remain owned by AL-050/130/182/183, AL-604/607, AL-610, AL-615, AL-629, AL-602, AL-626, AL-599 and AL-600/627 as applicable. AL-631 constructs only assessment-local read-only projections over those exact references.
+
+A chain is not considered complete merely because a final sentence has a citation. The audit must establish (a) the exact source material, (b) that the relevant operation actually consumed it, (c) every material transformation and output, (d) preservation of scope and uncertainty, (e) all contributing and excluded branches, (f) the correction/retraction state, and (g) the exact final answer span. Provenance, causal consumption, evidentiary support, formal proof and verification receipt remain distinct relation types.
+
+### AL631.28 — Bind final-answer claims to exact output spans
+
+**Purpose:** Determine which independently meaningful claims, qualifications, citations, inferences and connective statements are present in the final cognitive answer.
+
+**Inputs:** Exact answer artifact and revision; output byte/character spans; response structure; intended consumer and question; canonical claim/argument references; language and modality metadata.
+
+**Operations:** Segment the answer into claim-bearing spans without rewriting text; preserve sentence, clause, table-cell, list-item and citation boundaries; bind each span to exact claim or mark it as generated connective, uncertainty disclosure, instruction or unsupported content; retain ambiguous multi-claim spans as unresolved rather than fabricating a one-to-one mapping.
+
+**Output:** Answer-span inventory with stable assessment-local span IDs, exact source offsets, claim roles, proposition snapshots, modality, scope and unresolved binding status.
+
+**Failure and recovery:** If the answer bytes, revision or span offsets cannot be pinned, stop downstream chain closure; if a span combines several propositions without safe segmentation, retain it as compound and mark its lineage unresolved.
+
+**Verification obligation:** A reviewer can reconstruct every answer span from the pinned answer artifact and verify that no material assertion, qualification, limitation or citation-bearing segment was omitted from the inventory.
+
+### AL631.29 — Bind source evidence and acquisition context
+
+**Purpose:** Establish whether each cited or otherwise relied-upon source was actually available to the relevant cognitive operation and what exact source material it contributed.
+
+**Inputs:** Answer-span inventory; AL-607 attribution/span receipts; AL-615 reasoning-input/context receipts; AL-050/130/182/183 canonical source and event provenance; exact source revisions, retrieved fragments, acquisition events and access constraints.
+
+**Operations:** For each material answer span resolve only owner-issued source and acquisition references; compare the source revision and fragment actually retrieved with the fragment cited or relied upon; distinguish directly inspected sources from inherited citations, summaries, cached extracts and unvisited links; record unavailable payloads and access restrictions as gaps; never infer that a citation was read merely because it appears in the answer.
+
+**Output:** Source-use binding table linking each answer span to exact source artifact, revision, fragment locator, acquisition/read event, responsible operation and source-role classification.
+
+**Failure and recovery:** If the source payload or actual-use receipt is unavailable, classify the relation as CITED_NOT_CONFIRMED_READ, INHERITED_CITATION, SOURCE_UNAVAILABLE or UNKNOWN as appropriate; do not upgrade it to direct evidence.
+
+**Verification obligation:** For every asserted direct-source use, reproduce a path from the exact acquisition/read event to the reasoning operation and from that operation to the answer span.
+
+### AL631.30 — Reconstruct transformation and operation lineage
+
+**Purpose:** Determine whether every material transformation between source input and derived answer fragment is represented by exact canonical operation references.
+
+**Inputs:** Source-use bindings; AL-130/050/182/183 provenance and event references; AL-604 interchange envelopes; AL-607 derivation edges; AL-629 operation-causal context and handoff receipts; tool/model/code revisions and input/output artifact locators.
+
+**Operations:** Traverse declared owner-native transformation references from source fragments through extraction, OCR, parsing, translation, summarization, calculation, retrieval, model/tool invocation, synthesis and formatting; for each edge pin actor/tool, version, operation ID, input refs, output refs, parameters, event order and receipt; classify descriptive provenance separately from causal consumption; do not create or persist a second graph.
+
+**Output:** Assessment-local ordered transformation-path projection with canonical edge references, exact input/output artifact pins, operation versions, actor/tool identity, parameter references and explicit missing-edge frontier.
+
+**Failure and recovery:** A missing edge, ambiguous actor, unresolved version, absent input binding or output that cannot be matched breaks the path at that exact boundary; do not bridge gaps by semantic similarity or timestamps alone.
+
+**Verification obligation:** Remove or alter one declared transformation reference in a controlled fixture and verify that the affected answer span becomes partially traceable or broken rather than retaining false complete lineage.
+
+### AL631.31 — Check intermediate derivation-step preservation
+
+**Purpose:** Assess whether each intermediate operation preserves the source meaning and the declared semantics required by its downstream consumer.
+
+**Inputs:** Ordered transformation-path projection; pinned input/output fragments; operation contract and typed input/output declarations; AL-615 actual-context receipts; AL-604 interchange constraints; AL-607 span/scope-delta findings; owner-native method and verification receipts.
+
+**Operations:** For each operation compare declared inputs with the exact inputs actually consumed; compare outputs with the exact produced artifact; inspect polarity, modality, quantifiers, units, temporal scope, population, uncertainty, exclusions and provenance across the boundary; distinguish an operation contract from evidence that the operation was executed; never execute or re-evaluate the owner's operation.
+
+**Output:** Step-preservation assessment containing per-edge input-use match, output identity, semantic delta, declared loss, scope delta, uncertainty delta, supporting owner receipt and unresolved obligations.
+
+**Failure and recovery:** A mismatch between declared and consumed input, an unexplained output, or an unbounded semantic delta marks that edge BROKEN or UNRESOLVED; downstream claims inherit the gap and cannot be treated as supported by the original source.
+
+**Verification obligation:** A reviewer can compare each edge's exact input and output snapshots and identify every preserved, changed, omitted or newly introduced proposition without relying on the producer's narrative.
+
+### AL631.32 — Preserve branches, synthesis and aggregation lineage
+
+**Purpose:** Determine whether answers combining several sources or reasoning paths preserve every contributing branch, dependency, disagreement and aggregation rule.
+
+**Inputs:** Multiple transformation paths; AL-603 argument/premise/defeater references; AL-610 owner-native evidence dependency and independence projections; AL-520/566 evidence synthesis receipts; AL-630 composition references where applicable; aggregation method and version.
+
+**Operations:** Enumerate all contributing and rejected branches; distinguish independent sources from duplicate, derivative, overlapping or correlated evidence using canonical owner findings; bind each synthesis statement to its exact contributing inputs and declared aggregation operation; preserve dissent, negative evidence, excluded branches, weights or nonnumeric combination rules, and unresolved dependencies; do not calculate a new global confidence or create a merged evidence graph.
+
+**Output:** Branch-and-synthesis coverage projection mapping final claims to every contributing, conflicting, excluded and unresolved path, with aggregation method references and evidence-dependence caveats.
+
+**Failure and recovery:** If a contributing branch, rejected alternative or dependence relation is missing, mark synthesis coverage incomplete; if an aggregation rule is absent or not applicable, do not infer an average, majority or consensus.
+
+**Verification obligation:** Delete one contributing branch, duplicate one correlated source, and introduce one conflicting branch in separate fixtures; verify the projected answer support and limitations change in the corresponding scoped way.
+
+### AL631.33 — Reconstruct error, correction, retraction and supersession history
+
+**Purpose:** Ensure that known errors and subsequent corrections remain visible throughout the derivation chain and do not silently coexist as current support.
+
+**Inputs:** Transformation-path projection; canonical owner correction/retraction/supersession events; AL-610 correction relation references; AL-600 revision-impact results; AL-627 publication/recovery receipts; AL-071 applicability/revocation references; prior and current answer revisions.
+
+**Operations:** Resolve correction, retraction, dispute, supersession, revocation and invalidation events from their canonical owners; pin event sequence and affected source/derived revisions; trace each event to every descendant answer span using owner-native dependency closure; distinguish corrected source content from an operation that merely paraphrased the correction; preserve historical answers and identify which current claims require reassessment.
+
+**Output:** Append-only correction-impact projection linking each correction event to affected source fragments, intermediate artifacts, derived claims, historical answer revisions and required owner-routed reassessment.
+
+**Failure and recovery:** If the correction's affected-descendant set is incomplete, mark the downstream frontier IMPACT_UNKNOWN; do not erase the old path, silently replace historical wording or independently change epistemic status.
+
+**Verification obligation:** Introduce a correction or retraction at an upstream source revision and verify that all dependent descendants are marked for reassessment while unrelated pinned branches remain historically intact.
+
+### AL631.34 — Assess end-to-end derivation-chain closure
+
+**Purpose:** Determine whether each material answer claim has a continuous, semantically admissible, revision-consistent path from its origin or declared non-source basis through every required intermediate operation.
+
+**Inputs:** Answer-span inventory; source-use bindings; transformation-path projection; step-preservation findings; branch/synthesis coverage; correction-impact projection; AL-629 causal closure receipts; AL-610 dependence projections; AL-602 and AL-599 owner-native receipts where applicable.
+
+**Operations:** For each claim enumerate all required path segments and exact revisions; check identity, source-use, causal consumption, transformation completeness, step preservation, branch coverage, correction freshness, owner receipts and access restrictions; classify each path COMPLETE_WITHIN_SCOPE, PARTIAL, BROKEN, STALE, CONFLICTED, ACCESS_BLOCKED or NOT_APPLICABLE; keep provenance, causality, evidence support and formal proof as separate relation types; do not infer truth from path closure.
+
+**Output:** Claim-level derivation-closure assessment with path state, covered and uncovered segments, counterexample/missing-edge references, stale descendants, limitation frontier and conclusion ceiling.
+
+**Failure and recovery:** Any mandatory missing segment, unresolved revision, unreviewed correction, hidden transformation or invalid owner receipt prevents COMPLETE_WITHIN_SCOPE; preserve the exact first broken boundary and downstream affected claims.
+
+**Verification obligation:** A reviewer reconstructs the chain from the owner-native references alone and independently reproduces the same closure classification and first unresolved boundary.
+
+### AL631.35 — Verify final-answer support coverage and issue traceability handoff
+
+**Purpose:** Determine whether every material final-answer assertion is supported by an admissible, scope-matched derivation path or explicitly labeled as inference, uncertainty, limitation or unsupported content.
+
+**Inputs:** Answer-span inventory; claim-level derivation-closure assessment; AL-602 owner-native verification receipts; AL-626 producer–verifier independence assessment; AL-599 formal-evidence admission receipts; AL-607 attribution findings; consumer purpose and disclosure constraints.
+
+**Operations:** Compare every material answer span with its derivation-closure state and applicable owner receipts; verify that direct quotation, paraphrase, synthesis, inference, calculation and generated connective text are not conflated; check that conclusion modality and scope do not exceed the weakest required premise; attach exact limitations and unresolved frontier; produce only a read-only traceability handoff through existing receipt semantics.
+
+**Output:** Answer traceability handoff with per-span support class, canonical source/operation references, closure status, owner receipts, correction state, scope limits, unresolved items and explicit non-claims.
+
+**Failure and recovery:** If a material assertion lacks an admissible path or its support status is ambiguous, require qualification or mark it unsupported in the assessment; AL-631 does not rewrite the answer, promote a claim or authorize publication.
+
+**Verification obligation:** An independent reviewer can move from each material answer span backward to its source and operation receipts, and from each included source/operation forward to the answer spans it actually supports.
+
 ## 9. Assessment order and dependencies
 
-The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status.
+The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
 
 The assessment may revisit a procedure when a previously unresolved definition becomes available. Every revisit creates a new assessment revision linked to the prior one; it does not overwrite historical findings. AL-443/600 own knowledge revision and history semantics; AL-627 owns cross-owner publication and recovery.
 
 ## 10. Read-only projections
 
-The assessment may expose 26 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt.
+The assessment may expose 34 read-only projections: (1) target identity; (2) provenance chain; (3) source-span inventory; (4) terminology occurrences; (5) typed-value flow; (6) atomic claim map; (7) precondition coverage; (8) postcondition observability; (9) branch inventory; (10) control-flow reachability; (11) termination obligations; (12) invariant initiation/preservation; (13) contradiction candidates; (14) assumption dependencies; (15) causal/order claims; (16) temporal/resource constraints; (17) environment boundary; (18) failure/recovery coverage; (19) information-loss map; (20) side-effect/authority boundary; (21) evidence/uncertainty map; (22) applicability envelope; (23) manual walkthrough record; (24) implementation correspondence; (25) change/coverage impact; (26) bounded integrity receipt; (27) final-answer span inventory; (28) source-use bindings; (29) transformation-path projection; (30) step-preservation findings; (31) branch/synthesis coverage; (32) correction-impact projection; (33) claim-level derivation closure; (34) final-answer traceability handoff.
 
-Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs. The complete invariant catalogue and projection identifiers are defined in [AL-631 integrity invariants and projections](../experiments/631_AL631_PROCEDURE_INTEGRITY_INVARIANTS_AND_PROJECTIONS.md); the scenario-specific validation designs are in [EXP-631](../experiments/631_AL631_COGNITIVE_PROCEDURE_INTEGRITY_VALIDATION_PLAN.md).
+Each projection is derived from canonical source artifacts and the current assessment record. It is not a new source of truth and must retain the exact references and restrictions of its inputs. The complete 340-invariant catalogue and 34 projection identifiers are defined in [AL-631 integrity invariants and projections](../experiments/631_AL631_PROCEDURE_INTEGRITY_INVARIANTS_AND_PROJECTIONS.md); the scenario-specific validation designs are in [EXP-631](../experiments/631_AL631_COGNITIVE_PROCEDURE_INTEGRITY_VALIDATION_PLAN.md).
 
 ## 11. Explicit non-goals
 
