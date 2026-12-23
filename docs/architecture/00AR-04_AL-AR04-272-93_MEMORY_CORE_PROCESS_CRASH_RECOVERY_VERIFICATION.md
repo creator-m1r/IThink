@@ -63,7 +63,7 @@ The post-COMMIT case is the key ambiguity case. The parent must discover the exa
 
 ## 5. Journal modes and durability controls
 
-The harness runs each of the three crash points separately in DELETE and WAL modes. Both parent and worker set synchronous=FULL and record the journal mode observed by the worker.
+The harness runs each of the three crash points separately in DELETE and WAL modes. Both parent and worker set synchronous=FULL; the worker records and the parent asserts SQLite's numeric synchronous value is 2 (FULL), alongside the journal mode.
 
 This verifies SQLite process-crash recovery under the tested runtime and filesystem. It does not prove power-loss durability for every filesystem, storage controller, virtualized disk, or deployment configuration.
 
