@@ -485,3 +485,8 @@ AL-512 retains authority over reality correspondence and claim/evidence qualific
 ## AL-520 interface — evidence qualification and provenance
 
 AL-512 retains reality correspondence and claim/evidence qualification. AL-520 submits traceable source artifacts, report-to-study links, result extractions, dependence edges, appraisals and synthesis proposals. A document, review, citation count or model-generated summary is not independent primary evidence by default. AL-512 decides claim qualification; AL-520 cannot promote its own synthesis into canonical factual state.
+
+
+## AL-521 interface — reality correspondence and claim qualification
+
+AL-512 retains claim/evidence qualification and reality correspondence. AL-521 preserves original assertions, source lineage, context and candidate incompatibilities; it cannot requalify sources or claims. Both-supporting-and-refuting evidence in one scope is an epistemic conflict state, not permission to promote either side as fact.
