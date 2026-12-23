@@ -752,3 +752,128 @@ These invariants assess the quality and evidential integrity of a bounded resear
 8. The assessment does not operate instruments, acquire data, execute simulations, select experiments, schedule learning or mutate canonical knowledge.
 9. Research-cycle closure reports only bounded outcomes and explicit residual unknowns; it does not certify discovery, scientific truth or autonomy.
 10. No new canonical research episode, evidence store, experiment graph, uncertainty engine, active-learning controller or global scheduler is introduced.
+
+
+## 13. World-model adequacy assurance invariants
+
+These invariants assess existing canonical world-model, ontology, entity, relation, state-estimation, causal and learning artifacts. They do not create or mutate any of those artifacts.
+
+### World-model purpose, scope and closure assumptions
+- **INV-631-501:** Every adequacy conclusion is bound to an immutable world-model/ontology revision and its canonical owner.
+- **INV-631-502:** The assessed model purpose is expressed through task-relevant competency questions or explicit consumer requirements.
+- **INV-631-503:** Domain, temporal interval, operating regime, abstraction level and intended consumer are explicit assessment dimensions.
+- **INV-631-504:** Open-world, closed-world and locally closed-world assumptions are declared per assessed slice, never silently globalized.
+- **INV-631-505:** An absent entity, relation or triple is UNKNOWN under an open-world assumption unless an applicable local closure contract says otherwise.
+- **INV-631-506:** Unavailable, inaccessible, unindexed, unassessed and absent-from-model regions remain distinct coverage states.
+- **INV-631-507:** A completeness percentage is meaningless without its denominator, sampling frame, domain boundary and method.
+- **INV-631-508:** Model verification (internal construction/consistency) is distinguished from validation against the represented world and fitness for task use.
+- **INV-631-509:** Competency-question success is evidence for the tested query/task slice, not proof of total world-model adequacy.
+- **INV-631-510:** An assessment may not claim universal model completeness or truth from a bounded task-specific evaluation.
+
+### Entity, concept, category and referent coverage
+- **INV-631-511:** Entity kinds and concept categories required by each competency question are explicitly enumerated or marked unresolved.
+- **INV-631-512:** Schema/category coverage is distinguished from instance/population coverage and property coverage.
+- **INV-631-513:** An uninstantiated class does not prove that the class is unnecessary or that no real instance exists.
+- **INV-631-514:** An entity hypothesis is not treated as a canonical entity identity before the owning identity criteria are satisfied.
+- **INV-631-515:** Same label, alias, identifier collision or lexical similarity alone cannot establish entity identity.
+- **INV-631-516:** Conceptual similarity, analogy and category membership remain distinct from identity and equivalence.
+- **INV-631-517:** Unresolved symbol-to-referent grounding is visible and cannot be silently counted as concept coverage.
+- **INV-631-518:** Overmerged categories and duplicate concepts are assessed against definitions, scope and counterexamples.
+- **INV-631-519:** Missing concept, missing instance, unresolved identity, ambiguous category and ungrounded symbol have distinct finding types.
+- **INV-631-520:** Every claimed coverage gap is linked to a task requirement and the canonical concept/entity owner.
+
+### Relation semantics, direction and constraints
+- **INV-631-521:** Every task-critical relation resolves to a canonical relation kind and versioned definition.
+- **INV-631-522:** Relation direction, argument roles, domain/range, context, temporal validity and modality are preserved where applicable.
+- **INV-631-523:** A generic RELATED_TO edge cannot substitute for a required causal, part-whole, measurement, identity or temporal relation.
+- **INV-631-524:** IS_A, INSTANCE_OF, PART_OF, MEASURES, INDICATES, CAUSES, ENABLES, PRECEDES and ANALOGOUS_TO are not interchangeable.
+- **INV-631-525:** Inverse, symmetric, transitive and functional properties are used only when their semantics are explicitly declared.
+- **INV-631-526:** Cardinality, unit, value range and other constraints are checked against the exact ontology revision.
+- **INV-631-527:** Graph connectivity or path existence does not establish semantic validity of the composed relation path.
+- **INV-631-528:** Relation absence is not a negative fact unless the relevant relation slice has an explicit closure assumption.
+- **INV-631-529:** Conflicting relation assertions retain source, time, context, modality and provenance rather than being collapsed.
+- **INV-631-530:** Causal relation correctness remains with AL-144; AL-631 assesses evidence and owner findings without creating or changing causal edges.
+
+### Hierarchical, compositional and cross-scale adequacy
+- **INV-631-531:** All abstraction levels required by the task are identified before cross-level completeness is assessed.
+- **INV-631-532:** Entity correspondence across levels preserves identity, composition, viewpoint and temporal scope.
+- **INV-631-533:** Part-whole, component-system, membership and dependency relations remain semantically distinct.
+- **INV-631-534:** Every claimed composition identifies the intermediate components and interfaces required to connect levels.
+- **INV-631-535:** Aggregation and abstraction steps declare information loss and properties that are not preserved.
+- **INV-631-536:** Emergent system properties are not assumed to be derivable from component properties without a validated composition model.
+- **INV-631-537:** Micro-to-macro and macro-to-micro inference steps declare their assumptions and evidence independently.
+- **INV-631-538:** Exact invariants, approximate regularities, statistical correlations and analogies remain distinct transfer classes.
+- **INV-631-539:** A connected hierarchy or dense graph is not sufficient evidence of a valid hierarchical world model.
+- **INV-631-540:** Cross-scale adequacy conclusions are bounded by tested levels, mappings, operating conditions and known counterexamples.
+
+### Observability, latent states and missing evidence
+- **INV-631-541:** Every task-relevant state variable is mapped to its observation source, sensor, measurement model or explicit unknown status.
+- **INV-631-542:** Direct observations, estimated states, predictions, hypotheses and unobserved latent states remain distinct.
+- **INV-631-543:** Sensor calibration, health, sampling rate, time alignment, occlusion and measurement limits constrain state claims.
+- **INV-631-544:** Unobservable or non-identifiable states are not presented as uniquely reconstructed facts.
+- **INV-631-545:** Multiple latent states compatible with the same observations remain alternative explanations unless further evidence discriminates them.
+- **INV-631-546:** Missing observations are not replaced with plausible values without a separately identified inference and provenance.
+- **INV-631-547:** Data absence, sensor failure, access denial and actual nonexistence are separate states.
+- **INV-631-548:** Uncertainty attached to a state estimate retains method, calibration, context and temporal scope.
+- **INV-631-549:** Observability claims are relative to the selected sensors, environment, model and task; they are not universal.
+- **INV-631-550:** AL-631 does not create a new state estimator, sensor fusion mechanism or persistent belief-state store.
+
+### Dynamic, predictive and causal model adequacy
+- **INV-631-551:** Every prediction is bound to model revision, input state, horizon, regime, target and predeclared evaluation criterion.
+- **INV-631-552:** Predicted outcomes, actual observations, simulations and counterfactuals remain separate evidence types.
+- **INV-631-553:** Predictive fit, calibration, causal identification, mechanistic adequacy and counterfactual validity are assessed separately.
+- **INV-631-554:** Residual patterns and systematic errors are not hidden by aggregate accuracy metrics.
+- **INV-631-555:** Temporal dependence, feedback, delayed effects and omitted variables are considered when they affect the claim.
+- **INV-631-556:** Model validity is checked across the task's relevant operating regimes and not inferred from one convenient sample.
+- **INV-631-557:** Distribution shift and concept drift are distinguished; input shift alone does not establish concept drift.
+- **INV-631-558:** Intervention response is not inferred from passive predictive performance without an adequate causal design.
+- **INV-631-559:** Negative, non-identifying and failed predictions remain in the model-adequacy evidence account.
+- **INV-631-560:** AL-631 does not execute experiments, change the causal model or promote a model revision.
+
+### Abstraction transfer, generalization and boundary robustness
+- **INV-631-561:** Every transfer claim pins source domain, target domain, task, variables, operating envelope and model revisions.
+- **INV-631-562:** Structural correspondence is assessed separately from surface resemblance or shared terminology.
+- **INV-631-563:** Source-domain performance is not treated as target-domain validation.
+- **INV-631-564:** Transfer claims identify target calibration, holdout, replication or other applicable target evidence.
+- **INV-631-565:** Negative transfer, subgroup failures and regime-specific exceptions remain visible.
+- **INV-631-566:** Extrapolation beyond observed support is labeled and cannot be represented as validated interpolation.
+- **INV-631-567:** Units, coordinate frames, causal mechanisms and parameter semantics are checked before cross-domain mapping.
+- **INV-631-568:** Approximate invariance is bounded by the contexts and counterexamples tested.
+- **INV-631-569:** An analogy without validated structural mapping remains ANALOGY_ONLY and cannot establish identity or causal equivalence.
+- **INV-631-570:** Transfer adequacy is a claim-specific conclusion, not a universal property of the source model.
+
+### Discrepancy classification and canonical owner routing
+- **INV-631-571:** Every world-model adequacy finding has a stable assessment ID, exact artifact span, evidence references and bounded scope.
+- **INV-631-572:** Findings distinguish scope omission, concept/category gap, entity identity, relation semantics, composition, observability, dynamics, drift and transfer failure.
+- **INV-631-573:** Each finding is routed to the canonical owner of the artifact or decision it concerns.
+- **INV-631-574:** AL-631 does not create a parallel ontology, entity registry, relation graph, world-model store or causal model.
+- **INV-631-575:** Owner acknowledgment is distinct from owner acceptance, correction, promotion and publication.
+- **INV-631-576:** A reported discrepancy remains open until the canonical owner issues its own decision or disposition receipt.
+- **INV-631-577:** Historical model revisions and competing interpretations remain recoverable after a correction is proposed.
+- **INV-631-578:** Impact propagation consumes AL-065/600 owner outputs and does not create a new dependency graph.
+- **INV-631-579:** Conflicting or multiply attributable causes remain unresolved and are not arbitrarily assigned to one owner.
+- **INV-631-580:** Assessment closure cannot imply that the canonical world model was changed, validated globally or certified safe.
+
+## 14. Additional read-only world-model adequacy projections
+
+- **PROJ-631-051: Pinned world-model purpose, scope and closure assumptions.** World-model/ontology revisions, competency questions, domain/time/abstraction envelope, consumer requirements and open/closed-world assumptions. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-052: Entity, concept, category and referent coverage.** Task requirements mapped to canonical concept/entity versions, identity status, instance coverage, unresolved categories and symbol grounding. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-053: Relation semantics and constraints.** Typed relation definitions, direction, roles, domain/range, time/context, cardinality, units and unsupported relation paths. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-054: Hierarchical, compositional and cross-scale adequacy.** Required levels, entity correspondence, part-whole/component contracts, aggregation loss, emergent properties and cross-level evidence. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-055: Observability and latent-state coverage.** State-to-observation mappings, sensor health/calibration, identifiability, hidden state ambiguity and missing evidence. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-056: Dynamic, predictive and causal model adequacy.** Pinned forecasts/outcomes, horizon/regime coverage, residuals, calibration, drift, causal design and unresolved interventions. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-057: Abstraction transfer and domain generalization.** Source-target mapping, structural mismatches, target evidence, negative transfer, exceptions and extrapolation boundary. Read-only assessment projection; canonical records remain with their existing owners.
+- **PROJ-631-058: World-model discrepancy reconciliation and owner routing.** Finding taxonomy, evidence lineage, canonical owner, acknowledgment/decision/revision receipts and unresolved conflicts. Read-only assessment projection; canonical records remain with their existing owners.
+
+## 15. World-model adequacy conclusion constraints
+
+1. World-model completeness is always relative to a declared purpose, domain, time, abstraction level and task; global completeness is not inferred.
+2. Open-world absence, local closure and explicit negative evidence are different semantics.
+3. Ontology consistency, domain validity, task fitness, instance coverage and deployability are distinct quality dimensions.
+4. Entity identity, concept equivalence, category membership, analogy and symbol grounding are not interchangeable.
+5. A relation's label or graph position does not establish its truth conditions, direction, causal meaning or compositional validity.
+6. A latent state compatible with observations is not necessarily uniquely identifiable.
+7. Predictive fit does not establish causal mechanism, intervention validity or out-of-domain generalization.
+8. Transfer requires explicit source-target correspondence and target-domain evidence; surface similarity is insufficient.
+9. All corrections, promotions and publications remain with canonical owners; AL-631 only assesses and routes findings.
+10. No new canonical world-model store, ontology, entity/relation graph, estimator, causal model, dependency graph or autonomous discovery engine is introduced.
