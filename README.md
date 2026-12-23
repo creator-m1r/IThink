@@ -493,3 +493,5 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [AL-AR04-497 — саморепрезентация, метапознание и модель собственного состояния](docs/architecture/00AR-04_AL-AR04-497_SELF_REPRESENTATION_METACOGNITION_SELF_MODEL.md) — 40 алгоритмов, 120 инвариантов, 10 read-only views, EXP-410 (96 сценариев), Research 85 (16 источников).
 
 - [AL-AR04-498 — нейронаука глобальной интеграции информации и когнитивного распространения](docs/architecture/00AR-04_AL-AR04-498_NEUROSCIENCE_GLOBAL_INFORMATION_INTEGRATION_BROADCASTING.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-412 (96 сценариев), Research 86 (16 источников).
+
+- [AL-AR04-499 — нейронаука событийного познания и обновления ситуационной модели](docs/architecture/00AR-04_AL-AR04-499_NEUROSCIENCE_EVENT_COGNITION_SITUATION_MODEL_UPDATING.md) — 40 процедур, 120 инвариантов, 10 read-only views, EXP-413 (96 сценариев), Research 87 (16 источников).
