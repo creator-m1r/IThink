@@ -411,44 +411,43 @@ Verify canonical before/after hashes and deterministic audit receipts for identi
 - **INV358-05:** AL-358 does not replace AL-046/047/076 resource budgeting, workflow adaptation or runtime arbitration.
 - **INV358-06:** AL-358 does not replace AL-065 dependency impact propagation or AL-101 causal planning.
 - **INV358-07:** AL-358 does not replace AL-242 operations research or AL-272-61 multiobjective plan evaluation.
-- **INV358-08:** AL-358 consumes AL-272-60 scenario evidence and does not create or simulate alternative worlds.
-- **INV358-09:** AL-358 does not replace AL-272-59 evidence arbitration or AL-356 execution conformance.
-- **INV358-10:** All portfolio records belong to one pinned Cognitive Identity unless an explicitly governed shared-identity contract states otherwise.
-- **INV358-11:** Portfolio membership is defined by a versioned inclusion rule; absent records are not silently excluded.
-- **INV358-12:** Each goal, intention, commitment and plan retains its own canonical identity and revision.
-- **INV358-13:** Goal-level compatibility and plan-level compatibility are distinct findings.
-- **INV358-14:** Individual goal feasibility does not imply joint portfolio feasibility.
-- **INV358-15:** Pairwise compatibility does not prove higher-order portfolio compatibility.
-- **INV358-16:** Every interaction claim binds to exact goal and plan revisions.
-- **INV358-17:** Every interaction claim records direction, polarity, scope, interval, evidence and uncertainty.
-- **INV358-18:** Positive synergy is distinct from absence of conflict.
-- **INV358-19:** Negative interference is broader than logical contradiction between final goal predicates.
-- **INV358-20:** Preconditions, in-conditions, protected conditions and preparatory effects are included when available.
-- **INV358-21:** Intermediate and delayed effects are not omitted merely because final states appear compatible.
-- **INV358-22:** Necessary, possible and selected-plan resource demands remain distinct.
-- **INV358-23:** Unknown resource demand is not treated as zero demand.
-- **INV358-24:** Consumable, reusable, exclusive, renewable and capacity-limited resources are not conflated.
-- **INV358-25:** Resource units, capacity intervals and time windows are dimensionally compatible before aggregation.
-- **INV358-26:** Temporal compatibility is evaluated over complete intervals and declared precedence relations.
-- **INV358-27:** Shared prerequisites preserve dependency ownership and failure propagation.
-- **INV358-28:** Shared subplans are reusable only when scope, version, acceptance criteria, provenance and authority are compatible.
-- **INV358-29:** Redundant effort is not declared without semantic and scope equivalence evidence.
-- **INV358-30:** Goal conflict resolution remains with the canonical goal owner.
-- **INV358-31:** Plan alternative generation and selection remain with canonical planning owners.
-- **INV358-32:** Portfolio objective vectors preserve units, stakeholder source and non-comparability.
-- **INV358-33:** Pareto-incomparable alternatives are not collapsed by implicit scalarization.
-- **INV358-34:** Hard normative, legal, authority and safety constraints cannot be compensated by aggregate benefit.
-- **INV358-35:** External commitments preserve recipient, scope, deadline, condition and required approval/notification.
-- **INV358-36:** Synergy claims distinguish predicted contribution from observed realized benefit.
-- **INV358-37:** An unmodeled effect or missing owner receipt produces UNKNOWN/POTENTIAL, not proven independence.
-- **INV358-38:** Independence and decomposition claims state the interaction restrictions and coverage boundary.
-- **INV358-39:** Every higher-order check states the subset size and search/coverage limit.
-- **INV358-40:** Search truncation is visible and cannot produce a complete-portfolio PASS.
-- **INV358-41:** Stale goal, plan, action, resource or world-model revisions invalidate dependent interaction findings.
-- **INV358-42:** Audit findings do not silently merge, weaken, suspend, reprioritize or terminate canonical goals.
-- **INV358-43:** No audit finding authorizes an action, commitment change, external notification or resource reservation.
-- **INV358-44:** Identical pinned inputs, owner evidence and audit policy yield deterministic receipts.
-- **INV358-45:** Canonical before/after hashes prove the audit is non-mutating.
+- **INV358-08:** AL-358 does not replace AL-272-59 evidence arbitration or AL-356 execution conformance.
+- **INV358-09:** All portfolio records belong to one pinned Cognitive Identity unless an explicitly governed shared-identity contract states otherwise.
+- **INV358-10:** Portfolio membership is defined by a versioned inclusion rule; absent records are not silently excluded.
+- **INV358-11:** Each goal, intention, commitment and plan retains its own canonical identity and revision.
+- **INV358-12:** Goal-level compatibility and plan-level compatibility are distinct findings.
+- **INV358-13:** Individual goal feasibility does not imply joint portfolio feasibility.
+- **INV358-14:** Pairwise compatibility does not prove higher-order portfolio compatibility.
+- **INV358-15:** Every interaction claim binds to exact goal and plan revisions.
+- **INV358-16:** Every interaction claim records direction, polarity, scope, interval, evidence and uncertainty.
+- **INV358-17:** Positive synergy is distinct from absence of conflict.
+- **INV358-18:** Negative interference is broader than logical contradiction between final goal predicates.
+- **INV358-19:** Preconditions, in-conditions, protected conditions and preparatory effects are included when available.
+- **INV358-20:** Intermediate and delayed effects are not omitted merely because final states appear compatible.
+- **INV358-21:** Necessary, possible and selected-plan resource demands remain distinct.
+- **INV358-22:** Unknown resource demand is not treated as zero demand.
+- **INV358-23:** Consumable, reusable, exclusive, renewable and capacity-limited resources are not conflated.
+- **INV358-24:** Resource units, capacity intervals and time windows are dimensionally compatible before aggregation.
+- **INV358-25:** Temporal compatibility is evaluated over complete intervals and declared precedence relations.
+- **INV358-26:** Shared prerequisites preserve dependency ownership and failure propagation.
+- **INV358-27:** Shared subplans are reusable only when scope, version, acceptance criteria, provenance and authority are compatible.
+- **INV358-28:** Redundant effort is not declared without semantic and scope equivalence evidence.
+- **INV358-29:** Goal conflict resolution remains with the canonical goal owner.
+- **INV358-30:** Plan alternative generation and selection remain with canonical planning owners.
+- **INV358-31:** Portfolio objective vectors preserve units, stakeholder source and non-comparability.
+- **INV358-32:** Pareto-incomparable alternatives are not collapsed by implicit scalarization.
+- **INV358-33:** Hard normative, legal, authority and safety constraints cannot be compensated by aggregate benefit.
+- **INV358-34:** External commitments preserve recipient, scope, deadline, condition and required approval/notification.
+- **INV358-35:** Synergy claims distinguish predicted contribution from observed realized benefit.
+- **INV358-36:** An unmodeled effect or missing owner receipt produces UNKNOWN/POTENTIAL, not proven independence.
+- **INV358-37:** Independence and decomposition claims state the interaction restrictions and coverage boundary.
+- **INV358-38:** Every higher-order check states the subset size and search/coverage limit.
+- **INV358-39:** Search truncation is visible and cannot produce a complete-portfolio PASS.
+- **INV358-40:** Stale goal, plan, action, resource or world-model revisions invalidate dependent interaction findings.
+- **INV358-41:** Audit findings do not silently merge, weaken, suspend, reprioritize or terminate canonical goals.
+- **INV358-42:** No audit finding authorizes an action, commitment change, external notification or resource reservation.
+- **INV358-43:** Identical pinned inputs, owner evidence and audit policy yield deterministic receipts.
+- **INV358-44:** Canonical before/after hashes prove the audit is non-mutating.
 
 ## 11. Десять временных read-only projections
 
