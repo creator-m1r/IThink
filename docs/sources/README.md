@@ -95,3 +95,5 @@
 - [45_PRACTICAL_IDENTIFIABILITY_ROBUST_MODEL_DISCRIMINATION_AND_INQUIRY_HANDOFF.md](45_PRACTICAL_IDENTIFIABILITY_ROBUST_MODEL_DISCRIMINATION_AND_INQUIRY_HANDOFF.md) — practical identifiability, model-robust designs, Bayesian model discrimination and preservation of inquiry objectives; AL-AR04-346.
 
 - [46_EVIDENCE_TRACEABILITY_ASSURANCE_ARGUMENTS_AND_OPERATIONAL_SKILL_CONTRACTS.md](46_EVIDENCE_TRACEABILITY_ASSURANCE_ARGUMENTS_AND_OPERATIONAL_SKILL_CONTRACTS.md) — pre-requirements traceability, dependable-system evidence chains, assurance arguments, lifecycle evidence management and research-software V&V; AL-AR04-347.
+
+- [47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md](47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md) — dependency concentration, change propagation, temporal impact graphs, traceability and path-specific test coverage; AL-AR04-348.
