@@ -113,7 +113,7 @@ PASS means the bounded semantic interpretation obligation is satisfied; it does 
 - T327-037–048: figurative meaning, grounding and multimodality; INV414-23, INV414-27–29, INV414-41.
 - T327-049–060: situation models, coherence and contradiction; INV414-30–34, INV414-36, INV414-38.
 - T327-061–072: inference, explanation and clarification; INV414-35–39, INV414-46–48.
-- T327-073–084: governance, reproducibility and boundaries; INV414-40–48.
+- T327-073–084: governance, reproducibility and boundaries; INV414-40–49.
 
 ## Validation record
 
