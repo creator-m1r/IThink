@@ -222,9 +222,7 @@ final class UnifiedRecoveryEvidenceBinding
         if (trim($ledgerId) === '' || trim($databaseIdentity) === '') {
             throw new InvalidArgumentException('AL27300_DATABASE_IDENTITY_REQUIRED');
         }
-        if ((int) $ledgerPdo->query('PRAGMA query_only')->fetchColumn() !== 0) {
-            throw new RuntimeException('AL27300_LEDGER_CONNECTION_MUST_BE_WRITABLE_STATE');
-        }
+        // AL-182 verification is read-only and may use a query_only ledger connection.
         if ((int) $snapshotPdo->query('PRAGMA query_only')->fetchColumn() !== 0) {
             throw new RuntimeException('AL27300_SNAPSHOT_CONNECTION_MUST_START_WRITABLE');
         }
