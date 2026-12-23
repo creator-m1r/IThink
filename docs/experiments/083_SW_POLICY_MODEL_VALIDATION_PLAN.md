@@ -6,7 +6,7 @@
 **Date:** 2026-12-23  
 **Status:** VALIDATION_PLAN / NOT_EXECUTED  
 **Maturity:** L1 documentary plan  
-**Scenarios:** 49, POL-001…POL-049  
+**Scenarios:** 53, POL-001…POL-053  
 **Rule:** ITHINK_NO_SIMPLIFICATION = TRUE  
 **CI boundary:** no GitHub Actions/CI without separate explicit owner authorization.
 
@@ -316,9 +316,34 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED
 - **Evidence:** fixture digests, schema/policy/evaluator versions, rule-result vector, authority receipts, decision explanation and reviewer receipt.
 - **Status:** NOT_STARTED.
 
+
+### POL-050 — PolicyDecisionReceipt mandatory binding
+- **Action:** validate ValidationAssessmentReceipt instances with a policyRef and with/without nested PolicyDecisionReceipt.
+- **Expected:** policy decision receipt is mandatory whenever policyRef is present; omission fails structural validation.
+- **Evidence:** schema fixture digests, validator output and reviewer receipt.
+- **Status:** NOT_STARTED.
+
+### POL-051 — Policy context digest equality
+- **Action:** compare PolicyDecisionReceipt.policyContextDigest and policyBundleRef against the exact policy context frozen in ValidationAssessmentReceipt.
+- **Expected:** mismatched bundle/context digest makes the assessment STALE/CONFLICT and cannot yield eligibility.
+- **Evidence:** frozen context, both receipts, digest comparison and invalidation report.
+- **Status:** NOT_STARTED.
+
+### POL-052 — Per-rule outcome completeness
+- **Action:** compare applicableRuleIds, ruleResults, mandatoryGates and precedenceTrace for omitted, duplicate, contradictory and unknown rules.
+- **Expected:** missing applicable rule results or mandatory gate lineage is BLOCKED/UNKNOWN; duplicates and contradictions remain explicit conflicts.
+- **Evidence:** policy bundle, evaluation trace, rule-result vector and explanation graph.
+- **Status:** NOT_STARTED.
+
+### POL-053 — Eligibility is not action authorization
+- **Action:** provide ALLOW_ELIGIBILITY and ELIGIBLE_FOR_HUMAN_DECISION while omitting required human approval/transition execution evidence.
+- **Expected:** no merge/build/release/deploy or state transition can be inferred or executed from policy eligibility alone.
+- **Evidence:** policy decision receipt, separate human decision binding, transition receipt absence and reviewer report.
+- **Status:** NOT_STARTED.
+
 ## 4. Acceptance criteria
 
-1. All 49 scenarios have unique IDs and independently reviewable evidence.
+1. All 53 scenarios have unique IDs and independently reviewable evidence.
 2. Policy bundle identity, lifecycle and exact digest are validated before rule evaluation.
 3. Condition AST, scope, rule references and transition matrix are semantically closed.
 4. Precedence and conflict handling are deterministic and never hide mandatory blockers.
@@ -331,7 +356,7 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED
 
 ## 5. Execution status
 
-- Scenarios: 49 / 49 NOT_STARTED.
+- Scenarios: 53 / 53 NOT_STARTED.
 - Policy engine selected: NO.
 - Policy evaluator implemented: NO.
 - Fixtures: NOT_CREATED.
