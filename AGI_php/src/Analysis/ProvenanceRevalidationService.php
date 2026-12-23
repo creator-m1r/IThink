@@ -515,7 +515,7 @@ final class ProvenanceRevalidationService
     private function validTimestamp(mixed $value): bool
     {
         if (!is_string($value) || preg_match('/\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\z/', $value) !== 1) return false;
-        $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s\Z', $value);
+        $parsed = \\DateTimeImmutable::createFromFormat('!Y-m-d\\TH:i:s\\Z', $value, new \\DateTimeZone('UTC'));
         return $parsed !== false && $parsed->format('Y-m-d\TH:i:s\Z') === $value;
     }
 
