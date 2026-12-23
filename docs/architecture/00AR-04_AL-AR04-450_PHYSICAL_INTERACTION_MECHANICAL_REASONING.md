@@ -44,6 +44,8 @@ AL-450 owns:
 
 ## 3. Explicit non-scope
 
+**Canonical-storage constraint:** AL-450 must not create a second physical-world database, body/material registry, mechanism graph, contact-history store, parameter warehouse or competing canonical physics model. It operates on canonical AL-423 references and task-scoped, versioned reasoning views; durable episode history remains AL-418, evidence/provenance governance AL-413, and domain model ownership remains with the relevant domain owners.
+
 AL-450 does not own:
 - canonical World Model, entity registry, durable geometry or scene history (AL-113/AL-423/AL-116);
 - spatial-temporal event/trajectory representation (AL-449);
