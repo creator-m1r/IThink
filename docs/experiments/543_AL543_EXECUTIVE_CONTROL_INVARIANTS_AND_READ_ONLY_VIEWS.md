@@ -224,3 +224,56 @@
 | scheduling_fairness_view | aging, starvation, deadlines, overrides |
 | authorization_boundary_view | focus/task status vs actual permission state |
 | executive_control_audit_view | focus, switch, checkpoint, resume, inhibition events |
+
+## Additional invariants — checkpoint integrity, interruption provenance and recovery
+
+- **INV-543-201** [Recovery and provenance] Focus assignment records the policy snapshot used for the decision.
+- **INV-543-202** [Recovery and provenance] Focus release records whether the task completed, suspended or was displaced.
+- **INV-543-203** [Recovery and provenance] Task selection does not silently rewrite the canonical task description.
+- **INV-543-204** [Recovery and provenance] Task-set rules are traceable to a versioned task contract.
+- **INV-543-205** [Recovery and provenance] Task-set configuration rejects contradictory operational rules.
+- **INV-543-206** [Recovery and provenance] An active task records the source of its latest context update.
+- **INV-543-207** [Recovery and provenance] Task readiness distinguishes missing information from failed prerequisites.
+- **INV-543-208** [Recovery and provenance] Unknown task readiness blocks unsafe automatic resume.
+- **INV-543-209** [Recovery and provenance] An unresolved dependency remains visible after a focus switch.
+- **INV-543-210** [Recovery and provenance] Task checkpoint references the exact artifact revision used.
+- **INV-543-211** [Recovery and provenance] Checkpoint integrity verification is separate from checkpoint creation.
+- **INV-543-212** [Recovery and provenance] Partial checkpoint failure is explicitly represented.
+- **INV-543-213** [Recovery and provenance] Recovery after partial checkpoint failure follows a declared safe path.
+- **INV-543-214** [Recovery and provenance] Checkpoint retention follows an explicit lifecycle policy.
+- **INV-543-215** [Recovery and provenance] Checkpoint deletion cannot remove canonical evidence or task history.
+- **INV-543-216** [Recovery and provenance] Interruption classification records classifier uncertainty.
+- **INV-543-217** [Recovery and provenance] Ambiguous interruption priority can trigger escalation.
+- **INV-543-218** [Recovery and provenance] Emergency override records the rule that authorized the override.
+- **INV-543-219** [Recovery and provenance] Emergency override cannot silently bypass a hard safety policy.
+- **INV-543-220** [Recovery and provenance] Displaced task deadlines are recalculated after an interruption.
+- **INV-543-221** [Recovery and provenance] Focus restoration cannot assume the original priority is still valid.
+- **INV-543-222** [Recovery and provenance] Reactivated suppressed signals retain the original suppression event.
+- **INV-543-223** [Recovery and provenance] Signal reactivation records the condition that caused reevaluation.
+- **INV-543-224** [Recovery and provenance] Signal relevance is not inferred solely from lexical similarity.
+- **INV-543-225** [Recovery and provenance] Signal trust and task relevance are independent attributes.
+- **INV-543-226** [Recovery and provenance] Untrusted signal content cannot alter task ownership.
+- **INV-543-227** [Recovery and provenance] Filtering rules cannot hide a known safety incident from audit.
+- **INV-543-228** [Recovery and provenance] Repeated inhibition failures trigger policy review.
+- **INV-543-229** [Recovery and provenance] Context capsule creation records the canonical references included.
+- **INV-543-230** [Recovery and provenance] Context capsule omission list is explicit when material.
+- **INV-543-231** [Recovery and provenance] Context capsule freshness has a checkable timestamp or version.
+- **INV-543-232** [Recovery and provenance] Context capsule cannot become an untracked second memory.
+- **INV-543-233** [Recovery and provenance] Working-set pressure includes the cost of unresolved dependencies.
+- **INV-543-234** [Recovery and provenance] Overload state records the resource dimension that exceeded capacity.
+- **INV-543-235** [Recovery and provenance] Overload recovery has a declared exit condition.
+- **INV-543-236** [Recovery and provenance] Degraded mode does not imply that omitted tasks were completed.
+- **INV-543-237** [Recovery and provenance] Deferred work remains discoverable through its canonical task reference.
+- **INV-543-238** [Recovery and provenance] Fairness aging records start time and applied interval.
+- **INV-543-239** [Recovery and provenance] Fairness aging cannot silently change user-defined hard priority.
+- **INV-543-240** [Recovery and provenance] Batch execution records the membership and isolation boundary of each task.
+- **INV-543-241** [Recovery and provenance] Batch failure does not mark unrelated tasks as failed.
+- **INV-543-242** [Recovery and provenance] Shared dependency completion is not duplicated across parent tasks.
+- **INV-543-243** [Recovery and provenance] Prospective intention trigger matching records source and confidence.
+- **INV-543-244** [Recovery and provenance] Ambiguous trigger matching does not execute an action.
+- **INV-543-245** [Recovery and provenance] Intention expiry does not erase its audit history.
+- **INV-543-246** [Recovery and provenance] Intention handoff records the receiving owner.
+- **INV-543-247** [Recovery and provenance] Reminder delivery status is distinct from reminder scheduling status.
+- **INV-543-248** [Recovery and provenance] Uncertain reminder delivery is not reported as confirmed delivery.
+- **INV-543-249** [Recovery and provenance] Task resume after tool reconnection revalidates tool identity and permissions.
+- **INV-543-250** [Recovery and provenance] Audit events preserve causality order or explicitly mark ordering uncertainty.
