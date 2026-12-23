@@ -292,3 +292,8 @@ AL-435 remains owner of the integrated epistemic self-model and its knowledge/co
 ## AL-520 interface — epistemic state and consolidation
 
 AL-435 retains authority over IThink's epistemic self-state and knowledge-state representation. AL-520 may propose a versioned update with supporting, conflicting, excluded and unresolved evidence, but the proposal is not an accepted belief or fact until canonical owners review it. Prior states and reasons for supersession remain accessible; no silent overwrite or certainty inflation is permitted.
+
+
+## AL-521 interface — epistemic state and controlled revision
+
+AL-435 retains epistemic self-state authority. AL-521 represents supported, refuted, both and neither as scoped information states and prepares revision alternatives. These states are not global truth values. Only AL-435 and the relevant canonical owners may accept epistemic transitions; previous states, dissent and unresolved conflicts remain auditable.
