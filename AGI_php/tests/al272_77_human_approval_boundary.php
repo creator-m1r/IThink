@@ -31,6 +31,7 @@ $boundary=new HumanApprovalBoundary(new AL27277FakeDecisionVerifier([
     'target_object_ref'=>$ref,
     'target_content_hash'=>$obligation['target_content_hash'],
     'review_type'=>'DOMAIN_REVIEW',
+    'reviewer_ref'=>'reviewer://people/7',
     'approval_record_ref'=>'approval://records/42',
     'signature_digest'=>str_repeat('c',64),
 ]));
@@ -47,6 +48,7 @@ $mismatch=new HumanApprovalBoundary(new AL27277FakeDecisionVerifier([
     'target_object_ref'=>$ref,
     'target_content_hash'=>str_repeat('d',64),
     'review_type'=>'DOMAIN_REVIEW',
+    'reviewer_ref'=>'reviewer://people/7',
     'approval_record_ref'=>'approval://records/43',
     'signature_digest'=>str_repeat('c',64),
 ]));
