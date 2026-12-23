@@ -237,3 +237,4 @@ Research index registration
 | [134_COGNITIVE_STATE_CONTINUITY_TEMPORAL_SELF_CONSISTENCY.md](134_COGNITIVE_STATE_CONTINUITY_TEMPORAL_SELF_CONSISTENCY.md) | Cognitive state lineage, episodic/autobiographical memory, temporal reasoning, recovery and continuity limits; AL-AR04-546 |
 | [135_COGNITIVE_SELF_MODEL_METACOGNITION_CAPABILITY_AWARENESS.md](135_COGNITIVE_SELF_MODEL_METACOGNITION_CAPABILITY_AWARENESS.md) | Metacognition, self-evaluation, calibration, introspection and selective prediction; AL-AR04-547 |
 | [136_COGNITIVE_AGENCY_GOAL_REASONING_AND_ACTION_GOVERNANCE.md](136_COGNITIVE_AGENCY_GOAL_REASONING_AND_ACTION_GOVERNANCE.md) | Goal reasoning, autonomous initiative, action governance and human oversight; AL-AR04-548 |
+| [137_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_PLAN_REPAIR.md](137_HIERARCHICAL_PLANNING_COUNTERFACTUAL_SIMULATION_PLAN_REPAIR.md) | Hierarchical planning, counterfactual simulation, robustness and plan repair; AL-AR04-549 |
