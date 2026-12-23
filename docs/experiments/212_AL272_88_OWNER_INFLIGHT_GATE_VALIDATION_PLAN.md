@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned focused scenarios:** 23
+**Planned focused scenarios:** 24
 
 - EXP212-001 — First owner acquisition creates gate and fencing generation 1.
 - EXP212-002 — A second campaign for the same owner is rejected while held.
@@ -28,6 +28,7 @@
 - EXP212-021 — Intent without outcome leaves owner quarantined and forbids replay.
 - EXP212-022 — Reconciliation performs no network request.
 - EXP212-023 — Crash after circuit outcome but before gate release only releases the gate.
+- EXP212-024 — Repeated cancellation of a pre-dispatch CLOSED permit is idempotent.
 
 ## Additional integration obligations
 
@@ -45,7 +46,7 @@
 - Verify all exact attempt intent/outcome links remain bound to the same ObjectRef and expected content hash.
 - Perform load tests for long-held owner gates and operational quarantine procedures.
 
-These integration obligations are not counted among the 23 focused harness assertions and have not been executed.
+These integration obligations are not counted among the 24 focused harness assertions and have not been executed.
 
 ## Execution record
 
