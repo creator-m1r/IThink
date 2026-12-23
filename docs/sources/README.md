@@ -286,3 +286,6 @@
 
 
 - [130_PHYSICAL_SYSTEMS_SPATIAL_REASONING_AND_ENGINEERING_SIMULATION.md](130_PHYSICAL_SYSTEMS_SPATIAL_REASONING_AND_ENGINEERING_SIMULATION.md) — digital-twin standards, kinematics and assembly exchange, verification, validation and uncertainty quantification (AL-AR04-431).
+
+
+- [131_MULTIMODAL_PERCEPTION_SENSOR_FUSION_AND_OBSERVATION_PROVENANCE.md](131_MULTIMODAL_PERCEPTION_SENSOR_FUSION_AND_OBSERVATION_PROVENANCE.md) — OGC/ISO observation semantics, W3C provenance and device descriptions, metrology and sensor interoperability (AL-AR04-432).
