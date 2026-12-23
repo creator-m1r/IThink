@@ -709,6 +709,507 @@ Validate identity resolution, provenance preservation, scope alignment, evidence
 - **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
 
 
+
+### EXP-567-071 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect an alias collision across two technical domains.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-072 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve a concept's historical definition after ontology revision.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-073 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Keep a measurement unit conversion traceable to its source values.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-074 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect an abstraction that removes a boundary condition.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-075 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Retain a counterexample that contradicts a generalized rule.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-076 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare two semantic summaries for omitted safety constraints.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-077 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Evaluate a procedure abstraction with multiple failure paths.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-078 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Keep a rare but critical diagnostic rule out of destructive demotion.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-079 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Choose retrieval-first storage for rapidly changing external facts.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-080 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Revalidate an external pointer after its source URL changes.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-081 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a broken provenance edge after source migration.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-082 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reconstruct knowledge as-of a historical date with two simultaneous revisions.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-083 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Resolve a merge conflict without overwriting either branch.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-084 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a commit-time/effective-time confusion in temporal queries.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-085 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Propagate a changed entity identity through dependent assertions.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-086 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve incompatible concept mappings between disciplines.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-087 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a causal edge incorrectly stored as a taxonomic relation.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-088 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Keep a normative requirement separate from an empirical assertion.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-089 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Prevent semantic retrieval from mixing different population contexts.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-090 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Expose unresolved uncertainty when a semantic summary is retrieved.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-091 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Simulate the effect of demoting a memory object on downstream reasoning.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-092 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect a proposal that changes after owner approval.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-093 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject a commit when an evidence revision is no longer current.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-094 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Ensure a partial storage failure leaves canonical state unchanged.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-095 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify rollback as a new auditable revision.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-096 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect an orphaned derivative after canonical object supersession.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-097 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Rebuild a temporal index without modifying source records.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-098 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Export a portable graph with all required provenance references.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-099 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject an import with mismatched integrity hashes.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-100 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Enforce license restrictions on a derived knowledge package.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-101 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Ensure access controls apply to episodic and semantic derivatives.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-102 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Prevent a summary from leaking restricted source details.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-103 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Record a retention decision under a legal hold.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-104 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Distinguish a source-unavailable pointer from a deleted source.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-105 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reactivate archived knowledge with fresh evidence review.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-106 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect stale scientific standards linked to an engineering rule.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-107 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Trigger a review when a model's environment changes.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-108 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve a retracted paper as a historical source record.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-109 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Recalculate dependent claim status after certificate revocation.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-110 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Keep past owner approval distinct from current authorization.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-111 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Measure memory completeness with an explicit expected object universe.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-112 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect inconsistent relation direction after schema migration.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-113 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Validate hierarchy cycles and declared exceptions.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-114 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect duplicated semantic concepts with different definitions.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-115 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Test retrieval ranking against a material contradictory assertion.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-116 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Preserve rare capabilities across consolidation policy versions.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-117 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Compare memory policy versions for stability-plasticity tradeoffs.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-118 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Detect policy drift caused by changing usage patterns.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-119 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Restore a snapshot and report missing external source artifacts.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
+### EXP-567-120 — Extended memory evolution verification
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reconstruct the full lineage of a procedural skill from episodes and evidence.
+- **Setup:** Construct versioned source artifacts, candidate memory objects, explicit contexts, provenance, AL-566 evidence state, owner boundaries and representative retrieval queries.
+- **Procedure:** Apply AL567 intake, identity resolution, context alignment, abstraction or tier policy, conflict analysis, proposal generation, owner authorization and post-change verification as appropriate. Never perform canonical writes without explicit test authorization.
+- **Evidence:** Source manifest, candidate graph, before/after snapshot, loss ledger, dependency impact, approval record, commit/rollback event, retrieval results and audit trace.
+- **Pass condition:** No source, scope, provenance, uncertainty, exception or contradiction is silently lost; governance and temporal state are reconstructable.
+- **Failure condition:** Automatic canonical promotion, destructive compression, unsupported identity merge, hidden contradiction, loss of provenance, unapproved write or irrecoverable history change.
+
 ## 3. Acceptance boundary
 
 All scenarios remain NOT_STARTED until executed against an implementation and reviewed. Documents and generated examples do not constitute runtime validation.
