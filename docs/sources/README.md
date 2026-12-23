@@ -493,3 +493,7 @@ Research index registration
 ## Research 225 — Executive Control, Task Switching, Metacognition and Calibration
 
 - [Research 225](225_EXECUTIVE_CONTROL_TASK_SWITCHING_METACOGNITION_AND_CALIBRATION.md) — 8 sources on cognitive control, task-set stability/flexibility, expected value of control, confidence, metacognitive integration and attention-control measurement; AL-AR04-633.
+
+## Research 226 — Computational Self-Models, Competence Awareness and Introspective Evidence
+
+- [Research 226](226_COMPUTATIONAL_SELF_MODELS_COMPETENCE_AWARENESS_INTROSPECTIVE_EVIDENCE.md) — 8 sources on computational metacognitive architectures, competence awareness in novel tasks, behavioral self-assessment, introspective mechanism probes, NIST risk governance and W3C provenance; AL-AR04-634.
