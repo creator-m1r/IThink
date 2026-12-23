@@ -462,3 +462,8 @@ AL-477 reviews whether dynamic mechanisms, transition laws, feedback, constraint
 ## AL-524 interface — attention to model-relevant evidence
 
 AL-524 uses scientific model uncertainty, mechanism-specific gaps and evidence needs to allocate acquisition effort. AL-477 retains scientific/mechanistic model validity and theory review. Information acquisition may reveal model inadequacy but does not independently revise or validate a theory.
+
+
+## AL-525 interface — scientific memory and model abstraction
+
+AL-525 may consolidate episodes into candidate concepts, rules and procedures with full lineage, counterexamples and scope. AL-477 retains scientific/mechanistic model validity and theory review. Biological memory research informs functional distinctions but does not establish that IThink reproduces neural mechanisms.
