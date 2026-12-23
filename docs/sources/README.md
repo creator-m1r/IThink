@@ -275,3 +275,5 @@ Research index registration
 | [160_MULTIMODAL_PERCEPTION_CAUSAL_BINDING_WORLD_MODELS.md](160_MULTIMODAL_PERCEPTION_CAUSAL_BINDING_WORLD_MODELS.md) | Мультимодальное восприятие, причинное связывание сигналов, неопределённость, сенсорная калибровка и модели окружающего мира; AL-AR04-572 |
 
 | [161_ATTENTION_CONTROL_INFORMATION_SEEKING_ACTIVE_OBSERVATION.md](161_ATTENTION_CONTROL_INFORMATION_SEEKING_ACTIVE_OBSERVATION.md) | Управление вниманием, ценность информации, активное наблюдение, переключение задач и остановка поиска; AL-AR04-573 |
+
+| [162_COGNITIVE_PLANNING_PROSPECTIVE_SIMULATION_ACTION_SELECTION.md](162_COGNITIVE_PLANNING_PROSPECTIVE_SIMULATION_ACTION_SELECTION.md) | Когнитивное планирование, перспективное моделирование, ограниченный поиск, оценка рисков и выбор действий; AL-AR04-574 |
