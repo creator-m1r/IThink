@@ -696,3 +696,7 @@ README roadmap registration
 
 ## AL-AR04-561 — Unified Cognitive Development and Self-Correction
 - [AL-AR04-561 — рекурсивное рассуждение и самокоррекция](docs/architecture/00AR-04_AL-AR04-561_UNIFIED_COGNITIVE_DEVELOPMENT_RECURSIVE_REASONING_SELF_CORRECTION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-561 (120 сценариев, все NOT_STARTED), Research 149 (24 источника). L1 documentary specification; depends on AL-560.
+
+
+## AL-AR04-562 — Unified Knowledge Revision and Epistemic Consistency
+- [AL-AR04-562 — ревизия знаний и разрешение противоречий](docs/architecture/00AR-04_AL-AR04-562_UNIFIED_KNOWLEDGE_REVISION_CONTRADICTION_RESOLUTION_EPISTEMIC_CONSISTENCY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-562 (120 сценариев, все NOT_STARTED), Research 150 (24 источника). L1 documentary specification; depends on AL-561.
