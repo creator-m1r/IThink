@@ -26,7 +26,7 @@ final class RecoveryReceiptSnapshotReader
      *
      * @return array<string,mixed> Exact input schema accepted by RecoveryReceiptReconciler.
      */
-    public static function read(PDO $pdo, string $databaseIdentity, array $manifest): array
+    public static function read(PDO $pdo, string $databaseIdentity, array $manifest, ?RecoverySnapshotReadFaultInjector $faultInjector = null): array
     {
         if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') {
             throw new InvalidArgumentException('RECOVERY_SNAPSHOT_REQUIRES_SQLITE');
@@ -53,24 +53,29 @@ final class RecoveryReceiptSnapshotReader
         try {
             // The first SELECT establishes SQLite's read snapshot. Every
             // subsequent SELECT below runs in this same transaction.
+            self::beforeRead($faultInjector, 'snapshot.journal_mode');
             $journalMode = strtoupper((string) $pdo->query('PRAGMA journal_mode')->fetchColumn());
+            self::beforeRead($faultInjector, 'snapshot.sqlite_version');
             $sqliteVersion = (string) $pdo->query('SELECT sqlite_version()')->fetchColumn();
+            self::beforeRead($faultInjector, 'snapshot.schema_version');
             $schemaVersion = (int) $pdo->query('PRAGMA schema_version')->fetchColumn();
+            self::beforeRead($faultInjector, 'snapshot.data_version_before');
             $dataVersionBefore = (int) $pdo->query('PRAGMA data_version')->fetchColumn();
 
             $receipt = self::readExactRecord(
                 $pdo,
                 $manifest['expected_receipt']['record_id'],
-                $manifest['expected_receipt']['version_no']
+                $manifest['expected_receipt']['version_no'],
+                $faultInjector
             );
 
             $participants = [];
             foreach ($manifest['participants'] as $participant) {
-                $head = self::readCurrentVersion($pdo, $participant['record_id']);
+                $head = self::readCurrentVersion($pdo, $participant['record_id'], $faultInjector);
                 if ($head === null) {
                     throw new RuntimeException('RECOVERY_SNAPSHOT_PARTICIPANT_RECORD_MISSING:' . $participant['record_id']);
                 }
-                $exact = self::readExactVersion($pdo, $participant['record_id'], $participant['after_version']);
+                $exact = self::readExactVersion($pdo, $participant['record_id'], $participant['after_version'], $faultInjector);
                 $participants[] = [
                     'record_id' => $participant['record_id'],
                     'before_version' => $participant['before_version'],
@@ -80,7 +85,9 @@ final class RecoveryReceiptSnapshotReader
                 ];
             }
 
+            self::beforeRead($faultInjector, 'events.expected_candidates');
             $observedEvents = self::readExpectedEventCandidates($pdo, $manifest['expected_events']);
+            self::beforeRead($faultInjector, 'snapshot.data_version_after');
             $dataVersionAfter = (int) $pdo->query('PRAGMA data_version')->fetchColumn();
             if ($dataVersionAfter !== $dataVersionBefore) {
                 throw new RuntimeException('RECOVERY_SNAPSHOT_DATA_VERSION_CHANGED_WITHIN_READ_TRANSACTION');
@@ -119,6 +126,13 @@ final class RecoveryReceiptSnapshotReader
                 $pdo->rollBack();
             }
             throw $error;
+        }
+    }
+
+    private static function beforeRead(?RecoverySnapshotReadFaultInjector $faultInjector, string $boundary): void
+    {
+        if ($faultInjector !== null) {
+            $faultInjector->beforeRead($boundary);
         }
     }
 
@@ -175,8 +189,9 @@ final class RecoveryReceiptSnapshotReader
         }
     }
 
-    private static function readExactRecord(PDO $pdo, string $recordId, int $version): ?array
+    private static function readExactRecord(PDO $pdo, string $recordId, int $version, ?RecoverySnapshotReadFaultInjector $faultInjector): ?array
     {
+        self::beforeRead($faultInjector, 'receipt.exact_version');
         $stmt = $pdo->prepare(
             'SELECT v.version_no,v.content_json,v.content_hash
              FROM memory_records r
@@ -196,16 +211,18 @@ final class RecoveryReceiptSnapshotReader
         ];
     }
 
-    private static function readCurrentVersion(PDO $pdo, string $recordId): ?int
+    private static function readCurrentVersion(PDO $pdo, string $recordId, ?RecoverySnapshotReadFaultInjector $faultInjector): ?int
     {
+        self::beforeRead($faultInjector, 'participant.current_version:' . $recordId);
         $stmt = $pdo->prepare('SELECT current_version FROM memory_records WHERE record_id=:record_id');
         $stmt->execute([':record_id' => $recordId]);
         $value = $stmt->fetchColumn();
         return $value === false ? null : (int) $value;
     }
 
-    private static function readExactVersion(PDO $pdo, string $recordId, int $version): ?array
+    private static function readExactVersion(PDO $pdo, string $recordId, int $version, ?RecoverySnapshotReadFaultInjector $faultInjector): ?array
     {
+        self::beforeRead($faultInjector, 'participant.exact_version:' . $recordId);
         $stmt = $pdo->prepare(
             'SELECT version_no,content_json,content_hash
              FROM memory_record_versions
