@@ -866,3 +866,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Added architecture specification `docs/architecture/00AR-04_AL-AR04-272-92_MEMORY_CORE_ATOMIC_MULTI_RECORD_TRANSACTION_BOUNDARY.md` and 38-scenario plan `docs/experiments/216_AL272_92_MEMORY_CORE_ATOMIC_MULTI_RECORD_TRANSACTION.md`.
 - Crash/SIGKILL, DELETE/WAL multiprocess contention, and commit-acknowledgement ambiguity remain planned, not tested. PHP lint/runtime NOT_RUN; CI NOT_INVOKED.
 - Transaction callbacks are local-only by contract. No network, adapter, filesystem, or process side effect may be performed inside a SQLite transaction.
+
+
+### AL-272-93 — Memory Core process-crash recovery verification
+
+- Added an independent PHP child worker and parent harness for three SIGKILL checkpoints: after the first staged revision, after both revisions plus receipt are staged, and after COMMIT returns but before acknowledgement.
+- The harness runs in DELETE or WAL mode, sets synchronous=FULL, reopens the same database through a fresh connection, runs `PRAGMA integrity_check`, and verifies exact versions, content hashes, receipt presence, and event counts.
+- Important scope boundary: the worker uses direct SQL for SQLite engine-level crash verification. It deliberately does not put filesystem/process-control markers inside `MemoryRepository::transaction()` callbacks, whose contract remains local-persistence-only. AL-272-92 covers the repository wrapper in-process; AL-272-93 covers SQLite process-crash recovery against the same schema and record/event shape.
+- Added architecture specification `docs/architecture/00AR-04_AL-AR04-272-93_MEMORY_CORE_PROCESS_CRASH_RECOVERY_VERIFICATION.md` and EXP-217 with six planned DELETE/WAL scenario executions.
+- Runtime NOT_RUN; PDO SQLite extension unavailable in the inspection environment. DELETE/WAL results are not claimed. CI NOT_INVOKED; no external adapter calls or automatic replay.
