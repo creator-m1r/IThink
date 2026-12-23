@@ -119,6 +119,9 @@ $assert($overrideRejected, 'caller must not override reserved receipt binding');
 $finalClaims = $claims;
 $finalClaims['expected_receipt']['content_hash'] = $sealedReceipt['content_hash'];
 $contract = RecoveryReceiptManifestContract::create($finalClaims);
+$rebuiltIntent = RecoveryReceiptCommitmentProtocol::rebuildIntentCommitment($contract);
+$assert($rebuiltIntent['intent_hash'] === $intent['intent_hash'], 'final contract must reproduce the pre-receipt intent hash');
+
 $proof = [
     'ledger_id' => 'EXP-AL27299-001',
     'registration_event_id' => $intent['registration_event_id'],
@@ -130,6 +133,13 @@ $proof = [
 $verifiedProof = RecoveryReceiptCommitmentProtocol::verifyRegistrationProof($proof, $contract);
 $assert(($verifiedProof['valid'] ?? false) === true, 'external AL-182 proof must bind final contract identity and hash');
 $assert($verifiedProof['registration_event_hash'] === $proof['registration_event_hash'], 'registration event hash must remain available as external proof');
+
+$wrongProof = $proof;
+$wrongProof['ledger_id'] = 'EXP-AL27299-OTHER';
+$assert($throws(
+    static fn() => RecoveryReceiptCommitmentProtocol::verifyRegistrationProof($wrongProof, $contract),
+    'AL27299_REGISTRATION_PROOF_BINDING_MISMATCH'
+), 'registration proof must belong to the contract approval ledger');
 
 $wrongProof = $proof;
 $wrongProof['registration_event_id'] .= '-SUBSTITUTED';
