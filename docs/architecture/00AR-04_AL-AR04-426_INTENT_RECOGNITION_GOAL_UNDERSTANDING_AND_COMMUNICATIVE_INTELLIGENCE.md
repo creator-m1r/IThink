@@ -262,6 +262,9 @@ Update transient intent state after clarification or correction, preserve histor
 ### AL426.35 — Audit inference completeness and replay
 Verify source coverage, attribution, alternatives, constraints, decision rationale, version lineage and reproducibility of the inference.
 
+### AL426.36 — Replay intent inference end to end
+Reconstruct the selected goal interpretation from source dialogue turns, AL-425 semantic records, context snapshot, candidate hypotheses, inference rules, clarification history and versioned policy inputs; expose any missing replay dependency.
+
 ## 12. Invariants INV426-01–INV426-56
 
 1. **INV426-01:** Intent inference is scoped to an explicit dialogue episode and evidence window.
