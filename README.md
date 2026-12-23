@@ -977,7 +977,7 @@ README roadmap registration
 
 - [AL083-SW-POLICY-001 — формальная модель политик и управления переходами](docs/architecture/00AR-04_AL-AR04-083_SW_POLICY_MODEL_AND_TRANSITION_GOVERNANCE.md) — подчинённый профиль AL-083: типы правил, явная область действия, P0–P5 precedence, transition matrix, conflict semantics, waiver/exception governance, immutable lifecycle, deterministic evaluation and separation of decision from action.
 - [PolicyBundleRecord and PolicyExceptionBinding](schemas/change-control/al083-sw-contracts.schema.json) — 16 root record types in total; adds typed policy bundle and candidate/rule/scope-bound exception records.
-- [EXP-083-SW-POLICY](docs/experiments/083_SW_POLICY_MODEL_VALIDATION_PLAN.md) — 49 scenarios POL-001…POL-049, all NOT_STARTED; no policy engine/evaluator selected or executed.
+- [EXP-083-SW-POLICY](docs/experiments/083_SW_POLICY_MODEL_VALIDATION_PLAN.md) — 53 scenarios POL-001…POL-053, all NOT_STARTED; no policy engine/evaluator selected or executed.
 - [Research 238](docs/sources/238_POLICY_AS_CODE_DECISION_SEPARATION_AND_AUTHORITY_GOVERNANCE.md) — OPA decision/enforcement separation and decision logging, plus NIST AC-5 separation of duties and AC-6 least privilege; research only, no OPA/Rego adoption.
 
 - [Policy model contracts](docs/architecture/00AR-04_AL-AR04-083_SW_MACHINE_READABLE_CONTRACTS_AND_TRANSITION_SEMANTICS.md) — 37 reusable schema definitions; ValidationAssessmentReceipt now requires a nested PolicyDecisionReceipt bound to exact policy and context digests.
