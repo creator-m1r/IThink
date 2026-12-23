@@ -289,3 +289,5 @@ Research index registration
 | [167_PROSPECTIVE_COGNITION_TEMPORAL_REASONING_FORECAST_EVALUATION.md](167_PROSPECTIVE_COGNITION_TEMPORAL_REASONING_FORECAST_EVALUATION.md) | Проспективное мышление, временное рассуждение и оценка прогнозов; AL-AR04-579 |
 
 | [168_ONTOLOGIES_KNOWLEDGE_GRAPHS_DYNAMIC_WORLD_MODELS.md](168_ONTOLOGIES_KNOWLEDGE_GRAPHS_DYNAMIC_WORLD_MODELS.md) | Формальные онтологии, графы знаний и динамические модели мира; AL-AR04-580 |
+
+| [169_SENSOR_GROUNDED_PERCEPTION_DATA_ASSOCIATION_REALITY_GROUNDING.md](169_SENSOR_GROUNDED_PERCEPTION_DATA_ASSOCIATION_REALITY_GROUNDING.md) | Сенсорное восприятие, сопоставление объектов, мультимодальное объединение и grounding; AL-AR04-581 |
