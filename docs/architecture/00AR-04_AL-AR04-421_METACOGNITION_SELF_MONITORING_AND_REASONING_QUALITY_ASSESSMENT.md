@@ -261,7 +261,7 @@ Validate the metacognitive evaluator itself using independent labeled cases, int
 ### AL421.36 — Replay and audit quality decisions
 Reconstruct why a quality verdict was assigned using the exact task contract, evidence, evaluator versions, thresholds and known nondeterminism.
 
-## 15. Invariants INV421-01–INV421-51
+## 15. Invariants INV421-01–INV421-52
 
 1. **INV421-01:** Every metacognitive assessment is bound to a specific task, run and versioned assessment contract.
 2. **INV421-02:** Quality dimensions remain separately represented and are not collapsed into one unexplained scalar.

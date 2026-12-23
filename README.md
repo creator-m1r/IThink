@@ -1985,7 +1985,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-421 — Metacognition, Self-Monitoring & Reasoning Quality Assessment
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-421_METACOGNITION_SELF_MONITORING_AND_REASONING_QUALITY_ASSESSMENT.md`.
-- 36 algorithms AL421.01–AL421.36; 51 invariants INV421-01–INV421-51; 10 transient read-only projections; EXP-334 contains 84 authored scenarios T334-001–T334-084.
+- 36 algorithms AL421.01–AL421.36; 52 invariants INV421-01–INV421-52; 10 transient read-only projections; EXP-334 contains 84 authored scenarios T334-001–T334-084.
 - Research dossier 120: metacognition and uncertainty communication in LLMs, confidence calibration, self-review bias, NIST AI RMF measurement and explanation guidance.
 - Scope: task understanding, claim/evidence audit, inference/provenance, uncertainty and calibration, independent verification, robustness, defect diagnosis, correction and readiness.
 - Non-duplication: AL-421 assesses quality; AL-420 orchestrates; specialist modules retain reasoning and memory ownership; AL-413 governs durable policy/knowledge promotion.
