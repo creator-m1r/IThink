@@ -136,4 +136,4 @@ al27279Check(
     'catalog rejects a body whose stable record ID is not derived from its plan digest'
 );
 
-echo "AL-272-79 ReviewPlanCatalogService: PASS (18 assertions)\n";"AL-272-79 ReviewPlanCatalogService: PASS (17 assertions)\n";
+echo "AL-272-79 ReviewPlanCatalogService: PASS (18 assertions)\n";
