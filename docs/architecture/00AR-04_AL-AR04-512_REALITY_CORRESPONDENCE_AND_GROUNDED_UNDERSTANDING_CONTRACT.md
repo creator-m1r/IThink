@@ -515,3 +515,8 @@ AL-525 preserves what was observed, reported, inferred, imagined or reconstructe
 ## AL-526 interface — grounded goal and outcome claims
 
 AL-526 distinguishes desired outcomes, assumptions, predictions, reported progress and verified results. AL-512 retains reality correspondence and claim qualification. A goal is not marked achieved based solely on the planner's own step-completion status; acceptance claims require qualified outcome evidence.
+
+
+## AL-526 interface — grounded goal and outcome claims
+
+AL-526 distinguishes desired outcomes, assumptions, predictions, reported progress and verified results. AL-512 retains reality correspondence and claim qualification. A goal is not marked achieved based solely on the planner's own step-completion status; acceptance claims require qualified outcome evidence.
