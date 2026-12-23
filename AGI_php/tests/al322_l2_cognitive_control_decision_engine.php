@@ -121,6 +121,12 @@ $criticalResult = $engine->decide($cycle, [$critical], $budget);
 al322L2Check($criticalResult['decision_status'] === 'WAITING_FOR_EVIDENCE', 'critical risk requires independent review');
 al322L2Check(in_array('CRITICAL_RISK_REQUIRES_INDEPENDENT_REVIEW', $criticalResult['reason_codes'], true), 'critical review requirement is explicit');
 
+$reviewFailed = $base;
+$reviewFailed['option_id'] = 'option:review-failed';
+$reviewFailed['independent_review_status'] = 'FAILED';
+$reviewFailedResult = $engine->decide($cycle, [$reviewFailed], $budget);
+al322L2Check($reviewFailedResult['decision_status'] === 'ABSTAINED', 'failed independent review forces abstention');
+
 $external = $base;
 $external['option_id'] = 'option:external';
 $external['operation_class'] = 'EXTERNAL_EFFECT';
