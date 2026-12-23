@@ -129,3 +129,5 @@
 - [62_RESEARCH_EPISODE_CONTINUITY_PREREGISTRATION_AND_BELIEF_MAINTENANCE.md](62_RESEARCH_EPISODE_CONTINUITY_PREREGISTRATION_AND_BELIEF_MAINTENANCE.md) — reproducibility vs replicability, preregistration and amendments, assumption-based truth maintenance, research episode continuity and evidence exposure; AL-AR04-363.
 
 - [63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md](63_ACTIVE_DATA_SELECTION_BAYESIAN_EXPERIMENTAL_DESIGN_AND_DECISION_RELEVANT_INFORMATION.md) — active data selection, Bayesian experimental design, parameter vs predictive information, EIG vs VOI, candidate-set bias and computational limits; AL-AR04-364.
+
+- [64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md](64_ANALOGICAL_REASONING_CROSS_DOMAIN_TRANSFER_STRUCTURAL_ALIGNMENT_AND_NEGATIVE_TRANSFER.md) — structure-mapping, cross-domain analogy, transfer learning vs analogical inference, validity envelopes and negative transfer; AL-AR04-365.
