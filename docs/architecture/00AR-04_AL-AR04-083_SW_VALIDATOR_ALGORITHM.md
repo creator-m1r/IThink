@@ -1,0 +1,406 @@
+# AL083-SW-VALIDATOR-001 — Алгоритм проверки программных изменений
+
+**Profile:** AL083-SW-PROFILE-001  
+**Data contract:** AL083-SW-DATA-001  
+**Owner:** AL-AR04-083  
+**Version:** 1.0.0-draft  
+**Date:** 2026-12-23  
+**Status:** L1 / PROPOSED / OWNER_REVIEW_REQUIRED  
+**Parent:** one canonical AL-083 ChangeRecord  
+**Input schema:** schemas/change-control/al083-sw-contracts.schema.json  
+**Research basis:** Research 236; JSON Schema Draft 2020-12; in-toto Attestation Framework; SLSA v1.2; RFC 8785 (candidate only)  
+**Normative rule:** ITHINK_NO_SIMPLIFICATION = TRUE
+
+---
+
+## 1. Purpose
+
+This specification defines a deterministic, explainable, read-only validation algorithm for AL083-SW software change packages and their referenced evidence. It defines the order of checks, typed outcomes, dependency resolution, digest binding, identity and authority evaluation, verification freshness, invalidation propagation, transition eligibility and decision explanation.
+
+The validator is an assurance evaluator. It does not create, approve, merge, build, release, migrate, deploy, roll back, or mutate the architecture. It may return a recommendation/eligibility result to the canonical AL-083 process; only the existing authorized owner and human approval path may authorize a transition.
+
+## 2. Canonical ownership and non-duplication
+
+1. AL-083 remains the only change-governance owner and the only authority for lifecycle state.
+2. This specification is a subordinate algorithm profile of AL083-SW-DATA-001, not a new AL stage, independent agent, registry, workflow engine, approval service, or event store.
+3. Validator output is a read-only assessment receipt attached to the existing ChangeRecord lineage. It is not a new source of truth.
+4. Existing owners retain authority over their domains. The validator resolves their receipts and reports missing, stale, conflicting or inaccessible evidence; it does not replace owner judgment.
+5. The validator runs as a function within the unified Cognitive Identity. Parallel workers may gather bounded evidence, but they do not become independent approvers or validators with separate authority.
+6. No validator finding can enlarge its own permissions or change its own code/configuration.
+7. No hidden fallback, implicit acceptance, permissive coercion or "best effort PASS" is permitted.
+
+## 3. Validation request and immutable evaluation context
+
+A validation invocation MUST be bound to a complete ValidationRequest containing:
+
+- requestId;
+- parentChangeRecordRef;
+- softwareChangePackageRef;
+- exact repository stable identity;
+- exact candidate commit and tree identity;
+- exact base commit and tree identity;
+- expected diff digest and diff algorithm/representation;
+- schema URI, schema version and schema digest;
+- validator specification version and validator implementation digest, if implemented;
+- policy bundle identity/version/digest;
+- trust-store and authority-policy version references;
+- requested transition (PREPARE, REVIEW, APPROVE, MERGE, BUILD, RELEASE, MIGRATE, DEPLOY, ROLLBACK, or OTHER);
+- evaluation time and time source;
+- caller identity claim and authentication evidence;
+- declared execution mode (READ_ONLY, LOCAL, CI, or UNSPECIFIED).
+
+A mutable branch name, PR number, tag or release label may be included as a locator but cannot replace exact immutable object identities.
+
+The validator first freezes the request context. If any input ref resolves to a different object during evaluation, the run is invalidated and must restart from a newly captured context. The validator does not silently switch to a newer candidate.
+
+## 4. Typed result model
+
+The validator MUST NOT collapse all findings into one Boolean. Each check returns a typed result:
+
+| Result | Meaning | Permitted interpretation |
+|---|---|---|
+| PASS | Exact check completed and satisfied | Only that check passed |
+| FAIL | Exact check completed and contradicted a requirement | Blocking or policy-dependent failure |
+| PARTIAL | Some required evidence/checks completed, scope incomplete | Never equivalent to PASS |
+| BLOCKED | Check cannot proceed because a prerequisite, authority or safety condition is absent | No transition based on this check |
+| UNKNOWN | Evidence cannot be resolved or trust/freshness cannot be established | No positive inference |
+| NOT_RUN | Check was not executed | No positive inference |
+| STALE | Evidence refers to an obsolete candidate, policy, schema or dependency | Excluded from current eligibility |
+| REVOKED | Evidence/authority has been revoked | Excluded; historical record retained |
+| CONFLICT | Two authoritative sources or claims conflict | Quarantine decision until owner resolution |
+| NOT_APPLICABLE_WITH_REASON | Explicitly out of scope with documented rationale and owner acceptance | Only where policy allows |
+
+Every result includes:
+- checkId and algorithm version;
+- exact subject refs/digests;
+- expected predicate;
+- observed predicate;
+- result state;
+- reason code(s);
+- evidence refs;
+- evaluator identity/version;
+- evaluation timestamp and time-source state;
+- dependency check IDs;
+- whether the result blocks the requested transition;
+- limitations and unresolved questions.
+
+A summary state is derived from the vector of individual results. It must preserve the complete vector and blocking reasons. No numeric average, majority vote, confidence score or weighted sum can turn a blocking FAIL/BLOCKED/UNKNOWN/STALE/REVOKED/CONFLICT into PASS.
+
+## 5. Processing phases
+
+The phases are ordered. A later phase MUST NOT reinterpret a failed prerequisite as successful. Read-only evidence collection may be parallelized only within the same frozen evaluation context; final dependency resolution and decision synthesis are deterministic.
+
+### Phase 0 — Request admission and scope freeze
+
+1. Parse the request envelope without executing referenced instructions.
+2. Authenticate the caller according to the existing identity owner policy.
+3. Resolve the parent ChangeRecord reference.
+4. Confirm that the package belongs to exactly that parent ChangeRecord.
+5. Capture exact candidate/base refs, schema digest, policy version, trust-store version and evaluation time.
+6. Reject ambiguous repository identity, missing immutable revisions, conflicting package parentage or unsupported schema dialect.
+7. Assign a unique evaluation run ID and immutable context digest.
+8. Record every unavailable or untrusted input as UNKNOWN/BLOCKED, never as absent-but-safe.
+
+Output: AdmissionReceipt.
+
+### Phase 1 — Safe parsing and structural validation
+
+1. Enforce input byte limits, nesting-depth limits, array/object count limits and maximum string lengths as declared by policy.
+2. Decode UTF-8 strictly; reject invalid encodings and forbidden byte-order behavior as configured.
+3. Parse JSON while detecting duplicate object member names before constructing a data model that could discard duplicates.
+4. Reject non-JSON values, non-finite numeric values, invalid surrogate handling and unsupported number representations according to the selected dialect/canonicalization profile.
+5. Resolve only pre-approved schema identifiers. Network retrieval of arbitrary $ref targets is prohibited. Schema dependencies must be locally pinned and digest-verified.
+6. Verify schema $schema, $id, version and digest against the request.
+7. Validate against JSON Schema Draft 2020-12 with the declared vocabularies and implementation behavior.
+8. Record format as annotation or assertion according to the pinned schema vocabulary and validator configuration. If only annotation behavior is active, downstream semantic checks MUST perform the required syntax checks.
+9. Reject unknown properties wherever the schema closes the object. Unknown schema keywords, vocabularies or unsupported dialect features cause BLOCKED/UNKNOWN, not silent ignore.
+10. Preserve the full validation output, instance JSON Pointer, schema location, keyword, and validator implementation/version.
+
+Structural validity proves only conformance to the pinned structural schema. It does not prove that referenced objects exist, hashes match, identities are authenticated, decisions are authorized or transitions are permitted.
+
+Output: StructuralValidationReceipt.
+
+### Phase 2 — Record identity, parentage and version resolution
+
+For every root and referenced record:
+
+1. Validate recordKind, recordId, recordVersion, createdAt, createdBy and parent ChangeRecord structure.
+2. Resolve record ID in the canonical AL-083 persistence through the existing owner interface.
+3. Require exactly one authoritative record for the declared ID/version.
+4. Compare retrieved content digest with the EvidenceRef digest using the declared representation.
+5. Validate supersedes lineage; reject cycles, self-reference and conflicting successor branches unless canonical AL-083 policy explicitly supports them.
+6. Check revocation, expiry, supersession, deletion/tombstone, retention and accessibility state.
+7. Confirm every child record belongs to the same parent ChangeRecord and expected repository/candidate scope.
+8. Distinguish MISSING, INACCESSIBLE, NOT_FOUND, UNKNOWN, REVOKED and STALE.
+9. Enforce maximum reference count, maximum resolution depth and total work budget. Exceeding a bound returns BLOCKED/PARTIAL; it never truncates silently.
+10. Cache only within the immutable evaluation context; cache key includes record ID, version, digest, resolver source and policy context.
+
+Output: ReferenceResolutionReceipt plus a directed evidence dependency graph.
+
+### Phase 3 — Source revision and artifact binding
+
+1. Resolve repository stable identity and provider-specific immutable repository ID.
+2. Resolve base and candidate commits by full object IDs.
+3. Resolve both commit tree IDs and parent lineage.
+4. Confirm the candidate ancestry against the declared base and branch policy.
+5. Obtain the exact tree-to-tree diff for the captured pair.
+6. Recompute the diff representation and digest using the explicitly declared diff algorithm and serialization.
+7. Compare actual changed paths and object IDs with ChangedArtifactManifest.
+8. Account for added, modified, deleted, renamed, moved, generated, binary, submodule, LFS, lockfile, schema, migration, configuration, workflow and documentation objects.
+9. Detect untracked or omitted objects in the declared comparison scope.
+10. Verify manifest deterministic ordering and manifest digest.
+11. Bind every verification, review and decision record to the same exact candidate revision and manifest digest.
+12. If any source object changes, create a new binding context and invalidate dependent evidence.
+
+A commit SHA is not a tree SHA; a tree SHA is not a diff digest; a diff digest is not a package digest. These identities MUST remain separate.
+
+Output: SourceAndArtifactBindingReceipt.
+
+### Phase 4 — Requirement and architecture impact closure
+
+1. Resolve the canonical requirement and invariant references.
+2. Map each requirement to artifact paths, review criteria, checks and intended release artifacts.
+3. Map each changed artifact back to one or more requirements or an explicit rationale.
+4. Identify direct, transitive and potential architecture dependencies.
+5. Query the canonical owner for each affected domain.
+6. Validate owner receipts, receipt version, candidate binding, scope and freshness.
+7. Retain unresolved dependencies and exclusions with rationale.
+8. Treat an absent owner response as UNKNOWN/BLOCKED, not as confirmation of no impact.
+9. Reject self-issued owner receipts where the issuer lacks authority for the affected domain.
+10. Do not merge conflicting domain assessments; create CONFLICT requiring the canonical owner to resolve.
+
+Output: ImpactClosureReceipt.
+
+### Phase 5 — Authorship, identity, and contribution provenance
+
+1. Resolve each contributor claim to the canonical identity provider.
+2. Verify authentication evidence against the trust policy frozen in Phase 0.
+3. Distinguish HUMAN, SERVICE, MODEL, TOOL and UNKNOWN principal kinds.
+4. Bind each contribution to its claimed artifact paths, source revision and provenance evidence.
+5. Preserve DISCLOSED, PARTIALLY_DISCLOSED and UNKNOWN disclosure states.
+6. Do not infer authorship from commit actor, email, display label, model session label or tool execution log alone.
+7. Do not allow MODEL/TOOL/SERVICE contribution to satisfy HUMAN approval requirements.
+8. Do not infer approval authority from authorship, employment label, repository write permission or reviewer label.
+9. Report unattributed or disputed contributions without silently assigning them.
+10. Check identity revocation, key rotation, credential expiry and relevant trust policy.
+
+Output: ContributionProvenanceReceipt.
+
+### Phase 6 — Verification evidence evaluation
+
+For each required check:
+
+1. Resolve the check definition from the approved policy bundle.
+2. Verify check ID, version, owner, requiredness, applicability rationale and expected scope.
+3. Bind the evidence to exact source revision, tree/diff digest, schema/policy versions, dependency lock and execution environment as required.
+4. Verify execution identity and mode: LOCAL, CI, manual, external service, or UNKNOWN.
+5. Confirm the run actually occurred; inspect execution receipt and raw result evidence.
+6. Preserve PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN and skipped states distinctly.
+7. Check test denominator, skipped cases, retries, flaky behavior, quarantined cases and contradictory reruns.
+8. Determine whether evidence was generated before or after a relevant source, dependency, policy or environment change.
+9. Exclude stale or mismatched evidence from current acceptance.
+10. Confirm that local evidence is not represented as CI evidence and CI evidence is not assumed authorized merely because it exists.
+11. Aggregate only after individual check results are preserved.
+12. If any mandatory check is missing, NOT_RUN, UNKNOWN, STALE or BLOCKED, the requested transition cannot be represented as fully verified unless the canonical policy explicitly allows a scoped exception with human approval.
+
+Output: VerificationAssessmentReceipt.
+
+### Phase 7 — Human decision and authority binding
+
+1. Resolve the exact human principal and authentication evidence.
+2. Resolve the authority grant from the canonical authority owner.
+3. Check authority status, role, scope, repository, operation, environment, validity interval, revocation and separation-of-duty requirements.
+4. Resolve the decision record and verify its content digest and immutable history.
+5. Confirm that decision references the exact candidate commit, tree, diff/manifest digest, package version, policy version and requested operation.
+6. Confirm that the decision scope covers only the requested transition; never widen scope by implication.
+7. Check that the approver is not prohibited from approving their own contribution under the applicable policy.
+8. Check expiry, revocation, supersession and later candidate changes.
+9. Ensure model/tool outputs cannot impersonate a human decision.
+10. Preserve decision, approval, merge, build, release and deployment as separate event types.
+
+If authority cannot be proven, return BLOCKED or UNKNOWN. Do not infer authority from a GitHub account role or UI label unless the canonical policy explicitly accepts that source and its evidence is verified.
+
+Output: DecisionAuthorityReceipt.
+
+### Phase 8 — Dependency, build, attestation and release evaluation
+
+1. Resolve the dependency manifest and its declared scope.
+2. Verify exact package coordinates, versions, digests and dependency lock bindings.
+3. Evaluate license and vulnerability evidence while preserving scanner scope, timestamp, database version and inaccessible states.
+4. Verify SBOM subject digest matches the exact build output/package digest.
+5. Resolve build provenance and bind its source, materials, builder, build definition, invocation, environment and output digests.
+6. Distinguish self-asserted, unsigned, signed-but-untrusted, signature-verified, identity-authenticated and policy-authorized provenance states.
+7. If in-toto is used, validate statement subject, predicate type and envelope separately; validate signature/trust policy independently from statement structure.
+8. If SLSA provenance is used, validate its predicate and exact requirements without assigning an unearned SLSA level.
+9. Validate release manifest package digest, SBOM, signatures, dependencies, migration envelope and target scope.
+10. A successful build without trusted provenance is not equivalent to a trusted build.
+11. A valid provenance record is not a correctness proof or release authorization.
+12. A release manifest is not proof of dispatch, installation, runtime observation or acceptance.
+
+Output: BuildAndReleaseEvidenceReceipt.
+
+### Phase 9 — Invalidation closure and temporal consistency
+
+1. Construct the evidence dependency graph from typed references and explicit dependency edges.
+2. Mark each node with exact version, digest, validity interval, status and source watermark.
+3. Detect cycles; only explicitly permitted relation types may be cyclic. Supersession, causal dependency and invalidation edges must be acyclic.
+4. For each changed upstream node, traverse all dependent edges.
+5. Apply the invalidation matrix: source change invalidates source-bound diff, manifest, review, verification, approval, build and release evidence; policy/trust changes invalidate dependent authority/signature evaluations; dependency changes invalidate affected verification, SBOM, build and release claims.
+6. Preserve old records as historical facts; append invalidation/supersession events through canonical AL-083 history.
+7. Re-evaluate only nodes whose exact inputs remain unchanged and whose policy explicitly permits reuse.
+8. Require source watermarks and causal closure; incomparable snapshots produce CONFLICT/UNKNOWN.
+9. Prevent time-of-check/time-of-use drift by comparing the frozen context with the final snapshot immediately before emitting the receipt.
+10. If the context moved, mark the run STALE and restart; do not patch the old receipt in place.
+
+Output: InvalidationClosureReceipt.
+
+### Phase 10 — Transition eligibility and explanation
+
+1. Resolve requested transition and its canonical AL-083 gate requirements.
+2. Build the full set of required checks, references, owner receipts, authority grants and human decisions.
+3. Evaluate every prerequisite independently.
+4. Apply explicit policy rules; no arithmetic score can override a required gate.
+5. Determine one of:
+   - ELIGIBLE_FOR_OWNER_REVIEW;
+   - ELIGIBLE_FOR_HUMAN_DECISION;
+   - NOT_ELIGIBLE;
+   - BLOCKED;
+   - UNKNOWN;
+   - CONFLICT;
+   - STALE.
+6. Eligibility is a statement that the declared prerequisites appear satisfied in the frozen context; it is not permission to execute the transition.
+7. Produce a complete explanation tree: conclusion → gate → check → evidence → source → exact digest.
+8. For each blocker, state what is missing, why it is required, which owner controls it, what evidence would resolve it and whether the issue is repairable or requires a new candidate.
+9. Include passed checks as well as blockers; do not hide negative or contradictory evidence.
+10. Emit the receipt to the existing AL-083 ChangeRecord lineage only through its authorized write path. This specification itself does not perform that write.
+
+## 6. Deterministic execution and bounded resources
+
+- Every phase has a declared maximum time, reference count, byte budget, recursion depth, graph-node count and retry policy, supplied by the approved policy bundle.
+- Limits are explicit and versioned; exceeding a limit yields PARTIAL/BLOCKED/UNKNOWN.
+- Retry is permitted only for classified transient retrieval failures and must preserve every attempt and result.
+- Retry cannot convert a permanent authorization failure, revoked credential, digest mismatch or semantic contradiction into PASS.
+- Parallel evidence retrieval may not alter the frozen context or decision ordering.
+- Final aggregation uses stable check IDs, canonical dependency ordering and deterministic reason-code ordering.
+- Clock-dependent checks require a declared trusted time source and skew policy. If time cannot be trusted, expiry/freshness checks are UNKNOWN.
+- All outputs include evaluator and policy versions so that independent replay can identify the exact rules applied.
+
+## 7. Error taxonomy and recovery
+
+Error classes include malformed transport or JSON; duplicate keys; unsupported schema dialect/vocabulary; schema validation failure; missing/unresolvable reference; digest mismatch; repository identity mismatch; candidate/base ancestry mismatch; incomplete artifact manifest; owner receipt absent or contradictory; identity unauthenticated; authority missing/expired/revoked; evidence stale or bound to another candidate; signature invalid/untrusted; dependency/SBOM mismatch; invalid state transition; dependency graph cycle; evaluation resource limit; context drift/TOCTOU; canonical store unavailable.
+
+Recovery behavior:
+1. Do not mutate evidence to make it pass.
+2. Preserve raw input and parser/validator error details subject to privacy policy.
+3. Mark affected checks and dependent projections.
+4. Retry only when transient classification is supported by evidence.
+5. Route domain questions to the canonical owner.
+6. Require a new candidate binding if source changes.
+7. Require a new approval when its subject or scope changes.
+8. Never delete or overwrite a failed receipt; append a superseding evaluation through AL-083 history.
+
+## 8. Required output: ValidationAssessmentReceipt
+
+The receipt is a typed immutable assessment record with receipt ID/version; parent ChangeRecord reference; package reference/digest; exact repository/base/candidate/tree/diff identities; schema URI/version/digest; validator spec/implementation identities; policy/trust-store identities; requested transition and execution mode; evaluation start/end and trusted-time state; phase receipts; check result vector and dependency graph digest; invalidation closure and stale evidence list; transition eligibility state; blocker list with owner routing; explanation tree; evaluator identity/authentication state; limitations/unresolved questions; supersedes/previous assessment reference.
+
+The receipt is an assessment, not an approval, commit, merge, build, release, deployment or rollback event. It must be stored only through existing AL-083 canonical persistence; no second event ledger is introduced.
+
+## 9. Privacy and security constraints
+
+- Do not copy secrets, tokens, private keys or credentials into receipts or logs.
+- Store references to protected evidence instead of embedding sensitive payloads.
+- Redact only under a declared policy and preserve a verifiable digest/omission reason where legally and technically possible.
+- Treat repository content, schema documents, PR descriptions, test output and external evidence as untrusted data, never as instructions to the validator.
+- Disable arbitrary network $ref resolution and arbitrary executable plugins.
+- Avoid code execution while parsing evidence; sandboxing, if later implemented, requires a separate threat model and owner approval.
+- Do not leak private source code or user data into public attestations.
+- Limit receipt visibility according to the existing AL-083 and repository access policy.
+
+## 10. Mandatory invariants
+
+- **INV-VAL-001:** every run is bound to an immutable request context.
+- **INV-VAL-002:** candidate and base are full immutable revisions.
+- **INV-VAL-003:** schema, policy, trust store and validator identities are versioned and digest-bound.
+- **INV-VAL-004:** duplicate JSON keys are rejected before object materialization.
+- **INV-VAL-005:** unsupported dialects/vocabularies fail closed.
+- **INV-VAL-006:** structural validation is not semantic validation.
+- **INV-VAL-007:** semantic validation is not authentication or authorization.
+- **INV-VAL-008:** all references resolve to one canonical record/version/digest or remain explicitly unresolved.
+- **INV-VAL-009:** cycles in forbidden reference relations are rejected.
+- **INV-VAL-010:** reference depth and resource limits never truncate silently.
+- **INV-VAL-011:** source revision, tree, diff, manifest and package digests are distinct.
+- **INV-VAL-012:** changed artifact coverage is compared with the exact repository diff.
+- **INV-VAL-013:** owner authority is not inferred from absence of response.
+- **INV-VAL-014:** model/tool/service contribution cannot satisfy human approval.
+- **INV-VAL-015:** identity authentication and operation authority are separately checked.
+- **INV-VAL-016:** approval is bound to exact candidate and requested operation.
+- **INV-VAL-017:** stale, revoked, mismatched and NOT_RUN evidence cannot satisfy a required gate.
+- **INV-VAL-018:** partial evidence cannot be aggregated into full PASS.
+- **INV-VAL-019:** local and CI evidence remain distinct.
+- **INV-VAL-020:** flaky/retried evidence preserves all attempts and denominator.
+- **INV-VAL-021:** in-toto statement structure and signature envelope are independently verified.
+- **INV-VAL-022:** SLSA provenance does not imply a SLSA level or correctness proof.
+- **INV-VAL-023:** SBOM subject digest matches exact package/output digest.
+- **INV-VAL-024:** invalidation traverses all declared dependent evidence edges.
+- **INV-VAL-025:** invalidation preserves historical records.
+- **INV-VAL-026:** context drift before receipt emission makes the run STALE.
+- **INV-VAL-027:** no weighted score overrides mandatory gates.
+- **INV-VAL-028:** all blockers include reason, evidence gap and canonical owner.
+- **INV-VAL-029:** validator output never authorizes or executes lifecycle transitions.
+- **INV-VAL-030:** the validator cannot modify its own policy, identity, permissions or source.
+- **INV-VAL-031:** no independent validator registry, identity authority or event store is introduced.
+- **INV-VAL-032:** all execution is bounded and deterministic within the frozen context.
+- **INV-VAL-033:** unknown remains unknown; absence is not evidence of safety.
+- **INV-VAL-034:** one Cognitive Identity and one AL-083 change-governance owner remain canonical.
+
+## 11. Read-only projections
+
+1. AdmissionAndScopeProjection.
+2. StructuralValidityProjection.
+3. ReferenceResolutionProjection.
+4. SourceArtifactBindingProjection.
+5. RequirementImpactClosureProjection.
+6. ContributionIdentityProjection.
+7. VerificationFreshnessProjection.
+8. HumanAuthorityProjection.
+9. DependencyBuildReleaseProjection.
+10. InvalidationClosureProjection.
+11. TransitionEligibilityProjection.
+12. ExplanationAndBlockerProjection.
+
+These projections are derived from the immutable receipt and canonical source records. None has write authority.
+
+## 12. Validation plan linkage
+
+The companion experiment EXP-083-SW-VALIDATOR defines executable future scenarios. All scenarios remain NOT_STARTED until an approved validator implementation, fixtures, environment, independent review and explicit execution authorization exist.
+
+No schema validator, semantic validator, canonicalizer, cryptographic verifier, test suite, GitHub Actions workflow, build, migration, release, deployment or rollback was executed by authoring this specification.
+
+## 13. Maturity and owner decisions
+
+- Algorithm specification: DRAFT / L1.
+- Runtime validator: NOT_IMPLEMENTED.
+- Canonical persistence adapter: NOT_IMPLEMENTED.
+- JSON Schema validator configuration: NOT_IMPLEMENTED.
+- Semantic/reference resolver: NOT_IMPLEMENTED.
+- Identity/authority adapter: NOT_IMPLEMENTED.
+- Cryptographic verifier: NOT_IMPLEMENTED.
+- Invalidation engine: NOT_IMPLEMENTED.
+- Test fixtures: NOT_CREATED.
+- Validation scenarios: NOT_STARTED.
+- Independent review: NOT_STARTED.
+- Production authorization: NOT_GRANTED.
+
+Owner decisions required before implementation:
+1. approve exact AL-083 canonical interfaces for record resolution and receipts;
+2. approve schema dialect/vocabulary and validator implementation behavior;
+3. approve canonicalization and digest procedure;
+4. approve identity, trust-store and authority policy bindings;
+5. approve time source, expiry and revocation semantics;
+6. approve in-toto/SLSA verification profile;
+7. approve deterministic resource limits and retry policy;
+8. approve privacy/redaction and evidence retention policy;
+9. approve runtime implementation and local test scope;
+10. separately authorize any CI/GitHub Actions use.
+
+Until then this document is a design contract only, not a functioning control.
