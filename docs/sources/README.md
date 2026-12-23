@@ -89,3 +89,5 @@
 - [42_CROSS_LEVEL_ABSTRACTION_CORRESPONDENCE_AND_SOUND_CONCRETIZATION.md](42_CROSS_LEVEL_ABSTRACTION_CORRESPONDENCE_AND_SOUND_CONCRETIZATION.md) — типы абстракции, контекст, forward/reverse mapping, formal soundness и ограничения конкретизации; AL-AR04-343.
 
 - [43_SCIENTIFIC_MODEL_PLURALISM_AND_EXPLANATORY_COMPLEMENTARITY.md](43_SCIENTIFIC_MODEL_PLURALISM_AND_EXPLANATORY_COMPLEMENTARITY.md) — научный плюрализм, множество моделей, локальная согласованность, дополнительное покрытие и интегративный плюрализм; AL-AR04-344.
+
+- [44_CROSS_MODEL_DEGRADATION_CORRELATED_FAILURE_AND_FAULT_ATTRIBUTION.md](44_CROSS_MODEL_DEGRADATION_CORRELATED_FAILURE_AND_FAULT_ATTRIBUTION.md) — group concept drift, correlated model errors, analytical redundancy, sensor/source fault diagnosis and triangulation of drift signals; AL-AR04-345.
