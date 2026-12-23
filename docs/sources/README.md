@@ -347,3 +347,5 @@ Research index registration
 | [191_ARGUMENT_STRUCTURE_DEFEASIBLE_REASONING_BURDEN_AND_CRITICAL_QUESTIONS.md](191_ARGUMENT_STRUCTURE_DEFEASIBLE_REASONING_BURDEN_AND_CRITICAL_QUESTIONS.md) | структура аргумента, опровержения и undercutters, defeasible reasoning, argumentation schemes, critical questions и burden of proof; AL-AR04-603 |
 
 - [Research 192 — Argument interchange, formal argumentation semantics, graph serialization and provenance](192_ARGUMENT_INTERCHANGE_ARGUMENTATION_SEMANTICS_GRAPH_SERIALIZATION_PROVENANCE.md) — 12 sources on AIF, Dung argumentation frameworks, ASPIC+, argumentation semantics, W3C PROV-DM/PROV-O, RDF, JSON-LD and SHACL; AL-AR04-604.
+
+- [Research 193 — Dialogue protocols, commitment, critical discussion and procedural fairness](193_DIALOGUE_PROTOCOLS_COMMITMENT_CRITICAL_DISCUSSION_PROCEDURAL_FAIRNESS.md) — 12 sources on dialogue games, commitment stores, critical discussion, dialogue types, procedural rules and provenance; AL-AR04-605.
