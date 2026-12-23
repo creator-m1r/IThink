@@ -1,6 +1,6 @@
 # Research 169 — Sensor-grounded perception, data association and reality grounding
 
-Curated references for AL-AR04-581. The collection contains 27 references; the two removed entries were not necessary to the technical scope and one journal attribution required verification. Topics: scene representation, sensor fusion, object tracking, re-identification, occlusion, uncertainty-aware association, active perception, probabilistic filtering, calibration and spatial localization.
+Curated references for AL-AR04-581. The collection contains 28 references. Topics: scene representation, sensor fusion, object tracking, re-identification, occlusion, uncertainty-aware association, active perception, probabilistic filtering, calibration and spatial localization.
 
 1. Mascaro, R., & Chli, M. (2025). Scene Representations for Robotic Spatial Perception. Annual Review of Control, Robotics, and Autonomous Systems, 8, 351–377. https://doi.org/10.1146/annurev-control-040423-030709
 
@@ -35,6 +35,8 @@ Curated references for AL-AR04-581. The collection contains 27 references; the t
 17. ISO/IEC 23053:2022. Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML).
 
 18. ISO/IEC 23894:2023. Information technology — Artificial intelligence — Guidance on risk management.
+
+ISO/IEC 42001:2023. Information technology — Artificial intelligence — Management system.
 
 19. 20. JCGM 100:2008. Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM).
 
