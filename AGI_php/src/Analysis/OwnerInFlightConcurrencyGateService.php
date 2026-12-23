@@ -568,7 +568,10 @@ final class OwnerInFlightConcurrencyGateService
             if (!is_array($event)
                 || ($event['sequence'] ?? null) !== $expectedSequence + 1
                 || ($event['previous_hash'] ?? null) !== $previousHash
-                || ($event['event_id'] ?? null) !== 'OIGE-' . hash('sha256', $ownerId . ':' . ($expectedSequence + 1))) {
+                || ($event['event_id'] ?? null) !== 'OIGE-' . hash(
+                    'sha256',
+                    $ownerId . ':' . ($expectedSequence + 1) . ':' . ($event['event_kind'] ?? 'UNKNOWN')
+                )) {
                 return false;
             }
             $eventHash = $event['event_hash'] ?? null;
