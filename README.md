@@ -1925,3 +1925,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-413 governs knowledge evolution; AL-414 semantic understanding; AL-415 derives bounded conclusions and submits candidate knowledge to AL-413.
 - No autonomous high-consequence decision authority, no causal truth claims from correlation alone, no simulation-as-observation and no claim of subjective consciousness.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-416 — Goal-Directed Planning, Strategy Formation & Resource-Aware Action Sequencing
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-416_GOAL_DIRECTED_PLANNING_STRATEGY_AND_RESOURCE_AWARE_ACTION_SEQUENCING.md`.
+- 36 algorithms AL416.01–AL416.36; 50 invariants INV416-01–INV416-50; 10 transient read-only projections; EXP-329 contains 84 authored scenarios T329-001–T329-084.
+- Research dossier 115: PDDL2.1 temporal/numeric planning, NASA technical planning and decision analysis.
+- Scope: goal semantics, current-state snapshots, goal decomposition, action schemas, capability/authorization/justification separation, resource/time feasibility, strategy comparison, plan validation, checkpoints and replanning.
+- Non-duplication: AL-414 interprets meaning; AL-415 reasons about consequences; AL-416 constructs and audits plans. AL-413 governs learning from outcomes; AL-386 retains risk acceptance and operational authority.
+- No autonomous physical execution, no self-authorization, no silent mutation of knowledge/action schemas and no claim of subjective consciousness.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
