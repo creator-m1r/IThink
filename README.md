@@ -83,6 +83,8 @@ IThink — не утверждение, что мозг работает как 
 
 - **[AL-AR04-466 — нейробиология целенаправленного поведения, перспективного планирования и иерархического предвосхищения](docs/architecture/00AR-04_AL-AR04-466_NEUROBIOLOGY_GOAL_DIRECTED_PLANNING_HIERARCHICAL_ANTICIPATION.md)** — 37 алгоритмов анализа научных данных; [INV-466 и 10 read-only проекций](docs/experiments/466_AL466_GOAL_PLANNING_INVARIANTS_AND_PROJECTIONS.md); [EXP-379](docs/experiments/379_AL466_GOAL_DIRECTED_PLANNING_RESEARCH_REVIEW_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 54](docs/sources/54_NEUROBIOLOGY_GOAL_DIRECTED_PLANNING_HIERARCHICAL_ANTICIPATION.md). L1, без реализации, эмпирической проверки, CI и GitHub Actions. Не создаёт отдельный планировщик, менеджер целей, память, World Model или исполнительный контур; сохраняет владельцев AL-073/423/441/295/028/023/074/247/427/417.
 
+- **[AL-AR04-467 — нейробиология обучения, нейропластичности, освоения навыков и переноса знаний](docs/architecture/00AR-04_AL-AR04-467_NEUROBIOLOGY_LEARNING_PLASTICITY_SKILL_TRANSFER.md)** — 37 алгоритмов анализа научных данных; [INV-467 и 10 read-only проекций](docs/experiments/467_AL467_LEARNING_PLASTICITY_INVARIANTS_AND_PROJECTIONS.md); [EXP-380](docs/experiments/380_AL467_LEARNING_PLASTICITY_RESEARCH_REVIEW_PLAN.md) — 96 сценариев (8 × 12), все NOT_STARTED; [Research 55](docs/sources/55_NEUROBIOLOGY_LEARNING_PLASTICITY_CONSOLIDATION_TRANSFER.md). L1, без реализации, эмпирической проверки, CI и GitHub Actions. Не создаёт отдельный learner, память, prediction-error engine или World Model; сохраняет владельцев AL-073/423/214/074/023/247/441/436/437.
+
 ## Документация
 
 - [Практическое руководство: алгоритмы человеческого мышления](docs/human-thought-algorithms/README.md)
