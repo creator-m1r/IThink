@@ -740,3 +740,7 @@ README roadmap registration
 
 ## AL-AR04-572 — Unified Cognitive Perception and Multimodal World Modeling
 - [AL-AR04-572 — единое когнитивное восприятие, мультимодальное моделирование мира и ситуационное понимание](docs/architecture/00AR-04_AL-AR04-572_UNIFIED_COGNITIVE_PERCEPTION_MULTIMODAL_WORLD_MODELING_SITUATED_UNDERSTANDING.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-572 (120 сценариев, все NOT_STARTED), Research 160 (28 источников). L1 documentary specification; depends on AL-571.
+
+
+## AL-AR04-573 — Unified Cognitive Attention and Active Observation
+- [AL-AR04-573 — управление вниманием, активное наблюдение и поиск информации](docs/architecture/00AR-04_AL-AR04-573_UNIFIED_COGNITIVE_ATTENTION_ACTIVE_OBSERVATION_INFORMATION_SEEKING_CONTROL.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-573 (120 сценариев, все NOT_STARTED), Research 161 (28 источников). L1 documentary specification; depends on AL-572.
