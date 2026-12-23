@@ -405,3 +405,8 @@ Research index registration
 ## Research 206 — Social commitments, goal lifecycle and verifiable interaction protocols
 
 - [Research 206](206_SOCIAL_COMMITMENTS_GOAL_LIFECYCLE_VERIFIABLE_PROTOCOLS.md) — 10 sources on debtor/creditor semantics, conditional commitments, observable lifecycle transitions, delegation, discharge and the distinction between internal goal lifecycle and external social commitments; AL-AR04-618.
+
+
+## Research 207 — Computational accountability, answerability, provenance and responsibility boundaries
+
+- [Research 207](207_COMPUTATIONAL_ACCOUNTABILITY_ANSWERABILITY_PROVENANCE.md) — 10 sources on computational accountability, account-giver/account-taker relations, provenance, governance, delegated authority and the distinction between causal contribution and blame; AL-AR04-619.
