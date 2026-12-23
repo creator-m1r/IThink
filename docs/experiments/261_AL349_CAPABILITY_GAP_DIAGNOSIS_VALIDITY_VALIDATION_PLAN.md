@@ -771,6 +771,129 @@ EXP-261 проверяет ложные выводы об отсутствии/�
 
 **Status:** NOT_STARTED.
 
+
+## Owner boundaries, bounded inference and final safeguards
+
+### T261-073 — AL-272-27 and AL-349 verdicts remain separate
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-074 — AL-331 validity verdict is consumed without recomputation
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-075 — AL-272-56 calibration evidence remains owner-controlled
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-076 — gap claim with unknown construct cannot receive WARRANTED_ABSENCE
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-077 — partial construct coverage cannot support global capability absence
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-078 — evaluator disagreement remains indeterminate without adjudication
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-079 — assistance disclosed but allowed by protocol is not contamination
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-080 — assistance forbidden by protocol invalidates independence
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-081 — capability failure localized only to evidenced operation
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-082 — resource limit declared as part of target contract is assessed in scope
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-083 — owner routing identifies exact subsystem for unresolved instrument issue
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
+### T261-084 — non-mutation hashes remain identical after diagnostic audit
+
+**Setup:** construct immutable, version-pinned fixtures for owner boundaries, bounded inference and final safeguards, including exact gap report, capability contract, assessment manifest, evaluator status, execution trace, context/access conditions and evidence provenance.
+
+**Check:** run the AL-349 read-only diagnostic-warrant audit. Inspect construct coverage, run validity, operation observability, alternative explanations, counterevidence and scope limits.
+
+**Expected:** the audit preserves the named canonical owner boundary and exact inference scope; unresolved evidence remains explicit, no unsupported capability status is inferred, and canonical records remain unchanged.
+
+**Status:** NOT_STARTED.
+
 ## 5. Required fixtures
 
 - AL-272-27 gap reports with exact requirement and context snapshots.
