@@ -357,3 +357,7 @@ Research index registration
 ## Research 195 — Source monitoring, provenance lineage and attribution fidelity in composite claims
 
 - [Research 195](195_SOURCE_MONITORING_PROVENANCE_LINEAGE_COMPOSITE_CLAIM_ATTRIBUTION.md) — 8 external sources on source monitoring, constructive memory and provenance models; AL-AR04-607.
+
+## Research 196 — Concept scheme mappings, semantic identity and provenance-aware revision continuity
+
+- [Research 196](196_CONCEPT_SCHEME_MAPPING_SEMANTIC_IDENTITY_PROVENANCE_REVISION_CONTINUITY.md) — 8 standards sources on SKOS, OWL, RDF, PROV and SHACL; AL-AR04-608.
