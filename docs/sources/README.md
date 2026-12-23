@@ -295,3 +295,6 @@
 
 
 - [133_INTEROCEPTION_INTERNAL_STATE_REGULATION_AND_HOMEOSTATIC_INTELLIGENCE.md](133_INTEROCEPTION_INTERNAL_STATE_REGULATION_AND_HOMEOSTATIC_INTELLIGENCE.md) — internal telemetry, multidimensional resource pressure, resource limits/eviction, energy-aware deep-learning infrastructure and HPC security (AL-AR04-434).
+
+
+- [134_METACOGNITIVE_INTELLIGENCE_EPISTEMIC_STATE_AND_SELF_EVALUATION.md](134_METACOGNITIVE_INTELLIGENCE_EPISTEMIC_STATE_AND_SELF_EVALUATION.md) — metacognition and confidence, evidence provenance, uncertainty, calibration and epistemic self-evaluation (AL-AR04-435).
