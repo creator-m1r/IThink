@@ -657,3 +657,9 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [EXP-189 — проверка связывания научных знаний и памяти](docs/experiments/189_AL272_65_SCIENTIFIC_KNOWLEDGE_MEMORY_BINDING_VALIDATION_PLAN.md) — 64 индивидуальных сценария в восьми группах; NOT_STARTED.
 - **AL-AR04-272-66 — Scientific Knowledge Retrieval, Query Planning and Evidence-Aware Recall:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-66_SCIENTIFIC_KNOWLEDGE_RETRIEVAL_QUERY_PLANNING_AND_EVIDENCE_AWARE_RECALL.md) — специализированное научное расширение существующего retrieval AL-272-50: типизированные запросы, декомпозиция, multi-channel retrieval, multi-hop evidence paths, сопоставление доказательств с атомарными утверждениями, оценка достаточности, адаптивное уточнение и обоснованный отказ от ответа.
 - [EXP-190 — проверка научного поиска и evidence-aware recall](docs/experiments/190_AL272_66_SCIENTIFIC_KNOWLEDGE_RETRIEVAL_AND_EVIDENCE_AWARE_RECALL_VALIDATION_PLAN.md) — 64 индивидуальных сценария в восьми группах; NOT_STARTED.
+
+
+## Анализ влияния изменений происхождения научных знаний
+
+- [AL-AR04-272-76 — Dependency Impact Analysis and Governed Revalidation Routing](docs/architecture/00AR-04_AL-AR04-272-76_DEPENDENCY_IMPACT_ANALYSIS_AND_GOVERNED_REVALIDATION_ROUTING.md) — точное обнаружение прямых и транзитивных зависимостей между версиями DID, распространение затронутости по графу выводов, сохранение независимых путей влияния и маршрутизация на проверку владельцам научных компетенций без автоматического изменения знаний.
+- [EXP-200 — проверка анализа влияния и маршрутизации повторной оценки](docs/experiments/200_AL272_76_DEPENDENCY_IMPACT_VALIDATION_PLAN.md) — 120 индивидуальных сценариев; NOT_STARTED.
