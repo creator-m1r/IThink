@@ -353,3 +353,7 @@ Research index registration
 ## Research 194 — Provenance, entity revision, valid lineage and conditional concurrency
 
 - [Research 194](194_PROVENANCE_ENTITY_REVISION_VALID_LINEAGE_CONDITIONAL_CONCURRENCY.md) — 6 sources on W3C PROV entity/activity lineage, provenance constraints and HTTP conditional updates; AL-AR04-606.
+
+## Research 195 — Source monitoring, provenance lineage and attribution fidelity in composite claims
+
+- [Research 195](195_SOURCE_MONITORING_PROVENANCE_LINEAGE_COMPOSITE_CLAIM_ATTRIBUTION.md) — 8 external sources on source monitoring, constructive memory and provenance models; AL-AR04-607.
