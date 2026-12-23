@@ -29,44 +29,83 @@ AL-332 **не повторяет** ни один из этих алгоритм�
 
 ## 2. Архитектурная ответственность
 
-### 2.1. AL-332 владеет
+### 2.1. AL-332 владеет — только интеграционной согласованностью
 
-1. Cross-owner LearningEpisodeEnvelope contract.
-2. Episode identity, parent/child correlation and idempotency.
-3. Typed request/response handoff validation between existing owners.
-4. Lifecycle state consistency across plan, practice, retrieval, feedback and assessment.
-5. Planned-vs-actual execution reconciliation.
-6. Partial, paused, cancelled, declined, expired and interrupted episode semantics.
-7. Evidence lineage binding without copying canonical evidence payloads.
-8. Consent/authorization and scope continuity checks across handoffs.
-9. Conflict detection when owner outputs disagree on version, target, context or status.
-10. Read-only episode reconstruction and audit package.
-11. Cross-owner failure routing, retry safety and compensation request coordination.
-12. Integration contract conformance and schema evolution.
+1. Read-only correlation view связывающий TeachingEpisode AL-104, LearningTrajectoryRecord AL-214, PracticeSession/ExecutionTrace AL-019, retrieval episode AL-216, strategy/experiment records AL-235/AL-230 и EvaluationManifest/EvaluationReceipt AL-331.
+2. Проверкой typed handoff contract между существующими владельцами.
+3. Проверкой непрерывности ссылок, версий, scope, consent и provenance при переходе между владельцами.
+4. Сопоставлением planned refs с фактическими canonical execution events, без создания собственной записи исполнения.
+5. Выявлением пропущенных, дублированных, осиротевших и конфликтующих ссылок.
+6. Read-only реконструкцией межалгоритмической последовательности и отчётом о полноте lineage.
+7. Выдачей interface-gap proposals владельцам, если требуемый идентификатор или атрибут отсутствует.
+8. Проверкой того, что retry, cancellation, pause/resume и transaction semantics делегированы каноническому runtime/памяти.
+9. Версионированием только собственного транспортного адаптера и conformance rules.
 
-### 2.2. AL-332 explicitly does NOT own
+**Ограничение:** AL-332 не создаёт собственный LearningEpisode, episode state machine, session store, event ledger, dispatch queue, retry engine, cancellation controller, consent registry, practice record или evidence store. Состояние учебного эпизода принадлежит AL-104; состояние исполнения — AL-028; навыковые записи — AL-019; долговременная фиксация — AL-074.
+
+### 2.2. AL-332 явно НЕ владеет
 
 | Concern | Canonical owner | AL-332 role |
 |---|---|---|
-| Skill identity, skill graph, skill acquisition and practice procedure | AL-019 / AL-073 | Resolves refs and validates handoff |
-| Learning trajectory, interval choice and next activity | AL-214 | Carries route refs; never recalculates schedule |
-| Retrieval, self-explanation, retrieval cue and feedback procedure | AL-216 | Carries retrieval session refs and outcome contract |
-| Strategy composition and interference analysis | AL-235 | Carries composition decision and scope |
-| Strategy efficacy experiments and causal interpretation | AL-230 | Carries experiment protocol/result refs |
-| Competency acquisition path and promotion proposal | AL-272-28 | Preserves stage lineage; no promotion |
-| Self-model and learning outcome interpretation | AL-272-56 | Publishes evidence refs to canonical owner |
-| Assessment instruments, score and comparability | AL-331 | Carries validated receipts; no rescoring |
-| Attention/resource allocation | AL-111 / AL-046 / AL-272-35 | Enforces declared budget and reservation refs |
-| Shared execution/skill invocation | AL-073 / AL-028 | Uses runtime dispatch contract |
-| Canonical memory and event persistence | AL-074 / Memory Core | No parallel ledger or duplicate store |
-| Provenance and trace | AL-050 / AL-130 | References canonical trace records |
-| Knowledge consolidation / World Model admission | AL-243 / AL-245 and canonical owners | No direct write or consolidation |
+| TeachingEpisode, teaching actions, learner consent/autonomy, feedback, pedagogical pause/stop and teaching outcome | AL-104 | Reads canonical episode identity/status; checks continuity only |
+| Knowledge packet, curriculum content, prerequisites and source-backed teaching material | AL-200 | Carries packet/version refs; never reconstructs or edits content |
+| Learner conceptual diagnosis and repair hypotheses | AL-201 | Carries diagnosis refs and unresolved status |
+| Skill identity, SkillVersion, SkillContract, PracticeSession, ExecutionTrace, FeedbackRecord and SkillEvidence | AL-019; registry/runtime substrate AL-073 | Carries canonical refs; never creates shadow session/evidence records |
+| LearningTrajectoryRecord, route candidates, NextLearningActionProposal and pedagogical next-step proposal | AL-214 | Carries immutable trajectory/route refs; does not plan or replan |
+| Internal experience-memory consolidation, retrieval, spacing and controlled forgetting | AL-023 | Carries schedule/history/evidence refs; does not select intervals |
+| Human learner retrieval/self-explanation procedure and reconstruction evidence | AL-216 | Carries retrieval episode and reconstruction refs; does not replace AL-104 or AL-023 |
+| Strategy composition, compatibility, sequencing, interaction hypotheses and CompositionExecutionTrace | AL-235 | Carries composition and execution-trace refs |
+| Within-learner strategy experiments, outcomes, analysis and efficacy claims | AL-230 | Carries experiment/analysis refs; no causal reinterpretation |
+| Competency acquisition path and promotion proposal | AL-272-28 | Carries path/stage refs; no promotion |
+| Self-model and learning-outcome/capability interpretation | AL-272-56 | Publishes only typed evidence references to owner |
+| AssessmentInstrument, AssessmentProtocol, EvaluationManifest and EvaluationReceipt | AL-331 | Carries validated receipt refs; no administration or rescoring |
+| Runtime dispatch, ExecutionPacket, DeliveryReceipt, ExecutionEvent, retry, pause/resume, cancellation and compensation | AL-028; shared runtime identity/state AL-073 | Does not dispatch or own execution state |
+| Planning scheduler and task-resource scheduling | AL-079 | Carries plan/schedule refs; no scheduling |
+| Memory persistence, episode/event records, provenance graph, transactions and audit ledger | AL-074 | References canonical records; creates no second ledger |
+| Provenance/evidence lifecycle and governed knowledge consolidation | AL-050 | References provenance/evidence records; no promotion or consolidation |
+| Skill invocation and shared Working State | AL-073 | Uses stable task/WorkingState refs; no private AL-332 state |
 
 ### 2.3. Non-duplication rule
 
-Before introducing a new field, state transition or procedure, resolve whether the canonical owner already exposes it. AL-332 may define a **transport envelope or consistency constraint**, but must not silently become the owner of the underlying learning fact or procedure.
+Before introducing a field, state transition or procedure, inspect the canonical owner schema and reuse its identifier and record. AL-332 may define a transport-only correlation wrapper, but the wrapper is not a new domain entity and is not persisted as a parallel canonical object.
 
-If an existing owner lacks a required field, AL-332 emits an interface-gap proposal to that owner. It does not create a shadow copy in its own schema.
+If an existing owner lacks a required correlation field, AL-332 emits an interface-gap proposal to that owner. It does not create a shadow copy in its own schema.
+
+### 2.4. Verified canonical contract map
+
+| Existing contract / record | Owner | Verified interface facts | AL-332 integration rule |
+|---|---|---|---|
+| TeachingEpisode / TeachingEpisodeOutcome | AL-104 | Teaching governance owns teaching episodes, consent, safety, feedback, learning/assessment loop and stop conditions. | TeachingEpisode ID is the primary human-learning episode root whenever this pathway is active. AL-332 does not create a replacement root. |
+| LearningTrajectoryRecord / NextLearningActionProposal / RouteContext | AL-214 | Route and target are planned here; AL-214 receives TeachingEpisodeOutcome, AL-019 competence evidence, AL-023 retrieval schedule and writes trajectory transaction through AL-074. | Carry trajectory and route-step refs, exact version and plan/actual deviation refs. |
+| TeachingKnowledgePacket | AL-200 | AL-200 owns canonical knowledge retrieval, packet assembly, provenance, scope and curriculum proposal; AL-104 owns pedagogy. | Carry packet ID/version and source provenance refs; no copied content. |
+| LearnerConceptDiagnosis | AL-201 | AL-201 owns local learner mental-model diagnosis and repair hypotheses. | Carry diagnosis ref, scope, status and unresolved hypotheses; no diagnosis in AL-332. |
+| Skill / SkillVersion / SkillContract / PracticeSession / ExecutionTrace / FeedbackRecord / SkillEvidence | AL-019 | These entities and skill lifecycle events are already explicit; PracticeSession includes context, mode, attempt, hints, interventions, time, resources and result. | These are canonical practice and skill evidence records; no ExecutionAttestation replacement or duplicate practice record. |
+| Retrieval reconstruction / feedback / delayed check | AL-216 | AL-216 owns human retrieval and self-explanation protocol; delayed checks route through AL-023 and AL-214; evidence handoff goes to AL-019. | AL-216 episode/attempt refs are evidence subevents under TeachingEpisode; do not treat AL-023 as human learner memory or AL-216 as internal memory storage. |
+| Retrieval schedule / consolidation / forgetting | AL-023 | AL-023 owns IThink's internal experience-memory lifecycle and can supply retrieval/scheduling primitives; AL-214 consumes its schedule/history. | Carry AL-023 refs only where the internal-memory path is involved; human learning schedule remains governed through AL-104/AL-214. |
+| StrategyComposition / CompositionExecutionTrace | AL-235 | Composition records include ordered components, execution trace and learner pause/stop events. | Carry the exact composition and execution trace refs, including deviations. |
+| Strategy experiment and outcome | AL-230 | AL-230 defines learner strategy experiment design, outcome/assessment schedule, stopping rules and consent records; it returns evidence-bounded recommendations. | Carry protocol/run/outcome refs; do not label a strategy effective or causal. |
+| EvaluationManifest / EvaluationReceipt | AL-331 | Instrument, protocol, run manifest, item-level results, deviations, uncertainty and owner publication are governed there. | Carry manifest/receipt refs; assessment remains distinct from practice. |
+| ExecutionPacket / DispatchRecord / DeliveryReceipt / ExecutionEvent | AL-028 | Runtime owns dispatch, correlation IDs, idempotency, retries, pause/resume, cancellation and compensation. | AL-332 does not send commands. It validates links to AL-028 dispatch/attempt/event refs. |
+| CognitiveTask / WorkingState | AL-073 | Shared cognitive runtime and task state provide stable task and working-state references. | Use shared task/WorkingState refs; no private AL-332 state or parallel executor. |
+| EpisodeRecord / transaction / audit event | AL-074 | Memory fabric already contains event/episode store, provenance graph, transaction coordinator and audit/event ledger. | All persistence is through canonical AL-074 owner APIs; no AL-332 event store. |
+| Provenance graph / evidence lifecycle | AL-050 | Provenance, claim/evidence links, applicability and lifecycle governance are explicit. | Use canonical provenance refs and owner decisions. |
+
+### 2.5. Interface gaps requiring owner confirmation
+
+The repository specifications establish domain ownership and many record fields, but do not yet establish a single, fully verified cross-document API schema for all IDs and event names. The following are open interface questions, not assumed missing implementations:
+
+1. Does AL-104 TeachingEpisode expose a stable correlation ID accepted by AL-019 PracticeSession, AL-216 retrieval episodes and AL-331 EvaluationManifest?
+2. Do AL-019 PracticeSession and AL-216 retrieval records carry a canonical parent TeachingEpisode ID, or only local task/attempt refs?
+3. Does AL-028 ExecutionEvent preserve all canonical domain refs (PracticeSession, retrieval attempt, assessment run) without embedding domain payloads?
+4. Which exact AL-074 API returns immutable event refs, transaction versions and read-only episode snapshots for AL-332 reconciliation?
+5. Which AL-010/AL-028 idempotency contract is canonical for a pedagogical action initiated by AL-104?
+6. Does AL-104 or AL-214 own the authoritative learner-visible pause/resume state when an activity is paused while an execution task is still running?
+7. How are AL-023 internal-memory retrieval events distinguished from AL-216 human learner retrieval attempts in shared event taxonomies?
+8. Which exact version pin links AL-235 composition and AL-230 experiment run to the AL-214 route snapshot and AL-104 TeachingEpisode?
+9. How are delayed retention assessments linked back to the original TeachingEpisode without treating them as one uninterrupted execution session?
+10. Which canonical owner issues owner acknowledgements for a teaching episode that spans several child procedures?
+
+Until owners confirm these fields, AL-332 MUST treat them as unresolved, retain local canonical refs separately, and report a lineage gap. It must not mint a competing ID, state machine, event type or storage schema.
 
 ## 3. Research basis and engineering interpretation
 
@@ -134,157 +173,145 @@ The research informs interface requirements, not ownership transfer:
 - **IdempotencyKey:** stable key preventing duplicate execution/registration on retries.
 - **CompensationRequest:** request to the owner to safely close or correct its own operation; not direct rollback authority for AL-332.
 
-## 5. Logical data structures
+## 5. Logical integration projections
 
-These are logical interface contracts only. Physical persistence remains with Memory Core and canonical owners.
+The following ten structures are read-only projections / transport DTOs, not new canonical domain records or physical tables. Every field must map to a canonical owner field or an explicitly marked unresolved interface question in §2.5. A projection may be assembled transiently in Working State; persistence and audit remain AL-074 responsibilities.
 
-### 5.1. LearningEpisodeEnvelope
-- episode_id, root_episode_id, parent_episode_id;
-- segment_id and owner_algorithm_id;
+If a field cannot be mapped, its value is UNKNOWN/UNRESOLVED. It is not generated locally to make the projection appear complete.
+
+### 5.1. LearningEpisodeEnvelope (transport-only correlation view)
+- teaching_episode_ref (AL-104 when human teaching is involved), or canonical task/workflow ref when no teaching episode exists;
+- root_episode_ref and parent_episode_ref only when supplied by the canonical owner; otherwise unresolved;
+- segment_ref to the canonical AL-019/AL-216/AL-230/AL-235/AL-331/AL-028 record;
 - objective_ref and canonical capability/skill refs;
 - plan_ref and plan_version;
-- learner/actor ref and consent_binding_ref;
-- scope, domain, context, modality and applicability envelope;
-- prerequisites and prerequisite-evidence refs;
+- learner/actor ref and consent_binding_ref from AL-104;
+- scope, domain, context, modality and applicability refs;
+- prerequisite refs and prerequisite-evidence refs;
 - strategy/composition refs;
 - target outcomes and scoring/evaluation refs;
-- schedule_ref and planned interval refs;
-- resource reservation/budget refs;
-- safety/authorization refs;
-- provenance and creation time;
-- schema version and envelope digest.
+- schedule_ref and planned interval refs from AL-214/AL-023;
+- resource reservation/budget refs from the runtime/resource owner;
+- safety/authorization refs from canonical owners;
+- provenance refs, schema version and envelope digest.
 
-### 5.2. EpisodeSegmentContract
-- segment_id/version;
+### 5.2. EpisodeSegmentContractProjection
+- segment_ref and canonical version;
 - owning algorithm and procedure ID;
 - typed input refs and required versions;
-- preconditions/postconditions;
-- expected owner receipt;
-- timeout, retry and cancellation semantics;
-- resource/safety boundary;
-- allowed side effects;
-- evidence outputs and completion criteria.
+- preconditions/postconditions refs;
+- expected canonical owner receipt/event refs;
+- timeout, retry and cancellation contract refs owned by AL-028;
+- resource/safety boundary refs;
+- allowed side effects and owner;
+- evidence output refs and completion criteria refs.
 
-### 5.3. HandoffRequest
-- handoff_id and idempotency_key;
-- episode/root/segment IDs;
+### 5.3. HandoffRequestProjection
+- handoff/dispatch ref issued by AL-028 or source owner;
+- canonical idempotency key and request digest refs, never minted by AL-332;
+- episode/task/segment correlation refs;
 - sender/recipient owner IDs;
 - request type and schema version;
 - exact input refs and version pins;
-- authority/consent binding;
+- authority/consent refs;
 - requested action class;
-- deadline and retry policy;
+- deadline and retry policy refs from canonical runtime;
 - payload digest and provenance.
 
-### 5.4. OwnerReceipt
-- receipt_id and handoff_id;
-- recipient owner and procedure version;
-- status: ACCEPTED, REJECTED, DEFERRED, COMPLETED, PARTIAL, FAILED;
-- reason and typed error;
+### 5.4. OwnerReceiptProjection
+- canonical receipt/event ref;
+- source owner and procedure version;
+- source status without remapping it to a new owner state;
+- reason and typed error refs;
 - accepted scope and actual version pins;
 - output refs;
-- timestamp and signature/integrity ref if supported;
-- next expected event.
+- event_time and observed_time;
+- integrity/provenance refs where supported.
 
 ### 5.5. EpisodeEventRef
 - canonical event ref and source owner;
-- episode/segment correlation IDs;
+- canonical task/TeachingEpisode/segment correlation IDs where present;
 - event type and event time;
 - event version;
 - source trace/provenance refs;
 - causal/temporal relation;
-- integrity and duplicate-detection fields.
+- integrity and duplicate-detection fields from source ledger.
 
-### 5.6. ExecutionAttestation
-- segment and owner refs;
-- plan snapshot ref;
-- actual action and actual order;
-- start/end and pause intervals;
-- actual task/item refs;
-- hints, feedback and tool availability refs;
-- actual resource use and deviations;
-- execution trace refs;
-- status and failure reason.
+### 5.6. ExecutionAttestationProjection (read-only join)
+- canonical AL-019 PracticeSession/ExecutionTrace refs and/or AL-028 ExecutionEvent/attempt refs;
+- AL-104 TeachingEpisode and AL-214 route snapshot refs;
+- actual action/order/time only when exposed by canonical source records;
+- pause, hint, feedback and tool refs from their owning records;
+- resource telemetry refs from runtime/resource owner;
+- deviations computed as a read-only comparison;
+- source owner, source version, event_time and observed_time.
+No new execution attestation is written by AL-332.
 
 ### 5.7. EvidenceBundleRef
 - evidence refs by type: exposure, retrieval, practice, feedback, independent execution, delayed retention, transfer, assessment;
 - source owner and instrument refs;
-- independence/assistance flags;
+- independence/assistance flags as reported by canonical evidence owners;
 - task novelty and scope;
 - timestamps and evidence maturity;
 - unresolved contradictions and missing dimensions.
 
-### 5.8. DeviationRecord
-- deviation_id;
-- planned value and actual value;
+### 5.8. DeviationRecordProjection
+- deviation ID generated only as transient report-local key, not canonical event ID;
+- planned value and actual value refs;
 - type: timing, sequence, task, prompt, hint, feedback, environment, tool, resource, consent, evaluator or other;
-- reason, source and timestamp;
+- reason, source and timestamp refs;
 - impact on interpretation/comparability;
 - owner responsible for interpretation;
-- correction/compensation ref.
+- correction/compensation ref from owner.
 
 ### 5.9. EpisodeReconciliationReport
-- episode and segment refs;
-- expected owner sequence;
+- TeachingEpisode/task and segment refs;
+- expected owner sequence refs from canonical plans;
 - observed handoffs and receipts;
-- orphan/missing/duplicate events;
+- orphan/missing/duplicate refs;
 - version/scope/consent consistency;
-- partial completion map;
+- partial completion map derived from source states;
 - evidence lineage completeness;
 - conflicts and unresolved state;
-- routed owner actions;
+- routed owner actions as recommendations, not commands;
 - report digest.
 
-### 5.10. EpisodeClosureRecord
-- episode/root refs;
-- terminal or suspended state;
-- closure reason;
-- completed/partial/failed segments;
-- evidence refs and outstanding gaps;
-- canonical owner acknowledgements;
-- resume token or successor episode ref;
-- closure timestamp and audit ref.
+### 5.10. EpisodeClosureProjection (read-only)
+- TeachingEpisode/task refs;
+- observed canonical status refs from AL-104 and AL-028;
+- completed/partial/failed child record refs;
+- evidence refs and unresolved lineage gaps;
+- owner acknowledgement refs only where canonical owner actually emits them;
+- resume/cancel refs from AL-104/AL-028, never a locally minted token;
+- closure timestamp and audit ref from canonical source.
 
-## 6. Canonical episode lifecycle
+## 6. Derived lifecycle consistency view — not a canonical state machine
 
-`DRAFT → GOAL_BOUND → OWNER_RESOLVED → PLAN_BOUND → AUTHORIZATION_BOUND → READY → DISPATCHED → ACCEPTED → IN_PROGRESS`
+AL-332 MUST NOT introduce a new canonical episode lifecycle. It computes a derived consistency view by observing the following independent owner states:
 
-From IN_PROGRESS:
-- `COMPLETED`
-- `PARTIAL`
-- `PAUSED`
-- `CANCEL_REQUESTED → CANCELLED`
-- `DECLINED`
-- `FAILED`
-- `EXPIRED`
-- `BLOCKED`
+- AL-104: pedagogical TeachingEpisode state (consent, learner pause/stop, teaching outcome);
+- AL-214: trajectory/route state (planned, revised, blocked, paused, abandoned, objective met/partial/retention pending/transfer pending);
+- AL-019: skill/practice evidence and Skill lifecycle state;
+- AL-216: retrieval/self-explanation attempt state (including partial, unresolved, paused or declined);
+- AL-230: experiment state and stop reason;
+- AL-028: execution task/attempt state (dispatch, delivery, running, pause/cancel acknowledgement, completion/unknown);
+- AL-331: assessment run state (including NOT_RUN and invalid/partial outcomes);
+- AL-074: persistence/transaction state.
 
-After activity:
-`RECEIPTS_COLLECTED → RECONCILED → EVIDENCE_BUNDLE_PUBLISHED → OWNER_ACKNOWLEDGED → CLOSED`
+The derived projection may report CONSISTENT, INCOMPLETE, CONFLICT, WAITING_FOR_OWNER, UNKNOWN or RECONCILIATION_REQUIRED. These are AL-332 report labels, not owner state transitions.
 
-Non-terminal and uncertainty states:
-- `WAITING_FOR_OWNER`
-- `WAITING_FOR_CONSENT`
-- `WAITING_FOR_RESOURCE`
-- `WAITING_FOR_PREREQUISITE`
-- `HANDOFF_UNCERTAIN`
-- `RECONCILIATION_REQUIRED`
-- `EVIDENCE_INCOMPLETE`
-- `PAUSED_RESUMABLE`
-- `CANCEL_OUTCOME_UNKNOWN`
-
-AL-332 may report a transport/lifecycle state only. It may not assert that a learner has mastered a skill or that an evidence claim is true.
+A pause or cancellation in one owner does not automatically imply a terminal state in another. AL-332 reports the discrepancy and routes it to the owner with authority. No dispatch, pause, cancellation, retry or resume command is issued by AL-332.
 
 ## 7. Algorithms AL332.01–AL332.36
 
 ### AL332.01 — Resolve canonical learning objective
 Resolve objective, goal owner, skill/capability refs and current applicability from AL-214/AL-019/AL-272-28. Preserve original user/system intent. Missing owner → GOAL_OWNER_UNRESOLVED.
 
-### AL332.02 — Resolve canonical episode root
-Create or retrieve the root correlation identity from the canonical workflow owner. Do not create a second root for a retry or child segment. Collision → EPISODE_ID_CONFLICT.
+### AL332.02 — Resolve canonical episode reference
+Use AL-104 TeachingEpisode ID for a human-learning pathway, or the existing AL-073/AL-028 task/workflow reference for a non-pedagogical pathway. Never mint a new root ID. If canonical cross-owner correlation is absent, return CORRELATION_REF_UNRESOLVED and open an interface-gap proposal.
 
-### AL332.03 — Resolve segment owner
-Map requested segment type to AL-019, AL-214, AL-216, AL-235, AL-230, AL-272-28, AL-272-56 or AL-331. Unknown type → NO_CANONICAL_OWNER.
+### AL332.03 — Resolve domain record owner
+Resolve exact record type and canonical owner: AL-104 teaching episode; AL-200 knowledge packet; AL-201 diagnosis; AL-214 trajectory; AL-019 practice/skill evidence; AL-216 human retrieval; AL-023 internal memory retrieval; AL-235 composition; AL-230 experiment; AL-331 assessment; AL-028 execution; AL-074 persistence. Unknown type → NO_CANONICAL_OWNER.
 
 ### AL332.04 — Bind exact plan snapshot
 Bind the immutable plan/trajectory version and relevant route step. Any later plan change creates a new snapshot/segment relation, not silent mutation. Missing plan ref → PLAN_NOT_BOUND.
@@ -319,14 +346,14 @@ Verify resource budget/reservation refs from AL-111/AL-046/AL-272-35 and owner. 
 ### AL332.14 — Construct typed handoff request
 Build request with sender/recipient, episode correlation, exact refs, action class, idempotency key, timeout and authority bindings. Reject untyped free-form action requests for governed operations.
 
-### AL332.15 — Dispatch to canonical owner
-Invoke only the canonical owner/runtime route. A dispatch attempt is not an accepted or executed activity. Missing runtime → DISPATCH_UNAVAILABLE.
+### AL332.15 — Validate dispatch lineage
+Do not dispatch. Read the canonical AL-028 DispatchRecord/ExecutionPacket/DeliveryReceipt/ExecutionEvent refs and verify that the pedagogical/learning owner authorized the action. Missing runtime or dispatch ref → DISPATCH_LINEAGE_UNRESOLVED.
 
 ### AL332.16 — Validate owner receipt
 Check recipient identity, schema, handoff ID, accepted scope, version pins, status and output refs. Invalid receipt → RECEIPT_INVALID.
 
-### AL332.17 — Enforce idempotent retry
-On retry, reuse idempotency key and request digest. If prior outcome is uncertain, query owner before redispatch. Never duplicate a practice attempt because an acknowledgement was lost.
+### AL332.17 — Verify canonical retry lineage
+Use AL-010/AL-028 idempotency semantics and AL-074 transaction identity. AL-332 does not generate keys or retry commands. If canonical attempt/dispatch outcome is uncertain, report it and block any claim of completion; the runtime owner decides retry safety.
 
 ### AL332.18 — Reconcile planned and actual execution
 Compare plan snapshot with ExecutionAttestation: order, task, timing, hints, feedback, tools, environment and resources. Record every deviation without rewriting the plan.
@@ -355,11 +382,11 @@ Find missing links: goal→plan, plan→segment, segment→execution, execution�
 ### AL332.26 — Reconcile partial completion
 Represent each child segment separately. A partially completed root is not marked fully complete; completed child segments remain valid historical events.
 
-### AL332.27 — Handle pause and resume
-Create a resume token bound to episode, owner, version, scope and expiry. On resume, revalidate consent, prerequisites, environment and plan freshness. Expired token → new successor episode.
+### AL332.27 — Reconcile pause/resume state
+Read pause/resume records from AL-104, AL-216, AL-230 and AL-028. Do not create resume tokens or issue resume commands. If pedagogical consent state and runtime execution state disagree, report PAUSE_RESUME_STATE_CONFLICT and route to the relevant owner.
 
-### AL332.28 — Handle cancellation and uncertain outcomes
-Send cancellation request to owning runtime. Do not mark CANCELLED until owner confirms terminal state. If execution outcome is unknown, retain CANCEL_OUTCOME_UNKNOWN and block unsafe duplicate dispatch.
+### AL332.28 — Reconcile cancellation and uncertain outcomes
+Read cancellation requests and acknowledgements from AL-104/AL-028. Do not send cancellation commands. Distinguish learner withdrawal/teaching stop from runtime cancellation confirmation. Unknown execution outcome remains UNKNOWN until AL-028 supplies authoritative evidence.
 
 ### AL332.29 — Handle owner failure and timeout
 Distinguish transport failure, owner rejection, owner execution failure and unknown execution outcome. Retry only when owner contract guarantees idempotency or confirms no side effect.
@@ -376,8 +403,8 @@ Build a timeline from canonical events and receipts; preserve event time vs obse
 ### AL332.33 — Publish evidence bundle to canonical owners
 Publish EvidenceBundleRef to AL-019, AL-214, AL-272-28, AL-272-56 and/or AL-331 as appropriate. Each owner decides interpretation and state transitions. Missing acknowledgement → PENDING_OWNER_ACK.
 
-### AL332.34 — Close or suspend episode
-Close only when all required owners acknowledge, or explicitly suspend with unresolved gaps. A closure record reports transport/lifecycle completeness, not competence.
+### AL332.34 — Publish read-only integration completeness
+Generate a reconciliation report only. Do not close or suspend TeachingEpisode or LearningTrajectoryRecord. AL-104 and AL-214 retain their respective terminal-state authority; AL-074 persists canonical owner events.
 
 ### AL332.35 — Version interface schemas
 Use explicit schema versions and compatibility rules. Breaking change requires new schema version and migration contract; never reinterpret an old payload silently.
@@ -409,28 +436,28 @@ Recovery never erases source events, changes a skill version, reclassifies assis
 
 ## 9. Invariants INV332-01–INV332-44
 
-- **INV332-01:** one canonical episode root per learning intention; retries preserve identity.
-- **INV332-02:** child segments retain parent/root correlation.
+- **INV332-01:** AL-332 never mints a domain episode/root ID; it reuses canonical owner references.
+- **INV332-02:** child segment correlation exists only where the canonical owner supplies the parent/root relation; otherwise the gap remains unresolved.
 - **INV332-03:** every segment has exactly one canonical procedure owner.
 - **INV332-04:** AL-332 creates no skill, competency or capability identity.
 - **INV332-05:** AL-332 creates no independent learning schedule.
 - **INV332-06:** plan snapshots are immutable and version-pinned.
 - **INV332-07:** a plan is not evidence of execution.
-- **INV332-08:** dispatch is not acceptance.
-- **INV332-09:** acceptance is not execution.
+- **INV332-08:** dispatch is owned by AL-028; AL-332 only reads dispatch lineage.
+- **INV332-09:** transport delivery receipt is not execution start.
 - **INV332-10:** execution is not successful learning.
 - **INV332-11:** completed activity is not automatically retained competence.
 - **INV332-12:** assessment receipts are not rescored by AL-332.
-- **INV332-13:** interval choice remains AL-214/AL-023 owner responsibility.
-- **INV332-14:** retrieval procedure remains AL-216 responsibility.
+- **INV332-13:** learning trajectory and human learner's next-step proposal remain AL-214/AL-104; AL-023 owns IThink internal memory retrieval/spacing primitives.
+- **INV332-14:** human learner retrieval/self-explanation procedure remains AL-216; AL-023 is not a substitute for human learner memory.
 - **INV332-15:** skill acquisition/practice procedure remains AL-019 responsibility.
 - **INV332-16:** strategy composition and interference remain AL-235 responsibility.
 - **INV332-17:** strategy causal evaluation remains AL-230 responsibility.
 - **INV332-18:** competency path and promotion proposal remain AL-272-28 responsibility.
 - **INV332-19:** self-model and capability status remain AL-272-56 responsibility.
 - **INV332-20:** instrument validity and comparability remain AL-331 responsibility.
-- **INV332-21:** resource allocation remains AL-111/AL-046/AL-272-35 responsibility.
-- **INV332-22:** canonical memory persistence remains Memory Core/AL-074.
+- **INV332-21:** resource allocation remains AL-111/AL-046/AL-272-35 and AL-028 runtime reservation owners.
+- **INV332-22:** canonical memory persistence, event/episode records and audit remain AL-074.
 - **INV332-23:** provenance and trace remain AL-050/AL-130.
 - **INV332-24:** every handoff has sender, recipient, type, schema version and correlation IDs.
 - **INV332-25:** idempotency key binds to exact request digest.
@@ -444,14 +471,14 @@ Recovery never erases source events, changes a skill version, reclassifies assis
 - **INV332-33:** hints, scaffolding and external assistance are explicit.
 - **INV332-34:** assisted result is not independent evidence.
 - **INV332-35:** partial child completion does not close all root segments.
-- **INV332-36:** cancellation is terminal only after owner confirmation.
-- **INV332-37:** pause/resume revalidates expiry, consent, scope and prerequisites.
+- **INV332-36:** AL-332 never issues cancellation; AL-028 confirms execution cancellation and AL-104 owns pedagogical stop/withdrawal state.
+- **INV332-37:** pause/resume validation is performed by AL-104/AL-028 owners; AL-332 only detects cross-owner inconsistency.
 - **INV332-38:** source events are immutable; reconciliation is read-only.
 - **INV332-39:** missing evidence lineage remains visible.
 - **INV332-40:** owner conflict is not resolved by recency or aggregate score alone.
 - **INV332-41:** compensation is requested from the operation owner; AL-332 has no rollback authority.
 - **INV332-42:** schema evolution is explicit and versioned.
-- **INV332-43:** closure reports lifecycle completeness, not mastery or competence.
+- **INV332-43:** AL-332 emits a read-only integration-completeness report and never closes canonical owner episodes.
 - **INV332-44:** no operation claims consciousness, biological equivalence or achieved AGI.
 
 ## 10. Metrics
@@ -494,22 +521,22 @@ EXP-243 defines 84 scenarios T243-001–T243-084. All scenarios are NOT_STARTED.
 
 - **L1:** specification, source review, owner mapping and validation plan.
 - **L2:** contract schemas, deterministic validators and fixtures using mocked owner receipts.
-- **L3:** read-only adapters to canonical owners; no autonomous learning execution.
-- **L4:** integration tests with real runtime owners, idempotency and recovery under failure.
+- **L3:** read-only adapters to canonical owners; no autonomous learning execution or dispatch.
+- **L4:** integration tests with real owner schemas and AL-028 runtime, idempotency evidence and recovery under failure.
 - **L5:** production lifecycle governance with audited owner acknowledgements and bounded resource use.
 
 L1 does not mean that IThink already implements a working learning runtime.
 
 ## 13. Implementation sequence
 
-1. Freeze ownership map and obtain canonical owner acknowledgement from AL-019, AL-214, AL-216, AL-235, AL-230, AL-272-28, AL-272-56 and AL-331.
-2. Compare existing schemas before adding any adapter field; avoid duplicate tables.
-3. Define envelope and handoff JSON/SQL contracts with stable references, not copied knowledge payloads.
-4. Implement deterministic schema validation and idempotency-key derivation.
-5. Add mocked owner receipt fixtures, including lost acknowledgements and unknown execution outcomes.
-6. Implement read-only reconciliation and timeline reconstruction.
-7. Add consent/scope continuity checks and cancellation protocol.
-8. Integrate one owner at a time behind explicit feature gates.
+1. Freeze the corrected ownership map and request canonical owner acknowledgement from AL-104, AL-200, AL-201, AL-019, AL-214, AL-023, AL-216, AL-235, AL-230, AL-331, AL-028, AL-073, AL-074 and AL-050.
+2. Inspect actual owner schemas and versioned API definitions before declaring any cross-owner field available.
+3. Define transport-only DTO adapters pointing to existing owner IDs and immutable versions; do not create a new episode/session/event table.
+4. Implement deterministic read-only schema/reference validation only after owners confirm the contracts.
+5. Use mocked owner records for missing-link, duplicate-link and conflicting-version scenarios; no practice/dispatch actions.
+6. Implement read-only reconciliation and timeline reconstruction through AL-074 snapshots/events.
+7. Route consent and pause/stop authority to AL-104; execution cancellation/retry authority to AL-028.
+8. Integrate one read-only owner adapter at a time behind explicit feature gates.
 9. Validate partial, interrupted, resumed and failed episodes before production dispatch.
 10. Resource accounting must use observed telemetry.
 11. Do not run GitHub Actions/CI on intermediate specification steps.
