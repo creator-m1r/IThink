@@ -1106,3 +1106,12 @@ Added read-only `Analysis/ReviewPlanTemporalReconciliationService.php`. It compa
 The catalog now exposes verified exact route-plan snapshots, exact ObjectRefs and Memory Core version provenance (creation time, actor and change reason). Reconciliation enforces comparison-count and canonical-byte budgets, and refuses completeness when the catalog is truncated or historical entries cannot be verified. Differences are observations, not causal proof. No history mutation, scientific truth change, approval, dispatch or canonical promotion occurs.
 
 Focused test authored: `tests/al272_80_review_plan_temporal_reconciliation.php` (29 assertions; NOT_RUN). EXP-204 contains 27 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-81 — Immutable scientific assessment snapshot
+
+Added `Analysis/ScientificAssessmentSnapshotPersistenceService.php`. It persists the full dependency-impact assessment graph and diagnostics together with exact DID ObjectRefs and hashes, exact dependency-manifest revisions referenced by graph edges, an explicit algorithm artifact manifest, execution parameters and initiating actor. The snapshot uses deterministic identity, idempotent retry, exact-revision hash-verified read-back and bounded payload sizes. Graph node classifications, edge references, path continuity, count consistency, assessment completeness and dependency-manifest provenance are validated before persistence.
+
+The service stores DID references and hashes rather than duplicating external dossier payloads. It uses existing Memory Core APIs only; no new SQL tables, migrations or parallel registries. A verified snapshot is not scientific validation, proof of source publisher authenticity or authorization to execute a review.
+
+Focused test authored: `tests/al272_81_scientific_assessment_snapshot.php` (32 assertions; NOT_RUN). EXP-205 contains 26 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
