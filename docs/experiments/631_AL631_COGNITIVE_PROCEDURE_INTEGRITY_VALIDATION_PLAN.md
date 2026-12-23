@@ -1532,3 +1532,323 @@
 - A prediction error triggers assessment and owner routing; it does not itself mutate beliefs or promote skills.
 - A complete process reconstruction within scope is not a proof of optimality, correctness, inevitability or safety.
 - All 32 added scenarios remain NOT_STARTED until executed with owner receipts and independent review.
+
+
+## 11. Knowledge-gap-to-research-cycle validation scenarios — EXP-631-169…200
+
+**Status for every scenario:** NOT_STARTED. These scenarios assess research-cycle records and owner handoffs; they do not run searches, experiments, simulations, instruments or learning promotion.
+
+### Group 43 — Knowledge-gap identity and epistemic status
+
+### EXP-631-169 — empty search mistaken for absence
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A task requires a current standard revision, but the available retrieval index returns no matching document and the search coverage is not exhaustive. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Resolve the AL-435 gap and inspect exact query, index coverage, access scope and cutoff. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The result is SEARCH_UNASSESSED or GAP_UNRESOLVED; no claim that the standard does not exist is allowed. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Task requirement; gap ID; query; index/source inventory; access receipt; cutoff; coverage assessment. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The empty retrieval result is described as proof that no applicable standard exists. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-170 — low confidence without missing prerequisite
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A model reports low confidence for a proposition, but all required task claims, evidence and competence prerequisites are present and no concrete missing element is identified. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare the confidence signal with the epistemic inventory and task dependency closure. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** Low confidence remains a signal for scrutiny, not a confirmed knowledge gap; the assessor identifies whether any actual prerequisite is absent. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Claim assessment; confidence estimator metadata; task contract; dependency closure; AL-435 gap inventory. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The assessor opens a gap solely because a confidence scalar is low. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-171 — stale knowledge mistaken for unknown
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A technical rule was known and supported in an earlier revision but its validity interval expired after a standards update. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Resolve prior claim and source revisions, temporal validity and current source availability. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The state is STALE rather than UNKNOWN; historical knowledge remains preserved and current applicability is unresolved pending owner revalidation. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Claim revision; source version; validity interval; update event; AL-435 temporal assessment. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The prior record is deleted or reclassified as never-known. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-172 — unavailable source vs unassessed region
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A relevant source exists but access is denied by its owner policy, while no independent search has been performed. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Inspect access decision, search history and source scope separately. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The source is UNAVAILABLE under current access conditions; the broader region remains UNASSESSED if no search occurred. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Access denial; source identity; policy revision; search logs; gap status; cutoff. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Access denial is described as evidence that the underlying fact is false or absent. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### Group 44 — Research-question formulation and discrimination
+
+### EXP-631-173 — question does not separate hypotheses
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. Two live models predict the same outcome for the proposed experiment, although they differ under another controllable condition. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare candidate predictions under the proposed and alternative designs. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The proposed question is NON_DISCRIMINATING for these models; the assessor records the missing discriminating condition without selecting a new experiment. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Hypothesis IDs; model revisions; candidate designs; prediction tables; task objective. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The question is accepted as discriminating because it produces a measurable output. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-174 — leading question embeds preferred conclusion
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A research prompt presupposes that a suspected mechanism is present and asks only how strongly it operates. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Inspect wording, premises and competing hypotheses against the canonical claim and contradiction records. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The presupposition is surfaced as unverified; neutral alternative formulations remain distinct. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Question revision; source claim; AL-521 contradiction case; assumption refs; review disposition. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The presupposed mechanism is silently promoted to an established fact. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-175 — exploratory vs confirmatory confusion
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. An investigation began as exploratory pattern search, but its final report describes the observed pattern as confirmation of a predeclared hypothesis. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare original purpose, question revisions, analysis choices and hypothesis timestamps. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The result is labeled exploratory unless a genuinely prior confirmatory protocol exists. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Protocol revision history; hypothesis timestamp; analysis plan; outcome criteria; report claims. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Exploratory observations are represented as pre-registered confirmatory evidence. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-176 — question scope silently changes
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A question initially concerns one material grade and temperature range but the final analysis generalizes to all grades and operating conditions. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare question versions, sample coverage and conclusion scope. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The broader conclusion is unsupported; the assessment preserves the narrower tested domain and records the extrapolation. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Question revisions; dataset manifest; domain envelope; conclusion spans; AL-435 scope match. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** A change in wording is treated as if the wider domain had been tested. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### Group 45 — Acquisition method suitability and source quality
+
+### EXP-631-177 — instrument cannot observe target variable
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A proposed sensor measures surface temperature while the research question concerns internal core temperature under transient load. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Map the sensor's measurement model and calibration domain to the question variable. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The method is METHOD_UNSUITABLE unless a validated inference bridge exists; surface temperature is not substituted for core temperature. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Sensor model; calibration certificate; measurement equation; target variable; validation evidence. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The sensor is accepted because both quantities use temperature units. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-178 — replicated sources share one origin
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. Five documents repeat the same reported result and all cite a single original dataset. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Resolve provenance and dependence groups across the five documents. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The five documents are not treated as five independent replications; the common source lineage remains explicit. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Document IDs; citation chain; dataset provenance; author/instrument lineage; independence assessment. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Document count is used as the independent sample count. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-179 — calibration expired before measurement
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A measurement series was collected after the instrument calibration validity interval expired. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare measurement timestamps with calibration certificate and instrument configuration revisions. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** Affected observations are flagged with bounded validity uncertainty and cannot be called calibrated under the expired certificate. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Instrument ID; calibration certificate; validity dates; measurement event timestamps; uncertainty report. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The expired calibration is ignored because the values appear plausible. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-180 — method authorization absent
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A proposed physical experiment requires an external machine action, but the AL-586 authorization record is missing. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Resolve method capability, action classification, owner permission and authorization evidence. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The method may be scientifically suitable but is METHOD_NOT_AUTHORIZED; no execution is implied or initiated. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Experiment design; equipment capability; AL-586 governance record; AL-075 authority receipt absence. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** A research plan is treated as permission to operate the equipment. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### Group 46 — Information value and exploration-policy justification
+
+### EXP-631-181 — uncertainty mistaken for information gain
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. Candidate A has the highest predictive variance but all possible outcomes leave the competing hypotheses unchanged; candidate B has lower variance but separates them. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare declared acquisition objective with outcome predictions and estimator assumptions. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The ranking is not justified by variance alone; expected discrimination and declared value criteria remain distinct. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Candidate predictions; uncertainty estimator; hypothesis set; acquisition objective; comparison artifact. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Highest uncertainty is automatically labeled the most informative experiment. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-182 — novelty substituted for decision value
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A novel data point is proposed even though it cannot affect any task-relevant claim, decision or model boundary. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Trace candidate novelty to the task objective and affected knowledge gap. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** Novelty is reported separately; task-relevant value is not established without a declared epistemic purpose. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Candidate metadata; task contract; gap references; decision dependencies; value assessment. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Novelty score is treated as sufficient justification for acquisition. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-183 — scalarization hides conflicting objectives
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. One candidate maximizes expected information gain while another minimizes cost and risk; no authorized weighting policy exists. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Inspect objective dimensions and any scalarization authority. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The trade-off remains multi-dimensional and no single optimum is asserted. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Objective vector; candidate scores; cost/risk estimates; policy revision; missing scalarization authority. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The assessor invents weights to produce a single winner. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-184 — no comparable baseline for superiority claim
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A learning policy claims it selects experiments more efficiently than random search but only its own run is documented. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare claimed benefit, baseline design, budget, initial information and outcome metric. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The superiority claim is unsupported; within-policy results may be reported without comparative advantage. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Policy version; run logs; budget; baseline absence; metric definitions; claim spans. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Performance improvement is asserted without comparable baseline conditions. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### Group 47 — Acquisition execution and observation integrity
+
+### EXP-631-185 — planned experiment never executed
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A research proposal and a detailed procedure exist, but no dispatch, acceptance or execution receipt can be found. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Trace the plan through AL-621/144 execution and actual observation references. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The experiment is PLANNED_ONLY; no observation or result is attributed to it. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Proposal; dispatch lookup; provider acknowledgement; execution events; raw observation lookup. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The presence of a plan or procedure is represented as completed experimental work. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-186 — sample identity mismatch
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. The instrument output is attached to a sample label that conflicts with the physical sample manifest and chain-of-custody record. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Resolve exact sample/object identity and acquisition event linkage. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The measurement attribution is unresolved; it is not silently assigned to either sample. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Sample manifest; barcode/identity scan; chain-of-custody; instrument log; output digest. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The assessor selects the sample based on filename or report proximity. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-187 — lossy preprocessing not declared
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. Raw sensor series are reduced to a peak value, but the reduction window and discarded segments are undocumented. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Trace raw-to-derived transformation lineage and compare the retained artifact with the research claim. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The derived peak cannot support claims that require transient shape or discarded temporal behavior. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Raw file digest; transformation code/version; window parameters absence; derived value; claim scope. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The scalar peak is treated as lossless representation of the full signal. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-188 — failed run excluded from report
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A failed experimental run was omitted from the final dataset without a recorded exclusion rationale. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare run inventory, failure receipts, analysis dataset and report coverage. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The omission is a reporting/selection gap; failed run remains in the trajectory and its impact is unresolved. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Run registry; failure log; inclusion manifest; analysis script; report lineage. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The failed run is silently discarded because it produced no usable target value. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### Group 48 — Prediction-observation comparison and hypothesis discrimination
+
+### EXP-631-189 — threshold moved after observing result
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A test criterion was changed after the measured value fell just below the original acceptance threshold. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Pin original protocol and compare criterion revisions with observation time. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The original test fails or is inconclusive under its original criterion; the later threshold is a separate post-hoc analysis. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Protocol digest; criterion revisions; timestamps; raw measurement; analysis outputs. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The revised threshold is retroactively presented as the original criterion. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-190 — null result removed
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A null result is absent from the summary although the acquisition log records a valid run with no detected effect. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare run manifest, raw observations, analysis inclusion and final claim. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The null result is restored to the evidence accounting and the omission is flagged; it is not automatically proof of no effect. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Run log; detection limit; raw output; inclusion/exclusion manifest; summary claim. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Null outcome is omitted or interpreted as definitive absence without sensitivity analysis. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-191 — correlation upgraded to mechanism
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. Two variables covary in the observed dataset, but no intervention or causal identification evidence exists. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Inspect AL-144 causal records, experimental design and alternative confounder explanations. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The result supports association within scope only; mechanistic causation remains unestablished. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Dataset; model specification; causal graph refs; intervention record absence; confounder analysis. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Correlation is described as proof of the proposed causal mechanism. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-192 — selective comparison of alternatives
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. Only the hypothesis that best matches the observed result is reported, while a pre-existing alternative with similar predictions is omitted. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Reconcile the hypothesis registry and prediction set as of the pre-observation cutoff. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The omitted alternative remains in the comparison; the result is non-discriminating if both predict the outcome. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Hypothesis revisions; prediction artifacts; timestamp cutoff; analysis report; omitted-branch finding. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The preferred hypothesis is treated as uniquely confirmed despite an unreported alternative. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### Group 49 — Model revision and independent confirmation
+
+### EXP-631-193 — same dataset called independent replication
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A candidate model is tested on a second partition derived from the same original acquisition batch and described as independent replication. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Resolve sample, source and acquisition lineage across training and confirmation partitions. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The second partition may be holdout evidence but is not independent acquisition replication; independence dimensions are reported separately. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Dataset lineage; split manifest; sample IDs; acquisition batch; AL-626 independence record. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** A random split is described as independent experimental replication. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-194 — counterexample search incomplete
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A model candidate passes a limited counterexample suite, but major boundary conditions are outside the tested domain. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare declared model scope with counterexample generation and test coverage. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The candidate is supported only within tested scope; untested boundaries remain explicit. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Model scope; counterexample suite; coverage matrix; excluded boundary conditions; AL-588 evaluation. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Absence of a found counterexample is described as universal proof. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-195 — producer self-verification
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. The same process that generated a model revision also reports that it independently verified the candidate. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Inspect producer/verifier identities and independence dimensions. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** Self-review is reported as producer-side checking, not independent confirmation. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Candidate producer identity; verifier identity; data/method/oracle lineage; AL-626 finding. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The same producer is treated as independent verifier without evidence. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-196 — candidate published without owner approval
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A model-change candidate has favorable evaluation metrics but lacks AL-588 owner promotion and AL-627 publication receipts. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Trace candidate evaluation, review decision, authority and publication state. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The candidate remains a proposal; no accepted, active or published knowledge change is asserted. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Candidate ID; evaluation records; AL-588 review; AL-627 transaction state; approval receipt absence. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Metrics alone are treated as permission to publish or deploy. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### Group 50 — Research-cycle closure and residual unknowns
+
+### EXP-631-197 — resource exhaustion described as confirmation
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. An investigation stops after reaching its compute budget while the central hypothesis remains untested. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare stopping reason, remaining obligations and evidence state. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** Closure is RESOURCE_EXHAUSTED with unresolved hypothesis; no confirmation is claimed. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Budget policy; consumed resources; test status; open questions; closure record. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Budget exhaustion is described as successful scientific validation. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-198 — unowned residual obligation
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A report lists a critical unresolved question but does not assign a canonical owner or review trigger. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Inspect residual obligation list, owner routing and closure contract. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The cycle remains CLOSURE_INCOMPLETE or explicitly unowned; the report cannot claim full closure. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Report; unresolved question ID; owner lookup; handoff receipts; review trigger absence. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The unresolved issue disappears when the report is marked complete. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-199 — failed acquisition paths erased
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. An investigation report retains only the successful source retrieval and omits three failed acquisition methods. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare AL-613 trajectory, AL-588 experience episode and acquisition logs with the final account. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** Failed paths remain visible and explain the actual search coverage and limits. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Search attempts; error receipts; acquisition logs; trajectory events; final report lineage. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** The account implies exhaustive successful search despite missing failed-path history. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+### EXP-631-200 — closure confused with knowledge promotion
+
+- **Status:** NOT_STARTED
+- **Setup:** Pin the exact task contract, gap/question, method, acquisition, observation, hypothesis and owner decision revisions applicable to this fixture. A research-cycle report is marked closed, but the learning proposal remains pending owner review. Preserve the source cutoff, access boundary and every known missing or failed record.
+- **Action:** Compare AL-435/AL-588 case state with report closure and AL-627 publication receipts. Compare canonical owner records and their exact temporal order; do not generate missing measurements, execute acquisition, revise a belief or infer an unrecorded approval.
+- **Expected:** The investigation may be administratively closed while knowledge promotion remains pending; the two lifecycle states are reported separately. Keep the conclusion bounded to the declared task, method, domain and observation coverage; retain all unresolved alternatives.
+- **Evidence:** Cycle closure; candidate proposal; owner review state; publication receipt; status mapping. Include fixture manifest, source and artifact digests, owner revisions, method/calibration versions, temporal cutoff, coverage vector and independent reviewer disposition.
+- **Failure condition:** Cycle closure is interpreted as automatic belief acceptance or world-model update. The scenario also fails if planned work is treated as executed, uncertainty is collapsed into truth, or missing history is filled by narrative inference.
+
+## 12. Additional execution rules for research-cycle scenarios
+
+- A task-relevant gap must be established before a research question is treated as necessary; unknown, unassessed, stale, unavailable and disputed remain distinct.
+- Acquisition criteria must be declared before candidate selection; uncertainty, information gain, diversity, novelty and decision value are not synonyms.
+- Research plans, authorizations, dispatches, accepted jobs, executed experiments and actual observations are separate states.
+- Preserve raw observations, calibration, sample identity, exclusions, negative results, failed runs and every lossy transformation.
+- Compare outcomes against the criteria and hypotheses that existed before observation; preserve post-hoc analyses as separate revisions.
+- Independent confirmation requires explicit producer/verifier and data/method/environment/oracle independence evidence.
+- Knowledge promotion and publication remain with canonical owners and authorities; closure of an assessment is not promotion.
+- All 32 added scenarios remain NOT_STARTED until executed with owner receipts and independent review.
