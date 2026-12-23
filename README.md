@@ -1705,3 +1705,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only cross-owner audit of the chain from sensory observation and modality binding through percept, belief revision and canonical world-state admission. Checks source independence, clock/frame identity, calibration applicability, observation/inference separation, uncertainty, contradictions, validity and downstream exposure.
 - Canonical owners remain AL-114/115/116/173, AL-097/113, AL-149/207, AL-343/352/353/355/369 and evidence/provenance owners. AL-394 does not perceive, fuse, track, calibrate, revise beliefs or update the world model.
 - EXP-307: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-395 — Action-Conditioned Sensory Origin & Reafference/Exafference Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-395_ACTION_CONDITIONED_SENSORY_ORIGIN_REAFFERENCE_EXAFFERENCE_AND_AGENCY_EVIDENCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL395.01–AL395.36; 44 invariants INV395-01–INV395-44; 10 transient read-only projections; EXP-308 contains 84 scenarios T308-001–T308-084.
+- Research 94: corollary discharge/efference copy, reafference/exafference, predictive sensing, sensory prediction and theories of agency.
+- Scope: read-only audit of action-to-sensation correspondence: actor/action identity, command versus realized movement, preregistered sensory prediction, actual observation, self-generated/external/mixed/passive/other-actor/unknown origin, attenuation lineage and downstream claim exposure.
+- Canonical owners remain AL-173/185/181/182/183, AL-141, AL-114/115/116, AL-394, AL-377 and AL-382. AL-395 does not control action, generate forward models, calculate residuals, filter sensory input, update body schema or claim subjective agency.
+- EXP-308: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
