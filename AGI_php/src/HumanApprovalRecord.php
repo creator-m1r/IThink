@@ -513,6 +513,155 @@ final class HumanApprovalRecord
         return is_string($decoded) && strlen($decoded) === SODIUM_CRYPTO_SIGN_BYTES ? $decoded : null;
     }
 
+
+    /**
+     * Re-verify the cryptographic and ledger provenance of one previously
+     * recorded AL-257 decision. This verifies signatures and immutable ledger
+     * inclusion; it deliberately does not claim full AL-255/AL-256 scope
+     * re-execution because the original request/report bundles are not stored
+     * in the AL-257 event payload.
+     *
+     * @return array<string,mixed>
+     */
+    public function verifyRecordedDecision(
+        string $experimentId,
+        string $eventId,
+        string $expectedApprovalRecordHash
+    ): array {
+        if (!$this->isSha256Digest($expectedApprovalRecordHash)) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_EXPECTED_RECORD_HASH_INVALID'];
+        }
+        $integrity = $this->ledger->verifyIntegrity($experimentId);
+        if (($integrity['status'] ?? null) !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_EVENT_LEDGER_INTEGRITY_NOT_VERIFIED'];
+        }
+        $history = $this->ledger->loadEvents($experimentId);
+        if (($history['status'] ?? null) !== 'AL182_EVENTS_LOADED') {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_EVENT_LEDGER_READ_FAILED'];
+        }
+
+        $matches = [];
+        foreach ($history['events'] as $event) {
+            $data = $this->deepArray($event);
+            if (($data['event_id'] ?? null) === $eventId) {
+                $matches[] = $data;
+            }
+        }
+        if (count($matches) !== 1) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_DECISION_EVENT_NOT_UNIQUE'];
+        }
+
+        $event = $matches[0];
+        if (($event['experiment_id'] ?? null) !== $experimentId
+            || ($event['event_type'] ?? null) !== 'REVIEW_DECISION_RECORDED'
+            || !is_string($event['event_hash'] ?? null)
+            || !$this->isSha256Digest($event['event_hash'])) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_DECISION_EVENT_BINDING_INVALID'];
+        }
+        $payload = $event['payload'] ?? null;
+        if (!is_array($payload) || !is_array($payload['approval_record'] ?? null)) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_APPROVAL_RECORD_MISSING'];
+        }
+        $record = $payload['approval_record'];
+        try {
+            $recordDigest = hash('sha256', ReplayPlanValidator::canonicalJson($record));
+        } catch (Throwable) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_RECORD_CANONICALIZATION_FAILED'];
+        }
+        if (!hash_equals($expectedApprovalRecordHash, $recordDigest)
+            || !is_string($payload['approval_record_sha256'] ?? null)
+            || !hash_equals($recordDigest, $payload['approval_record_sha256'])) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_APPROVAL_RECORD_HASH_MISMATCH'];
+        }
+        if (($record['schema_id'] ?? null) !== self::SCHEMA_ID
+            || ($record['schema_version'] ?? null) !== self::SCHEMA_VERSION
+            || ($record['execution_authorized'] ?? null) !== false
+            || ($record['execution_performed'] ?? null) !== false
+            || ($record['replay_attempted'] ?? null) !== false
+            || ($record['approval_status'] ?? null) !== 'APPROVED_REVOCATION_UNCHECKED') {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_APPROVAL_RECORD_POLICY_INVALID'];
+        }
+
+        $certificate = $this->deepArray($record['signer_certificate'] ?? null);
+        $certificateResult = $this->verifyCertificate($certificate);
+        if (($certificateResult['status'] ?? null) !== 'VALID') {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_SIGNER_CERTIFICATE_NOT_TRUSTED'];
+        }
+        $certificateClaims = $certificateResult['claims'];
+        $decision = $this->deepArray($record['decision'] ?? null);
+        if (!$this->hasExactKeys($decision, [
+            'schema_id', 'schema_version', 'decision_id', 'subject_id', 'key_id',
+            'decision', 'issued_at', 'expires_at', 'nonce', 'reason',
+            'request_sha256', 'admission_report_sha256', 'target_manifest_sha256',
+            'target_environment_id', 'experiment_id', 'workflow_id', 'workflow_sha256',
+            'action', 'max_attempts',
+        ]) || ($decision['schema_id'] ?? null) !== 'ithink.human-replay-decision'
+            || ($decision['schema_version'] ?? null) !== '1.0.0'
+            || ($decision['decision_id'] ?? null) !== $eventId
+            || ($decision['experiment_id'] ?? null) !== $experimentId
+            || ($decision['decision'] ?? null) !== 'APPROVE'
+            || ($decision['subject_id'] ?? null) !== ($certificateClaims['subject_id'] ?? null)
+            || ($decision['key_id'] ?? null) !== ($certificateClaims['key_id'] ?? null)
+            || ($event['actor_id'] ?? null) !== ($decision['subject_id'] ?? null)) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_RECORDED_DECISION_CLAIMS_INVALID'];
+        }
+
+        $signature = $this->decodeSignature($record['decision_signature_base64'] ?? null);
+        $publicKey = base64_decode((string) ($certificateClaims['public_key_base64'] ?? ''), true);
+        try {
+            $decisionBytes = ReplayPlanValidator::canonicalJson($decision);
+        } catch (Throwable) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_DECISION_CANONICALIZATION_FAILED'];
+        }
+        if ($signature === null || !is_string($publicKey)
+            || !sodium_crypto_sign_verify_detached($signature, $decisionBytes, $publicKey)) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_DECISION_SIGNATURE_INVALID'];
+        }
+
+        return [
+            'status' => 'AL257_RECORDED_DECISION_CRYPTOGRAPHICALLY_VERIFIED',
+            'experiment_id' => $experimentId,
+            'event_id' => $eventId,
+            'event_hash' => $event['event_hash'],
+            'approval_record_sha256' => $recordDigest,
+            'decision_id' => $decision['decision_id'],
+            'decision' => $decision['decision'],
+            'subject_id' => $decision['subject_id'],
+            'approval_status' => $record['approval_status'],
+            'certificate_signature_verified' => true,
+            'decision_signature_verified' => true,
+            'event_ledger_integrity_verified_local' => true,
+            'approval_record_hash_verified' => true,
+            'scope_reexecution' => 'NOT_VERIFIED_ORIGINAL_AL255_AL256_BUNDLES_NOT_PRESENT',
+            'certificate_revocation_status' => 'UNKNOWN_NOT_CHECKED',
+            'trusted_time_status' => 'NOT_AUTHENTICATED',
+            'execution_authorized' => false,
+        ];
+    }
+
+    /** @return array<string,mixed> */
+    private function deepArray(mixed $value): array
+    {
+        if (is_object($value)) {
+            $value = get_object_vars($value);
+        }
+        if (!is_array($value)) {
+            return [];
+        }
+        foreach ($value as $key => $child) {
+            if (is_object($child) || is_array($child)) {
+                $value[$key] = $this->deepArray($child);
+            }
+        }
+        return $value;
+    }
+
+    private function isSha256Digest(mixed $value): bool
+    {
+        return is_string($value) && preg_match('/\A[a-f0-9]{64}\z/', $value) === 1;
+    }
+
+
     private function failure(string $code, array $details = []): array
     {
         return [
