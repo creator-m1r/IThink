@@ -11,7 +11,7 @@ AL-446 specifies how the single IThink Cognitive Identity turns validated knowle
 
 The central distinction is between knowing that a procedure exists, understanding why its steps are ordered, being able to execute it in a declared environment, recovering when execution diverges, and transferring the capability to a materially different context. These are separate achievements and must never be collapsed into one generic label such as “learned”.
 
-AL-446 does not create a second learner, agent, skill database, procedural memory or canonical action-model store. It operates as a learning capability of the one unified Cognitive Identity (AL-073), using canonical references and shared cognitive state. It emits versioned learning episodes, candidate skill models, practice plans, execution traces, evaluation evidence and owner handoffs.
+AL-446 does not create a second learner, agent, skill database, procedural memory or canonical action-model store; there is one skill-learning system within the unified mind, not a second mind or competing canonical skill system. It operates as a learning capability of the one unified Cognitive Identity (AL-073), using canonical references and shared cognitive state. It emits versioned learning episodes, candidate skill models, practice plans, execution traces, evaluation evidence and owner handoffs.
 
 ## 2. Scope
 
@@ -168,7 +168,7 @@ Every metric states denominator, sample, task distribution, evaluator, instrumen
 
 AL-446 may learn and simulate within explicitly authorized environments. It cannot infer permission to actuate equipment, alter production systems, access restricted resources, change medical treatment, execute financial/legal operations, or modify live system policy. External action is governed by AL-417, organizational controls, human approval and domain-specific safety processes.
 
-High-consequence skills require independent expert review, hazard analysis, bounded test environments, fail-safe behavior and explicit authorization. A simulation result is not certification. A skill package cannot grant its own permissions.
+High-consequence skills require independent expert review, hazard analysis, bounded test environments, fail-safe behavior and explicit authorization. A simulation result is not certification. A skill package cannot grant its own permissions. AL-446 cannot authorize real-world action; it can only submit evidence and recommendations to AL-417 and designated human/domain authorities.
 
 ## 13. Storage and identity constraints
 
