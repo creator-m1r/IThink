@@ -630,6 +630,18 @@ final class HumanApprovalRecord
             || !sodium_crypto_sign_verify_detached($signature, $decisionBytes, $publicKey)) {
             return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_DECISION_SIGNATURE_INVALID'];
         }
+        try {
+            // Validate the signed decision's original validity interval against
+            // the certificate at issuance time, not against today's wall clock.
+            // This does not authenticate the historical timestamp source.
+            $issuedAt = new DateTimeImmutable((string) $decision['issued_at']);
+        } catch (Throwable) {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_DECISION_ISSUED_AT_INVALID'];
+        }
+        $historicalTimeCheck = $this->verifyDecisionTime($decision, $certificateClaims, $issuedAt);
+        if (($historicalTimeCheck['status'] ?? null) !== 'VALID') {
+            return ['status' => 'AL257_RECORDED_DECISION_REJECTED', 'error' => 'AL257_RECORDED_DECISION_TIME_WINDOW_INVALID'];
+        }
 
         return [
             'status' => 'AL257_RECORDED_DECISION_CRYPTOGRAPHICALLY_VERIFIED',
@@ -643,6 +655,7 @@ final class HumanApprovalRecord
             'approval_status' => $record['approval_status'],
             'certificate_signature_verified' => true,
             'decision_signature_verified' => true,
+            'decision_time_window_verified_against_certificate' => true,
             'event_ledger_integrity_verified_local' => true,
             'approval_record_hash_verified' => true,
             'scope_reexecution' => 'NOT_VERIFIED_ORIGINAL_AL255_AL256_BUNDLES_NOT_PRESENT',
