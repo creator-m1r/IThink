@@ -1831,3 +1831,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-136/140/215 own physical modeling/laws/constitutive reasoning; AL-200 owns multi-fidelity simulation and experiment calibration; AL-272-44 owns generic model construction and V&V; AL-327 owns causal discovery; AL-380 owns mechanism-feature evidence. AL-406 consumes these owner contracts; it does not implement a physics engine or solver.
 - AL-402 remains process capability owner; AL-403 quality holds; AL-404 product baseline; AL-405 process plan/resource readiness; AL-386 authority.
 - EXP-319: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-407 — Manufacturing Material-State History & Property-Evidence Continuity Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-407_MANUFACTURING_MATERIAL_STATE_HISTORY_AND_PROPERTY_EVIDENCE_CONTINUITY_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL407.01–AL407.36; 44 invariants INV407-01–INV407-44; 10 transient read-only projections; EXP-320 contains 84 scenarios T320-001–T320-084.
+- Research 106: NIST structural metrology and AM Bench phase-evolution measurements; ISO 6892-1 tensile method; ISO 6507-1 Vickers hardness method; ASM heat-treatment references.
+- Scope: read-only audit of material identity, state snapshots, state-changing event continuity, specimen extraction lineage, property test scope, spatial/temporal representativeness, uncertainty and historical-versus-current property evidence across manufacturing operations.
+- Non-duplication: AL-140 owns physical state/material constitutive reasoning; AL-136/215 physical models and laws; AL-200 simulation/experiment evidence; AL-403 material genealogy and nonconformance traceability; AL-406 physical-model applicability. AL-407 consumes these owner records and audits state/property evidence continuity; it does not calculate metallurgy, create genealogy, predict properties or certify material.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
