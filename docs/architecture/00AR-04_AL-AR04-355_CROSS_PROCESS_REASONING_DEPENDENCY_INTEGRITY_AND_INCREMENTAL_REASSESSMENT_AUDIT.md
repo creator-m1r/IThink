@@ -446,6 +446,8 @@ Emit pinned snapshot, typed paths, closure limits, affected/missed/excess sets, 
 - **INV355-42:** Algorithm maturity is not implementation maturity; no tests are claimed before execution.
 - **INV355-43:** No generic graph traversal is assumed correct for every relation type or cognitive domain.
 
+- **INV355-44:** Every propagation and recomputation policy is versioned, owner-authorized and traceable to the exact contract used by the audit.
+
 ## 12. Десять временных read-only projections
 
 ### 1. ReasoningChangeCase
