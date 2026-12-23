@@ -267,7 +267,7 @@ Reconstruct the exact source snapshot, extraction method, algorithm/version, par
 ### AL413.36 — Emit evidence-grounded knowledge evolution dossier
 Report candidate concepts/rules, provenance, support and defeaters, applicability, transfer status, uncertainty, review state and unresolved gaps.
 
-## 13. Invariants INV413-01–INV413-47
+## 13. Invariants INV413-01–INV413-48
 
 1. **INV413-01:** Every learned item has a stable identity, version and source/provenance reference or is explicitly marked as a generated hypothesis.
 2. **INV413-02:** Original source representation is preserved independently of normalized or extracted representations.
