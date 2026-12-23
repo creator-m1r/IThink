@@ -30,6 +30,9 @@ final class BoundedResolutionAttemptController
         'OWNER_UNREACHABLE',
         'TIMEOUT',
         'TEMPORARILY_UNAVAILABLE',
+        'HTTP_429',
+        'HTTP_5XX',
+        'CONNECTION_RESET',
     ];
 
     private const MAX_ATTEMPTS = 5;
