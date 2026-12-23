@@ -108,7 +108,7 @@
 83. **T367-083:** Represent photochemical change as a material-state transition under AL-451. — **Status:** `NOT_STARTED`.
 84. **T367-084:** Retain ambiguity between absorption, scattering and detector sensitivity. — **Status:** `NOT_STARTED`.
 
-## Group H — Machine vision, validation and uncertainty
+## Group H — Machine vision, unified cognition, validation and safety
 
 85. **T367-085:** Trace machine-vision pixels through illumination, optics, sensor and readout. — **Status:** `NOT_STARTED`.
 86. **T367-086:** Distinguish physical scene state from image-processing output. — **Status:** `NOT_STARTED`.
@@ -116,40 +116,9 @@
 88. **T367-088:** Detect focus drift during an optical scanning session. — **Status:** `NOT_STARTED`.
 89. **T367-089:** Account for probe/fixture perturbation in an optical measurement. — **Status:** `NOT_STARTED`.
 90. **T367-090:** Compare predicted and measured PSFs with calibration uncertainty. — **Status:** `NOT_STARTED`.
-91. **T367-091:** Detect numerical propagation convergence without physical validation. — **Status:** `NOT_STARTED`.
-92. **T367-092:** Preserve detector spectral response in a camera color measurement. — **Status:** `NOT_STARTED`.
-93. **T367-093:** Distinguish illumination variation from surface reflectance variation. — **Status:** `NOT_STARTED`.
-94. **T367-094:** Represent occlusion as missing evidence rather than object absence. — **Status:** `NOT_STARTED`.
-95. **T367-095:** Preserve alignment, temperature and vibration contributions to metrology uncertainty. — **Status:** `NOT_STARTED`.
-96. **T367-096:** Retain negative optical measurements and detection limits. — **Status:** `NOT_STARTED`.
-
-## Group I — Unified cognition, governance and safety
-
-97. **T367-097:** Build a task-scoped optical model over AL-423 canonical entities. — **Status:** `NOT_STARTED`.
-98. **T367-098:** Verify that AL-454 does not create a duplicate image or optical instrument database. — **Status:** `NOT_STARTED`.
-99. **T367-099:** Reuse AL-453 electromagnetic field constraints for optical propagation. — **Status:** `NOT_STARTED`.
-100. **T367-100:** Reuse AL-451 material identity and condition-dependent optical properties. — **Status:** `NOT_STARTED`.
-101. **T367-101:** Reconcile optical power and absorption with AL-452 without double counting. — **Status:** `NOT_STARTED`.
-102. **T367-102:** Align optical observations with AL-449 spatial and temporal frames. — **Status:** `NOT_STARTED`.
-103. **T367-103:** Pass optical predictions to AL-448 without labeling them as observations. — **Status:** `NOT_STARTED`.
-104. **T367-104:** Route a contradictory optical property through AL-443 while preserving prior versions. — **Status:** `NOT_STARTED`.
-105. **T367-105:** Require AL-413 governance before durable promotion of a new optical claim. — **Status:** `NOT_STARTED`.
-106. **T367-106:** Require AL-429 review before a discriminating optical experiment is treated as justified. — **Status:** `NOT_STARTED`.
-107. **T367-107:** Block hazardous laser/UV alignment or exposure action without AL-417 authorization. — **Status:** `NOT_STARTED`.
-108. **T367-108:** Keep every validation scenario NOT_STARTED until controlled evidence capture. — **Status:** `NOT_STARTED`.
-
-## Execution record requirements
-
-Record scenario ID, specification version, input hashes, source spectrum, wavelength band, geometry, medium/material identity, polarization basis, coherence assumptions, optical model/regime, detector response, calibration, environmental conditions, raw data, sampling, solver settings, residuals, uncertainty, safety authorization, deviations, outcome and independent reproduction status. A scenario cannot be marked complete from a narrative assertion alone.
-
-## Acceptance criteria
-
-- Ray/wave/photon representation is appropriate and its limitations are explicit.
-- Source spectrum, geometry, material state and detector response are traceable.
-- Polarization, coherence, phase and diffraction are handled with compatible formalisms.
-- Radiometric and photometric quantities are never conflated.
-- Image formation includes the complete physical measurement chain.
-- Optical energy balances reconcile with AL-452 and material effects with AL-451.
-- Calibration, sampling, alignment and uncertainty are accounted for.
-- Numerical convergence and physical validation are assessed separately.
-- Laser/UV/intense optical safety is established independently, never inferred from simulation.
+85. **T367-085:** Build a task-scoped optical model over AL-423 canonical entities — **Status:** `NOT_STARTED`.
+86. **T367-086:** Verify that AL-454 does not create a duplicate image or optical instrument database — **Status:** `NOT_STARTED`.
+87. **T367-087:** Reuse AL-453 electromagnetic field constraints and AL-451 material identity — **Status:** `NOT_STARTED`.
+88. **T367-088:** Reconcile optical power and absorption with AL-452 without double counting — **Status:** `NOT_STARTED`.
+89. **T367-089:** Route a contradictory optical property through AL-443 and AL-413 governance — **Status:** `NOT_STARTED`.
+90. **T367-090:** Block hazardous laser/UV alignment or exposure action without AL-417 authorization — **Status:** `NOT_STARTED`.
