@@ -877,3 +877,127 @@ These invariants assess existing canonical world-model, ontology, entity, relati
 8. Transfer requires explicit source-target correspondence and target-domain evidence; surface similarity is insufficient.
 9. All corrections, promotions and publications remain with canonical owners; AL-631 only assesses and routes findings.
 10. No new canonical world-model store, ontology, entity/relation graph, estimator, causal model, dependency graph or autonomous discovery engine is introduced.
+
+## 16. World-model-to-decision consumption assurance invariants
+
+These invariants inspect actual consumption and handoffs across canonical planning, decision, authorization and execution owners. They do not create or mutate those mechanisms.
+
+### Decision episode identity and actual model consumption
+- **INV-631-581:** Every assessment pins one canonical decision episode and its exact temporal and operational boundary.
+- **INV-631-582:** A world-model revision is considered consumed only when actual input-use evidence exists; availability alone is insufficient.
+- **INV-631-583:** Goal, plan, decision, authorization and execution revisions are independently identified and linked only by recorded provenance.
+- **INV-631-584:** Retrospective explanation does not substitute for contemporaneous evidence of which model inputs were used.
+- **INV-631-585:** Model-derived claims are distinguished from independent observations, external instructions and planner-authored assumptions.
+- **INV-631-586:** Unbound or ambiguous input references remain unresolved and are not inferred from temporal proximity.
+- **INV-631-587:** Multiple world-model revisions consumed in one episode retain their separate identities and time intervals.
+- **INV-631-588:** A decision episode's scope excludes unrelated model reads and concurrent decisions unless canonical event lineage links them.
+- **INV-631-589:** Assessment manifests reference AL-130/144/072 records rather than creating a parallel episode or decision ledger.
+- **INV-631-590:** A missing decision trace prevents a positive claim about model influence, even if the resulting action appears consistent with the model.
+
+### Model-claim lineage into planning inputs
+- **INV-631-591:** Every material model-derived plan premise maps to an exact typed source claim or an explicitly declared assumption.
+- **INV-631-592:** Identity, relation direction, units, temporal scope, modality and abstraction level survive the model-to-plan transformation.
+- **INV-631-593:** Planner-derived inference is distinguished from direct model input and from a planner-authored assumption.
+- **INV-631-594:** A fact's presence in the world model does not prove that the planner actually consumed it.
+- **INV-631-595:** Missing critical constraints and unconsumed relevant facts remain visible even when a plan was successfully generated.
+- **INV-631-596:** A matching label, numeric value or graph path does not prove semantic equivalence between source and plan fields.
+- **INV-631-597:** Transformation steps preserve source version and transformation provenance at the granularity required to reproduce the mapping.
+- **INV-631-598:** Any lossy abstraction or aggregation used by planning declares which properties are not preserved.
+- **INV-631-599:** Plan preconditions and effects are interpreted under their canonical owner definitions, not redefined by AL-631.
+- **INV-631-600:** AL-631 reports claim-to-plan lineage findings without creating, repairing or ranking plans.
+
+### Decision-time applicability and validity envelope
+- **INV-631-601:** Applicability is evaluated against the decision-time context, not merely the context in which knowledge was acquired.
+- **INV-631-602:** Every material knowledge dependency is checked against its canonical applicability contract or remains explicitly unresolved.
+- **INV-631-603:** Entity, material, process, environment, regime, sensor and temporal scope mismatches remain independently visible.
+- **INV-631-604:** Expired, superseded, revoked and conditionally valid knowledge are distinct states.
+- **INV-631-605:** Structural model validity does not establish that a specific fact is applicable to the current decision.
+- **INV-631-606:** Owner-issued revocation and impact receipts take precedence over stale cached or previously accepted applicability conclusions.
+- **INV-631-607:** An unknown applicability condition cannot be silently interpreted as satisfied.
+- **INV-631-608:** Applicability assessment preserves the exact contract revision and owner decision used.
+- **INV-631-609:** AL-631 consumes AL-071/064/065/600 applicability and impact outputs and creates no parallel validity dependency graph.
+- **INV-631-610:** A prior successful decision does not establish current applicability after context, model or environment changes.
+
+### Uncertainty and disagreement preservation through decision evaluation
+- **INV-631-611:** Epistemic uncertainty, aleatoric uncertainty, ignorance and missing knowledge remain distinct when consumed by decision evaluation.
+- **INV-631-612:** Non-identifiable latent states remain alternatives unless discriminating evidence resolves them.
+- **INV-631-613:** Conflicting source observations or models are not collapsed without a canonical fusion or reconciliation record.
+- **INV-631-614:** A point estimate does not replace a distribution, interval or explicit unknown where the source owner supplied richer uncertainty.
+- **INV-631-615:** Decision utility and risk claims retain the assumptions, horizon and uncertainty scope of their input frame.
+- **INV-631-616:** Open-world absence is not transformed into a negative fact merely because a planner requires a Boolean condition.
+- **INV-631-617:** Confidence and calibration values retain source, method, population and validity scope through the handoff.
+- **INV-631-618:** Information-value claims identify the decision they may change and do not equate entropy reduction with decision value.
+- **INV-631-619:** An uncertainty omitted from the decision record is reported as a handoff defect, not silently reconstructed as if it had been considered.
+- **INV-631-620:** AL-631 does not create a new belief state, utility model, risk model or uncertainty-fusion mechanism.
+
+### Causal consequence and counterfactual support for plan ranking
+- **INV-631-621:** Every material causal consequence used to distinguish candidate plans links to a canonical causal-model revision and evidence basis.
+- **INV-631-622:** Observational association, predictive correlation, causal mechanism, simulation and counterfactual estimate remain distinct.
+- **INV-631-623:** Predicted action effects retain the action's exact preconditions, conditional effects, duration and operating regime.
+- **INV-631-624:** Material side effects and affected entities are not omitted merely because they are outside the primary goal variable.
+- **INV-631-625:** Counterfactual comparisons state the intervention, background assumptions, model revision and domain boundary.
+- **INV-631-626:** Predictive accuracy alone does not establish causal identification or intervention validity.
+- **INV-631-627:** Analogical or transferred causal mechanisms remain unvalidated outside their evidenced correspondence envelope.
+- **INV-631-628:** A graph path or causal edge label is not sufficient evidence that the path's composed effect is valid.
+- **INV-631-629:** Unsupported or unidentifiable consequences remain unknown and cannot be assigned invented values for ranking.
+- **INV-631-630:** AL-631 assesses causal support but does not author causal edges, execute simulations or rank alternatives.
+
+### Temporal freshness, state divergence and replanning trigger fidelity
+- **INV-631-631:** Every model-dependent decision boundary records or references the model revision and observation times used.
+- **INV-631-632:** Freshness is assessed against owner-defined validity intervals and context, not a universal age threshold invented by AL-631.
+- **INV-631-633:** Delayed, missing or asynchronous observations remain distinguishable from evidence of unchanged state.
+- **INV-631-634:** Predicted and observed states are compared at compatible time points, coordinate frames and measurement definitions.
+- **INV-631-635:** Exogenous events, regime changes and material state divergence remain visible even when local control compensates for them.
+- **INV-631-636:** A divergence that invalidates plan assumptions is distinguished from a disturbance within the existing plan envelope.
+- **INV-631-637:** Replanning and revalidation trigger conditions are taken from AL-058/064/079/080 owner contracts and recorded receipts.
+- **INV-631-638:** Absence of a replanning event is not evidence that no trigger condition occurred.
+- **INV-631-639:** Stale dependencies and changed assumptions are linked to AL-065/600 impact records without a second dependency graph.
+- **INV-631-640:** AL-631 does not schedule, initiate or execute replanning or control actions.
+
+### Decision-to-action handoff and authority barriers
+- **INV-631-641:** A selected plan is not itself an authorization to perform any action.
+- **INV-631-642:** Recommendation, selection, assignment, authorization, dispatch, start and completed side effect remain distinct states.
+- **INV-631-643:** Current state and applicable constraints are rechecked at the action's defined commitment boundary.
+- **INV-631-644:** Changed world-model assumptions can invalidate a pending action handoff and require owner-defined reassessment.
+- **INV-631-645:** Capability, authority, consent, resource lease, idempotency and execution preconditions retain their canonical owner receipts.
+- **INV-631-646:** Missing, expired, contradictory or stale barrier evidence prevents a positive handoff-integrity conclusion.
+- **INV-631-647:** A previous authorization does not automatically authorize a materially changed action or context.
+- **INV-631-648:** Execution success is not treated as evidence that the action was authorized or that its model premises were valid.
+- **INV-631-649:** AL-631 assesses the barrier trace but does not grant, revoke, extend or exercise authority.
+- **INV-631-650:** No AL-631 assessment operation may dispatch, execute, cancel or compensate an action.
+
+### Expected/observed outcome reconciliation and owner routing
+- **INV-631-651:** Expected consequences and observed outcomes are bound to the same decision episode, action and relevant model revision.
+- **INV-631-652:** Prediction error is distinguished from observation error, model applicability failure, planning transformation, decision evaluation, execution and environmental disturbance.
+- **INV-631-653:** Multiple plausible causes remain unresolved when evidence cannot discriminate them.
+- **INV-631-654:** Declared uncertainty and predicted ranges are preserved when comparing expected and observed outcomes.
+- **INV-631-655:** A successful outcome does not prove that the decision process or world model was valid.
+- **INV-631-656:** An unsuccessful outcome does not by itself prove that the world model was defective.
+- **INV-631-657:** Corrective assignment, owner acknowledgment, accepted correction, revised artifact and publication remain separate lifecycle states.
+- **INV-631-658:** Outcome findings route to AL-081/072 and the canonical model, planning, decision or execution owner as appropriate.
+- **INV-631-659:** Historical model, plan, decision and execution records remain recoverable after a correction or reassessment.
+- **INV-631-660:** AL-631 does not promote knowledge, rewrite a model, close an incident or certify a decision; it issues only a bounded assessment and owner-routed finding.
+
+## 17. World-model-to-decision consumption projections
+
+- **PROJ-631-059: Pinned decision episode and actual model consumption.** Exact episode, goal/plan/decision/action revisions, model revision, actual-use evidence, consumer and temporal boundary.
+- **PROJ-631-060: Model-claim-to-plan-input lineage.** Typed source claims, transformation steps, plan premises, assumptions, semantic preservation and missing critical inputs.
+- **PROJ-631-061: Decision-time applicability envelope.** Owner contracts, task/environment context, validity intervals, revocation and unresolved applicability.
+- **PROJ-631-062: Uncertainty preservation into decision evaluation.** Source uncertainty, ignorance, latent alternatives, disagreement and their representation in plan/risk/utility evaluations.
+- **PROJ-631-063: Causal-consequence support for plan ranking.** Causal-model references, action effects, side effects, counterfactual scope and unsupported consequence claims.
+- **PROJ-631-064: Temporal freshness, divergence and replanning-trigger fidelity.** Model/observation times, validity limits, predicted/observed state divergence and owner trigger receipts.
+- **PROJ-631-065: Decision-to-action authority-barrier audit.** Current preconditions, applicability, capability, consent, resource, authorization, dispatch and execution-state receipts.
+- **PROJ-631-066: Expected-versus-observed outcome reconciliation and owner routing.** Decision assumptions, predicted outcomes, observed results, competing causes, canonical owners and revision status.
+
+## 18. Additional decision-consumption conclusion constraints
+
+1. A world model can be adequate for a task while a particular decision still consumes it incorrectly; model quality and consumption fidelity are separate conclusions.
+2. Model availability, retrieval, citation, mention and actual use are different states.
+3. Planning output, decision selection, authorization and execution are separate contracts and state transitions.
+4. Uncertainty preservation is assessed at each handoff; uncertainty present in a source but absent from the decision record is a detectable information-loss defect.
+5. Causal consequences and counterfactuals require owner-controlled support and bounded assumptions.
+6. Replanning absence does not prove state stability or absence of trigger conditions.
+7. A valid plan does not confer action authority, and a past authorization does not automatically survive material context change.
+8. Expected/observed mismatch must not be attributed to the world model without discriminating evidence.
+9. AL-631 does not duplicate AL-027/028/032/071/072/075/076/079/080/081/100/101 or their runtime state, planner, utility, authorization and causal mechanisms.
+10. No new decision ledger, planner, action controller, authorization service, validity graph, causal graph or outcome-learning system is introduced.
