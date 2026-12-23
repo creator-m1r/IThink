@@ -1158,3 +1158,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Граница ответственности: AL-130 владеет CognitiveTrace/DecisionRecord/replay/trace-based explanation; AL-149 — temporal identity/order; AL-238 — реконструкция событий; AL-050/074 — provenance/evidence и canonical persistence; AL-335 — совместимость версий; AL-261 — независимая научная оценка утверждений; AL-272-38/327 — причинные и контрфактические оценки; AL-274 — построение ответа и claim-to-text verification. AL-336 не создаёт трассы/события, не выполняет replay, реконструкцию, причинный вывод, симуляцию, одобрение или каноническую запись.
 - Research 35: `docs/sources/35_DECISION_EXPLANATION_FAITHFULNESS_POST_HOC_RATIONALIZATION_AND_COUNTERFACTUAL_VALIDITY.md`.
 - EXP-248: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-337 — Outcome Attribution & Experience-to-Improvement Readiness Governance
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-337_OUTCOME_ATTRIBUTION_AND_EXPERIENCE_TO_IMPROVEMENT_READINESS_GOVERNANCE.md`.
+- 36 алгоритмов AL337.01–AL337.36; 44 инварианта INV337-01–INV337-44; 84 сценария T249-001–T249-084 в EXP-249; 10 transient read-only projections.
+- AL-337 связывает exact goal/decision/plan/dispatch/delivery/execution/prediction/observation/outcome refs и проверяет готовность evidence для обучения на опыте. Разделяет качество решения, точность исполнения, качество измерения, внешние изменения, задержанные исходы, причинный вклад и контрфактические оценки.
+- Строгая граница: AL-028 владеет runtime execution; AL-130/131 — discrepancy diagnosis and hypothesis lifecycle; AL-247/AL-272-37 — prediction, counterfactual simulation and prediction-error learning; AL-272-56/AL-331 — self-model and capability assessment; AL-329 — forecast reliability surveillance; AL-330 — governed model/knowledge revision; AL-336 — explanation fidelity. AL-337 не создаёт причинный движок, prediction evaluator, reward function, learning store, SQL table, не меняет модель/политику/память и не утверждает изменения.
+- Research 36: `docs/sources/36_TEMPORAL_CREDIT_ASSIGNMENT_OUTCOME_ATTRIBUTION_AND_EXPERIENCE_BASED_LEARNING.md`.
+- EXP-249: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
