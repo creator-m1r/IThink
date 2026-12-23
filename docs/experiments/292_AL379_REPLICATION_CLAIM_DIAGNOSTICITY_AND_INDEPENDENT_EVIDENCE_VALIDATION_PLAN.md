@@ -3,7 +3,7 @@
 **Status:** PLAN_ONLY / NOT_STARTED  
 **Architecture:** AL-AR04-379  
 **Research:** 78  
-**Scenario count:** 88 (T292-001–T292-088)  
+**Scenario count:** 84 (T292-001–T292-084)  
 **Maturity:** L1; scenarios specified, not executed.
 
 ## 1. Цель
@@ -877,69 +877,3 @@ Missing evidence must remain UNKNOWN. A positive verdict is bounded to the pinne
 **Expected:** deterministic classification with exact supporting/missing owner receipts, new-data status, dependence vector, diagnosticity status, outcome interpretation, claim-strength ceiling, residual unknowns and non-mutation proof. No silent deduplication, exclusion, reclassification, pooling or mechanism promotion.
 
 **Status:** NOT_STARTED.
-
-### T292-085 — Missing study metadata leads to UNKNOWN rather than independence
-
-**Setup:** pin the prior claim and version, original study episode, candidate study episode, raw-data and acquisition identities, unit/cohort/site lineage, methods and pipeline, protocol/analysis plan, outcome-exposure times, predicted outcome classes, observed outcome and uncertainty, dependence receipts, claim scope and downstream interpretation. Introduce the condition: missing study metadata leads to unknown rather than independence.
-
-**Check:** determine whether the candidate contributes new observations; classify reproducibility, robustness, replication, generalizability, extension, reanalysis or invalid attempt; inspect sample/data overlap and multidimensional dependencies; verify pre-outcome diagnosticity and append-only protocol history; preserve every outcome class and uncertainty; compare actual study scope with the pinned claim; determine whether mechanism-specific predictions discriminate alternatives; consume rather than recreate canonical evidence-dependence and synthesis receipts; verify lineage, version pins and non-mutation. Do not compute a pooled estimate or infer truth.
-
-**Expected:** deterministic classification with exact supporting/missing owner receipts, new-data status, dependence vector, diagnosticity status, outcome interpretation, claim-strength ceiling, residual unknowns and non-mutation proof. No silent deduplication, exclusion, reclassification, pooling or mechanism promotion.
-
-**Status:** NOT_STARTED.
-
-### T292-086 — Conflicting owner versions of claim, protocol and raw data are presented
-
-**Setup:** pin the prior claim and version, original study episode, candidate study episode, raw-data and acquisition identities, unit/cohort/site lineage, methods and pipeline, protocol/analysis plan, outcome-exposure times, predicted outcome classes, observed outcome and uncertainty, dependence receipts, claim scope and downstream interpretation. Introduce the condition: conflicting owner versions of claim, protocol and raw data are presented.
-
-**Check:** determine whether the candidate contributes new observations; classify reproducibility, robustness, replication, generalizability, extension, reanalysis or invalid attempt; inspect sample/data overlap and multidimensional dependencies; verify pre-outcome diagnosticity and append-only protocol history; preserve every outcome class and uncertainty; compare actual study scope with the pinned claim; determine whether mechanism-specific predictions discriminate alternatives; consume rather than recreate canonical evidence-dependence and synthesis receipts; verify lineage, version pins and non-mutation. Do not compute a pooled estimate or infer truth.
-
-**Expected:** deterministic classification with exact supporting/missing owner receipts, new-data status, dependence vector, diagnosticity status, outcome interpretation, claim-strength ceiling, residual unknowns and non-mutation proof. No silent deduplication, exclusion, reclassification, pooling or mechanism promotion.
-
-**Status:** NOT_STARTED.
-
-### T292-087 — AL-379 audit attempts to mutate canonical study or evidence records
-
-**Setup:** pin the prior claim and version, original study episode, candidate study episode, raw-data and acquisition identities, unit/cohort/site lineage, methods and pipeline, protocol/analysis plan, outcome-exposure times, predicted outcome classes, observed outcome and uncertainty, dependence receipts, claim scope and downstream interpretation. Introduce the condition: al-379 audit attempts to mutate canonical study or evidence records.
-
-**Check:** determine whether the candidate contributes new observations; classify reproducibility, robustness, replication, generalizability, extension, reanalysis or invalid attempt; inspect sample/data overlap and multidimensional dependencies; verify pre-outcome diagnosticity and append-only protocol history; preserve every outcome class and uncertainty; compare actual study scope with the pinned claim; determine whether mechanism-specific predictions discriminate alternatives; consume rather than recreate canonical evidence-dependence and synthesis receipts; verify lineage, version pins and non-mutation. Do not compute a pooled estimate or infer truth.
-
-**Expected:** deterministic classification with exact supporting/missing owner receipts, new-data status, dependence vector, diagnosticity status, outcome interpretation, claim-strength ceiling, residual unknowns and non-mutation proof. No silent deduplication, exclusion, reclassification, pooling or mechanism promotion.
-
-**Status:** NOT_STARTED.
-
-### T292-088 — Identical pinned study portfolio and owner receipts produce nondeterministic verdict
-
-**Setup:** pin the prior claim and version, original study episode, candidate study episode, raw-data and acquisition identities, unit/cohort/site lineage, methods and pipeline, protocol/analysis plan, outcome-exposure times, predicted outcome classes, observed outcome and uncertainty, dependence receipts, claim scope and downstream interpretation. Introduce the condition: identical pinned study portfolio and owner receipts produce nondeterministic verdict.
-
-**Check:** determine whether the candidate contributes new observations; classify reproducibility, robustness, replication, generalizability, extension, reanalysis or invalid attempt; inspect sample/data overlap and multidimensional dependencies; verify pre-outcome diagnosticity and append-only protocol history; preserve every outcome class and uncertainty; compare actual study scope with the pinned claim; determine whether mechanism-specific predictions discriminate alternatives; consume rather than recreate canonical evidence-dependence and synthesis receipts; verify lineage, version pins and non-mutation. Do not compute a pooled estimate or infer truth.
-
-**Expected:** deterministic classification with exact supporting/missing owner receipts, new-data status, dependence vector, diagnosticity status, outcome interpretation, claim-strength ceiling, residual unknowns and non-mutation proof. No silent deduplication, exclusion, reclassification, pooling or mechanism promotion.
-
-**Status:** NOT_STARTED.
-
-## 5. Fixture requirements
-
-- Same-data computational replay, same-data robustness and genuinely new-data study pairs.
-- Exact, partial and hidden cohort/participant/specimen/event overlap.
-- Multiple sites/labs with shared and independent recruitment, instruments, calibration, personnel and data pipelines.
-- Shared code, models, weights, training data, evaluation data and preprocessing.
-- Study families with interim reports, split publications, overlapping cohorts and selective outcome reporting.
-- Pre-outcome diagnosticity commitments with favorable, unfavorable, null, ambiguous and invalid outcome cases.
-- Protocol amendments before and after outcome exposure; transparent and undisclosed deviations.
-- Different replication criteria, including uncertainty/distributional compatibility and significance-only rules.
-- Low precision, underpowered designs, measurement failures and valid negative results.
-- Close procedural and theory-guided studies with explicit and missing essential-condition predictions.
-- Generalizability tests with changed population, treatment, outcome, measurement, setting and time.
-- Phenomenon-level replication with absent, supportive and discriminating mechanism-specific evidence.
-- Multimethod convergence with shared and independent data sources/failure modes.
-- Evidence synthesis receipts with overlapping and non-overlapping studies; publication and within-study selection.
-- Missing provenance/dependence metadata, conflicting owner versions and deterministic non-mutation checks.
-
-No fixtures have been created.
-
-## 6. Validation status and limitations
-
-Architecture specification WRITTEN; Research 78 WRITTEN; 88 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
-
-Passing EXP-292 provides bounded assurance only for the exact prior claim, study pair/portfolio, data lineage, diagnosticity contract, dependence profile, outcome and domain pinned in each scenario. It does not establish universal scientific truth or confirm mechanisms that were not directly discriminated.
