@@ -66,11 +66,13 @@ final class ImpactReviewRoutePlanner
                 throw new InvalidArgumentException('AL27277_VERIFIED_DOSSIER_INVALID:'.$position);
             }
             $declaration=$dossier['review_routing_declaration']??['status'=>'NOT_DECLARED','declaration'=>null];
-            if(($declaration['status']??null)!=='DECLARED' || !is_array($declaration['declaration']??null)) {
+            if(($declaration['status']??null)!=='DECLARED'
+                || !is_array($declaration['declaration']??null)
+                || !$this->isValidRoutingDeclaration($declaration['declaration'])) {
                 $unroutable[]=[
                     'object_ref'=>$dossier['object_ref'],
                     'content_hash'=>$dossier['content_hash'],
-                    'reason'=>$declaration['status']??'DECLARATION_STATUS_MISSING',
+                    'reason'=>($declaration['status']??null)==='DECLARED'?'DECLARATION_INVALID':($declaration['status']??'DECLARATION_STATUS_MISSING'),
                 ];
                 continue;
             }
@@ -131,6 +133,46 @@ final class ImpactReviewRoutePlanner
             'scientific_validation'=>'NOT_PERFORMED',
             'claim_truth_changed'=>false,
         ];
+    }
+
+
+    /** @param array<string,mixed> $declaration */
+    private function isValidRoutingDeclaration(array $declaration):bool
+    {
+        $fields=['schema_version','canonical_owner_id','requirements'];
+        if(count($declaration)!==3 || array_diff(array_keys($declaration),$fields)!==[]
+            || array_diff($fields,array_keys($declaration))!==[]
+            || ($declaration['schema_version']??null)!=='1.0.0'
+            || !is_string($declaration['canonical_owner_id']??null)
+            || trim($declaration['canonical_owner_id'])===''
+            || !is_array($declaration['requirements']??null)
+            || !array_is_list($declaration['requirements'])
+            || $declaration['requirements']===[]) return false;
+        $seen=[];
+        foreach($declaration['requirements'] as $requirement) {
+            $requiredFields=['requirement_id','review_type','competency_ids','reason_code'];
+            if(!is_array($requirement)||array_is_list($requirement)||count($requirement)!==4
+                || array_diff(array_keys($requirement),$requiredFields)!==[]
+                || array_diff($requiredFields,array_keys($requirement))!==[]
+                || !is_string($requirement['requirement_id']??null)||trim($requirement['requirement_id'])===''
+                || isset($seen[$requirement['requirement_id']])
+                || !is_string($requirement['review_type']??null)
+                || !in_array($requirement['review_type'],[
+                    'SOURCE_REVALIDATION','CAUSAL_REVIEW','STATISTICAL_REVIEW',
+                    'DEDUCTIVE_REVIEW','DOMAIN_REVIEW','HYPOTHESIS_REVIEW',
+                    'RIGHTS_REVIEW','DATA_QUALITY_REVIEW',
+                ],true)
+                || !is_string($requirement['reason_code']??null)
+                || preg_match('/\A[A-Z0-9_]{3,96}\z/',$requirement['reason_code'])!==1
+                || !is_array($requirement['competency_ids']??null)
+                || !array_is_list($requirement['competency_ids'])
+                || $requirement['competency_ids']===[]) return false;
+            $seen[$requirement['requirement_id']]=true;
+            foreach($requirement['competency_ids'] as $competencyId) {
+                if(!is_string($competencyId)||trim($competencyId)==='') return false;
+            }
+        }
+        return true;
     }
 
     /** @param array<string,mixed> $ref */
