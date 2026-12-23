@@ -87,4 +87,4 @@ try {
 }
 al27276ResolverCheck($invalidHashRejected,'manifest hash format is required');
 
-echo "AL-272-76 ExactDependentDossierResolver: PASS (10 assertions)\\n";
+echo "AL-272-76 ExactDependentDossierResolver: PASS (11 assertions)\n";
