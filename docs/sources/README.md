@@ -109,3 +109,5 @@
 - [52_KNOWLEDGE_GAP_EVIDENCE_ADEQUACY_OPEN_WORLD_AND_OBSERVATION_COVERAGE.md](52_KNOWLEDGE_GAP_EVIDENCE_ADEQUACY_OPEN_WORLD_AND_OBSERVATION_COVERAGE.md) — open-world knowledge graph semantics, missing-data mechanisms, selection/detection bias and observability boundaries; AL-AR04-353.
 
 - [53_SELF_MODEL_CLAIM_FIDELITY_INTROSPECTION_LIMITS_AND_INDEPENDENT_VALIDATION.md](53_SELF_MODEL_CLAIM_FIDELITY_INTROSPECTION_LIMITS_AND_INDEPENDENT_VALIDATION.md) — functional introspection limits, behavioral self-modeling, metacognitive evaluation and independent validation; AL-AR04-354.
+
+- [54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md](54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md) — incremental Datalog maintenance, dependency scheduling, observed input reads, typed information graphs and provenance-guided localization; AL-AR04-355.
