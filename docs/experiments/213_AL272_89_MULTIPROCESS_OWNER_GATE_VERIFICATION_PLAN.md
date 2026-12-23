@@ -82,7 +82,7 @@
 ## G. Initial implementation mapping
 
 Implemented, but NOT_RUN:
-- `AGI_php/tests/al272_89_owner_gate_multiprocess.php` — persistent file-backed SQLite DELETE-mode process race; readiness barrier; worker counts 2, 4, 8 by default, configurable up to 32; canonical path and device/inode identity; exactly-one-admission assertion; final journal verification.
+- `AGI_php/tests/al272_89_owner_gate_multiprocess.php` — persistent file-backed SQLite DELETE and WAL selectable process race (`php ... [2,4,8,16,32] [DELETE|WAL]`); readiness barrier; worker counts 2, 4, 8 by default, configurable up to 32; canonical path and device/inode identity; each worker reports its observed journal mode; exactly-one-admission assertion; final journal verification.
 - `AGI_php/tests/al272_89_owner_gate_worker.php` — one independent PHP process and PDO connection per worker; no adapter invocation; explicit SQLite contention result is fail-closed.
 - `AGI_php/src/Analysis/SupervisorTerminationEvidenceVerifier.php` — HMAC evidence validation bound to supervisor trust key, host/boot/worker/process-start identity, termination scope, absent dispatch/intent and exact gate journal revision.
 - `AGI_php/tests/al272_89_supervisor_evidence_verifier.php` — 10 authored assertions for valid evidence, tampering, signature, PID-only identity, child process, dispatch checkpoint, attempt intent, freshness, host mismatch and unknown supervisor.
@@ -91,4 +91,4 @@ Not yet implemented: WAL-mode process race, forced crash injection at all lifecy
 
 ## G. Execution note
 
-The focused plan currently contains 56 named scenarios. The initial code covers only the first same-host/same-file DELETE-mode acquisition race and the supervisor-evidence verifier contract. The remaining scenarios are planned, not implemented. No scenario has been executed by this plan. Record exact commit, command, PHP/SQLite versions, environment, stdout/stderr, database topology, worker count and reviewer approval only after a real run.
+The focused plan currently contains 56 named scenarios. The initial code covers the same-host/same-file acquisition race in selectable DELETE or WAL mode and the supervisor-evidence verifier contract. WAL execution remains NOT_RUN and must be classified unsupported rather than passed if SQLite cannot activate WAL on the test filesystem. The remaining scenarios are planned, not implemented. No scenario has been executed by this plan. Record exact commit, command, PHP/SQLite versions, environment, stdout/stderr, database topology, worker count and reviewer approval only after a real run.
