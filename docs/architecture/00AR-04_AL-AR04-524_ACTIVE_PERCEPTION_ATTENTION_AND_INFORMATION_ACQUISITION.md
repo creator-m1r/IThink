@@ -442,3 +442,8 @@ AL-524 is not a truth engine, general search engine, unrestricted crawler, auton
 ## 19. Maturity and verification boundary
 
 AL-524 is an L1 documentary architecture specification. Invariants and scenarios are proposed assurance obligations, not runtime evidence. No global attention scheduler, source crawler, sensor controller, acquisition policy engine, database migration, runtime integration, autonomous experiment, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-525 interface — from attended information to memory
+
+AL-524 determines attention and acquisition priorities; AL-525 determines what is encoded, linked, consolidated, retrieved and retained under memory governance. Attention priority does not guarantee durable encoding. Encoding preserves AL-524 acquisition provenance, permissions and gap context. Retrieval failures and stale memory needs may be returned to AL-524 as information gaps.
