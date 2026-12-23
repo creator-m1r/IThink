@@ -832,3 +832,7 @@ README roadmap registration
 
 ## AL-AR04-595 — Unified Cognitive Temporal Intelligence
 - [AL-AR04-595 — temporal intelligence, event understanding, time perception and predictive world dynamics](docs/architecture/00AR-04_AL-AR04-595_UNIFIED_COGNITIVE_TEMPORAL_INTELLIGENCE_EVENT_UNDERSTANDING_TIME_PERCEPTION_PREDICTIVE_WORLD_DYNAMICS.md) — 40 процедур, 400 уникальных последовательных инвариантов, 33 read-only views, EXP-595 (160 сценариев, все NOT_STARTED), Research 183 (32 источника). L1 documentary specification; temporal reasoning, forecasts and schedules do not authorize external or physical execution.
+
+
+## AL-AR04-596 — Unified Cognitive Multimodal Perception
+- [AL-AR04-596 — multimodal perception, sensory integration, attention and reality grounding](docs/architecture/00AR-04_AL-AR04-596_UNIFIED_COGNITIVE_MULTIMODAL_PERCEPTION_SENSORY_INTEGRATION_ATTENTION_REALITY_GROUNDING.md) — 40 процедур, 400 уникальных последовательных инвариантов, 40 read-only views, EXP-596 (160 сценариев, все NOT_STARTED), Research 184 (33 источника). L1 documentary specification; percepts and active-sensing proposals do not authorize external or physical actions.
