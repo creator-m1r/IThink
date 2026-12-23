@@ -1084,6 +1084,26 @@ policy rollback preserves prior version
 
 audit export respects access labels
 
+### INV-569-075 — Logical validity
+
+a rule system is declared before validity is assessed
+
+### INV-569-125 — Evidence and dependence
+
+evidence inclusion and exclusion decisions are reproducible
+
+### INV-569-150 — Causal, analogical, probabilistic
+
+causal uncertainty is not hidden inside generic confidence
+
+### INV-569-175 — Comparison and decision
+
+decision thresholds are declared before ranking when feasible
+
+### INV-569-200 — Deliberation control
+
+resource exhaustion preserves unresolved branches
+
 ## 2. Read-only views
 
 ### V569-01 — REASONING_TASK_AND_OBLIGATION_REGISTER
