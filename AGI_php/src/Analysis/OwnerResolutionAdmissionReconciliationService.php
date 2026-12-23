@@ -175,6 +175,13 @@ final class OwnerResolutionAdmissionReconciliationService
         array $evidence,
         array $circuitPolicy = []
     ): array {
+        if (($evidence['worker_terminated'] ?? false) !== true
+            || ($evidence['dispatch_absence_verified'] ?? false) !== true
+            || !is_string($evidence['termination_reference'] ?? null)
+            || trim($evidence['termination_reference']) === ''
+            || strlen($evidence['termination_reference']) > 512) {
+            throw new InvalidArgumentException('AL27288_PRE_DISPATCH_EVIDENCE_INCOMPLETE');
+        }
         $gate = $this->gate->inspect($ownerId);
         if (($gate['status'] ?? null) !== 'GATE_STATE_VERIFIED'
             || !in_array($gate['gate_status'] ?? null, ['HELD', 'QUARANTINED'], true)) {
