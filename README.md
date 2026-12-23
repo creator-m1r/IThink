@@ -608,3 +608,6 @@ README roadmap registration
 
 ## AL-AR04-532 — Causal Discovery, Mechanism Induction and Explanatory Models
 - [AL-AR04-532 — обнаружение причин, индукция механизмов и объяснительные модели](docs/architecture/00AR-04_AL-AR04-532_CAUSAL_DISCOVERY_MECHANISM_INDUCTION_EXPLANATORY_MODELS.md) — 36 процедур, 250 инвариантов, 8 read-only views, EXP-532 (70 сценариев), Research 120 (12 источников). Различение association/intervention/counterfactual, причинная идентификация, конфаундинг, структурные модели, физические механизмы, контрфактуалы и проверяемые объяснения. L1 documentary specification; all scenarios NOT_STARTED. Depends on unmerged AL-531 / Draft PR #297.
+
+## AL-AR04-533 — Model-Based Simulation, Prediction and Scenario Evaluation
+- [AL-AR04-533 — моделирование, прогнозирование и анализ сценариев](docs/architecture/00AR-04_AL-AR04-533_MODEL_BASED_SIMULATION_PREDICTION_SCENARIO_EVALUATION.md) — 36 процедур, 250 инвариантов, 11 read-only views, EXP-533 (81 сценарий), Research 121 (12 источников). Включает динамические и гибридные модели, сценарное ветвление, VVUQ, uncertainty propagation, model discrepancy и безопасную изоляцию симуляций. L1 documentary specification; all scenarios NOT_STARTED. Depends on AL-532 / Draft PR #298.
