@@ -763,9 +763,9 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 ## AL-272-86 — изоляция отказов владельцев знаний
 
 - Архитектура: docs/architecture/00AR-04_AL-AR04-272-86_OWNER_CIRCUIT_BREAKER_AND_RECOVERY_ISOLATION.md
-- EXP-210: docs/experiments/210_AL272_86_OWNER_CIRCUIT_BREAKER_VALIDATION_PLAN.md — 39 сценариев, NOT_STARTED.
+- EXP-210: docs/experiments/210_AL272_86_OWNER_CIRCUIT_BREAKER_VALIDATION_PLAN.md — 41 сценарий, NOT_STARTED.
 - Реализация: AGI_php/src/Analysis/OwnerCircuitBreakerStateService.php.
-- Проверки: AGI_php/tests/al272_86_owner_circuit_breaker_state_service.php — 39 авторских утверждений, NOT_RUN.
+- Проверки: AGI_php/tests/al272_86_owner_circuit_breaker_state_service.php — 41 авторское утверждение, NOT_RUN.
 
 Для каждого владельца используется отдельное пространство существующего Memory Core. Реализованы CLOSED / OPEN / HALF_OPEN, экспоненциальное увеличение cooldown, ограниченные уникальные recovery probes, проверка SHA-256 и цепочки событий, фиксация ручного вмешательства. Отказ одного владельца не переключает источник автоматически. Новые SQL-таблицы не добавлялись. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
 
