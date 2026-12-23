@@ -26,7 +26,7 @@ The manifest has exact keys:
 - `participants`: non-empty list of unique record IDs and adjacent before/after versions;
 - `expected_events`: non-empty list of complete event identity descriptors and canonical payloads.
 
-Unknown manifest keys, duplicate participant IDs, invalid hashes, non-adjacent versions, and incomplete descriptors are rejected before database access.
+Unknown manifest keys, duplicate participant IDs, invalid hashes, non-adjacent versions, incomplete descriptors, and manifests above 1,000 participants/events are rejected before database access. Observed event candidates are capped at 10,000.
 
 ## 3. Snapshot acquisition sequence
 
@@ -81,7 +81,7 @@ No writes, repair, retry, receipt creation, event insertion, replay, adapter cal
 
 ## 8. Authored test coverage
 
-The test script includes 18 assertions covering:
+The test script includes 19 assertions covering:
 - one coherent committed snapshot;
 - deterministic non-empty snapshot ID;
 - database identity propagation;
