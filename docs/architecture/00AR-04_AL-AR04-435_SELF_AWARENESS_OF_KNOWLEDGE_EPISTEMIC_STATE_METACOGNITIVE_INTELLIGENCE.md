@@ -327,3 +327,8 @@ AL-526 provides AL-435 with goal ambiguity, missing knowledge, planning uncertai
 ## AL-527 interface — metacognitive awareness during deliberation
 
 AL-527 reports missing alternatives, uncertain premises, unresolved value conflicts, resource exhaustion, bias-check limitations and reasons for abstention to AL-435. The unified mind must be able to say that no defensible unique choice is currently established.
+
+
+## AL-527 interface — metacognitive awareness during deliberation
+
+AL-527 reports missing alternatives, uncertain premises, unresolved value conflicts, resource exhaustion, bias-check limitations and reasons for abstention to AL-435. The unified mind must be able to say that no defensible unique choice is currently established.
