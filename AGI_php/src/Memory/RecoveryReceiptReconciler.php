@@ -38,7 +38,7 @@ final class RecoveryReceiptReconciler
      * and canonical payload hash. Event IDs are checked for uniqueness but
      * are not predicted: the repository generates them during the write.
      *
-     * @return array{status:string,snapshot_id:?string,receipt_state:string,
+     * @return array{status:string,snapshot_id:?string,database_identity:?string,receipt_state:string,
      *   participant_state:string,event_state:string,reasons:list<string>,
      *   verified_participants:list<array{record_id:string,version_no:int,content_hash:string}>,
      *   verified_event_count:int,automatic_replay:string,release_authority:string}
