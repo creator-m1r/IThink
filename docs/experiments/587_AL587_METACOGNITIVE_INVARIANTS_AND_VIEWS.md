@@ -976,3 +976,205 @@ Correction proposals, reviewer decisions, owner approvals, regression evidence, 
 - Every drift alarm resolves to a pinned baseline, threshold, sample rule and uncertainty estimate.
 - Every verification result records checker identity/version and independence limitations.
 - Monitoring has no authority to alter canonical permissions; AL-575 remains mandatory.
+
+## 4. Additional invariants INV-587-226–275
+
+### INV-587-226 — Evaluation datasets and calibration governance
+
+evaluation dataset has immutable identity.
+
+### INV-587-227 — Evaluation datasets and calibration governance
+
+task-family definition is versioned.
+
+### INV-587-228 — Evaluation datasets and calibration governance
+
+ground-truth protocol is explicit.
+
+### INV-587-229 — Evaluation datasets and calibration governance
+
+adjudicator identity and qualification are recorded.
+
+### INV-587-230 — Evaluation datasets and calibration governance
+
+prediction-time context is preserved.
+
+### INV-587-231 — Evaluation datasets and calibration governance
+
+confidence is recorded before outcome is known.
+
+### INV-587-232 — Evaluation datasets and calibration governance
+
+train and evaluation partitions are separated.
+
+### INV-587-233 — Evaluation datasets and calibration governance
+
+data leakage is assessed.
+
+### INV-587-234 — Evaluation datasets and calibration governance
+
+excluded samples have rationale.
+
+### INV-587-235 — Evaluation datasets and calibration governance
+
+label ambiguity is retained.
+
+### INV-587-236 — Evaluation datasets and calibration governance
+
+outcome delay is represented.
+
+### INV-587-237 — Evaluation datasets and calibration governance
+
+missing outcomes are not silently dropped.
+
+### INV-587-238 — Evaluation datasets and calibration governance
+
+sample inclusion policy is versioned.
+
+### INV-587-239 — Evaluation datasets and calibration governance
+
+evaluation horizon is explicit.
+
+### INV-587-240 — Evaluation datasets and calibration governance
+
+dataset distribution is described.
+
+### INV-587-241 — Evaluation datasets and calibration governance
+
+subgroup strata are preserved.
+
+### INV-587-242 — Evaluation datasets and calibration governance
+
+calibration report pins dataset version.
+
+### INV-587-243 — Evaluation datasets and calibration governance
+
+metric implementation is versioned.
+
+### INV-587-244 — Evaluation datasets and calibration governance
+
+metric assumptions are documented.
+
+### INV-587-245 — Evaluation datasets and calibration governance
+
+uncertainty interval method is declared.
+
+### INV-587-246 — Evaluation datasets and calibration governance
+
+small sample limitation is visible.
+
+### INV-587-247 — Evaluation datasets and calibration governance
+
+repeated correlated samples are accounted.
+
+### INV-587-248 — Evaluation datasets and calibration governance
+
+data poisoning risk is assessed.
+
+### INV-587-249 — Evaluation datasets and calibration governance
+
+privacy and consent govern evaluation data.
+
+### INV-587-250 — Evaluation datasets and calibration governance
+
+dataset change triggers recalculation.
+
+### INV-587-251 — Human oversight, thresholds and lifecycle governance
+
+verification depth is risk-tiered.
+
+### INV-587-252 — Human oversight, thresholds and lifecycle governance
+
+threshold has owner and version.
+
+### INV-587-253 — Human oversight, thresholds and lifecycle governance
+
+threshold rationale is recorded.
+
+### INV-587-254 — Human oversight, thresholds and lifecycle governance
+
+threshold change has impact assessment.
+
+### INV-587-255 — Human oversight, thresholds and lifecycle governance
+
+threshold rollback is possible.
+
+### INV-587-256 — Human oversight, thresholds and lifecycle governance
+
+human reviewer qualification is explicit.
+
+### INV-587-257 — Human oversight, thresholds and lifecycle governance
+
+review scope matches claim scope.
+
+### INV-587-258 — Human oversight, thresholds and lifecycle governance
+
+reviewer conflict of interest is recorded.
+
+### INV-587-259 — Human oversight, thresholds and lifecycle governance
+
+disagreement is preserved.
+
+### INV-587-260 — Human oversight, thresholds and lifecycle governance
+
+adjudication does not erase minority evidence.
+
+### INV-587-261 — Human oversight, thresholds and lifecycle governance
+
+escalation condition is explicit.
+
+### INV-587-262 — Human oversight, thresholds and lifecycle governance
+
+defer condition is explicit.
+
+### INV-587-263 — Human oversight, thresholds and lifecycle governance
+
+abstention condition is explicit.
+
+### INV-587-264 — Human oversight, thresholds and lifecycle governance
+
+monitoring alert is not an action command.
+
+### INV-587-265 — Human oversight, thresholds and lifecycle governance
+
+episode closure records unresolved items.
+
+### INV-587-266 — Human oversight, thresholds and lifecycle governance
+
+closure does not imply correctness.
+
+### INV-587-267 — Human oversight, thresholds and lifecycle governance
+
+follow-up trigger is explicit.
+
+### INV-587-268 — Human oversight, thresholds and lifecycle governance
+
+correction dependency propagation is complete.
+
+### INV-587-269 — Human oversight, thresholds and lifecycle governance
+
+root-cause analysis is linked to recurrence.
+
+### INV-587-270 — Human oversight, thresholds and lifecycle governance
+
+monitoring policy is independently reviewed.
+
+### INV-587-271 — Human oversight, thresholds and lifecycle governance
+
+monitoring privacy policy is enforced.
+
+### INV-587-272 — Human oversight, thresholds and lifecycle governance
+
+retention schedule is versioned.
+
+### INV-587-273 — Human oversight, thresholds and lifecycle governance
+
+deletion propagates to derived monitoring records.
+
+### INV-587-274 — Human oversight, thresholds and lifecycle governance
+
+audit access is authorized.
+
+### INV-587-275 — Human oversight, thresholds and lifecycle governance
+
+governance cannot bypass AL-575.
