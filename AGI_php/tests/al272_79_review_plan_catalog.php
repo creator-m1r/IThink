@@ -111,4 +111,4 @@ try {
 }
 al27279Check($invalidLimitRejected, 'invalid catalog limits are rejected');
 
-echo "AL-272-79 ReviewPlanCatalogService: PASS (16 assertions)\n";
+echo "AL-272-79 ReviewPlanCatalogService: PASS (17 assertions)\n";
