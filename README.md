@@ -1122,3 +1122,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Важная граница: AL-332 не создаёт доменные IDs, не диспетчеризует действия, не управляет паузой/отменой, не меняет расписание, не сохраняет отдельные события и не интерпретирует компетентность. Недостающие связи остаются unresolved до подтверждения владельцами.
 - Research 31: `docs/sources/31_CONTEXT_DEPENDENT_PRACTICE_TEMPORAL_DISTRIBUTION_AND_LEARNING_SEQUENCE_MODERATORS.md`.
 - EXP-243: 84 сценария, NOT_STARTED. EXP-244 — документальный аудит контрактов: спецификации прочитаны, ownership corrections внесены; owner/API confirmation PENDING. Runtime/SQL inspection NOT_PERFORMED; fixtures/tests/benchmarks NOT_RUN. GitHub Actions/CI не запускались.
+
+## AL-AR04-333 — семантика событийных утверждений и межсистемная проверка временно-причинных заявлений
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-333_COGNITIVE_EVENT_ASSERTION_SEMANTICS_EVIDENCE_TYPING_AND_CROSS_SUBSYSTEM_CLAIM_CONFORMANCE.md`.
+- 36 алгоритмов AL333.01–AL333.36; 44 инварианта INV333-01–INV333-44; 72 сценария T245-001–T245-072 в EXP-245; 10 логических структур-проекций.
+- AL-333 проверяет, что occurrence, observation, event record, message, intent, plan, authorization, dispatch, delivery, execution, outcome, assessment, inference, hypothesis, forecast, simulation и counterfactual не смешиваются при межсистемной передаче. Разделяет временной порядок, happens-before, provenance dependency, correlation и causal relation.
+- Граница ответственности: AL-149 владеет event identity/time/partial order; AL-207 — temporal ontology/interval reasoning; AL-238 — reconstruction; AL-031/100 и причинные владельцы — causal inference; AL-092 — state consistency; AL-130 — trace/replay; AL-050 — provenance/evidence lifecycle; AL-074 — canonical persistence; AL-028 — runtime execution. AL-333 не создаёт события, временной движок, causal graph, event ledger или новые канонические записи.
+- Research 32: `docs/sources/32_EVENT_SEMANTICS_PROVENANCE_ORDERING_AND_OBSERVABILITY_CONTRACTS.md`.
+- EXP-245: 72 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
