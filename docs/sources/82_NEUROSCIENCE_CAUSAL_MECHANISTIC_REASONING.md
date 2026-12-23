@@ -19,7 +19,7 @@
 13. Ohlsson, H., & Kendler, K. S. (2020). Applying causal inference methods in psychiatric epidemiology: A review. *JAMA Psychiatry*, 77(6), 637–644. https://doi.org/10.1001/jamapsychiatry.2019.3758
 14. McEwen, B. S., & Morrison, J. H. (2013). The brain on stress: Vulnerability and plasticity of the prefrontal cortex over the life course. *Neuron*, 79(1), 16–29. https://doi.org/10.1016/j.neuron.2013.06.028
 15. Behrens, T. E. J., Muller, T. H., Whittington, J. C. R., et al. (2018). What is a cognitive map? Organizing knowledge for flexible behavior. *Neuron*, 100(2), 490–509. https://doi.org/10.1016/j.neuron.2018.10.002
-16. Vyas, S., Golub, M. D., Sussillo, D., & Shenoy, K. V. (2020). Computation through neural population dynamics. *Annual Review of Neuroscience*, 43, 249–275. https://doi.org/10.1146/annurev-neuro-090919-022443
+16. Vyas, S., Golub, M. D., Sussillo, D., & Shenoy, K. V. (2020). Computation through neural population dynamics. *Annual Review of Neuroscience*, 43, 249–275. https://doi.org/10.1146/annurev-neuro-092619-094115
 
 ## Синтезирующие записи
 
