@@ -510,3 +510,8 @@ AL-524 decides what information may be useful and how to acquire it within permi
 ## AL-525 interface — remembered content and reality correspondence
 
 AL-525 preserves what was observed, reported, inferred, imagined or reconstructed and links every representation to its origin. AL-512 retains qualification of claims and evidence against reality. Faithful memory of a statement does not establish the statement's truth; memory capture fidelity and proposition truth remain separate.
+
+
+## AL-526 interface — grounded goal and outcome claims
+
+AL-526 distinguishes desired outcomes, assumptions, predictions, reported progress and verified results. AL-512 retains reality correspondence and claim qualification. A goal is not marked achieved based solely on the planner's own step-completion status; acceptance claims require qualified outcome evidence.
