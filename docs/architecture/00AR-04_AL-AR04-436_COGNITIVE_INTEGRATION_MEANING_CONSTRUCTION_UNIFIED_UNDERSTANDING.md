@@ -289,3 +289,8 @@ AL-436 remains the sole owner of the unified understanding model and its authori
 ## AL-518 interface — transfer evidence as a scoped understanding capability
 
 AL-436 remains the sole owner of unified understanding and its operational evaluation. AL-518 returns task-scoped near/far transfer, negative-transfer, boundary-recognition and counterfactual-reasoning evidence to AL-436 through versioned receipts. Evidence of transfer in one domain or task MUST NOT be generalized to a global capability or learner score. AL-518 does not create a second understanding model.
+
+
+## AL-530 interface — compositional contracts for integrated understanding
+
+AL-436 remains owner of integrating entities, events, relations, context and evidence into coherent situation-level understanding. AL-530 supplies typed composition constraints, scope preservation and cross-form receipts; it does not create a second understanding engine or replace AL-436's integration episode and coherence assessment.

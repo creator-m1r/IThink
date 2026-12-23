@@ -910,3 +910,8 @@ AL-103 remains owner of language grounding, shared reference and meaning negotia
 ## AL-513 interface contract — cross-representation identity and invariance
 
 AL-103 remains owner of language grounding, shared reference and meaning negotiation. AL-513 consumes language/reference outcomes to compare document and model representations but does not parse language, repair dialogue or infer referent identity from shared wording.
+
+
+## AL-530 interface — composition across communication forms
+
+AL-103 remains owner of communicative signal processing, shared reference, language grounding, pragmatic interpretation, dialogue and translation governance. AL-530 provides typed composition contracts and tests for novel combinations; it does not duplicate parsing, discourse management, common-ground negotiation or communicative repair. Pragmatic force and literal proposition remain separate in any transformation receipt.

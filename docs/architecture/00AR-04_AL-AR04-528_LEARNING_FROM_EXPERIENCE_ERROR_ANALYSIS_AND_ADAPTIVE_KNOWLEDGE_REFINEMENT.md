@@ -230,3 +230,8 @@ AL-528 depends on AL-527 and must not be merged before it. No CI or GitHub Actio
 ## AL-529 interface — skill acquisition and procedural competence
 
 AL-529 consumes AL-528 validated experience lessons to propose skill and procedure refinements. AL-528 retains experience-based error analysis, root-cause investigation, candidate learning governance and revision/rollback assurance; AL-529 retains skill ontology, procedural contracts, curriculum, competence assessment, composition and transfer. A successful practice episode does not automatically update an authoritative skill. Every procedural revision preserves prior versions, applicability, counterexamples and regression evidence.
+
+
+## AL-530 interface — learning from transformation errors
+
+AL-530 sends validated error traces, counterexamples and candidate mapping repairs to AL-528. AL-528 retains experience learning, root-cause analysis and knowledge-change governance. A single failed translation does not justify an unreviewed global grammar or semantic rule change.

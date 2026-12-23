@@ -194,3 +194,8 @@ AL-528 analyzes decision outcomes against the evidence and criteria available at
 ## AL-529 interface — choosing among skills and methods
 
 AL-529 provides validated candidate skills, applicability, uncertainty and risks to AL-527. AL-527 retains deliberation and choice. A skill cannot select itself as the only option or bypass decision criteria; abstention, deferral and escalation remain admissible.
+
+
+## AL-530 interface — decision among semantic alternatives
+
+AL-530 provides alternative interpretations, formalizations, uncertainty and loss profiles to AL-527 when the choice affects a consequential conclusion. AL-527 retains deliberation and choice governance. The most convenient representation is not automatically the correct or admissible one.

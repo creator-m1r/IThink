@@ -502,3 +502,8 @@ AL-528 proposes scientific and mechanistic revisions with explicit evidence and 
 ## AL-529 interface — scientific interpretation of skill learning
 
 AL-529 may use human cognitive/motor learning and computational skill-acquisition theories as evidence-informed design sources. AL-477 retains scientific interpretation and theory validity. Biological learning stages are not presumed to map one-to-one onto software architecture; analogies remain labeled as such.
+
+
+## AL-530 interface — scientific validity of representation theories
+
+AL-530 provides explicit claims and formal assumptions about symbols, vectors, compositionality and grounding for AL-477 review. AL-477 retains scientific theory evaluation and change governance. A proposed hybrid representation is not elevated to established cognitive theory by architectural adoption.

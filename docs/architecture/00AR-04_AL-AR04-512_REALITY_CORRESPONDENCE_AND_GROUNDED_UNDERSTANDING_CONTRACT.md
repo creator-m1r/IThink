@@ -540,3 +540,8 @@ AL-528 links experience claims to AL-512 qualified observations and source prove
 ## AL-529 interface — grounded skill claims
 
 AL-529 qualifies skill instructions, demonstrations and competence claims by AL-512 source and reality correspondence. Generated examples, simulations, inferred procedures and reconstructed traces remain distinctly labeled. A successful simulation is not evidence of real-world competence without suitable external validation.
+
+
+## AL-530 interface — reality correspondence qualification
+
+AL-530 formal equivalence, syntax, type safety and compositionality results do not prove reality correspondence. AL-512 remains owner of grounding and reality correspondence; it must qualify whether a representation's propositions match evidence about the world, and keep simulations, hypotheticals, generated examples and direct observations distinct.

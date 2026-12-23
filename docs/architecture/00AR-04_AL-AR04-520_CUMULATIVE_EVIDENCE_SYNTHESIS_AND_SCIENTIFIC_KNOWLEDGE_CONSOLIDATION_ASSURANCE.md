@@ -401,3 +401,8 @@ AL-528 relies on AL-520 for cumulative evidence synthesis, source dependence and
 ## AL-529 interface — evidence synthesis for competence
 
 AL-529 relies on AL-520 for cumulative evidence, source dependence and replication analysis. Repeated trials from one narrow task family do not prove broad transfer. Competence evidence must retain denominator, selection frame, context, independence and contradictory results.
+
+
+## AL-530 interface — evidence synthesis for compositional claims
+
+AL-530 supplies benchmark, held-out composition, counterexample and replication records to AL-520. AL-520 retains cumulative evidence synthesis and source dependence. Multiple paraphrases derived from one source or duplicated test templates do not count as independent evidence.

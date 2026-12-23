@@ -886,3 +886,8 @@ AL-528 records the computation trace, model versions, decision and plan referenc
 ## AL-529 interface — skill execution provenance
 
 Every invocation references Skill ID/version, Task ID, Working State revision, Execution ID, inputs, outputs, tool calls, authorization, state transitions and deviations. AL-144 retains execution and computation provenance; a proposed operation is not an executed operation.
+
+
+## AL-530 interface — transformation and computation provenance
+
+Every semantic transformation records source/target revisions, rule version, intermediate structures, test evidence, tool calls and outputs. AL-144 retains computation/execution provenance. A proposed translation, generated AST or planned execution must not be recorded as an executed operation.

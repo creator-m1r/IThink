@@ -422,3 +422,8 @@ AL-528 delegates causal mechanism, intervention and counterfactual semantics to 
 ## AL-529 interface — causal structure in procedural skills
 
 AL-529 may encode causal rationale and mechanism preconditions in skill contracts, while AL-522 retains causal identification, intervention and counterfactual semantics. Correlation between a procedure and success does not prove that every step is causally necessary.
+
+
+## AL-530 interface — causal structure in symbolic composition
+
+AL-530 preserves causal direction, intervention labels, temporal relations and counterfactual status when representing causal models. AL-522 retains causal identification and mechanism reasoning. A diagram or formula's structural appearance does not establish causal validity.

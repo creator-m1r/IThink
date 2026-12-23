@@ -387,3 +387,8 @@ AL-528 preserves conflicting error explanations, observations and candidate less
 ## AL-529 interface — contradictory procedures and competence claims
 
 AL-529 preserves competing procedures, demonstrations, standards and assessment results through AL-521 contradiction governance. A newer procedure does not automatically supersede an older one. Conflicts may be context-dependent or unresolved and must retain provenance.
+
+
+## AL-530 interface — semantic conflicts and competing formalizations
+
+AL-530 preserves competing parses, definitions, formalizations and mapping rules. AL-521 retains contradiction detection and contextual reconciliation. A conflict is not removed by choosing the most frequent symbol sense or silently normalizing different scopes.

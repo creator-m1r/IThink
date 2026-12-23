@@ -472,3 +472,8 @@ AL-528 identifies observations that could discriminate between error explanation
 ## AL-529 interface — acquiring skill evidence
 
 AL-529 identifies missing demonstrations, observations and assessment cases and requests them through AL-524. AL-524 retains attention and acquisition governance. A skill-learning objective cannot bypass consent, privacy, licensing, safety, resource or action authorization.
+
+
+## AL-530 interface — acquisition of missing semantic evidence
+
+AL-530 identifies missing definitions, context, examples and discriminating cases and requests them through AL-524. AL-524 retains attention and information acquisition governance. A desire to resolve ambiguity does not authorize collection that violates privacy, licensing, consent or resource constraints.

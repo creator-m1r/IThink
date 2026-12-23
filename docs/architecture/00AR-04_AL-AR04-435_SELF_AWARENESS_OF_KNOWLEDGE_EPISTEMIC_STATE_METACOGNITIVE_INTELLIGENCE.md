@@ -347,3 +347,8 @@ AL-528 exposes uncertainty about error existence, localization, causal attributi
 ## AL-529 interface — competence self-assessment
 
 AL-529 supplies AL-435 with competence evidence by task family, context, independence, assistance, correctness, robustness, recency, retention and transfer distance. AL-435 exposes what the system can and cannot do, including unassessed domains and uncertainty. No single global mastery score is assumed.
+
+
+## AL-530 interface — awareness of semantic uncertainty
+
+AL-530 exposes ambiguity, unproven equivalence, partial mappings, failed tests and unvalidated composition families to AL-435. AL-435 retains epistemic and metacognitive self-state. The system must not claim understanding or compositional competence beyond tested structures and contexts.

@@ -882,3 +882,8 @@ AL-171 remains the sole owner of symbol/sense/referent grounding, grounding anch
 ## AL-513 interface contract — cross-representation identity and invariance
 
 AL-171 remains owner of symbol/sense/referent grounding and reference binding. AL-513 consumes exact grounding receipts when comparing text, diagrams, models and physical referents. It adds a scoped cross-representation correspondence assessment only; it does not resolve references, create grounding anchors or replace AL-171's uncertainty/abstention semantics.
+
+
+## AL-530 interface — symbol grounding ownership
+
+AL-171 remains owner of symbol occurrence, sense candidates, referent binding and grounding evidence. AL-530 consumes its version-pinned grounding receipts and checks how grounded symbols compose into larger structures. It does not infer a referent from token spelling or create duplicate grounding records.
