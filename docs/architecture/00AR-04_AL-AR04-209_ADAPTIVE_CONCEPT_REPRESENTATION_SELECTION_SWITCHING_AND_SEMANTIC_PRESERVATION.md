@@ -593,3 +593,8 @@ AL-209 remains owner of representation suitability, switching, transformation va
 ## AL-516 interface — representation switching
 
 AL-516 consumes AL-209-approved representation routes and semantic-preservation receipts. Layer transitions and audience-specific views MUST retain stable source references, modality, quantifiers, units, scope and round-trip/re-entry routes. AL-516 does not select or transform canonical representations independently.
+
+
+## AL-517 interface — intervention representation route
+
+AL-209 owns representation selection, switching and semantic preservation. AL-517 requests an approved alternative representation (verbal, diagrammatic, symbolic, mathematical, physical or code) based on a diagnosed representational or conceptual gap. The selected route MUST retain canonical claim modality, polarity, units, quantifiers, scope, conditions, exceptions and uncertainty, and return a semantic-preservation receipt. AL-517 cannot create an unvalidated representation mapping.
