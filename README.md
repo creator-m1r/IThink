@@ -828,3 +828,7 @@ README roadmap registration
 
 ## AL-AR04-594 — Unified Cognitive Spatial Intelligence
 - [AL-AR04-594 — spatial intelligence, navigation, mapping and dynamic environment understanding](docs/architecture/00AR-04_AL-AR04-594_UNIFIED_COGNITIVE_SPATIAL_INTELLIGENCE_NAVIGATION_MAPPING_DYNAMIC_ENVIRONMENT_UNDERSTANDING.md) — 40 procedures, 300 unique contiguous invariants, 31 read-only views, EXP-594 (120 scenarios, all NOT_STARTED), Research 182 (28 sources). L1 documentary specification; mapping, prediction and navigation planning do not authorize physical execution.
+
+
+## AL-AR04-595 — Unified Cognitive Temporal Intelligence
+- [AL-AR04-595 — temporal intelligence, event understanding, time perception and predictive world dynamics](docs/architecture/00AR-04_AL-AR04-595_UNIFIED_COGNITIVE_TEMPORAL_INTELLIGENCE_EVENT_UNDERSTANDING_TIME_PERCEPTION_PREDICTIVE_WORLD_DYNAMICS.md) — 40 процедур, 400 уникальных последовательных инвариантов, 33 read-only views, EXP-595 (160 сценариев, все NOT_STARTED), Research 183 (32 источника). L1 documentary specification; temporal reasoning, forecasts and schedules do not authorize external or physical execution.
