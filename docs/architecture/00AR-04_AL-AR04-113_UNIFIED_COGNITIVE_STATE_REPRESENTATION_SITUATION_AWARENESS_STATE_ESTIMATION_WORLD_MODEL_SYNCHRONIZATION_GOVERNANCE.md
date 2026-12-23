@@ -1223,3 +1223,8 @@ AL-113 remains owner of the unified cognitive state and World Model representati
 ## AL-512 interface contract — reality correspondence qualification
 
 AL-113 remains owner of observations, state estimation, situation representation and World Model synchronization. AL-512 consumes exact state/observation revisions, uncertainty, temporal scope and owner receipts when an empirical or measurement claim refers to the current world. AL-512 must not estimate state, infer missing observations or write canonical world-state facts.
+
+
+## AL-513 interface contract — cross-representation identity and invariance
+
+AL-113 remains owner of entity hypotheses, temporal state estimation, coordinate systems, object/relational continuity and World Model synchronization. AL-513 consumes version-pinned state/configuration snapshots and does not infer physical continuity, estimate state, transform coordinates or write WorldState. Differences between time-indexed states are routed to AL-113/AL-116 rather than normalized away.
