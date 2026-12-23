@@ -109,7 +109,7 @@ try {
         'receipt.exact_version',
         'participant.current_version:' . $participantId,
         'participant.exact_version:' . $participantId,
-        'events.expected_candidates',
+        'events.expected_candidate:0',
         'snapshot.data_version_after',
     ];
 
