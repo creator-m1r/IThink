@@ -347,3 +347,8 @@ AL-521 retains contradiction episodes and contextual reconciliation. AL-522 subm
 ## AL-523 interface — temporal contradiction episodes
 
 AL-523 supplies scope-rich temporal records to AL-521 when observations, event orderings, state estimates, forecasts or revisions conflict. Event time, valid time, observation time, transaction time, forecast issue time and target time must remain separately represented; reconciliation cannot erase original timestamps or mutate an issued forecast.
+
+
+## AL-524 interface — information acquisition for contradiction resolution
+
+AL-521 exposes unresolved contradiction episodes, missing context dimensions and candidate discriminating evidence needs. AL-524 compares permissible acquisition options and their expected value, source dependence and cost, then routes new material back to AL-521/512/520. Attention priority does not adjudicate which assertion is true.
