@@ -71,7 +71,7 @@ The exponent is bounded before calculation and the duration is capped.
 
 When the caller's trusted UTC time reaches open_until, the first authorization call records HALF_OPEN_ENTERED. Only a configured number of unique probe request IDs can reserve slots. Each slot is persisted as an immutable event before the caller contacts the owner.
 
-A repeated request ID for an active probe returns the existing permit; a completed probe cannot be replayed. A new request cannot exceed the probe budget.
+A repeated request ID for an active probe is blocked with PROBE_OUTCOME_UNKNOWN: the original caller may have crashed after contacting the owner, so the slot is never automatically replayed. A completed probe also cannot be replayed. A new request cannot exceed the probe budget.
 
 - Successful probes increment the consecutive recovery-success count.
 - The circuit returns to CLOSED only after the configured success count.
@@ -173,8 +173,8 @@ Circuit state is an operational availability observation, not a scientific confi
 ## 11. Validation status
 
 - Focused harness: AGI_php/tests/al272_86_owner_circuit_breaker_state_service.php.
-- Authored assertions: 38 (NOT_RUN).
-- EXP-210: 38 scenarios (NOT_STARTED).
+- Authored assertions: 39 (NOT_RUN).
+- EXP-210: 39 scenarios (NOT_STARTED).
 - PHP lint/runtime tests: NOT_RUN.
 - GitHub Actions / CI: NOT_INVOKED.
 
