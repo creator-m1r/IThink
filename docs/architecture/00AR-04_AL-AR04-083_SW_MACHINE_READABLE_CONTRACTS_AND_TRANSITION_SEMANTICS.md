@@ -44,7 +44,7 @@
 
 ## 3. Состав контракта
 
-Машинно-читаемая схема определяет четырнадцать корневых типов:
+Машинно-читаемая схема определяет шестнадцать корневых типов:
 
 1. \`SoftwareChangePackage\` — агрегирующая запись конкретного программного изменения.
 2. \`RepositoryIdentityRecord\` — идентичность репозитория и наблюдения его enforcement-настроек.
@@ -60,6 +60,8 @@
 12. \`MigrationSafetyEnvelope\` — условия, backup, совместимость и границы recovery для миграций.
 13. \`ReleaseManifest\` — точный состав пакета выпуска.
 14. \`ValidationAssessmentReceipt\` — неизменяемая оценка результата валидации, фаз, проверок, invalidation, blockers и transition eligibility.
+15. \`PolicyBundleRecord\` — неизменяемая версия нормативного набора правил, приоритетов, transition matrix и exception policy.
+16. \`PolicyExceptionBinding\` — отдельное, ограниченное по scope и сроку исключение из конкретного waivable rule.
 
 Общие типы \`Digest\`, \`EvidenceRef\`, \`IdentityClaim\`, \`ChangeRecordRef\`, \`RepositoryRef\`, \`RevisionRef\` и \`RecordHeader\` повторно используются через \`$defs\`. Они не являются самостоятельными хранилищами.
 
@@ -336,6 +338,64 @@ ExplanationNodes связываются через parentNodeId; циклы за
 
 ValidationAssessmentReceipt append-only и supersedable. Изменение candidate, schema, policy, trust store или dependency context требует новой оценки; старая запись сохраняется со статусом STALE/SUPERSEDED. Receipt записывается только в существующую каноническую линию AL-083.
 
+### 4.15. PolicyBundleRecord
+
+PolicyBundleRecord является версионируемым policy artifact в evidence lineage существующего AL-083 ChangeRecord. Он не создаёт независимый policy registry.
+
+Обязательные поля:
+- policyId и policySemanticsVersion;
+- lifecycleState;
+- policyScope;
+- priorityClasses;
+- rules;
+- transitionRules;
+- exceptionRules;
+- precedencePolicy;
+- evaluationLimits;
+- effectiveAt;
+- nonWaivableRuleIds.
+
+Каждый PolicyRule содержит ruleId/version, domain, scope, priorityClass, effect, declarative condition tree, required evidence/checks/owner domains, unknownBehavior, canonical owner reference, normative source references, rationale, waivable flag, mandatory flag и временные границы.
+
+TransitionRule фиксирует fromStates, requestedTransition, targetState, actor classes, required rule IDs, evidence kinds, owner domains, human decision scope, mandatory checks, prohibited predecessor states, freshness, unknown behavior, rollback/compensation requirements и non-waivable flag.
+
+PolicyScope обязан явно описывать repository, artifact classes, transitions, environments, risk classes и owner domains. Отсутствие селектора не является wildcard. Wildcard требует явного разрешения и owner-defined maximum scope.
+
+Условия являются декларативным ограниченным AST. Исполняемый код, shell, SQL, сетевые вызовы, файловые side effects, dynamic imports, callbacks и произвольная загрузка плагинов не допускаются. Семантический validator обязан проверять соответствие operator/nodeType/operand, арность ALL/ANY/NOT, уникальность rule IDs, ссылки owner/source, временные интервалы, отсутствие policy dependency cycles и точную привязку scope.
+
+Приоритеты фиксированы:
+P0 Constitution/identity/non-negotiable safety;
+P1 binding law/rights;
+P2 canonical owner governance;
+P3 project/repository;
+P4 change-specific;
+P5 advisory.
+Низший класс не может отменять высший. Конфликт mandatory правил одного класса даёт CONFLICT. Специфичность scope не повышает authority.
+
+PolicyBundleRecord lifecycle: DRAFT → OWNER_REVIEW → HUMAN_AUTHORIZED → SCHEDULED → ACTIVE → SUPERSEDED/REVOKED/EXPIRED/WITHDRAWN. Lifecycle является проекцией авторизованной append-only истории, а не произвольно редактируемым полем.
+
+### 4.16. PolicyExceptionBinding
+
+PolicyExceptionBinding представляет отдельное ограниченное исключение; оно не изменяет исходное правило или policy bundle.
+
+Обязательные поля:
+- exact PolicyBundleRecord reference;
+- ruleId;
+- targetPackageRef и candidateDigest;
+- requestedTransition и exceptionScope;
+- reason и riskAssessment;
+- compensatingControlRefs;
+- requestedAt/effectiveAt/expiresAt;
+- maxUses и useCount;
+- state;
+- authorityEvidenceRef и humanDecisionRef.
+
+Состояния: REQUESTED, GRANTED, REJECTED, REVOKED, EXPIRED, CONSUMED, SUPERSEDED.
+
+Семантическая проверка подтверждает, что rule действительно waivable, исключение не касается non-waivable P0/P1/P2 constraint, approver имеет полномочия, decision привязан к точным policy/rule/candidate/operation digests, compensating controls доказаны, срок и число использований не превышены, exception не отозван и не потреблён.
+
+PolicyExceptionBinding не может выдавать полномочия самому инициатору, ИИ или evaluator, менять Конституцию/identity boundary, обходить обязательное человеческое решение, скрывать evidence либо удалять audit history. Снятие блокировки текстовым комментарием не является исключением.
+
 ## 5. Канонизация, digest и подпись
 
 ### 5.1. Разделение четырёх операций
@@ -397,6 +457,21 @@ JSON Schema проверяет форму и локальные ограниче
 18. Release target environment входит в разрешённый scope.
 19. Deployment observation относится к тому же release digest и target.
 20. Recovery/rollback evidence проверяет фактическое состояние после операции, а не только наличие плана.
+
+
+
+### 6.1. Policy contract semantic closure
+
+- Every \`PolicyBundleRecord\` has unique rule IDs within its version and resolves every owner/source/policy dependency to exact references and digests.
+- Every policy rule's condition AST is type-correct: PREDICATE has exactly one supported operator and compatible operand; ALL/ANY have at least one child; NOT has exactly one child; unsupported operators are BLOCKED.
+- Every \`TransitionRule\` resolves all required rules/checks/owners and names an explicit source/target state.
+- A policy scope omission never becomes an implicit wildcard.
+- Precedence is fixed P0→P5; same-class mandatory contradiction is CONFLICT; advisory cannot satisfy mandatory gates.
+- Policy lifecycle is reconstructed from authorized history; a raw ACTIVE enum without activation evidence is not active.
+- Policy bundle self-authorization and cyclic policy dependencies are rejected.
+- \`PolicyExceptionBinding\` is checked against exact bundle/rule/package/candidate/transition/scope digests, approver authority, expiry, usage limit, compensating controls, revocation and consumption state.
+- Exception grants do not mutate the source policy or erase the original blocking rule.
+- A policy decision of ALLOW_ELIGIBILITY is not a transition execution receipt and cannot replace a separate HumanDecisionBinding or executor-side checks.
 
 ## 7. Семантика состояний и переходов
 
@@ -637,5 +712,11 @@ Invalidation не удаляет исходное свидетельство. О
 
 Машинно-читаемые контракты и правила переходов проверяются подчинённым алгоритмическим профилем [AL083-SW-VALIDATOR-001](00AR-04_AL-AR04-083_SW_VALIDATOR_ALGORITHM.md). Он задаёт порядок admission, structural validation, record/reference resolution, source/artifact binding, impact closure, contribution provenance, verification, human authority, build/release evidence, invalidation, temporal consistency and transition explanation.
 
-Алгоритм не создаёт новый AL-владелец и не получает полномочий выполнять переходы. Его ValidationAssessmentReceipt является read-only оценкой в существующей линии AL-083. План будущей проверки: [EXP-083-SW-VALIDATOR](../experiments/083_SW_VALIDATOR_ALGORITHM_VALIDATION_PLAN.md), 42 сценария VAL-001…VAL-042, все NOT_STARTED.
+Алгоритм не создаёт новый AL-владелец и не получает полномочий выполнять переходы. Его ValidationAssessmentReceipt является read-only оценкой в существующей линии AL-083. План будущей проверки: [EXP-083-SW-VALIDATOR](../experiments/083_SW_VALIDATOR_ALGORITHM_VALIDATION_PLAN.md), 46 сценариев VAL-001…VAL-046, все NOT_STARTED.
+
+
+
+## 18. Policy governance profile
+
+Полная нормативная модель областей действия, приоритетов, конфликтов, исключений, lifecycle, deterministic evaluation и policy decision evidence определена в [AL083-SW-POLICY-001](00AR-04_AL-AR04-083_SW_POLICY_MODEL_AND_TRANSITION_GOVERNANCE.md). Это подчинённый профиль AL-083, не отдельный владелец. Машинно-читаемые контракты добавляют PolicyBundleRecord и PolicyExceptionBinding как 15-й и 16-й root record types.
 
