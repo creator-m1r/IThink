@@ -489,3 +489,8 @@ AL-528 submits traceable episodes and validated lessons to AL-525 shared memory.
 ## AL-529 interface — shared memory for skills
 
 AL-529 stores skill definitions, episodes, validated procedures and competence evidence as governed records in the shared logical memory fabric. AL-525 retains memory lifecycle and forgetting governance. Domain-specific physical partitions are allowed as scoped projections, not separate private cognitive memories.
+
+
+## AL-530 interface — memory of symbols and semantic transformations
+
+AL-530 semantic receipts, grammar versions, examples and mappings are records in the shared logical memory governed by AL-525. AL-525 retains memory lifecycle and forgetting policy. AL-530 does not create a private lexicon or override retention/deletion rules.
