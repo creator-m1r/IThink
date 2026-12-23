@@ -598,3 +598,8 @@ AL-516 consumes AL-209-approved representation routes and semantic-preservation 
 ## AL-517 interface — intervention representation route
 
 AL-209 owns representation selection, switching and semantic preservation. AL-517 requests an approved alternative representation (verbal, diagrammatic, symbolic, mathematical, physical or code) based on a diagnosed representational or conceptual gap. The selected route MUST retain canonical claim modality, polarity, units, quantifiers, scope, conditions, exceptions and uncertainty, and return a semantic-preservation receipt. AL-517 cannot create an unvalidated representation mapping.
+
+
+## AL-530 interface — representation selection versus composition assurance
+
+AL-209 remains owner of representation portfolio, suitability, selection and switching. AL-530 does not select a universal format or repeat the representation manager. It validates whether a selected representation and its composition rules satisfy the task's semantic contract, and returns loss/uncertainty receipts to AL-209.
