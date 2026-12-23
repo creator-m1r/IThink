@@ -18,6 +18,10 @@ final class ReviewPlanPersistenceService
     public const RECORD_TYPE = 'governed_review_route_plan';
     public const NAMESPACE = 'analysis/review_routes';
     public const SCHEMA_VERSION = '1.0.0';
+    public const MAX_PLAN_BYTES = 8388608;
+    public const MAX_OBLIGATIONS = 10000;
+    public const MAX_OWNER_ENTRIES = 10000;
+    public const MAX_COMPETENCY_ENTRIES = 50000;
 
     public function __construct(private readonly MemoryRepository $memory)
     {
@@ -43,6 +47,9 @@ final class ReviewPlanPersistenceService
             'route_plan' => $plan,
         ];
         $contentJson = MemoryRepository::encodeCanonical($content);
+        if (strlen($contentJson) > self::MAX_PLAN_BYTES) {
+            throw new InvalidArgumentException('AL27278_PLAN_RESOURCE_BUDGET_EXCEEDED');
+        }
         $contentHash = hash('sha256', $contentJson);
 
         $existing = $this->memory->getRecord($recordId, 1);
@@ -176,6 +183,9 @@ final class ReviewPlanPersistenceService
             || !is_array($plan['routing_policy_snapshot']['competency_registry'] ?? null)
             || !is_array($plan['obligations'] ?? null)
             || !array_is_list($plan['obligations'])
+            || count($plan['obligations']) > self::MAX_OBLIGATIONS
+            || count($plan['routing_policy_snapshot']['owner_directory'] ?? []) > self::MAX_OWNER_ENTRIES
+            || count($plan['routing_policy_snapshot']['competency_registry'] ?? []) > self::MAX_COMPETENCY_ENTRIES
             || ($plan['scientific_validation'] ?? null) !== 'NOT_PERFORMED'
             || ($plan['claim_truth_changed'] ?? null) !== false
             || ($plan['dispatch_status'] ?? null) !== 'NOT_DISPATCHED'
@@ -188,7 +198,9 @@ final class ReviewPlanPersistenceService
             'owner_directory' => $plan['routing_policy_snapshot']['owner_directory'],
             'competency_registry' => $plan['routing_policy_snapshot']['competency_registry'],
         ]));
-        if (!hash_equals($plan['routing_policy_digest'], $snapshotDigest)) {
+        $snapshotBytes = strlen(MemoryRepository::encodeCanonical($plan['routing_policy_snapshot']));
+        if ($snapshotBytes > self::MAX_PLAN_BYTES
+            || !hash_equals($plan['routing_policy_digest'], $snapshotDigest)) {
             throw new InvalidArgumentException('AL27278_ROUTING_POLICY_SNAPSHOT_DIGEST_MISMATCH');
         }
     }
