@@ -87,7 +87,9 @@ final class BoundedResolutionAttemptController
                 $outcome = $outcomeRecord['content'];
                 if (($outcome['campaign_key'] ?? null) !== $campaignKey
                     || ($outcome['attempt_no'] ?? null) !== $attemptNo
-                    || ($outcome['intent_id'] ?? null) !== $intentId) {
+                    || ($outcome['intent_id'] ?? null) !== $intentId
+                    || ($outcome['object_ref'] ?? null) !== $objectRef
+                    || ($outcome['expected_content_hash'] ?? null) !== $expectedContentHash) {
                     throw new InvalidArgumentException('AL27285_OUTCOME_IDENTITY_MISMATCH');
                 }
                 $decision = $outcome['decision'] ?? null;
@@ -112,6 +114,13 @@ final class BoundedResolutionAttemptController
 
             $intentRecord = $this->readVerifiedRecord($intentId, self::INTENT_TYPE);
             if ($intentRecord !== null) {
+                $intentContent = $intentRecord['content'];
+                if (($intentContent['campaign_key'] ?? null) !== $campaignKey
+                    || ($intentContent['attempt_no'] ?? null) !== $attemptNo
+                    || ($intentContent['object_ref'] ?? null) !== $objectRef
+                    || ($intentContent['expected_content_hash'] ?? null) !== $expectedContentHash) {
+                    throw new InvalidArgumentException('AL27285_INTENT_IDENTITY_MISMATCH');
+                }
                 // A worker may have died after intent commit and before outcome
                 // commit. Replaying could conceal an unknown prior remote read.
                 return [
@@ -293,7 +302,15 @@ final class BoundedResolutionAttemptController
                 || array_is_list($read['content'])) {
                 return ['TERMINAL_FAILURE', 'EXACT_IDENTITY_OR_ENVELOPE_MISMATCH', null];
             }
-            $actual = hash('sha256', MemoryRepository::encodeCanonical($read['content']));
+            try {
+                $canonical = MemoryRepository::encodeCanonical($read['content']);
+            } catch (Throwable) {
+                return ['TERMINAL_FAILURE', 'CANONICAL_CONTENT_ENCODING_FAILED', null];
+            }
+            if (strlen($canonical) > OwnerResolutionAdapterRegistry::MAX_RESPONSE_BYTES) {
+                return ['TERMINAL_FAILURE', 'OWNER_ADAPTER_RESPONSE_BUDGET_EXCEEDED', null];
+            }
+            $actual = hash('sha256', $canonical);
             if (!hash_equals($actual, $read['content_hash'])) {
                 return ['TERMINAL_FAILURE', 'ADAPTER_CONTENT_HASH_MISMATCH', $actual];
             }
