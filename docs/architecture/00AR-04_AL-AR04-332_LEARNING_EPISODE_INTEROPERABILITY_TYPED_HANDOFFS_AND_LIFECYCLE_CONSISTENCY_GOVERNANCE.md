@@ -486,15 +486,15 @@ Recovery never erases source events, changes a skill version, reclassifies assis
 Integration quality only:
 - handoff schema validity rate;
 - owner receipt completeness;
-- duplicate dispatch prevented;
-- unknown-outcome retry prevention;
+- duplicate dispatch lineage detected from AL-028/AL-074 canonical records;
+- unknown-outcome retry ambiguity detected and reported to AL-028;
 - planned/actual deviation capture rate;
 - episode lineage completeness;
 - unresolved owner conflict count;
 - orphan/duplicate event count;
 - consent/scope mismatch block rate;
 - partial/cancelled/paused state accuracy;
-- owner acknowledgement latency;
+- owner acknowledgement latency, when exposed by the canonical owner;
 - schema compatibility failures;
 - resource reservation mismatch;
 - reconstruction determinism.
