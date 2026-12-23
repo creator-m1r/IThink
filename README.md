@@ -1861,3 +1861,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of exact structural configuration, assessment boundary, load-case provenance, load-path continuity, member response, joint/contact evidence, imperfections/residual state, local/global stability, deformation, model credibility and experimental correlation.
 - Non-duplication: AL-403/404 own genealogy/configuration; AL-405 manufacturing sequence; AL-406 model applicability; AL-407 material state; AL-408 damage/NDT; AL-200/272 model and V&V; AL-136/140/215 physical models; AL-386 authority. AL-409 does not solve FEA, calculate capacity/safety factors, predict failure or authorize operation.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-410 — Manufacturing Structural Failure Modes, Damage Tolerance & Limit-State Evidence Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-410_MANUFACTURING_STRUCTURAL_FAILURE_MODES_DAMAGE_TOLERANCE_AND_LIMIT_STATE_EVIDENCE_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL410.01–AL410.36; 44 invariants INV410-01–INV410-44; 10 transient read-only projections; EXP-323 contains 84 authored scenarios T323-001–T323-084.
+- Research 109: NASA-STD-5019A with Change 4 (active record; revalidated 2025); NASA-STD-5009C NDE/POD; ASTM E1820-23 fracture toughness method (verify current edition before project adoption).
+- Scope: read-only audit of declared failure-mode coverage, limit-state criteria, fatigue/fracture/degradation evidence, damage-tolerance strategy, assumed flaw basis, inspection/POD linkage, residual resistance, repairs, proof tests, reliability/margin provenance and reassessment triggers.
+- Non-duplication: AL-407 owns material state; AL-408 owns NDT/POD and indication progression; AL-409 owns structure/load path/stability/model-test evidence; AL-145/327/345/380 own causal/mechanism reasoning; AL-386 retains authority. AL-410 does not discover modes, calculate fatigue/fracture/crack growth/residual strength/reliability, perform fitness-for-service or authorize operation.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
