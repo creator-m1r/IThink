@@ -330,7 +330,7 @@ The initial implementation now adds:
 - `AGI_php/src/Analysis/SupervisorTerminationEvidenceVerifier.php` — typed, HMAC-authenticated evidence verifier bound to process, host, boot and exact gate journal identity;
 - `AGI_php/tests/al272_89_supervisor_evidence_verifier.php` — ten authored evidence-verifier assertions.
 
-The first multi-process harness currently exercises DELETE journal mode and configurable worker counts 2/4/8 by default (up to 32). WAL, injected crash boundaries, production supervisor integration and adapter capability declarations remain unimplemented.
+The multi-process harness supports selectable DELETE and WAL journal modes and configurable worker counts 2/4/8 by default (up to 32). It asserts that the requested mode was actually activated and independently observed by every worker. WAL execution remains NOT_RUN; injected crash boundaries, production supervisor integration and adapter capability declarations remain unimplemented.
 
 Do not implement automatic lease expiry, cross-host locking, a new database, a new retry loop, or a remote-fencing claim without an owner-specific contract.
 
@@ -339,7 +339,7 @@ Do not implement automatic lease expiry, cross-host locking, a new database, a n
 - Architecture procedures: 22.
 - Invariants: 38.
 - EXP-213: 56 planned scenarios, NOT_STARTED.
-- Multi-process harness: IMPLEMENTED, NOT_RUN (DELETE mode only).
+- Multi-process harness: IMPLEMENTED, NOT_RUN (DELETE/WAL selectable; no runtime claim).
 - Supervisor evidence verifier: IMPLEMENTED, NOT_RUN (HMAC test trust registry; no production key management).
 - Supervisor integration: NOT_IMPLEMENTED.
 - WAL / crash injection / adapter capability declarations: NOT_IMPLEMENTED.
