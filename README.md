@@ -424,7 +424,7 @@ IThink — не утверждение, что мозг работает как 
 - **AL-AR04-272-30 — Algorithm Verification, Counterexample Generation and Independent Reconstruction:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-30_ALGORITHM_VERIFICATION_COUNTEREXAMPLE_GENERATION_AND_INDEPENDENT_RECONSTRUCTION.md) — проверка свойств и контрактов, поиск и подтверждение контрпримеров, минимизация свидетелей, анализ ложных абстрактных трасс, аудит тестового стенда и независимое восстановление алгоритмов.
 - [EXP-154 — проверка AL-272-30](docs/experiments/154_AL272_30_ALGORITHM_VERIFICATION_AND_COUNTEREXAMPLE_VALIDATION_PLAN.md) — 150 сценариев, NOT_STARTED.
 - **AL-AR04-272-31 — Counterexample-Driven Algorithm Revision and Regression Memory:** [спецификация](docs/architecture/00AR-04_AL-AR04-272-31_COUNTEREXAMPLE_DRIVEN_REVISION_AND_REGRESSION_MEMORY.md) — управляемая диагностика причин, генерация кандидатов исправления, проверка сохранения контрактов и семантики, регрессионная память, контроль переобучения и запрос на утверждение новой версии.
-- [EXP-155 — проверка AL-272-31](docs/experiments/155_AL272_31_COUNTEREXAMPLE_DRIVEN_REVISION_VALIDATION_PLAN.md) — 135 сценариев, NOT_STARTED.
+- [EXP-155 — проверка AL-272-31](docs/experiments/155_AL272_31_COUNTEREXAMPLE_DRIVEN_REVISION_VALIDATION_PLAN.md) — 136 сценариев, NOT_STARTED.
 - [EXP-147 — испытания AL-271](docs/experiments/147_AL271_LATENT_FACTOR_RESEARCH_INTAKE_VALIDATION_PLAN.md) — 40 сценариев, NOT_STARTED; 54 assertions authored, NOT RUN.
 - **SQL Semantic Knowledge Learning:** [контракт](docs/architecture/08_SQL_SEMANTIC_KNOWLEDGE_LEARNING_AND_WORLD_MODEL.md) — проектируемые SQL-сущности для Learning Episodes, claims, entities, mentions, concepts, relations, evidence, hypotheses, algorithm candidates и world-model revisions; миграция 007 требует предварительной сверки с текущими migrations 001–006.
 - **EXP-98:** [план проверки автономного самообучения](docs/experiments/98_AUTONOMOUS_SELF_LEARNING_VALIDATION_PLAN.md) — 100 ручных сценариев; все NOT_STARTED; GitHub Actions не запускать.
@@ -734,6 +734,6 @@ AL-272-77 partially implements proposal-only review routing from exact, hash-ver
 - Архитектура: docs/architecture/00AR-04_AL-AR04-272-83_EXACT_EXTERNAL_REFERENCE_RESOLUTION_AUDIT.md
 - EXP-207: docs/experiments/207_AL272_83_EXTERNAL_REFERENCE_RESOLUTION_AUDIT_VALIDATION_PLAN.md — 35 сценариев, NOT_STARTED.
 - Сервис: AGI_php/src/Analysis/ExactExternalReferenceResolutionAuditService.php
-- Проверочный набор: AGI_php/tests/al272_83_exact_external_reference_resolution_audit.php — 35 авторских утверждений, NOT_RUN.
+- Проверочный набор: AGI_php/tests/al272_83_exact_external_reference_resolution_audit.php — 36 авторских утверждений, NOT_RUN.
 
 Аудит сверяет точные DID и dependency-manifest ObjectRef из проверенного снимка AL-272-81. Раздельно фиксирует доступность, идентичность ревизии, совпадение хеша и свидетельства происхождения владельца. Отсутствующие наблюдения остаются NOT_ATTEMPTED; latest не подставляется. Сервис потребляет наблюдения owner-specific адаптера и не выполняет сетевые запросы. Не изменяет научную истину, не подтверждает происхождение без отдельной криптографической проверки и не выдаёт полномочий на исполнение. PHP lint/tests NOT_RUN; CI NOT_INVOKED.
