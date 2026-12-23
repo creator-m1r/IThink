@@ -87,6 +87,9 @@ $assert($binding['human_approval_event_hash'] === $claims['human_approval']['eve
 $assert($binding['origin_content_hash'] === $claims['origin']['content_hash'], 'receipt binding must carry exact origin hash');
 
 $snapshot = [
+    'snapshot_id' => 'snapshot-al27296-001',
+    'database_identity' => 'sqlite-test-database-01',
+    'consistent' => true,
     'expected_receipt' => $claims['expected_receipt'],
     'participants' => [
         ['record_id' => 'record-b', 'before_version' => 9, 'after_version' => 10, 'current_version' => 10, 'exact_version' => ['version_no' => 10, 'content_hash' => $participantB['expected_content_hash'], 'content' => ['value' => 'B10']]],
@@ -186,6 +189,27 @@ try {
     $thrown = $error->getMessage() === 'RECOVERY_MANIFEST_EVENTS_INVALID';
 }
 $assert($thrown, 'event manifest must be bounded before sealing');
+
+
+$thrown = false;
+try {
+    RecoveryReceiptManifestContract::create(array_merge($claims, [
+        'origin' => array_merge($claims['origin'], ['record_id' => 'receipt-al27296-001']),
+    ]));
+} catch (Throwable $error) {
+    $thrown = $error->getMessage() === 'RECOVERY_MANIFEST_ORIGIN_RECEIPT_IDENTITY_OVERLAP';
+}
+$assert($thrown, 'origin record cannot be the receipt record');
+
+$badSnapshot = $snapshot;
+$badSnapshot['consistent'] = false;
+$thrown = false;
+try {
+    RecoveryReceiptManifestContract::verifyObservedEvidence($contract, $badSnapshot);
+} catch (Throwable $error) {
+    $thrown = $error->getMessage() === 'RECOVERY_MANIFEST_SNAPSHOT_IDENTITY_OR_CONSISTENCY_INVALID';
+}
+$assert($thrown, 'contract evidence verification requires an identified consistent snapshot');
 
 echo json_encode([
     'test' => 'AL-272-96 Recovery Receipt Manifest Contract',
