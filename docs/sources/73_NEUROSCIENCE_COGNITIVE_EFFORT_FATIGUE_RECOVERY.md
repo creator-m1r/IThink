@@ -14,7 +14,7 @@
 9. Randez, A., & Hélie, S. (2024). **The roles of intrinsic motivation and capability-related factors in cognitive effort-based decision-making.** *Frontiers in Psychology*, 15. https://doi.org/10.3389/fpsyg.2024.1303262.
 10. **Cognitive control, motivation and fatigue: A cognitive neuroscience perspective.** (2022). *Current Opinion in Behavioral Sciences*. https://doi.org/10.1016/j.cobeha.2022.101174.
 11. **Fatigue and Human Performance: An Updated Framework.** (2023). *Sports Medicine*. https://doi.org/10.1007/s40279-022-01748-2.
-12. Blasche, G., Szabo, B., Wagner-Menghin, M., Ekmekcioglu, C., & Gollner, E. (2018). **Comparison of rest-break interventions during a mentally demanding task.** *Scandinavian Journal of Work, Environment & Health?* https://doi.org/10.1002/smi.2820.
+12. Blasche, G., Szabo, B., Wagner-Menghin, M., Ekmekcioglu, C., & Gollner, E. (2018). **Comparison of rest-break interventions during a mentally demanding task.** *Stress and Health*, 34(5), 629–638 https://doi.org/10.1002/smi.2820.
 13. Yang, Y., Yang, W., & Zheng, Y. (2025). **Measurement of cognitive effort: An overview of methods, challenges, and potential enhancements.** *Advances in Psychological Science*, 33(11), 1912–1825. https://doi.org/10.3724/SP.J.1042.2025.1912.
 14. Otto, A. R., Westbrook, A., & Daunizeau, J. (2026). **Why is cognitive effort experienced as costly?** *Trends in Cognitive Sciences*, 30(7), 632–645. https://doi.org/10.1016/j.tics.2025.10.012.
 15. Westbrook, A., & Braver, T. S. (2015). **Cognitive effort: A neuroeconomic approach.** *Cognitive, Affective, & Behavioral Neuroscience?* https://doi.org/10.1016/j.cobeha.2015.02.001.
