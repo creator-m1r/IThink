@@ -307,3 +307,6 @@ Research index registration
 | [176_CONTINUAL_LEARNING_EXPERIENCE_INTEGRATION_KNOWLEDGE_ACQUISITION_GOVERNED_ADAPTATION.md](176_CONTINUAL_LEARNING_EXPERIENCE_INTEGRATION_KNOWLEDGE_ACQUISITION_GOVERNED_ADAPTATION.md) | Непрерывное обучение, забывание, перенос знаний, извлечение алгоритмов и навыков, оценка сохранения компетенций и управляемая адаптация; AL-AR04-588 |
 
 | [177_SCIENTIFIC_INQUIRY_ACTIVE_DISCOVERY_EXPERIMENT_DESIGN_EVIDENCE_SYNTHESIS.md](177_SCIENTIFIC_INQUIRY_ACTIVE_DISCOVERY_EXPERIMENT_DESIGN_EVIDENCE_SYNTHESIS.md) | Научное исследование, активный поиск, экспериментальный дизайн, причинный вывод, воспроизводимость и синтез доказательств; AL-AR04-589 |
+
+
+| [178_CREATIVE_COGNITION_CONCEPT_FORMATION_INVENTION_ENGINEERING_DESIGN.md](178_CREATIVE_COGNITION_CONCEPT_FORMATION_INVENTION_ENGINEERING_DESIGN.md) | creative cognition, structured imagination, analogical mapping, functional reasoning, systematic engineering design, TRIZ, lifecycle and risk-informed design; AL-AR04-590 |
