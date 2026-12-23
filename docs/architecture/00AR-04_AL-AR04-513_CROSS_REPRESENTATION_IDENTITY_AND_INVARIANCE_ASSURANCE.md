@@ -438,3 +438,8 @@ AL-513 не вправе:
 3. Подготовить fixture library с одинаковыми/различными объектами, разными revisions и controlled lossy transformations.
 4. Отдельно проверить геометрическую, семантическую, функциональную и метрологическую эквивалентность.
 5. Реализовывать только после отдельного решения по storage schema, permissions и validation ownership.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-513 remains owner of scoped cross-representation identity, property correspondence, invariant profiles, loss profiles and representation-version equivalence. AL-514 consumes exact PropertyCorrespondenceRecord and CorrespondenceDecisionReceipt revisions to ensure that a property mapped across CAD, drawing, scan, measurement or simulation is the same typed property within a declared scope. AL-514 does not repeat representation matching, geometric comparison, measurement qualification or transformation lineage. If the mapping is partial, lossy, stale or unresolved, the significance dossier preserves that limitation.
