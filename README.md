@@ -720,3 +720,7 @@ README roadmap registration
 
 ## AL-AR04-567 — Unified Knowledge Consolidation and Long-Term Memory Evolution
 - [AL-AR04-567 — консолидация знаний, долговременная память и эволюция научных знаний](docs/architecture/00AR-04_AL-AR04-567_UNIFIED_KNOWLEDGE_CONSOLIDATION_LONG_TERM_MEMORY_EVOLUTION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-567 (120 сценариев, все NOT_STARTED), Research 155 (27 источников). L1 documentary specification; depends on AL-566.
+
+
+## AL-AR04-568 — Contextual Knowledge Retrieval and Evidence-Grounded Answers
+- [AL-AR04-568 — контекстное извлечение знаний, воспоминание и построение ответов на основе свидетельств](docs/architecture/00AR-04_AL-AR04-568_UNIFIED_CONTEXTUAL_KNOWLEDGE_RETRIEVAL_EVIDENCE_GROUNDED_ANSWER_CONSTRUCTION.md) — 40 процедур, 275 инвариантов, 15 read-only views, 120 сценариев (NOT_STARTED), Research 156 (28 источников). L1 documentary specification; depends on AL-567.
