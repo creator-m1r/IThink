@@ -294,12 +294,41 @@ final class ReviewPlanTemporalReconciliationService
             || !is_array($plan['routing_policy_snapshot']['competency_registry'] ?? null)
             || count($plan['routing_policy_snapshot']['owner_directory']) > self::MAX_REGISTRY_ENTRIES
             || count($plan['routing_policy_snapshot']['competency_registry']) > self::MAX_REGISTRY_ENTRIES
+            || !hash_equals($plan['routing_policy_digest'], hash('sha256', MemoryRepository::encodeCanonical([
+                'owner_directory' => $plan['routing_policy_snapshot']['owner_directory'],
+                'competency_registry' => $plan['routing_policy_snapshot']['competency_registry'],
+            ])))
             || !is_array($plan['obligations'] ?? null)
             || !array_is_list($plan['obligations'])
             || count($plan['obligations']) > self::MAX_OBLIGATIONS
             || !is_array($plan['unroutable_dossiers'] ?? null)
             || !array_is_list($plan['unroutable_dossiers'])) {
             throw new InvalidArgumentException($errorCode);
+        }
+        foreach ($plan['obligations'] as $position => $obligation) {
+            if (!is_array($obligation)
+                || !is_array($obligation['target_object_ref'] ?? null)
+                || count($obligation['target_object_ref']) !== 4
+                || !is_string($obligation['target_object_ref']['owner_id'] ?? null)
+                || !is_string($obligation['target_object_ref']['object_type'] ?? null)
+                || !is_string($obligation['target_object_ref']['stable_id'] ?? null)
+                || !is_int($obligation['target_object_ref']['revision_id'] ?? null)
+                || $obligation['target_object_ref']['revision_id'] < 1
+                || ($obligation['target_object_ref_key'] ?? null) !== ExactDependencyIndex::objectRefKey($obligation['target_object_ref'])
+                || !is_string($obligation['target_content_hash'] ?? null)
+                || preg_match('/\\A[a-f0-9]{64}\\z/', $obligation['target_content_hash']) !== 1
+                || ($obligation['assessment_digest'] ?? null) !== $plan['assessment_digest']
+                || ($obligation['routing_policy_digest'] ?? null) !== $plan['routing_policy_digest']) {
+                throw new InvalidArgumentException($errorCode . ':OBLIGATION:' . $position);
+            }
+        }
+        foreach (array_merge(
+            $plan['routing_policy_snapshot']['owner_directory'],
+            $plan['routing_policy_snapshot']['competency_registry']
+        ) as $entry) {
+            if (!is_array($entry)) {
+                throw new InvalidArgumentException($errorCode . ':REGISTRY_ENTRY_INVALID');
+            }
         }
     }
 
