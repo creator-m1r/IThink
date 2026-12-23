@@ -284,3 +284,8 @@ AL-516 consumes AL-437-owned abstraction hierarchy and transfer constraints to e
 ## AL-517 interface — abstraction-aware understanding evidence
 
 AL-437 owns abstraction discovery, hierarchical knowledge structures, generalization and transfer constraints. AL-517 consumes AL-437-approved concept levels, prerequisite links, exception sets and validity domains to formulate target-specific diagnostic probes and transfer tasks. An inability to transfer a principle MUST NOT automatically be interpreted as failure to understand its original case; the probe must respect the abstraction's declared scope and domain conditions. AL-517 cannot create or modify generalized rules, erase counterexamples or infer a new abstraction from one learner response.
+
+
+## AL-518 interface — transfer and generalization evidence
+
+AL-437 remains the sole owner of abstraction discovery, hierarchical knowledge structures and accepted generalized rules. AL-518 supplies characterized source/target cases, candidate structural mappings, boundary cases, counterexamples and transfer evidence for AL-437 review. AL-518 MUST NOT promote a candidate abstraction to an accepted rule without a versioned AL-437/domain-owner generalization receipt that states quantifier, validity domain, preconditions, counterexamples and uncertainty. Transfer success in a finite set of cases does not establish an unrestricted universal rule.
