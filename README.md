@@ -686,3 +686,6 @@ README roadmap registration
 
 ## AL-AR04-558 — Unified Self-Model, Identity and Autobiographical Continuity
 - [AL-AR04-558 — модель себя, идентичность и автобиографическая непрерывность](docs/architecture/00AR-04_AL-AR04-558_UNIFIED_SELF_MODEL_IDENTITY_AUTOBIOGRAPHICAL_CONTINUITY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-558 (84 сценария, все NOT_STARTED), Research 146 (24 источника). L1 documentary specification; depends on AL-557.
+
+## AL-AR04-559 — Unified Attention, Working Memory and Cognitive Resource Allocation
+- [AL-AR04-559 — внимание, рабочая память и распределение вычислительных ресурсов](docs/architecture/00AR-04_AL-AR04-559_UNIFIED_ATTENTION_WORKING_MEMORY_COGNITIVE_RESOURCE_ALLOCATION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-559 (84 сценария, все NOT_STARTED), Research 147 (24 источника). L1 documentary specification; depends on AL-558.
