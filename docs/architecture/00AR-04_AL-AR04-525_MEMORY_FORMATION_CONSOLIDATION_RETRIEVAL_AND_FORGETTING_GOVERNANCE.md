@@ -479,3 +479,8 @@ AL-526 owns current goal formation, qualification, prioritization, hierarchical 
 ## AL-527 interface — decision memory and preference history
 
 AL-527 sends decision episodes, rationale, outcomes and validated lessons to AL-525 with provenance. Preference updates remain versioned and context-bound; current preferences do not rewrite historical preferences. Memory retrieval is not evidence that a past decision remains valid now.
+
+
+## AL-528 interface — experience memory and consolidation
+
+AL-528 submits traceable episodes and validated lessons to AL-525 shared memory. AL-525 retains memory lifecycle and forgetting governance; AL-528 retains error analysis and validation disposition. Consolidation adds abstractions without deleting original episodes, exceptions or provenance, subject to lawful deletion.
