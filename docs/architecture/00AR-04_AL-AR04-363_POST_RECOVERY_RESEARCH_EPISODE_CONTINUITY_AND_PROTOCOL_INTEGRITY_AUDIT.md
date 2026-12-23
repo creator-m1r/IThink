@@ -400,43 +400,42 @@ Publish bounded status CONTINUABLE, CONTINUABLE_WITH_REVIEW, BLOCKED, STATE_UNKN
 - **INV363-06:** Each hypothesis and derived conclusion preserves its explicit assumption context.
 - **INV363-07:** Incompatible assumption contexts are not merged into one unqualified conclusion.
 - **INV363-08:** Support, defeater, assumption and derivation dependencies remain explicit.
-- **INV363-09:** Provenance records origin and transformation, not truth.
-- **INV363-10:** Evidence acquisition, persistence, ingestion, processing, review and interpretation are distinct frontiers.
-- **INV363-11:** Missing evidence is not converted into evidence of absence.
-- **INV363-12:** Evidence IDs, hashes, source versions and transformation lineage remain verifiable.
-- **INV363-13:** Source-independence groups are preserved; multiple copies of one source do not become independent evidence.
-- **INV363-14:** CognitiveTrace and execution manifest remain bound to the exact research episode and run.
-- **INV363-15:** Preregristration/protocol versions are immutable once frozen.
-- **INV363-16:** Protocol freeze chronology and outcome-data exposure are auditable.
-- **INV363-17:** Every protocol amendment is append-only and records author, time, rationale and prior data exposure.
-- **INV363-18:** An amendment never overwrites the original preregistration or analysis plan.
-- **INV363-19:** Confirmatory and exploratory analyses remain explicitly distinct.
-- **INV363-20:** Post-hoc analyses are not relabeled as preregistered predictions.
-- **INV363-21:** Experiment/run/acquisition IDs and idempotency keys are unique within their declared namespace.
-- **INV363-22:** Tool timeout or missing response does not imply that an experiment did not execute.
-- **INV363-23:** Unknown execution state blocks unsafe retry until canonical executor evidence resolves it.
-- **INV363-24:** Checkpoint identity, completed work and in-flight effects are explicit.
-- **INV363-25:** Continuation from checkpoint and independent replication use different run identities.
-- **INV363-26:** Raw observations and negative/null outcomes are retained with quality and provenance.
-- **INV363-27:** Partial, censored, invalid, failed, null and contradictory outcomes remain distinct.
-- **INV363-28:** Analysis code, environment, seed, input hashes and outputs are pinned for computational reproduction.
-- **INV363-29:** Planned vs actual analysis differences are recorded as deviations, not silently normalized.
-- **INV363-30:** Untested falsifiers and unresolved questions remain visible after recovery.
-- **INV363-31:** Competing-hypothesis matrix cells and missing assignments are preserved.
-- **INV363-32:** Belief revisions are consumed from AL-131; AL-363 does not assign statuses or update beliefs.
-- **INV363-33:** Persistent hypothesis memory history is append-only and current-head conflicts remain visible.
-- **INV363-34:** Dangling artifact references block a complete continuity verdict.
-- **INV363-35:** Changed source epoch, schema, software or measurement configuration triggers compatibility review.
-- **INV363-36:** Re-entry readiness is not permission to execute experiments or interventions.
-- **INV363-37:** Safety, ethics, operator and instrument permissions remain with their canonical owners.
-- **INV363-38:** Conflicting state representations are preserved and routed, not resolved by recency alone.
-- **INV363-39:** Unknown state remains UNKNOWN; no optimistic completion or false failure is inferred.
-- **INV363-40:** AL-363 does not generate hypotheses, design experiments, run tools, resume experiments or analyze results.
-- **INV363-41:** AL-363 does not mutate questions, hypotheses, evidence, protocols, runs, analyses, results or beliefs.
-- **INV363-42:** Before/after hashes establish audit non-mutation.
-- **INV363-43:** Identical pinned inputs and owner receipts produce deterministic assurance findings.
-- **INV363-44:** Every verdict is bounded to exact episode/run/protocol/hypothesis versions and next-step scope.
-- **INV363-45:** Research continuity assurance does not prove scientific truth or guarantee reproducibility/replicability.
+- **INV363-09:** Evidence acquisition, persistence, ingestion, processing, review and interpretation are distinct frontiers.
+- **INV363-10:** Missing evidence is not converted into evidence of absence.
+- **INV363-11:** Evidence IDs, hashes, source versions and transformation lineage remain verifiable.
+- **INV363-12:** Source-independence groups are preserved; multiple copies of one source do not become independent evidence.
+- **INV363-13:** CognitiveTrace and execution manifest remain bound to the exact research episode and run.
+- **INV363-14:** Preregistration/protocol versions are immutable once frozen.
+- **INV363-15:** Protocol freeze chronology and outcome-data exposure are auditable.
+- **INV363-16:** Every protocol amendment is append-only and records author, time, rationale and prior data exposure.
+- **INV363-17:** An amendment never overwrites the original preregistration or analysis plan.
+- **INV363-18:** Confirmatory and exploratory analyses remain explicitly distinct.
+- **INV363-19:** Post-hoc analyses are not relabeled as preregistered predictions.
+- **INV363-20:** Experiment/run/acquisition IDs and idempotency keys are unique within their declared namespace.
+- **INV363-21:** Tool timeout or missing response does not imply that an experiment did not execute.
+- **INV363-22:** Unknown execution state blocks unsafe retry until canonical executor evidence resolves it.
+- **INV363-23:** Checkpoint identity, completed work and in-flight effects are explicit.
+- **INV363-24:** Continuation from checkpoint and independent replication use different run identities.
+- **INV363-25:** Raw observations and negative/null outcomes are retained with quality and provenance.
+- **INV363-26:** Partial, censored, invalid, failed, null and contradictory outcomes remain distinct.
+- **INV363-27:** Analysis code, environment, seed, input hashes and outputs are pinned for computational reproduction.
+- **INV363-28:** Planned vs actual analysis differences are recorded as deviations, not silently normalized.
+- **INV363-29:** Untested falsifiers and unresolved questions remain visible after recovery.
+- **INV363-30:** Competing-hypothesis matrix cells and missing assignments are preserved.
+- **INV363-31:** Belief revisions are consumed from AL-131; AL-363 does not assign statuses or update beliefs.
+- **INV363-32:** Persistent hypothesis memory history is append-only and current-head conflicts remain visible.
+- **INV363-33:** Dangling artifact references block a complete continuity verdict.
+- **INV363-34:** Changed source epoch, schema, software or measurement configuration triggers compatibility review.
+- **INV363-35:** Re-entry readiness is not permission to execute experiments or interventions.
+- **INV363-36:** Safety, ethics, operator and instrument permissions remain with their canonical owners.
+- **INV363-37:** Conflicting state representations are preserved and routed, not resolved by recency alone.
+- **INV363-38:** Unknown state remains UNKNOWN; no optimistic completion or false failure is inferred.
+- **INV363-39:** AL-363 does not generate hypotheses, design experiments, run tools, resume experiments or analyze results.
+- **INV363-40:** AL-363 does not mutate questions, hypotheses, evidence, protocols, runs, analyses, results or beliefs.
+- **INV363-41:** Before/after hashes establish audit non-mutation.
+- **INV363-42:** Identical pinned inputs and owner receipts produce deterministic assurance findings.
+- **INV363-43:** Every verdict is bounded to exact episode/run/protocol/hypothesis versions and next-step scope.
+- **INV363-44:** Research continuity assurance does not prove scientific truth or guarantee reproducibility/replicability.
 
 ## 11. Десять временных read-only projections
 
