@@ -71,6 +71,10 @@ try {
     al27292Assert($memory->getRecord('receipt-success', 1) !== null, 'receipt must commit with both record updates');
     al27292Assert(($memory->getRecord('record-a')['content']['value'] ?? null) === 2, 'first record update must be durable');
     al27292Assert(($memory->getRecord('record-b')['content']['value'] ?? null) === 2, 'second record update must be durable');
+    $historical = $memory->transaction(static fn (MemoryTransactionContext $tx): ?array => $tx->getRecord('record-a', 1));
+    al27292Assert(($historical['content']['value'] ?? null) === 1, 'transaction context must read the exact requested immutable revision');
+    $readMethod = new ReflectionMethod(MemoryTransactionContext::class, 'getRecord');
+    al27292Assert($readMethod->getNumberOfRequiredParameters() === 2, 'transaction context must not permit latest-version fallback');
     al27292Assert((int) $pdo->query('SELECT COUNT(*) FROM memory_events')->fetchColumn() === $beforeEvents + 3, 'both CAS events and receipt event must commit together');
     al27292Assert(!$pdo->inTransaction(), 'successful outer transaction must close PDO transaction');
 
@@ -146,7 +150,7 @@ try {
     echo json_encode([
         'status' => 'AUTHORED_ASSERTIONS_PASS',
         'experiment' => 'AL-272-92-MEMORY-CORE-ATOMIC-TRANSACTION',
-        'assertion_count' => 24,
+        'assertion_count' => 26,
         'runtime_execution' => 'NOT_RUN',
         'ci' => 'NOT_INVOKED',
         'external_effects' => 'NOT_PERFORMED',
