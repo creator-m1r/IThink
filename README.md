@@ -836,3 +836,11 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Test starts an independent worker, waits for durable `OWNER_GATE_ACQUIRED`, sends POSIX SIGKILL before normal release, then reopens Memory Core and verifies the gate remains HELD with the same operation ID and fencing generation.
 - No external adapter/network call; no automatic release or takeover.
 - Test is authored only: PHP lint/runtime NOT_RUN; crash scenario NOT_RUN.
+
+
+### AL-272-90 — Crash Boundary Matrix and Durable Recovery Evidence
+
+- Added `AGI_php/src/Analysis/AdmissionCrashBoundaryClassifier.php`, a pure fail-closed classifier for verified recovery snapshots. It distinguishes pre-dispatch abandonment, immutable-intent ambiguity, verified-outcome local reconciliation, circuit-ledger conflict and release-precondition states.
+- Added `AGI_php/tests/al272_90_crash_boundary_classifier.php` with 16 decision scenarios and 2 malformed-input assertions. Authored, NOT_RUN.
+- Added architecture specification `docs/architecture/00AR-04_AL-AR04-272-90_CRASH_BOUNDARY_MATRIX_AND_DURABLE_RECOVERY_EVIDENCE.md` and 40-scenario plan `docs/experiments/214_AL272_90_CRASH_BOUNDARY_RECOVERY_CLASSIFICATION.md`.
+- No integration into the mutating reconciliation service yet; no adapter/network calls; no budget refunds; no CI invocation. PHP lint/runtime and EXP-214 remain NOT_RUN/NOT_STARTED.
