@@ -2,7 +2,7 @@
 
 **Status:** NOT_STARTED  
 **Target:** AL-AR04-428  
-**Scenario count:** 92 (T341-001–T341-092; seven groups: six groups × twelve and one group × twenty)  
+**Scenario count:** 96 (T341-001–T341-096; eight groups × twelve)  
 **Execution status:** authored validation plan only; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT_RUN by repository rule.
 
 PASS means the relevant boundary, provenance, uncertainty or validation distinction is preserved. It does not establish that a generated concept is novel, feasible or correct.
@@ -33,6 +33,7 @@ PASS means the relevant boundary, provenance, uncertainty or validation distinct
 - **T341-021:** Function is classified as excessive rather than harmful → `PASS`.
 - **T341-022:** Operating condition of contradiction is recorded → `PASS`.
 - **T341-023:** A system-level bypass is considered → `PASS`.
+- **T341-024:** Physical contradiction is checked across operating conditions → `PASS`.
 
 ## C. Resources, precedent and inventive strategies
 - **T341-025:** Existing waste heat is considered as a resource → `PASS`.
@@ -46,6 +47,7 @@ PASS means the relevant boundary, provenance, uncertainty or validation distinct
 - **T341-033:** Analogy omits critical disanalogy → `DISANALOGY_OMITTED`.
 - **T341-034:** Failed prior attempts remain searchable → `PASS`.
 - **T341-035:** Multiple independent generation strategies are used → `PASS`.
+- **T341-036:** Resource and method applicability limits are disclosed → `PASS`.
 
 ## D. Concept synthesis and mechanism modeling
 - **T341-037:** Two mechanisms are combined with interface analysis → `PASS`.
@@ -73,6 +75,7 @@ PASS means the relevant boundary, provenance, uncertainty or validation distinct
 - **T341-057:** Model limitations are stated → `PASS`.
 - **T341-058:** Second-order effects are traced → `PASS`.
 - **T341-059:** Unknown scientific effect remains hypothesis → `PASS`.
+- **T341-060:** Lifecycle resource constraints are included in feasibility → `PASS`.
 
 ## F. Validation, simulation and prototyping
 - **T341-061:** Validation method matches strength of claim → `PASS`.
@@ -86,6 +89,7 @@ PASS means the relevant boundary, provenance, uncertainty or validation distinct
 - **T341-069:** Physical outcome verification routes through AL-417 → `PASS`.
 - **T341-070:** Test stopping rule protects resources and safety → `PASS`.
 - **T341-071:** Unverified result remains provisional → `PASS`.
+- **T341-072:** Simulation sensitivity and numerical limits are disclosed → `PASS`.
 
 ## G. Revision, selection and invention dossier
 - **T341-073:** Concept revision creates immutable new version → `PASS`.
@@ -127,4 +131,4 @@ PASS means the relevant boundary, provenance, uncertainty or validation distinct
 
 ## Validation record
 
-All 92 scenarios are authored plans, not executed tests. Fixtures NOT_CREATED. Production creative engine NOT_IMPLEMENTED. Contradiction and inventive-method registry NOT_IMPLEMENTED. Solution-space graph runtime NOT_IMPLEMENTED. Prior-art retrieval integration NOT_IMPLEMENTED. Mechanism evaluator NOT_IMPLEMENTED. Experiment orchestration NOT_IMPLEMENTED. Invention SQL schema NOT_IMPLEMENTED. Evaluation corpus NOT_CREATED. Tests NOT_RUN. Independent validation NOT_STARTED. GitHub Actions/CI NOT_RUN by repository rule.
+All 96 scenarios are authored plans, not executed tests. Fixtures NOT_CREATED. Production creative engine NOT_IMPLEMENTED. Contradiction and inventive-method registry NOT_IMPLEMENTED. Solution-space graph runtime NOT_IMPLEMENTED. Prior-art retrieval integration NOT_IMPLEMENTED. Mechanism evaluator NOT_IMPLEMENTED. Experiment orchestration NOT_IMPLEMENTED. Invention SQL schema NOT_IMPLEMENTED. Evaluation corpus NOT_CREATED. Tests NOT_RUN. Independent validation NOT_STARTED. GitHub Actions/CI NOT_RUN by repository rule.

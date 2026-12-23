@@ -2055,7 +2055,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-428 — Creative Intelligence, Problem Solving & Innovation Synthesis
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-428_CREATIVE_INTELLIGENCE_PROBLEM_SOLVING_AND_INNOVATION_SYNTHESIS.md`.
-- 36 algorithms AL428.01–AL428.36; 57 invariants INV428-01–INV428-57; 10 transient read-only projections; EXP-341 contains 92 authored scenarios T341-001–T341-092 (7 groups: 6 × 12 and 1 × 20).
+- 36 algorithms AL428.01–AL428.36; 57 invariants INV428-01–INV428-57; 10 transient read-only projections; EXP-341 contains 96 authored scenarios T341-001–T341-096 (8 groups × 12).
 - Research dossier 127: WIPO TRIZ toolkit, TRIZ/OTSM problem modeling, Design Science Research and FEDS evaluation framework.
 - Scope: problem discovery and reframing, system evolution, contradictions, resource inventory, inventive strategies, analogy, concept synthesis, mechanism hypotheses, feasibility, counterexamples, validation and invention lineage.
 - Ownership: AL-426 supplies goals; AL-428 generates and validates concepts; AL-427 evaluates choices; AL-416 owns planning and CAN/MAY/SHOULD; AL-417 verifies observations; AL-413 governs durable knowledge; AL-422 governs skill acquisition; AL-386 retains operational risk authority.

@@ -1,7 +1,7 @@
 # AL-AR04-428 — Creative Intelligence, Problem Solving & Innovation Synthesis
 
 **Status:** SPECIFICATION_DRAFT / RESEARCH_GROUNDED / OWNER_REVIEW_REQUIRED  
-**Parent:** AL-AR04-427 · **Research dossier:** 127 · **Validation plan:** EXP-341 (92 authored scenarios)  
+**Parent:** AL-AR04-427 · **Research dossier:** 127 · **Validation plan:** EXP-341 (96 authored scenarios)  
 **Maturity:** L1 specification only. No production creative engine or empirical validation is asserted.  
 **Normative invariant:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
