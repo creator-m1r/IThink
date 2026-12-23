@@ -414,6 +414,111 @@
 **Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
 **Статус:** NOT_STARTED.
 
+### T423-058 — Intake and evidence integrity: conflicting event clocks
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Intake and evidence integrity».  
+**Действие:** подать контролируемый диагностический эпизод с условием «conflicting event clocks».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-059 — Intake and evidence integrity: missing raw source after transformation
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Intake and evidence integrity».  
+**Действие:** подать контролируемый диагностический эпизод с условием «missing raw source after transformation».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-060 — Intake and evidence integrity: telemetry collection changes system behavior
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Intake and evidence integrity».  
+**Действие:** подать контролируемый диагностический эпизод с условием «telemetry collection changes system behavior».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-061 — Classification and hypotheses: shared cause across independent symptoms
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Classification and hypotheses».  
+**Действие:** подать контролируемый диагностический эпизод с условием «shared cause across independent symptoms».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-062 — Classification and hypotheses: failure caused by interaction of two individually valid components
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Classification and hypotheses».  
+**Действие:** подать контролируемый диагностический эпизод с условием «failure caused by interaction of two individually valid components».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-063 — Classification and hypotheses: detection mechanism masks the originating defect
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Classification and hypotheses».  
+**Действие:** подать контролируемый диагностический эпизод с условием «detection mechanism masks the originating defect».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-064 — Causal tests and decision: test result changes under evaluator swap
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Causal tests and decision».  
+**Действие:** подать контролируемый диагностический эпизод с условием «test result changes under evaluator swap».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-065 — Causal tests and decision: counterfactual violates structural model assumptions
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Causal tests and decision».  
+**Действие:** подать контролируемый диагностический эпизод с условием «counterfactual violates structural model assumptions».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-066 — Causal tests and decision: multiple hypotheses remain observationally equivalent after allowed probes
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Causal tests and decision».  
+**Действие:** подать контролируемый диагностический эпизод с условием «multiple hypotheses remain observationally equivalent after allowed probes».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-067 — Routing and correction: one correction requires sequential approvals from two owners
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Routing and correction».  
+**Действие:** подать контролируемый диагностический эпизод с условием «one correction requires sequential approvals from two owners».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-068 — Routing and correction: owner receipt references stale object revision
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Routing and correction».  
+**Действие:** подать контролируемый диагностический эпизод с условием «owner receipt references stale object revision».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-069 — Routing and correction: correction request conflicts with protected invariant
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Routing and correction».  
+**Действие:** подать контролируемый диагностический эпизод с условием «correction request conflicts with protected invariant».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-070 — Verification and lifecycle: monitoring window too short for delayed effect
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Verification and lifecycle».  
+**Действие:** подать контролируемый диагностический эпизод с условием «monitoring window too short for delayed effect».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-071 — Verification and lifecycle: fix resolves symptom but leaves latent fault active
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Verification and lifecycle».  
+**Действие:** подать контролируемый диагностический эпизод с условием «fix resolves symptom but leaves latent fault active».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
+### T423-072 — Verification and lifecycle: independent verification reproduces failure only under shifted context
+**Предусловие:** подготовить frozen fixtures, provenance, original criteria и owner contracts для класса «Verification and lifecycle».  
+**Действие:** подать контролируемый диагностический эпизод с условием «independent verification reproduces failure only under shifted context».  
+**Ожидается:** протокол сохраняет первичные события, различает симптом и причину, не повышает гипотезу до факта без достаточного evidence и направляет изменение только каноническому владельцу.  
+**Проверки:** schema; temporal lineage; hypothesis alternatives; authorization; owner receipt; original criterion; regression obligations; no side effects.  
+**Статус:** NOT_STARTED.
+
 ## Acceptance criteria
 
 1. 72 уникальных сценария имеют заранее определённые предусловия, действия и ожидаемые результаты.
