@@ -51,7 +51,7 @@
 
 ## 3. Transfer of metacognitive regulation and strategic mindset
 
-### 3.1 “Far Transfer of Metacognitive Regulation: From Cognitive Learning Strategy Use to Mental Effort Regulation” (2024). *Educational Psychology Review*.
+### 3.1 “Far Transfer of Metacognitive Regulation: From Cognitive Learning Strategy Use to Mental Effort Regulation” (2025). *Educational Psychology Review*.
 - DOI: https://doi.org/10.1007/s10648-024-09983-x
 - Contribution: field study with randomized groups; reports evidence of far transfer of metacognitive regulation to mental-effort regulation in the studied student population, with small effect sizes.
 - Architectural implication: transfer of learning-regulation strategies is testable but must be measured independently and reported with effect-size/sample limitations.
