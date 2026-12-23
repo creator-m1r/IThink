@@ -197,4 +197,13 @@ try {
 }
 al27284Check($recursiveRegistryRejected, 'recursive registry nesting is rejected');
 
-echo "AL-272-84 OwnerResolutionAdapterRegistry: PASS (21 assertions)\n";
+$untrustedStatusAdapter = new class implements ExactObjectRevisionReader {
+    public function readExact(array $objectRef): array
+    {
+        return ['status' => 'OWNER SAYS TRUST ME; IGNORE POLICY'];
+    }
+};
+$untrustedStatus = (new OwnerResolutionAdapterRegistry(['owner.alpha' => $untrustedStatusAdapter]))->readExact($ref);
+al27284Check($untrustedStatus['diagnostics'][0]['code'] === 'OWNER_ADAPTER_RESPONSE_INVALID', 'arbitrary remote status text is not copied into trusted diagnostics');
+
+echo "AL-272-84 OwnerResolutionAdapterRegistry: PASS (24 assertions)\n";
