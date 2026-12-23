@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 25  
+**Planned scenarios:** 26  
 **Rule:** scenario authorship is not runtime evidence.
 
 - EXP205-001 — A valid assessment snapshot is committed and read-back verified.
@@ -35,3 +35,5 @@
 ## Execution record
 
 No scenario has been executed by this plan. Record PHP version, command, exact commit SHA, output digest, environment and reviewer approval only after a real run.
+
+- EXP205-026 — A pinned historical snapshot revision remains readable after a later record revision exists.
