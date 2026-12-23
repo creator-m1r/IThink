@@ -27,7 +27,7 @@ AL-461 is a biological-science capability of AL-073, not a second agent, neural 
 - AL-445 owns knowledge acquisition from text and algorithm extraction.
 - AL-446 owns digital procedural-skill acquisition and competence assessment.
 - AL-447 owns digital meta-learning strategy.
-- AL-103/436 own language grounding and semantic meaning.
+- AL-103 owns language grounding; AL-436 owns semantic integration and meaning construction.
 - AL-423 remains the sole canonical World Model.
 
 Biological engrams are not database rows. Synaptic consolidation is not a database commit. Hippocampal replay is not equivalent to a digital retrieval call. Reconsolidation is not permission for uncontrolled memory rewriting. Neural persistence is not the same as durable factual truth.
@@ -210,6 +210,15 @@ Compare encoding, post-encoding, remote retrieval and updating observations; pre
 ### AL461.34 — Reconcile biological memory mechanisms with unified digital memory ownership
 
 Explain biological memory across molecular, synaptic, ensemble, circuit and systems scales. AL-460 owns neural substrate; AL-418 episodic records; AL-413 durable knowledge governance; AL-118 retrieval; AL-440 working memory; AL-443 belief revision. No duplicate digital memory store or second mind.
+
+
+### AL461.35 — Preserve source-event lineage through abstraction and updating
+
+Track the relation between an original encoded episode, later retrievals, memory-linked events, schema-level abstraction and subsequent updates. Preserve source, temporal order, context, uncertainty and transformation history; never allow a gist or reconstructed account to masquerade as the original event record.
+
+### AL461.36 — Reconcile competing memory mechanisms across tasks and species
+
+Compare candidate mechanisms only after aligning task definitions, species, developmental stage, brain region, preparation, measurement and retention interval. Explain convergent and divergent evidence, retain unresolved alternatives and state the limits of transfer. Digital semantic integration remains under AL-436; biological synthesis does not create a new canonical memory store.
 
 ## 10. Acceptance boundary
 
