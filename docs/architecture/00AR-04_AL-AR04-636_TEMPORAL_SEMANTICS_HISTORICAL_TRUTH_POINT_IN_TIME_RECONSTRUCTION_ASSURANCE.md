@@ -145,23 +145,23 @@ Not every record requires every dimension. An absent dimension must retain an ex
 
 ### AL636.05 — Bitemporal history and point-in-time reconstruction assurance
 
-**Purpose.** Verify that a historical query can distinguish what was valid in the modeled world from what the system had recorded or accepted at a selected cutoff.
+**Purpose.** Verify that the canonical AL-600 point-in-time reconstruction output distinguishes what was valid in the modeled world from what the system had recorded or accepted at a separate cutoff. AL-636 assesses the reconstruction contract; it does not perform a second reconstruction.
 
-**Inputs.** AL-113 canonical World Model revisions; AL-435 epistemic state; AL-443 historical snapshots; AL-538 lifecycle history; AL-600 point-in-time reconstruction; AL-614 owner snapshots.
+**Inputs.** AL-600 point-in-time reconstruction dossier and projection; AL-113 canonical World Model revisions; AL-435 epistemic state; AL-443 historical snapshots; AL-538 lifecycle history; AL-614 owner snapshots, watermarks and consistency receipts.
 
 **Operations.**
-1. Select an explicit world-time query point or interval and a separate system/knowledge-time cutoff; pin all owner revisions and snapshot watermarks.
-2. Reconstruct the assertion state that applied in the modeled world at the selected valid time.
-3. Independently reconstruct what records, evidence, revisions and owner decisions were present in the system by the selected transaction/record/epistemic cutoff.
-4. Compare the two reconstructions without allowing a later correction or late-arriving record to appear as if it had been known earlier.
-5. Verify historical supersession, retraction, retroactive correction and reopen events preserve both the former record and the time the correction became known.
-6. Produce separate as-of-world and as-known-by-system results with snapshot consistency, missing-history and clock-uncertainty qualifications.
+1. Inspect the requested world-time point/interval and separate system-known/transaction-time cutoff already declared by the AL-600 case; pin the exact AL-600 output version and referenced owner snapshots.
+2. Compare the AL-600 as-of-world result with the cited AL-113 valid-time records, state versions and temporal relations; verify that the output does not substitute transaction time for valid time.
+3. Compare the AL-600 as-known result with AL-435/443 epistemic transitions, AL-538 lifecycle events, AL-050 provenance receipts and owner transaction/record timestamps.
+4. Inspect late-arriving evidence and retroactive corrections to confirm that the AL-600 historical system-known view does not expose them before their evidenced receipt/record/acceptance time.
+5. Verify that every reconstruction result binds exact owner revisions, event watermarks, snapshot consistency guarantees, cutoff semantics and known history gaps.
+6. Report semantic mismatches, unsupported completeness claims, missing owner receipts and non-atomic snapshot limitations against the existing AL-600 output; do not issue a replacement timeline or query result.
 
-**Output.** Two explicitly separated point-in-time reconstructions with source refs, cutoff semantics and coverage limits.
+**Output.** A read-only validation report for the AL-600 as-of-world and as-known-by-system outputs, including exact comparison witnesses, cutoff semantics and coverage limitations.
 
-**Failure and recovery.** If owner snapshots are non-atomic or historical events are missing, report read-skew or reconstruction incompleteness; do not synthesize a complete timeline.
+**Failure and recovery.** If AL-600 output, owner snapshots or historical events are missing/non-atomic, report the exact reconstruction gap and route it to AL-600 or the relevant canonical owner; do not synthesize a replacement reconstruction.
 
-**Verification obligation.** A reviewer can reproduce both the modeled-world state and the system-known state at the exact requested cutoffs.
+**Verification obligation.** Every assessed AL-600 output is checked against its exact owner records and cutoff receipts; AL-636 adds no reconstruction algorithm, persistent timeline or authoritative historical state.
 
 ### AL636.06 — Historical truth, epistemic revision and retroactive correction assurance
 
