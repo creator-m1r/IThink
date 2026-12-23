@@ -201,6 +201,56 @@ $expiredResume85 = $expiredController85->runNext(
 al27285Check($expiredResume85['status'] === 'RETRY_WINDOW_EXPIRED', 'expired campaign cannot start another owner read');
 al27285Check($expiredReader85->calls === 1, 'expired campaign performs no hidden late retry');
 
+$orphanPolicy85 = [
+    'max_attempts' => 3,
+    'base_delay_seconds' => 5,
+    'max_delay_seconds' => 300,
+    'max_total_window_seconds' => 3600,
+];
+$orphanCampaignBody85 = [
+    'schema_version' => '1.0.0',
+    'object_ref' => $refB,
+    'expected_content_hash' => $payloadHash85,
+    'resolution_run_id' => 'campaign-orphan-intent',
+    'policy' => $orphanPolicy85,
+];
+$orphanCampaignKey85 = hash('sha256', MemoryRepository::encodeCanonical($orphanCampaignBody85));
+$orphanIntentId85 = 'ORAI-' . hash('sha256', $orphanCampaignKey85 . ':1');
+$memory->storeRecord([
+    'record_id' => $orphanIntentId85,
+    'namespace' => BoundedResolutionAttemptController::MEMORY_NAMESPACE,
+    'record_type' => BoundedResolutionAttemptController::INTENT_TYPE,
+    'logical_key' => $orphanCampaignKey85 . ':1',
+    'title' => 'AL-272-85 orphan intent fixture',
+    'content' => [
+        'schema_version' => '1.0.0',
+        'campaign_key' => $orphanCampaignKey85,
+        'attempt_id' => $orphanIntentId85,
+        'attempt_no' => 1,
+        'object_ref' => $refB,
+        'expected_content_hash' => $payloadHash85,
+        'claimed_at' => $now85,
+    ],
+    'created_by' => 'al27285-test',
+    'created_at' => $now85,
+    'change_reason' => 'immutable_orphan_intent_fixture',
+]);
+$orphanReader85 = new class implements ExactObjectRevisionReader {
+    public int $calls = 0;
+    public function readExact(array $objectRef): array
+    {
+        $this->calls++;
+        return ['status' => 'EXACT_REVISION_READ_FAILED', 'diagnostics' => [['code' => 'TIMEOUT']]];
+    }
+};
+$orphanController85 = new BoundedResolutionAttemptController($memory, $orphanReader85);
+$orphan85 = $orphanController85->runNext(
+    $refB, $payloadHash85, 'campaign-orphan-intent', 'al27285-test', $now85, $orphanPolicy85
+);
+al27285Check($orphan85['status'] === 'ATTEMPT_OUTCOME_UNKNOWN', 'intent without outcome requires human review');
+al27285Check($orphan85['automatic_replay'] === 'FORBIDDEN', 'ambiguous attempt is never silently replayed');
+al27285Check($orphanReader85->calls === 0, 'orphan intent prevents a duplicate remote read');
+
 $badPolicyRejected85 = false;
 try {
     $controller85->runNext($refB, $payloadHash85, 'campaign-invalid-policy', 'al27285-test', $now85, ['max_attempts' => 99]);
@@ -225,4 +275,4 @@ try {
 }
 al27285Check($badTimeRejected85, 'caller time must be strict UTC timestamp');
 
-echo "AL-272-85 BoundedResolutionAttemptController: PASS (39 assertions)\n";
+echo "AL-272-85 BoundedResolutionAttemptController: PASS (42 assertions)\n";
