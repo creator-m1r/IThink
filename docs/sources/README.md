@@ -361,3 +361,7 @@ Research index registration
 ## Research 196 — Concept scheme mappings, semantic identity and provenance-aware revision continuity
 
 - [Research 196](196_CONCEPT_SCHEME_MAPPING_SEMANTIC_IDENTITY_PROVENANCE_REVISION_CONTINUITY.md) — 8 standards sources on SKOS, OWL, RDF, PROV and SHACL; AL-AR04-608.
+
+## Research 197 — Provenance, derivation and versioned semantic handoff
+
+- [Research 197](197_PROVENANCE_DERIVATION_VERSIONED_SEMANTIC_HANDOFF.md) — 8 W3C standards sources on PROV, RDF and SHACL; AL-AR04-609.
