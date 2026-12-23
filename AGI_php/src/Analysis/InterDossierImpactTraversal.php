@@ -61,11 +61,16 @@ final class InterDossierImpactTraversal
             if ($hash !== null && (!is_string($hash) || preg_match('/\A[a-f0-9]{64}\z/', $hash) !== 1)) {
                 throw new InvalidArgumentException('AL27276_SEED_CONTENT_HASH_INVALID:' . $position);
             }
-            if (!isset($seedKeys[$key])) {
-                $seedKeys[$key] = true;
-                $knownNodes[$key] = ['object_ref'=>$ref,'content_hash'=>$hash,'depth'=>0,'seed'=>true];
-                $queue[] = ['key'=>$key,'depth'=>0];
+            if (isset($seedKeys[$key])) {
+                $existingHash=$knownNodes[$key]['content_hash'];
+                if ($existingHash!==$hash) {
+                    $diagnostics[]=['code'=>'SEED_DOSSIER_CONTENT_HASH_CONFLICT','object_ref_key'=>$key];
+                }
+                continue;
             }
+            $seedKeys[$key] = true;
+            $knownNodes[$key] = ['object_ref'=>$ref,'content_hash'=>$hash,'depth'=>0,'seed'=>true];
+            $queue[] = ['key'=>$key,'depth'=>0];
         }
 
         $expanded = [];
