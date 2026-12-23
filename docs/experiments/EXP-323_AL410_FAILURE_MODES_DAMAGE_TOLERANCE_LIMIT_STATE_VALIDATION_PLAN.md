@@ -33,6 +33,7 @@ PASS means the evidence-integrity contract is satisfied for the scenario, not th
 - **T323-021:** Exceeded criterion and observed failure event distinguished → PASS.
 - **T323-022:** Limit-state claim omits load combination basis → LIMIT_STATE_LOAD_BASIS_INCOMPLETE.
 - **T323-023:** Multiple criteria conflicts retained for owner resolution → PASS.
+- **T323-024:** Serviceability response is not substituted for ultimate-limit-state evidence → `LIMIT_STATE_FAMILY_MISMATCH`.
 
 ## C. Fatigue, fracture and instability
 - **T323-025:** Fatigue evidence preserves spectrum, sequence and material/detail source → PASS.
