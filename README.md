@@ -2040,3 +2040,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: communicative function, explicit and inferred goals, goal hierarchy, constraints, success criteria, stakeholders, clarification, abstention, goal contracts and governed revision.
 - Non-duplication: AL-425 owns semantic composition and dialogue-act interpretation; AL-426 infers communicative intention and goal hypotheses; AL-416 owns planning and authorization checks; AL-417 verifies observed progress; AL-413 governs durable preference learning.
 - Owner review NOT_STARTED; production intent recognizer NOT_IMPLEMENTED; goal-inference runtime NOT_IMPLEMENTED; dialogue policy engine NOT_IMPLEMENTED; goal graph SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-427 — Decision Making, Value Evaluation & Choice Intelligence
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-427_DECISION_MAKING_VALUE_EVALUATION_AND_CHOICE_INTELLIGENCE.md`.
+- 36 algorithms AL427.01–AL427.36; 57 invariants INV427-01–INV427-57; 10 transient read-only projections; EXP-340 contains 96 authored scenarios T340-001–T340-096 (8 groups × 12).
+- Research dossier 126: NIST AI RMF, MCDA4AI (2026), Robust Decision Making and multi-criteria uncertainty analysis.
+- Scope: decision framing, alternative generation, constraints, criterion hierarchies, stakeholder values, uncertainty, risk, trade-offs, sensitivity, robustness, value of information, conditional recommendations and decision contracts.
+- Ownership: AL-426 supplies goals; AL-427 evaluates choices; AL-416 owns planning and CAN/MAY/SHOULD; AL-417 verifies outcomes; AL-421 evaluates evidence quality; AL-413 governs durable model changes; AL-386 retains operational risk authority.
+- Owner review NOT_STARTED; production decision engine NOT_IMPLEMENTED; preference-model registry NOT_IMPLEMENTED; outcome simulation runtime NOT_IMPLEMENTED; decision SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
