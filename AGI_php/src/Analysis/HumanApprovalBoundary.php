@@ -66,25 +66,26 @@ final class HumanApprovalBoundary
     /** @param array<string,mixed> $left @param array<string,mixed> $right */
     private function sameExactRef(array $left,array $right):bool
     {
-        try {
-            return ExactDependencyIndex::objectRefKey($left)===ExactDependencyIndex::objectRefKey($right)
-                && count($left)===4 && count($right)===4;
-        } catch(\Throwable) {
-            return false;
-        }
+        if(!$this->isExactDossierRef($left) || !$this->isExactDossierRef($right)) return false;
+        return ExactDependencyIndex::objectRefKey($left)===ExactDependencyIndex::objectRefKey($right);
+    }
+
+    /** @param array<string,mixed> $ref */
+    private function isExactDossierRef(array $ref):bool
+    {
+        $fields=['owner_id','object_type','stable_id','revision_id'];
+        return count($ref)===4 && array_diff(array_keys($ref),$fields)===[]
+            && array_diff($fields,array_keys($ref))===[]
+            && is_string($ref['owner_id']??null) && trim($ref['owner_id'])!==''
+            && ($ref['object_type']??null)==='derived_insight_dossier'
+            && is_string($ref['stable_id']??null) && trim($ref['stable_id'])!==''
+            && is_int($ref['revision_id']??null) && $ref['revision_id']>=1;
     }
 
     /** @param array<string,mixed> $ref */
     private function assertExactDossierRef(array $ref):void
     {
-        $fields=['owner_id','object_type','stable_id','revision_id'];
-        if(count($ref)!==4 || array_diff(array_keys($ref),$fields)!==[] || array_diff($fields,array_keys($ref))!==[]
-            || !is_string($ref['owner_id']??null) || trim($ref['owner_id'])===''
-            || ($ref['object_type']??null)!=='derived_insight_dossier'
-            || !is_string($ref['stable_id']??null) || trim($ref['stable_id'])===''
-            || !is_int($ref['revision_id']??null) || $ref['revision_id']<1) {
-            throw new InvalidArgumentException('AL27277_APPROVAL_TARGET_REF_INVALID');
-        }
+        if(!$this->isExactDossierRef($ref)) throw new InvalidArgumentException('AL27277_APPROVAL_TARGET_REF_INVALID');
     }
 
     private function denied(string $reason): array
