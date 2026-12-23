@@ -136,379 +136,379 @@ Each procedure below has an independent purpose, exact input focus, operational 
 
 **Purpose:** Freeze the exact procedure artifact, version, scope, intended executor and assessment question.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Canonical owner declaration; stable procedure ID; revision and digest; status; intended-use profile; assessment timestamp and baseline policy.
 
 **Operations:** Resolve immutable artifact identity, declared baseline and assessment boundary; reject mutable aliases and mixed revisions; record unavailable baseline elements as unresolved. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Pinned target manifest with canonical identity, exact digest, baseline decision and explicit list of unresolved identity references.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Stop semantic assessment when the target cannot be pinned; preserve conflicting aliases and request canonical owner resolution.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Recompute the digest from the exact retrieved bytes and demonstrate that every subsequent finding references this same baseline.
 
 ### AL631.02 — Verify artifact identity and provenance
 
 **Purpose:** Determine whether the assessed procedure is the exact artifact claimed by its owner.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Pinned target manifest; source artifact; repository/index entries; parent/derived revision links; owner provenance receipts.
 
 **Operations:** Resolve canonical owner, stable ID, revision, digest, source lineage and supersession chain; compare references across manifest, index and body; preserve conflicting identities. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Identity-and-lineage reconciliation table linking each source artifact, transformation and derived procedure revision.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Mark provenance incomplete when a parent or transformation is missing; do not reconstruct ancestry from naming similarity.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** A reviewer can follow every lineage edge to an immutable artifact and verify the referenced digest.
 
 ### AL631.03 — Extract semantic units without rewriting
 
 **Purpose:** Produce a reviewable inventory of claims, conditions, actions, branches, states, outputs and restrictions without changing the source text.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Immutable source bytes; document structure; headings, tables, code blocks and other source boundaries; parsing profile.
 
 **Operations:** Segment the source into typed assessment units while retaining exact source spans and parent-child links; record ambiguous segmentation instead of normalizing meaning. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Semantic-unit inventory with source byte/line spans, unit type, structural parent and unresolved segmentation notes.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Preserve ambiguous spans as unclassified or multiply interpreted; do not rewrite punctuation, negation or grouping to force a parse.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Reassemble the original source from retained spans and prove no source statement was silently dropped or normalized.
 
 ### AL631.04 — Resolve terminology and definitions
 
 **Purpose:** Detect undefined, overloaded, circular or context-shifting terms that alter procedure meaning.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Term occurrences; owner-declared glossaries and ontology definitions; context labels; versioned definition references.
 
 **Operations:** Build a temporary assessment-local term map from canonical definitions; compare every occurrence with declared sense and scope; route conflicts to term owners without creating a terminology registry. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Occurrence-to-definition resolution table with sense, context, owner, revision and unresolved collisions.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** If multiple canonical definitions remain applicable, keep all candidate readings and route the collision to the term owner.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** For every resolved occurrence, reproduce why its definition is valid in that exact context and version.
 
 ### AL631.05 — Check type and unit consistency
 
 **Purpose:** Determine whether values, entities, events, states, units and coordinate frames are used compatibly.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Producer/consumer schemas; declared primitive and domain types; units, dimensions, frames, nullability and conversion contracts.
 
 **Operations:** Trace each value from declaration through transformation to use; compare type, dimension, unit, frame, cardinality, nullability and temporal basis; reject implicit conversion. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Typed data-flow table identifying compatible edges, explicit conversions and rejected or unknown uses.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Reject implicit coercion and preserve unknown types; mark incompatible dimensions or frames as blocking findings.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Recheck each value's type and unit at declaration, transformation and use; validate every conversion against its declared contract.
 
 ### AL631.06 — Check claim and requirement atomicity
 
 **Purpose:** Determine whether a requirement or claim expresses one independently assessable obligation or conflates several.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Requirement and claim statements; conjunctions/disjunctions; actors; modalities; acceptance conditions; source structure.
 
 **Operations:** Identify conjunctions, hidden alternatives, compound actors, mixed modalities and independent acceptance conditions; split only in the assessment representation and preserve source identity. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Atomicity assessment mapping each independently testable obligation to the original compound statement without changing source text.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** If decomposition changes meaning or no unique decomposition exists, retain the original as compound and mark assessment unresolved.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Show that each extracted obligation maps back to the exact source span and that recombination preserves the original meaning.
 
 ### AL631.07 — Check precondition completeness
 
 **Purpose:** Identify all conditions required before each operation can lawfully and correctly begin.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Operation definitions; data dependencies; state requirements; authority rules; environment and resource assumptions.
 
 **Operations:** For each operation derive required input availability, state, authority, environment, validity and resource premises from its own semantics; compare them with explicit preconditions and mark inferred premises as unresolved. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Precondition matrix per operation, including explicit, inherited, inferred and missing premises with authority and validity.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** A missing mandatory precondition blocks the affected operation; inferred premises cannot be promoted to explicit requirements.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** For each operation, trace every required premise to a source contract or report it as unsupported; no required input is left implicit.
 
 ### AL631.08 — Check postcondition precision
 
 **Purpose:** Determine whether each operation defines an observable result and the exact conditions under which it is guaranteed.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Operation semantics; declared outputs; state variables; completion/error statuses; observable acceptance criteria.
 
 **Operations:** Map every operation to output state, preserved facts, changed facts, uncertainty, side effects and completion status; reject vague outcomes without observable acceptance criteria. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Postcondition record specifying returned values, state delta, preserved properties, side effects, uncertainty and completion semantics.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** If the resulting state cannot be observed or completion is ambiguous, mark the operation incomplete rather than guessing its intended result.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Execute a paper-level state comparison from pre-state to post-state and verify each promised output has an observable predicate.
 
 ### AL631.09 — Reconstruct control flow and branch coverage
 
 **Purpose:** Determine whether every decision branch, alternative, default and exception path is explicitly represented.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Decision predicates; branch labels; defaults; exception branches; unknown-input semantics; priority rules.
 
 **Operations:** Reconstruct directed control flow from source operations and conditions; enumerate branch predicates and their complements; identify missing, overlapping, contradictory and unreachable branches. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Branch truth table with guard coverage, overlaps, complements, unknown cases and resulting operation IDs.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Overlapping conflicting guards or missing required branches produce blocking findings; unknown values cannot silently select default unless specified.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Enumerate the predicate domain or declared partition and show each admissible case maps to exactly the specified disposition.
 
 ### AL631.10 — Assess state-transition reachability
 
 **Purpose:** Determine whether declared states can be entered and exited through permitted transitions.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Initial-state definitions; state catalogue; transition guards; transition effects; terminal-state requirements; environment model.
 
 **Operations:** Construct an assessment-local transition relation from declared operations; evaluate reachability from admissible initial states and reachability of required terminal states; retain witness paths or counterexamples. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Reachability report containing reachable/unreachable states, witness paths, dead ends and assumptions that constrain the model.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Do not infer reachability when transition or environment semantics are incomplete; label bounded search separately from exhaustive analysis.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Reproduce each witness path transition by transition and provide a reasoned unreachable-state result only under complete declared semantics.
 
 ### AL631.11 — Assess termination and progress
 
 **Purpose:** Determine whether loops, retries, waits and recursive calls have defensible stopping or progress conditions.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Loop and recursion definitions; retry policies; timeout events; fairness assumptions; progress measures; terminal conditions.
 
 **Operations:** Inspect ranking/progress arguments, bounded retries, fairness assumptions, timeout semantics and stop conditions; distinguish termination proof, bounded termination, conditional progress and unknown. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Termination classification for each repetitive construct: proven, bounded, conditional-progress, nonterminating counterexample or unknown.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** If no valid exit/progress argument exists, withhold termination claims and identify the unbounded path or missing premise.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Check the proposed ranking measure decreases under every loop iteration or verify the exact bound and all exit conditions.
 
 ### AL631.12 — Check invariant initiation and preservation
 
 **Purpose:** Determine whether each declared invariant holds initially and remains true after every applicable transition.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Invariant statements; admissible initial states; transition relation; exception and recovery transitions; scope restrictions.
 
 **Operations:** For each invariant test initial-state establishment, transition preservation, scope, owner and assumptions; identify the first transition that can violate it; do not silently strengthen the invariant. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Invariant assessment showing initiation, preservation by transition class, counterexample paths and uncovered transitions.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** A failed initiation or preservation obligation is a confirmed defect under the model; incomplete transition coverage remains unresolved.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** For every applicable transition class, verify invariant preservation from a state satisfying the invariant; retain a concrete violating trace when false.
 
 ### AL631.13 — Classify internal contradictions
 
 **Purpose:** Identify incompatible claims within one procedure or across its explicitly declared local sections.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Candidate predicate pairs; entity identity; temporal intervals; contexts; modalities; quantifiers; source provenance.
 
 **Operations:** Compare predicates only after aligning entity, time, context, modality, quantifier and scope; classify true contradiction separately from different contexts, uncertainty, revision history and underspecification. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Contradiction classification distinguishing logical conflict, apparent conflict, contextual difference, revision history and underspecification.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Do not label statements contradictory until identity, time, context, modality, quantifier and scope have been aligned.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Provide a satisfying interpretation for apparent conflicts or a concrete unsatisfiable pair/model for confirmed contradiction.
 
 ### AL631.14 — Trace assumption dependencies
 
 **Purpose:** Determine which assumptions support each operation, invariant, branch and conclusion.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Assumption statements; canonical owner records; evidence references; validity windows; dependent operations and claims.
 
 **Operations:** Trace declared and inferred assumptions to dependent units; verify authority, scope, validity and support references; identify orphan assumptions and unsupported dependency chains without revising beliefs. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Assumption-to-dependent-unit map with authority, scope, validity, support and unresolved discharge status.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Ownerless, expired, self-supporting or unsupported assumptions remain unresolved and block only their dependent claims.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Trace every assumption to an authoritative source and every dependent conclusion back to the assumption without circular support.
 
 ### AL631.15 — Check causal and ordering claims
 
 **Purpose:** Determine whether stated order and causal dependencies are justified by the procedure's own premises.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Event/operation ordering; temporal relations; causal claims; mechanisms; interventions; concurrency semantics.
 
 **Operations:** Separate temporal precedence, correlation, causal claim and intervention claim; inspect required predecessor conditions, concurrency and ordering guarantees; flag causal edges without evidence or mechanism. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Causal/order classification with separately typed precedence, correlation, causal and intervention edges.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Remove no source claims; downgrade unsupported causal interpretation to unresolved rather than converting it into mere sequence.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** For every causal edge, identify the mechanism/evidence and rule out that the conclusion rests only on temporal precedence.
 
 ### AL631.16 — Check temporal and resource feasibility
 
 **Purpose:** Determine whether declared deadlines, waits, capacities and budgets are mutually feasible.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Clock definitions; deadlines; duration bounds; resource capacities; concurrency; contention; allocation constraints.
 
 **Operations:** Compose local time and resource constraints using explicit units, clock domains, concurrency and contention; calculate only where semantics are complete; otherwise preserve an open feasibility obligation. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Feasibility calculation or explicit unresolved bound, preserving clock domains, units, shared-resource accounting and assumptions.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Incompatible clocks/units or missing contention semantics block numeric conclusions; do not invent conversion factors or resource availability.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Recompute each composed bound from the declared operands and show no shared resource is counted twice.
 
 ### AL631.17 — Check nondeterminism and environment closure
 
 **Purpose:** Determine whether the procedure accounts for external inputs and permitted nondeterministic outcomes.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Environment boundary; external actors/services; input domains; nondeterministic choices; event assumptions; residual risks.
 
 **Operations:** Enumerate environmental actors, events, input ranges and nondeterministic choices; compare them with declared boundary and branches; expose omitted cases without inventing environmental behavior. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Environment inventory mapping each external influence to a declared model element or explicit residual obligation.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** An omitted material actor, service or input class leaves the relevant guarantee incomplete; no default environment behavior is fabricated.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Compare the model boundary against every external dependency referenced by operations and demonstrate coverage or a recorded residual.
 
 ### AL631.18 — Check failure and recovery completeness
 
 **Purpose:** Determine whether each failure mode has an observable detection, safe disposition and recoverable path where recovery is claimed.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Failure taxonomy; detection predicates; immediate state; retry/rollback/compensation contracts; idempotency; escalation authority.
 
 **Operations:** For every operation identify failure trigger, detection evidence, immediate state, containment, retry/rollback/compensation rule, terminal disposition and escalation owner; verify recovery does not violate prior invariants. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Failure/recovery matrix connecting trigger, detection, containment, recovery action, terminal state and invariant checks.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** If recovery repeats an unsafe effect, violates an invariant or has no terminal disposition, mark recovery defective; do not propose an automatic repair.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Walk each failure path from trigger to terminal state and verify every recovery transition respects authority and invariants.
 
 ### AL631.19 — Check information preservation across transformations
 
 **Purpose:** Determine whether each transformation preserves information required by downstream operations and claims.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Source and destination representations; transformation function; precision; labels; uncertainty; provenance; downstream requirements.
 
 **Operations:** Compare source and destination semantics, precision, units, labels, provenance, uncertainty and loss model; identify irreversible transformations and downstream obligations that depend on discarded information. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Transformation-loss ledger mapping preserved, changed and discarded information to downstream dependent claims.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** If transformation semantics or loss bounds are unknown, dependent conclusions remain unresolved; do not assume losslessness.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Compare each relevant field before and after transformation and verify every discarded property is excluded from downstream guarantees.
 
 ### AL631.20 — Check side effects and authority boundaries
 
 **Purpose:** Determine whether operations that affect external state are explicitly distinguished from read-only reasoning.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Operation list; effect classification; target identity; authority/consent references; idempotency; reversibility and outcome semantics.
 
 **Operations:** Classify every operation by effect class; trace authority, consent, target, preconditions, idempotency, reversibility and outcome evidence; never authorize or execute an effect. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Side-effect register distinguishing read-only, internal-state mutation and external effect, with authority and reversibility constraints.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** An unbound or out-of-scope effect is a blocking authority finding; AL-631 records but never grants permission.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Verify every state-changing operation is classified and that no external effect is hidden inside a nominally read-only step.
 
 ### AL631.21 — Check evidence and uncertainty semantics
 
 **Purpose:** Determine whether confidence, evidence strength and conclusion modality are preserved throughout the procedure.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Evidence artifacts; source methods; populations; dates; dependence; uncertainty; claim predicates and modalities.
 
 **Operations:** Bind each evidentiary claim to source, method, population, scope, independence, freshness and uncertainty; compare conclusion strength with admissible premises; do not convert absence of evidence into evidence of absence. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Evidence-to-claim matrix with admissibility references, uncertainty bounds, freshness and independence caveats.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Missing, correlated, stale or scope-mismatched evidence cannot support a stronger claim; absence remains distinct from negative evidence.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Reconstruct each claim's evidence path and verify the conclusion's modality and scope do not exceed the supporting evidence.
 
 ### AL631.22 — Check context and applicability envelope
 
 **Purpose:** Determine where the procedure is valid and which context changes invalidate that applicability.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Declared domain; actors; environment; operating conditions; exclusions; lifecycle; validity interval; intended consumer use.
 
 **Operations:** Extract domain, actor, environment, operating conditions, exclusions, assumptions, lifecycle and validity interval; compare intended use to declared envelope and record unbounded context dimensions. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Applicability profile and comparison result for the proposed use, including explicit out-of-envelope dimensions.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Out-of-envelope use is marked unsupported; missing context does not default to the most permissive profile.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Compare each required operating condition with the intended-use context and show every restriction is carried to the consumer.
 
 ### AL631.23 — Assess human/manual executability
 
 **Purpose:** Determine whether a competent human can execute the documented algorithm without oral explanation or hidden knowledge.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Procedure text; referenced definitions and materials; executor profile; available instruments/data; expected task outcome.
 
 **Operations:** Perform a paper-walkthrough using only referenced artifacts; record every ambiguous instruction, missing datum, unobservable test, implicit choice and dead end; preserve the exact step where execution stops. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Time-ordered paper walkthrough recording inputs, choices, observations, intermediate states, blockers and completion status.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** A step requiring undocumented oral knowledge, unavailable data or unobservable choice blocks manual executability for that profile.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** A second competent reader can reproduce the walkthrough from the same artifacts and obtain the same branch choices or the same documented ambiguity.
 
 ### AL631.24 — Assess implementation correspondence
 
 **Purpose:** Determine whether an implementation claims to realize the same procedure and whether semantic differences are visible.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Pinned source procedure; implementation revision; interface/data models; tests; mappings; change history.
 
 **Operations:** Compare source procedure, implementation revision, data model, branch behavior, failure semantics and tests; map each source operation to implementation evidence; do not infer conformance from names or passing examples. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Source-to-implementation correspondence matrix with matched, divergent, absent and unverified operations/branches.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** A name match or passing nominal test cannot resolve missing semantic mapping; divergences remain explicit and block conformance claims.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** For each mapped operation, compare inputs, outputs, branches, state effects, failures and constraints across exact versions.
 
 ### AL631.25 — Assess change impact and stale assessments
 
 **Purpose:** Determine which findings become invalid when a procedure, dependency, definition or environment changes.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Prior assessment manifest; current source and dependency revisions; canonical change-impact references; finding dependency map.
 
 **Operations:** Compare pinned and current revisions; use canonical dependency/change-impact owners to identify affected findings; invalidate only dependent assessments and preserve unaffected findings with their original validity envelope. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Finding invalidation set separating affected, unaffected and indeterminate findings with reasons and version references.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** If dependency closure is incomplete, mark the potentially affected subset unresolved; never reuse an obsolete finding as current.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Demonstrate the change path for every invalidated finding and prove that each retained finding's pinned inputs remain unchanged.
 
 ### AL631.26 — Assess coverage and traceability closure
 
 **Purpose:** Determine whether every normative statement is linked to an operation, verification obligation and evidence disposition.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** Normative claims; operations; branches; verification obligations; evidence; consumer restrictions; source traceability.
 
 **Operations:** Build assessment-local bidirectional traceability from purpose/claims to steps, branches, outputs, tests/evidence and findings; enumerate orphan requirements, untested operations and evidence without a target claim. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Bidirectional coverage matrix identifying orphan claims, uncovered operations, evidence without claims and missing consumer restrictions.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Any uncovered mandatory statement or operation blocks completeness; incomplete inventory is not reported as full coverage.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** Traverse claim-to-operation-to-evidence and reverse evidence-to-claim links; reconcile all items against the pinned source inventory.
 
 ### AL631.27 — Issue bounded integrity assessment
 
 **Purpose:** Produce a challengeable, read-only disposition that distinguishes established defects from unknowns and unperformed checks.
 
-**Inputs:** Pinned procedure artifact and source spans; declared scope; linked canonical definitions/contracts; assessment profile; relevant owner-native evidence and receipts.
+**Inputs:** All findings; their statuses and source spans; coverage and method manifests; owner-routing references; consumer use request.
 
 **Operations:** Aggregate finding references without erasing their distinct statuses; report scope, artifact digest, method, coverage, counterexamples, unresolved obligations, limitations and owner routing; never edit or certify the assessed procedure. Preserve every source span, input digest, interpretation and unresolved premise. Do not edit the assessed artifact or create a competing canonical owner.
 
-**Output:** A typed finding set and procedure-specific assessment record, bound to the exact target revision.
+**Output:** Bounded integrity receipt with disposition, scope, digest, coverage, unresolved obligations, limitations and challenge references.
 
-**Failure and recovery:** If identity, semantics, source spans or required owner references cannot be resolved, stop only the affected obligation and mark it UNRESOLVED or NOT_ASSESSABLE. Preserve completed independent findings; request the missing canonical artifact or owner disposition. Never fill gaps by assumption.
+**Failure and recovery:** Conflicting finding statuses, missing required coverage or unresolved identity blocks a supported disposition; preserve all underlying findings.
 
-**Verification obligation:** A second reader must be able to reproduce the finding from the same pinned source, assessment inputs and stated method; a counterexample must identify its initial conditions, transition path and violated property.
+**Verification obligation:** An independent reviewer reconstructs the disposition from the receipt and linked findings without relying on assessor memory or hidden state.
 
 ## 9. Assessment order and dependencies
 
