@@ -1,7 +1,7 @@
 # AL-AR04-272-89 — Independent Multi-Process Verification and Worker-Lifecycle Attestation
 
 **Version:** 1.0.0  
-**Status:** SPECIFICATION AUTHORED; implementation NOT_STARTED; PHP lint/runtime NOT_RUN; CI NOT_INVOKED.  
+**Status:** INITIAL TEST HARNESS AND EVIDENCE VERIFIER AUTHORED; execution NOT_RUN; PHP lint/runtime NOT_RUN; CI NOT_INVOKED.  
 **Depends on:** AL-272-84 through AL-272-88, especially the durable owner gate and local SQLite CAS journal.  
 **Invariant:** ITHINK_NO_SIMPLIFICATION = TRUE.
 
@@ -324,12 +324,13 @@ Create a portable, hash-bound experiment dossier; record reviewer and unresolved
 
 ## 13. Implementation boundary
 
-The first implementation should add only:
-- a multi-process integration harness using a persistent SQLite file;
-- deterministic barrier and crash-injection helpers restricted to tests;
-- a topology manifest and result collector;
-- a typed supervisor-evidence interface and verifier contract, initially with a test-only fixture adapter;
-- a capability declaration field for adapters, defaulting to UNKNOWN.
+The initial implementation now adds:
+- `AGI_php/tests/al272_89_owner_gate_multiprocess.php` — independent PHP worker orchestration against a persistent SQLite file, readiness barrier, device/inode identity check and one-winner assertion;
+- `AGI_php/tests/al272_89_owner_gate_worker.php` — isolated worker process with its own PDO connection and fail-closed SQLite contention classification;
+- `AGI_php/src/Analysis/SupervisorTerminationEvidenceVerifier.php` — typed, HMAC-authenticated evidence verifier bound to process, host, boot and exact gate journal identity;
+- `AGI_php/tests/al272_89_supervisor_evidence_verifier.php` — ten authored evidence-verifier assertions.
+
+The first multi-process harness currently exercises DELETE journal mode and configurable worker counts 2/4/8 by default (up to 32). WAL, injected crash boundaries, production supervisor integration and adapter capability declarations remain unimplemented.
 
 Do not implement automatic lease expiry, cross-host locking, a new database, a new retry loop, or a remote-fencing claim without an owner-specific contract.
 
@@ -338,9 +339,10 @@ Do not implement automatic lease expiry, cross-host locking, a new database, a n
 - Architecture procedures: 22.
 - Invariants: 38.
 - EXP-213: 56 planned scenarios, NOT_STARTED.
-- Multi-process harness: NOT_IMPLEMENTED.
-- Supervisor evidence verifier: NOT_IMPLEMENTED.
-- Adapter capability declarations: NOT_IMPLEMENTED.
+- Multi-process harness: IMPLEMENTED, NOT_RUN (DELETE mode only).
+- Supervisor evidence verifier: IMPLEMENTED, NOT_RUN (HMAC test trust registry; no production key management).
+- Supervisor integration: NOT_IMPLEMENTED.
+- WAL / crash injection / adapter capability declarations: NOT_IMPLEMENTED.
 - PHP lint/runtime: NOT_RUN.
 - Multi-process race execution: NOT_RUN.
 - GitHub Actions / CI: NOT_INVOKED.
