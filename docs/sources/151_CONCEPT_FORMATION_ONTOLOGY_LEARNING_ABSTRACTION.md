@@ -27,7 +27,7 @@ These traditions address different questions. Cognitive psychology studies how c
 15. Guarino, N. & Welty, C. (2002). Evaluating ontological decisions with OntoClean. *Communications of the ACM*, 45(2), 61–65. https://doi.org/10.1145/503124.503150
 16. Baader, F., Calvanese, D., McGuinness, D. L., Nardi, D. & Patel-Schneider, P. F. (eds.) (2003). *The Description Logic Handbook: Theory, Implementation, and Applications*. Cambridge University Press.
 17. Gómez-Pérez, A., Fernández-López, M. & Corcho, O. (2004). *Ontological Engineering: With Examples from the Areas of Knowledge Management, e-Commerce and the Semantic Web*. Springer. https://doi.org/10.1007/978-1-85233-551-9
-18. Cimiano, P. (2006). *Ontology Learning and Population from Text: Algorithms, Evaluation and Applications*. Springer. https://doi.org/10.1007/3-540- joy
+18. Cimiano, P. (2006). *Ontology Learning and Population from Text: Algorithms, Evaluation and Applications*. Springer. (Springer monograph; publisher bibliographic record to be verified before formal citation)
 19. Khadir, A. C., Aliane, H. & Guessoum, A. (2021). Ontology learning: Grand tour and challenges. *Computer Science Review*, 39, 100339. https://doi.org/10.1016/j.cosrev.2020.100339
 20. Ji, S., Pan, S., Cambria, E., Marttinen, P. & Yu, P. S. (2022). A survey on knowledge graphs: Representation, acquisition, and applications. *IEEE Transactions on Neural Networks and Learning Systems*, 33(2), 494–514. https://doi.org/10.1109/TNNLS.2021.3070843
 21. Hogan, A. et al. (2021). Knowledge graphs. *ACM Computing Surveys*, 54(4), Article 71. https://doi.org/10.1145/3447772
