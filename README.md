@@ -700,3 +700,7 @@ README roadmap registration
 
 ## AL-AR04-562 — Unified Knowledge Revision and Epistemic Consistency
 - [AL-AR04-562 — ревизия знаний и разрешение противоречий](docs/architecture/00AR-04_AL-AR04-562_UNIFIED_KNOWLEDGE_REVISION_CONTRADICTION_RESOLUTION_EPISTEMIC_CONSISTENCY.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-562 (120 сценариев, все NOT_STARTED), Research 150 (24 источника). L1 documentary specification; depends on AL-561.
+
+
+## AL-AR04-563 — Unified Knowledge Abstraction and Concept Formation
+- [AL-AR04-563 — формирование понятий и иерархическая модель мира](docs/architecture/00AR-04_AL-AR04-563_UNIFIED_KNOWLEDGE_ABSTRACTION_CONCEPT_FORMATION_HIERARCHICAL_WORLD_MODELING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-563 (120 сценариев, все NOT_STARTED), Research 151 (26 источников). L1 documentary specification; depends on AL-562.
