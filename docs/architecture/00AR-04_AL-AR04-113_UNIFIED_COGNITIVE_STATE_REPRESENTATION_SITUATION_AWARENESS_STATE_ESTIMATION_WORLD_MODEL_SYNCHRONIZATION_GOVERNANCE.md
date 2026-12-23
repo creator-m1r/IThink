@@ -1233,3 +1233,8 @@ AL-113 remains owner of entity hypotheses, temporal state estimation, coordinate
 ## AL-514 interface contract — context-dependent property significance
 
 AL-113 remains owner of ContextModel, SituationModel, state estimation, temporal validity, system/environment state, coordinate frames and World Model synchronization. AL-514 consumes exact context/state snapshots and binds properties to their declared operating conditions; it does not create or estimate context, fill missing state values, detect context changes independently or write WorldState. Any material context/state revision invalidates dependent AL-514 assessments and is signaled through the existing owner/change-governance route.
+
+
+## AL-527 interface — decisions over canonical world state
+
+AL-527 consumes revision-pinned canonical state and temporal context from AL-113. A selected alternative never mutates canonical facts. Decision premises reference the exact world-state revision and evidence cutoff used; counterfactual and simulated outcomes remain hypothetical.
