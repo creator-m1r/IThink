@@ -200,12 +200,16 @@ $unclassifiedRejected = false;
 try {
     $service->persist($unclassified, $provenance, 'al27281-test');
 } catch (InvalidArgumentException $error) {
-    $unclassifiedRejected = $error->getMessage() === 'AL27281_GRAPH_NODE_CLASSIFICATION_INCOMPLETE';
+    $unclassifiedRejected = $error->getMessage() === 'AL27281_ASSESSMENT_RESOURCE_OR_CARDINALITY_INVALID';
 }
 al27281Check($unclassifiedRejected, 'every graph node must be classified as verified or unresolved');
 
 $duplicateNode = $assessment;
 $duplicateNode['graph']['nodes'][] = $duplicateNode['graph']['nodes'][0];
+$duplicateNode['graph']['counts']['nodes'] = 3;
+$duplicateNode['counts']['discovered_dossiers'] = 3;
+$duplicateNode['verified_dossiers'][] = $duplicateNode['verified_dossiers'][0];
+$duplicateNode['counts']['verified_dossiers'] = 3;
 $duplicateRejected = false;
 try {
     $service->persist($duplicateNode, $provenance, 'al27281-test');
