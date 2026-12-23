@@ -160,12 +160,13 @@ function al27293WriteReceipt(PDO $pdo, string $scenario): void
     ]);
 }
 
-function al27293MarkerAndWait(string $markerPath, string $phase): never
+function al27293MarkerAndWait(string $markerPath, string $phase, string $journalMode): never
 {
     $payload = json_encode([
         'phase' => $phase,
         'pid' => getmypid(),
         'database_path' => realpath(dirname($markerPath) . '/memory.sqlite'),
+        'journal_mode' => $journalMode,
         'marker_created_at' => gmdate('Y-m-d\TH:i:s\Z'),
     ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
     if (file_put_contents($markerPath, $payload, LOCK_EX) === false) {
@@ -182,25 +183,27 @@ try {
         PDO::ATTR_TIMEOUT => 5,
     ]);
     $pdo->exec('PRAGMA busy_timeout = 5000');
+    $pdo->exec('PRAGMA synchronous = FULL');
+    $journalMode = strtoupper((string) $pdo->query('PRAGMA journal_mode')->fetchColumn());
     $pdo->beginTransaction();
 
     al27293WriteRevision($pdo, 'crash-record-a', ['value' => 2, 'recovery_test' => 'committed'], 'AL27293_CRASH_FIXTURE_A');
 
     if ($mode === 'AFTER_FIRST_WRITE') {
-        al27293MarkerAndWait($markerPath, 'FIRST_WRITE_STAGED_INSIDE_UNCOMMITTED_SQLITE_TRANSACTION');
+        al27293MarkerAndWait($markerPath, 'FIRST_WRITE_STAGED_INSIDE_UNCOMMITTED_SQLITE_TRANSACTION', $journalMode);
     }
 
     al27293WriteRevision($pdo, 'crash-record-b', ['value' => 2, 'recovery_test' => 'committed'], 'AL27293_CRASH_FIXTURE_B');
     al27293WriteReceipt($pdo, $mode);
 
     if ($mode === 'AFTER_ALL_WRITES_BEFORE_COMMIT') {
-        al27293MarkerAndWait($markerPath, 'ALL_WRITES_AND_RECEIPT_STAGED_BEFORE_SQLITE_COMMIT');
+        al27293MarkerAndWait($markerPath, 'ALL_WRITES_AND_RECEIPT_STAGED_BEFORE_SQLITE_COMMIT', $journalMode);
     }
 
     $pdo->commit();
 
     if ($mode === 'AFTER_COMMIT_BEFORE_ACK') {
-        al27293MarkerAndWait($markerPath, 'SQLITE_COMMIT_RETURNED_BEFORE_CALLER_ACKNOWLEDGEMENT');
+        al27293MarkerAndWait($markerPath, 'SQLITE_COMMIT_RETURNED_BEFORE_CALLER_ACKNOWLEDGEMENT', $journalMode);
     }
 
     fwrite(STDOUT, json_encode(['status' => 'WORKER_COMPLETED', 'mode' => $mode, 'pid' => getmypid()], JSON_THROW_ON_ERROR) . PHP_EOL);
