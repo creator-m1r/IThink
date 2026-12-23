@@ -395,3 +395,79 @@ AL-526 is not a separate executive agent, independent world model, autonomous au
 
 ## 17. Operational procedures
 
+
+**AL526.01 — Register candidate goal.** Capture origin, exact source, inferred/explicit status, beneficiary, authority basis, desired outcome and time context.
+
+**AL526.02 — Clarify goal intent.** Resolve ambiguity in target, scope, non-goals, stakeholder, acceptable trade-offs and requested autonomy.
+
+**AL526.03 — Operationalize success criteria.** Translate desired outcome into observable acceptance conditions, measurement method, tolerance and evidence requirement.
+
+**AL526.04 — Qualify goal authority.** Check user instruction, policy, domain ownership, consent, delegated scope and conflicting higher-authority constraints.
+
+**AL526.05 — Classify goal type.** Identify achievement, maintenance, avoidance, epistemic, learning, exploratory, commitment, recovery or meta-goal functions.
+
+**AL526.06 — Assess goal feasibility.** Evaluate known initial state, capability, resources, time horizon, dependencies and unresolved feasibility questions.
+
+**AL526.07 — Detect goal conflicts.** Find incompatible desired states, resource competition, authority conflicts and contradictory constraints.
+
+**AL526.08 — Prioritize active goals.** Apply hard ordering rules and expose separate urgency, safety, deadline, dependency, benefit, cost and preference dimensions.
+
+**AL526.09 — Create goal lifecycle record.** Assign identity, revision, owner, status, review cadence, expiry, cancellation and supersession semantics.
+
+**AL526.10 — Decompose goal into subgoals.** Use backward acceptance analysis, means–ends reasoning, task methods and forward state prediction.
+
+**AL526.11 — Construct dependency graph.** Represent prerequisites, temporal order, alternatives, shared resources, exclusions and evidence dependencies.
+
+**AL526.12 — Detect dependency cycles.** Identify cycles and require an explicit iterative convergence or termination rule.
+
+**AL526.13 — Define task completion contracts.** Specify inputs, preconditions, expected outputs, evidence, resource envelope, failure and stop conditions.
+
+**AL526.14 — Select decomposition stopping point.** Stop when work is actionable and monitorable or requires external expert/user decision.
+
+**AL526.15 — Register plan assumptions.** Link each critical assumption to source, state snapshot, uncertainty, validity scope and revalidation trigger.
+
+**AL526.16 — Generate candidate plans.** Construct linear, partial-order, hierarchical, conditional, contingent or policy-based alternatives as appropriate.
+
+**AL526.17 — Check plan preconditions.** Verify each step's preconditions against current qualified state or mark them unresolved.
+
+**AL526.18 — Predict plan effects.** Use AL-522 causal semantics and AL-523 dynamic models; preserve uncertainty and model applicability.
+
+**AL526.19 — Estimate plan resources.** Estimate time, compute, memory, tools, money, human attention, physical resources and risk separately.
+
+**AL526.20 — Evaluate plan admissibility.** Reject plans violating hard constraints, authorization, privacy, safety, legal or resource boundaries.
+
+**AL526.21 — Compare admissible plans.** Expose goal coverage, cost, deadline, robustness, reversibility, uncertainty, impact and trade-offs.
+
+**AL526.22 — Perform plan sensitivity analysis.** Vary uncertain state, duration, cost, model parameters and preferences to identify brittle assumptions.
+
+**AL526.23 — Allocate metareasoning effort.** Estimate whether more search, simulation, retrieval, consultation or information acquisition could change the decision.
+
+**AL526.24 — Select plan and record rationale.** Record selected alternative, decision context, rejected candidates, assumptions and unresolved uncertainty.
+
+**AL526.25 — Create scoped intention.** Record commitment, owner, goal/plan version, trigger, review date, expiry and cancellation conditions.
+
+**AL526.26 — Prepare authorization request.** Specify exact consequential action, target, scope, parameters, risks, reversibility and approving authority.
+
+**AL526.27 — Schedule executive task focus.** Allocate active cognitive context, priority and resource budget while preserving competing goals.
+
+**AL526.28 — Manage task switch.** Record trigger, switching cost, suspended state, urgency and resumption requirements.
+
+**AL526.29 — Handle interruption.** Capture checkpoint, current state, in-flight work, dependencies, reservations and safe pause conditions.
+
+**AL526.30 — Resume suspended plan.** Revalidate state freshness, assumptions, permissions, deadline, resources and dependencies before continuation.
+
+**AL526.31 — Monitor plan execution.** Compare step state, expected effects, observations, resource use, deadlines and acceptance progress.
+
+**AL526.32 — Classify plan deviation.** Distinguish state change, failed precondition, action failure, model error, timing, resource, observation and goal change.
+
+**AL526.33 — Generate repair or replanning options.** Preserve completed work, refresh state, revise affected dependencies and produce bounded alternatives.
+
+**AL526.34 — Verify goal outcome.** Check original acceptance criteria against qualified outcome evidence, not merely task completion markers.
+
+**AL526.35 — Consolidate goal lessons.** Send approved episodes, plan lineage, deviations and reusable procedures to AL-525 with provenance.
+
+**AL526.36 — Audit goal and plan lifecycle.** Report origins, authority, versions, decisions, execution evidence, resource use, interruptions and unresolved conditions.
+
+## 18. Maturity and verification boundary
+
+AL-526 is an L1 documentary architecture specification. Invariants and scenarios are proposed assurance obligations, not runtime evidence. No goal planner, scheduling engine, execution engine, SQL schema/migration, autonomous external-action system, runtime integration, CI or GitHub Actions validation is claimed or introduced.
