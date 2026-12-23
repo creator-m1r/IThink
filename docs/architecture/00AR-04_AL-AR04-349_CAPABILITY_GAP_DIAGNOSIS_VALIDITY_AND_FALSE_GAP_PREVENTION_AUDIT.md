@@ -399,7 +399,6 @@ Reproduce verdict from pinned evidence and policy; unresolved alternatives force
 - **INV349-42:** Canonical gap, skill, instrument, learning-plan and runtime records remain immutable.
 - **INV349-43:** Identical pinned inputs and policies produce deterministic audit verdicts.
 - **INV349-44:** Audit receipt distinguishes diagnosis warrant from canonical capability status.
-- **INV349-45:** Only canonical owners may accept findings and change capability/gap lifecycle.
 
 ## 11. Временные read-only projections
 
