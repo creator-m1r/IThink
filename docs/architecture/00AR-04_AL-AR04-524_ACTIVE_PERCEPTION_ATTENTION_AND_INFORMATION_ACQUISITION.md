@@ -462,3 +462,8 @@ AL-526 identifies decision-relevant information gaps in goals/plans and submits 
 ## AL-527 interface — information requests during deliberation
 
 AL-527 identifies which uncertainty could change a choice and submits a bounded information request to AL-524. AL-524 retains attention and acquisition method/source selection. Decision urgency cannot bypass privacy, access, cost or authorization constraints.
+
+
+## AL-528 interface — targeted information acquisition
+
+AL-528 identifies observations that could discriminate between error explanations and requests them through AL-524. AL-524 retains attention allocation, source/sensor selection and acquisition governance. A learning objective cannot bypass consent, privacy, licensing, resource or action authorization constraints.
