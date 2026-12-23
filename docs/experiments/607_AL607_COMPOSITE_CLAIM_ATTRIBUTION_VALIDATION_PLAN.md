@@ -1,6 +1,6 @@
 # EXP-607 — Composite claim attribution and derivation-lineage validation plan
 
-**Parent:** AL-AR04-607. **Procedures:** 36. **Scenarios:** 144. **Execution status:** all NOT_STARTED. **Maturity:** L1 documentary validation plan.
+**Parent:** AL-AR04-607. **Procedures:** 38. **Scenarios:** 152. **Execution status:** all NOT_STARTED. **Maturity:** L1 documentary validation plan.
 
 Every scenario requires immutable source/output fixtures, exact native span locators, source and transformation revisions, actor/tool receipts, language/modality metadata, owner references, access/redaction accounting, expected finding, observed result and unresolved-gap accounting. These are planned scenarios, not executed tests.
 
