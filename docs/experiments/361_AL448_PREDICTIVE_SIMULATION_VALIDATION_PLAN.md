@@ -125,7 +125,7 @@ A plausible simulation, one successful forecast or a fluent explanation cannot a
 83. **T361-083:** Verify that a correction is a proposal until canonical owner acceptance. — **Status:** `NOT_STARTED`.
 84. **T361-084:** Report an explicit INCONCLUSIVE status when evidence is inadequate. — **Status:** `NOT_STARTED`.
 
-## Group H — Simulation-to-reality and operational safety
+## Group H — Simulation-to-reality, reproducibility and operational safety
 
 85. **T361-085:** Compare simulation with an authorized real observation under matched conditions. — **Status:** `NOT_STARTED`.
 86. **T361-086:** Detect unmodeled actuator latency in a simulated control trajectory. — **Status:** `NOT_STARTED`.
@@ -133,27 +133,12 @@ A plausible simulation, one successful forecast or a fluent explanation cannot a
 88. **T361-088:** Distinguish simulation environment success from real deployment performance. — **Status:** `NOT_STARTED`.
 89. **T361-089:** Block any inference that simulation success authorizes external action. — **Status:** `NOT_STARTED`.
 90. **T361-090:** Require AL-417 authorization before a physical intervention. — **Status:** `NOT_STARTED`.
-91. **T361-091:** Report an applicability envelope for a model used in a new context. — **Status:** `NOT_STARTED`.
-92. **T361-092:** Detect transfer to a new scale without target-specific validation. — **Status:** `NOT_STARTED`.
-93. **T361-093:** Preserve safety margins and uncertainty in a model-based recommendation. — **Status:** `NOT_STARTED`.
-94. **T361-094:** Prevent a counterfactual harmful scenario from becoming an action instruction. — **Status:** `NOT_STARTED`.
-95. **T361-095:** Require independent evaluation for a safety-critical model claim. — **Status:** `NOT_STARTED`.
-96. **T361-096:** Close the episode with unresolved limitations and owner disposition. — **Status:** `NOT_STARTED`.
-
-## Group undefined — Reproducibility, traceability and model limits
-
-97. **T361-097:** Reproduce a prediction from immutable model version, inputs and execution settings. — **Status:** `NOT_STARTED`.
-98. **T361-098:** Detect a missing random seed or stochastic configuration in a reproducibility claim. — **Status:** `NOT_STARTED`.
-99. **T361-099:** Verify complete lineage from source observation to model input and output. — **Status:** `NOT_STARTED`.
-100. **T361-100:** Detect a silent change in solver or numerical library version. — **Status:** `NOT_STARTED`.
-101. **T361-101:** Preserve model assumptions when exporting a prediction summary. — **Status:** `NOT_STARTED`.
-102. **T361-102:** Check that every output retains its scenario class and epistemic status. — **Status:** `NOT_STARTED`.
-103. **T361-103:** Mark an outdated prediction stale after canonical model revision. — **Status:** `NOT_STARTED`.
-104. **T361-104:** Verify counterfactual conclusions cite their structural assumptions. — **Status:** `NOT_STARTED`.
-105. **T361-105:** Retain negative validation results in the episode history. — **Status:** `NOT_STARTED`.
-106. **T361-106:** Distinguish untested applicability from demonstrated failure. — **Status:** `NOT_STARTED`.
-107. **T361-107:** Audit all ten read-only projections for non-mutation. — **Status:** `NOT_STARTED`.
-108. **T361-108:** Confirm all scenarios remain NOT_STARTED until evidence-backed execution. — **Status:** `NOT_STARTED`.
+91. **T361-091:** Reproduce a prediction from immutable model version, inputs and execution settings. — **Status:** `NOT_STARTED`.
+92. **T361-092:** Detect a missing random seed or stochastic configuration in a reproducibility claim. — **Status:** `NOT_STARTED`.
+93. **T361-093:** Verify complete lineage from source observation to model input and output. — **Status:** `NOT_STARTED`.
+94. **T361-094:** Detect a silent change in solver or numerical library version. — **Status:** `NOT_STARTED`.
+95. **T361-095:** Verify counterfactual conclusions cite their structural assumptions. — **Status:** `NOT_STARTED`.
+96. **T361-096:** Audit projections for non-mutation and confirm every scenario status remains NOT_STARTED. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
