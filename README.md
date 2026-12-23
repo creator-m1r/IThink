@@ -1914,3 +1914,14 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-413 governs knowledge formation/revision; AL-414 constructs source-linked semantic interpretations and submits candidate knowledge to AL-413.
 - AL-414 does not claim subjective consciousness, world-truth certification, professional diagnosis or autonomous high-consequence decisions.
 - Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-415 — Unified Logical, Causal & Counterfactual Reasoning
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-415_UNIFIED_LOGICAL_CAUSAL_AND_COUNTERFACTUAL_REASONING.md`.
+- 36 algorithms AL415.01–AL415.36; 50 invariants INV415-01–INV415-50; 10 transient read-only projections; EXP-328 contains 84 authored scenarios T328-001–T328-084.
+- Research dossier 114: structural causal models, causal identification, counterfactual reasoning, NASA decision analysis and NIST AI RMF.
+- Scope: explicit premise and proof management, deductive/defeasible reasoning, argumentation, problem decomposition, causal graphs, intervention and counterfactual analysis, simulation, sensitivity and replayable reasoning.
+- Non-duplication: AL-413 governs knowledge evolution; AL-414 semantic understanding; AL-415 derives bounded conclusions and submits candidate knowledge to AL-413.
+- No autonomous high-consequence decision authority, no causal truth claims from correlation alone, no simulation-as-observation and no claim of subjective consciousness.
+- Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
