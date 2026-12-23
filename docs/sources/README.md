@@ -277,3 +277,5 @@ Research index registration
 | [161_ATTENTION_CONTROL_INFORMATION_SEEKING_ACTIVE_OBSERVATION.md](161_ATTENTION_CONTROL_INFORMATION_SEEKING_ACTIVE_OBSERVATION.md) | Управление вниманием, ценность информации, активное наблюдение, переключение задач и остановка поиска; AL-AR04-573 |
 
 | [162_COGNITIVE_PLANNING_PROSPECTIVE_SIMULATION_ACTION_SELECTION.md](162_COGNITIVE_PLANNING_PROSPECTIVE_SIMULATION_ACTION_SELECTION.md) | Когнитивное планирование, перспективное моделирование, ограниченный поиск, оценка рисков и выбор действий; AL-AR04-574 |
+
+| [163_RUNTIME_ASSURANCE_EXECUTION_MONITORING_OUTCOME_VERIFICATION.md](163_RUNTIME_ASSURANCE_EXECUTION_MONITORING_OUTCOME_VERIFICATION.md) | Runtime assurance, мониторинг исполнения, проверка результата и восстановление; AL-AR04-575 |
