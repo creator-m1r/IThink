@@ -844,3 +844,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Added `AGI_php/tests/al272_90_crash_boundary_classifier.php` with 16 decision scenarios and 2 malformed-input assertions. Authored, NOT_RUN.
 - Added architecture specification `docs/architecture/00AR-04_AL-AR04-272-90_CRASH_BOUNDARY_MATRIX_AND_DURABLE_RECOVERY_EVIDENCE.md` and 40-scenario plan `docs/experiments/214_AL272_90_CRASH_BOUNDARY_RECOVERY_CLASSIFICATION.md`.
 - No integration into the mutating reconciliation service yet; no adapter/network calls; no budget refunds; no CI invocation. PHP lint/runtime and EXP-214 remain NOT_RUN/NOT_STARTED.
+
+
+### AL-272-91 — Read-only recovery evidence assembly
+
+- Added `AGI_php/src/Analysis/AdmissionRecoverySnapshotBuilder.php`: exact gate-pinned immutable intent/outcome reads, content-hash and linkage checks, circuit history inspection, and before/after head comparison to detect concurrent changes during the read window.
+- The builder has no adapter capability and performs no mutation. It never accepts caller-supplied supervisor-verification or human-approval booleans; those remain false until typed evidence integrations exist.
+- Added `AGI_php/tests/al272_91_recovery_snapshot_builder.php` with 16 authored assertions (NOT_RUN).
+- Added architecture specification `docs/architecture/00AR-04_AL-AR04-272-91_TRANSACTIONAL_RECOVERY_EXECUTOR_EVIDENCE_ASSEMBLY.md` and 30-scenario plan `docs/experiments/215_AL272_91_READ_ONLY_RECOVERY_SNAPSHOT_BUILDER.md`.
+- Important limitation: Memory Core currently exposes per-record CAS, not an atomic multi-record transaction. The mutating transactional recovery executor and immutable recovery receipt are therefore DEFERRED; no sequential per-record writes are mislabeled as one transaction.
+- PHP lint/runtime NOT_RUN; EXP-215 NOT_STARTED; CI NOT_INVOKED; no external calls.
