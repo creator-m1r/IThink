@@ -1167,3 +1167,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Строгая граница: AL-028 владеет runtime execution; AL-130/131 — discrepancy diagnosis and hypothesis lifecycle; AL-247/AL-272-37 — prediction, counterfactual simulation and prediction-error learning; AL-272-56/AL-331 — self-model and capability assessment; AL-329 — forecast reliability surveillance; AL-330 — governed model/knowledge revision; AL-336 — explanation fidelity. AL-337 не создаёт причинный движок, prediction evaluator, reward function, learning store, SQL table, не меняет модель/политику/память и не утверждает изменения.
 - Research 36: `docs/sources/36_TEMPORAL_CREDIT_ASSIGNMENT_OUTCOME_ATTRIBUTION_AND_EXPERIENCE_BASED_LEARNING.md`.
 - EXP-249: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-338 — Longitudinal Learning Retention, Interference & Transfer Verification Governance
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-338_LONGITUDINAL_RETENTION_INTERFERENCE_AND_TRANSFER_VERIFICATION_GOVERNANCE.md`.
+- 36 алгоритмов AL338.01–AL338.36; 44 инварианта INV338-01–INV338-44; 10 transient read-only projections; EXP-250 содержит 84 сценария T250-001–T250-084.
+- AL-338 проверяет долговременное сохранение компетенций, различает immediate performance и delayed retention, retrieval failure и canonical loss, proactive/retroactive interference, near/far transfer и многомерные условия переноса. Учитывает exposure, hints, feedback, test-time adaptation, benchmark contamination, subgroup regression and missingness.
+- Границы владельцев: AL-023 — memory consolidation/retrieval/spacing/controlled forgetting; AL-019 — skill lifecycle; AL-216 — human learner retrieval; AL-250 — transferability estimator/calibration; AL-331 — assessment instruments and longitudinal comparability; AL-272-56 — capability/self-model interpretation; AL-330 — governed revision. AL-338 не создаёт memory store, skill registry, scheduler, transfer estimator, optimizer или SQL ledger; не изменяет память/модели/capability.
+- Research 37: `docs/sources/37_LONGITUDINAL_RETENTION_INTERFERENCE_TRANSFER_AND_CONTINUAL_LEARNING_EVALUATION.md`.
+- EXP-250: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests, benchmarks and independent validation не выполнены. GitHub Actions/CI не запускались.
