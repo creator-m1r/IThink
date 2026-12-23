@@ -736,3 +736,7 @@ README roadmap registration
 
 ## AL-AR04-571 — Unified Cognitive Workspace and Distributed Functional Processing
 - [AL-AR04-571 — единое когнитивное пространство, распределённая функциональная обработка и глобальная интеграция информации](docs/architecture/00AR-04_AL-AR04-571_UNIFIED_COGNITIVE_WORKSPACE_DISTRIBUTED_FUNCTIONAL_PROCESSING_GLOBAL_INTEGRATION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-571 (120 сценариев, все NOT_STARTED), Research 159 (28 источников). L1 documentary specification; depends on AL-570.
+
+
+## AL-AR04-572 — Unified Cognitive Perception and Multimodal World Modeling
+- [AL-AR04-572 — единое когнитивное восприятие, мультимодальное моделирование мира и ситуационное понимание](docs/architecture/00AR-04_AL-AR04-572_UNIFIED_COGNITIVE_PERCEPTION_MULTIMODAL_WORLD_MODELING_SITUATED_UNDERSTANDING.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-572 (120 сценариев, все NOT_STARTED), Research 160 (28 источников). L1 documentary specification; depends on AL-571.

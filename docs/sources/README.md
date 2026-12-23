@@ -271,3 +271,5 @@ Research index registration
 | [158_EXECUTIVE_CONTROL_GOAL_DIRECTED_COGNITION_METACOGNITION.md](158_EXECUTIVE_CONTROL_GOAL_DIRECTED_COGNITION_METACOGNITION.md) | Исполнительное управление, целенаправленное мышление, внимание, рабочая память, переключение задач и метакогнитивный контроль; AL-AR04-570 |
 
 | [159_DISTRIBUTED_COGNITION_GLOBAL_WORKSPACE_DISTRIBUTED_SYSTEMS.md](159_DISTRIBUTED_COGNITION_GLOBAL_WORKSPACE_DISTRIBUTED_SYSTEMS.md) | Распределённая когнитивная обработка, нервная система осьминогов, глобальное рабочее пространство, blackboard architecture и распределённые системы; AL-AR04-571 |
+
+| [160_MULTIMODAL_PERCEPTION_CAUSAL_BINDING_WORLD_MODELS.md](160_MULTIMODAL_PERCEPTION_CAUSAL_BINDING_WORLD_MODELS.md) | Мультимодальное восприятие, причинное связывание сигналов, неопределённость, сенсорная калибровка и модели окружающего мира; AL-AR04-572 |
