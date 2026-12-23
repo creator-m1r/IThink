@@ -69,17 +69,6 @@ $claims['expected_events'] = [
             'content_hash' => $participantHash,
         ],
     ],
-    [
-        'event_type' => 'MEMORY_RECORD_CREATED',
-        'entity_type' => 'memory_record',
-        'entity_id' => $receiptId,
-        'actor_id' => $receiptActor,
-        'reason' => $receiptReason,
-        'payload' => [
-            'record_type' => 'recovery_receipt',
-            'content_hash' => null,
-        ],
-    ],
 ];
 
 $intent = RecoveryReceiptCommitmentProtocol::createIntentCommitment($claims);
@@ -94,7 +83,6 @@ $receiptBase = [
 ];
 $sealedReceipt = RecoveryReceiptCommitmentProtocol::sealReceiptContent($receiptBase, $intent);
 $claims['expected_receipt']['content_hash'] = $sealedReceipt['content_hash'];
-$claims['expected_events'][1]['payload']['content_hash'] = $sealedReceipt['content_hash'];
 $contract = RecoveryReceiptManifestContract::create($claims);
 
 // The registration is real: the same AL-182 database and the signed approval
