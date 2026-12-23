@@ -861,3 +861,8 @@ AL-516 may consume actual execution/event ordering only from AL-144 revision-pin
 ## AL-517 interface — adaptation decision trace
 
 AL-144 owns actual internal computation, decision provenance and replay. Each AL-517 diagnosis, probe selection, intervention choice, rejection, update and escalation MUST be traceable to actual runtime events when implemented. A proposed trace schema or planned procedure is not evidence that an event occurred. Replay must preserve source revisions, owner receipts, candidate hypotheses, observed outcomes and the exact delivered explanation.
+
+
+## AL-527 interface — decision provenance and execution boundary
+
+AL-527 records the provenance of deliberation, selection, review and handoff. AL-144 retains ownership of internal-computation and execution provenance. A selected decision is not authorization, an authorization is not execution, and an execution trace is not proof of goal achievement. Consequential actions require separately scoped authority.
