@@ -1008,3 +1008,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Reopens through the production RecoveryReceiptSnapshotReader with three expected event descriptors. Verifies all three event candidates, exact historical revision 2, separately reported current heads, unchanged content hashes, and exact Receipt hash.
 - Added EXP-229 and the AL-AR04-273-05 architecture specification. Requires pdo_sqlite, pcntl, and WAL support. The test fails closed rather than silently degrading to same-process behavior.
 - Runtime NOT_RUN; CI NOT_INVOKED. No runtime pass is claimed. This is not a physical checkpoint interruption or power-loss simulation.
+
+
+## AL-AR04-321 — единое рабочее пространство мышления
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-321_UNIFIED_THOUGHT_WORKSPACE.md`.
+- 40 алгоритмов AL321.01–AL321.40; 50 инвариантов INV321-01–INV321-50; 50 проектных сценариев T321-01–T321-50 в EXP-232; 100 логических типов данных в 5 семействах.
+- Определены workspace/stream/artifact/view/operation/proposal/conflict/checkpoint, scope и ownership, read/write contracts, атомарная публикация, типизированные представления, provenance, reconciliation, deterministic scheduling, resource budgets, checkpoint/recovery/replay и интеграционные контракты AL274/275/307–320.
+- Закреплено: публикация не доказывает истинность; несколько потоков не доказывают параллельное исполнение; shared не означает public; конфликт не удаляет исходные свидетельства; неизвестный внешний исход запрещает слепой повтор; workspace не выдаёт разрешения на действия.
+- Научные и инженерные основания: transactional blackboards (Ensor & Gabbe, IJCAI 1985), cognitive architectures/working memory (Taatgen & Anderson, 2023; Wyble et al., 2025), W3C PROV-DM и PROV Primer. Ограничения аналогий и переноса включены в спецификацию.
+- Статус L1: спецификация и план проверки; EXP-232 имеет статус NOT_STARTED. Реализация, выполнение тестов, benchmark и независимая валидация не заявляются.
