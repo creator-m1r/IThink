@@ -1136,6 +1136,46 @@ no automatic canonical write
 
 no unauthorized background execution
 
+### INV-570-050 — Executive control integrity
+
+goal owner and delegated authority remain distinguishable
+
+### INV-570-075 — Executive control integrity
+
+a goal cannot acquire authority from process priority
+
+### INV-570-100 — Executive control integrity
+
+subgoal completion cannot imply parent completion without predicate evaluation
+
+### INV-570-125 — Executive control integrity
+
+a capability contract cannot grant its own invocation permission
+
+### INV-570-150 — Executive control integrity
+
+a task checkpoint cannot restore expired authorization
+
+### INV-570-175 — Executive control integrity
+
+monitoring thresholds are tied to versioned policy
+
+### INV-570-200 — Executive control integrity
+
+an adaptation cannot change hard constraints
+
+### INV-570-225 — Executive control integrity
+
+process outputs cannot alter the original user request
+
+### INV-570-250 — Executive control integrity
+
+cycle closure cannot discard unresolved high-impact obligations
+
+### INV-570-275 — Executive control integrity
+
+governance review can reconstruct the exact policy and state
+
 ## 2. Read-only views
 
 ### V570-01 — GOAL_HIERARCHY_AND_CONFLICT_REGISTER
