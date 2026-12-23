@@ -122,8 +122,8 @@ try {
 
     $nestedRejected = false;
     try {
-        $memory->transaction(static function () use ($memory): void {
-            $memory->transaction(static fn (): null => null);
+        $memory->transaction(static function (MemoryTransactionContext $tx) use ($memory): void {
+            $memory->transaction(static fn (MemoryTransactionContext $tx): null => null);
         });
     } catch (RuntimeException $error) {
         $nestedRejected = $error->getMessage() === 'MEMORY_TRANSACTION_NESTED_ROOT_FORBIDDEN';
