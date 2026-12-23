@@ -523,3 +523,7 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [AL-AR04-512 — контракт соответствия понимания реальности](docs/architecture/00AR-04_AL-AR04-512_REALITY_CORRESPONDENCE_AND_GROUNDED_UNDERSTANDING_CONTRACT.md) — 30 процедур, 109 инвариантов, 8 read-only views, EXP-426 (81 сценарий), Research 100 (10 источников); типизация claim–target–evidence и запрет категориальных подмен без второго grounding engine или World Model.
 
 - [AL-AR04-513 — проверка идентичности и инвариантов между представлениями](docs/architecture/00AR-04_AL-AR04-513_CROSS_REPRESENTATION_IDENTITY_AND_INVARIANCE_ASSURANCE.md) — 30 процедур, 100 инвариантов, 8 read-only views, EXP-513 (72 сценария), Research 101 (10 источников); scoped correspondence и property-level equivalence без второго реестра объектов, representation lineage или geometry engine.
+
+
+
+- [AL-AR04-514 — контекстно-зависимая существенность свойств и функциональная релевантность](docs/architecture/00AR-04_AL-AR04-514_CONTEXT_DEPENDENT_PROPERTY_SIGNIFICANCE_AND_FUNCTIONAL_RELEVANCE_ASSURANCE.md) — 30 процедур, 100 уникальных инвариантов, 8 read-only views, EXP-514 (72 сценария), Research 102 (10 источников); task/context-scoped property significance без глобального рейтинга, второго ContextModel, causal engine или scheduler.
