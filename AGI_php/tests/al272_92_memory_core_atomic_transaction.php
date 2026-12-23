@@ -5,8 +5,6 @@ require_once __DIR__ . '/../src/autoload.php';
 
 use IThink\AgiPhp\Memory\MemoryRepository;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
-use InvalidArgumentException;
-use RuntimeException;
 
 function al27292Assert(bool $condition, string $message): void
 {
