@@ -31,3 +31,12 @@
 
 ## Ограничения
 Multimodal benchmarks often underrepresent real sensor faults, temporal drift, privacy constraints and rare events. Cognitive theories of attention disagree in details. AL-551 therefore specifies observable interfaces and evaluation criteria rather than claiming biological equivalence or human-like consciousness.
+
+## Дополненные источники и инженерные ограничения
+16. Zhang, Q. et al. (2026). Multimodal fusion on low-quality data: A comprehensive survey. *Information Fusion*, 104437. https://doi.org/10.1016/j.inffus.2026.104437 — шумные, неполные, несбалансированные и динамически меняющиеся модальности. <https://www.sciencedirect.com/science/article/pii/S1566253526003179>
+17. Devulapally, A. et al. (2026). A review of event-based vision sensor fusion: architectures, evaluation and robustness challenges. *Neuromorphic Computing and Engineering*, 6, 022003. https://doi.org/10.1088/2634-4386/ae7f47 — timestamping, calibration, dropout stress tests, latency and energy-aware evaluation. <https://iopscience.iop.org/article/10.1088/2634-4386/ae7f47>
+18. A Survey of Multimodal Learning Analytics: Data, Methods, Systems, and Responsible Deployment (2026). *Future Internet*, 18(3), 115. https://www.mdpi.com/1999-5903/18/3/115 — cross-modal confounding, evidence trail, missingness, fairness and privacy burden.
+19. Active Visual Perception: Opportunities and Challenges (2026). *Sensors*, 26(20), 6544. https://www.mdpi.com/1424-8220/26/20/6544 — связывает semantic relevance с observability, uncertainty, feasibility and evidence verification.
+20. From Modality Performance to Graceful Degradation: A PRISMA 2020 Systematic Review of Sensor Architectures for Autonomous Vehicles (2026). *Sensors*, 26(16), 5316. https://www.mdpi.com/1424-8220/26/16/5316 — common-mode degradation, sensor ablation, calibration drift, field-of-view loss and dynamic reliability.
+
+Эти работы усиливают требования AL-551 к common-mode failure, ablation, modality attribution, low-quality streams, latency/energy, synthetic imputation labeling and privacy burden. Публикационные метаданные отдельных материалов 2026 года должны быть перепроверены при последующей библиографической ревизии.
