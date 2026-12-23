@@ -316,3 +316,6 @@ Research index registration
 
 
 | [180_PRODUCTION_ENGINEERING_MANUFACTURING_PROCESS_PLANNING_QUALITY_CONTROL_LIFECYCLE_OPTIMIZATION.md](180_PRODUCTION_ENGINEERING_MANUFACTURING_PROCESS_PLANNING_QUALITY_CONTROL_LIFECYCLE_OPTIMIZATION.md) | production engineering, manufacturing process planning, machine/tooling capability, measurement, SPC, process capability, control plans, manufacturing KPIs, maintenance and lifecycle optimization; AL-AR04-592 |
+
+
+| [181_ROBOTICS_MECHATRONICS_AUTONOMOUS_SYSTEMS_PHYSICAL_INTERACTION.md](181_ROBOTICS_MECHATRONICS_AUTONOMOUS_SYSTEMS_PHYSICAL_INTERACTION.md) | робототехника, мехатроника, кинематика, динамика, системы координат, датчики, управление, локальная координация конечностей, ROS 2, функциональная безопасность, кибербезопасность и физическая валидация; AL-AR04-593 |
