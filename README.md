@@ -1735,3 +1735,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of whether sensor self-test and diagnostic coverage claims map to explicit failure modes, test stimulus/observation paths, valid preconditions, execution evidence, test intervals, latent-fault limitations and fault-reaction lineage.
 - Canonical owners retain sensor qualification/calibration (AL-114/173), perceptual admission (AL-394), acquisition coverage (AL-396), general fault diagnosis/repair (AL-145), authority and safety decisions. AL-397 does not execute tests, inject faults, calibrate, repair, certify or grant operational permission.
 - EXP-310: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-398 — Multi-Sensor Redundancy, Voting Semantics & Disagreement Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-398_MULTISENSOR_REDUNDANCY_VOTING_SEMANTICS_AND_DISAGREEMENT_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL398.01–AL398.36; 44 invariants INV398-01–INV398-44; 10 transient read-only projections; EXP-311 contains 84 scenarios T311-001–T311-084.
+- Research 97: IEC 61508-6 common-cause modeling, IEC 61508-2 and ISO 13849 diagnostic coverage, redundant sensor dependability, 1oo2/1oo2D/2oo3/M-out-of-N semantics, correlated failures and diverse redundancy.
+- Scope: read-only audit of declared multi-sensor redundancy and voter contracts: truth table, input eligibility, stale/invalid/abstaining states, quorum, tie, timing, common-cause assumptions, disagreement preservation and downstream claim scope.
+- Non-duplication: AL-115 retains multisensory fusion/source segregation; AL-233 retains general dependency graphs and minimal cut sets; AL-345 retains cross-model shared-cause diagnosis; AL-397 retains sensor diagnostic coverage. AL-398 does not implement a voter, fuse data, diagnose faults, reconfigure channels, authorize action or certify safety.
+- EXP-311: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
