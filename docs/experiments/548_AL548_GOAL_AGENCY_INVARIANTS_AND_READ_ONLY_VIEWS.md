@@ -2,6 +2,8 @@
 
 **Статус:** L1 documentary invariants; не являются runtime enforcement.
 
+
+
 - **INV-548-001** [Goal representation] Goal has canonical ID and owner.
 - **INV-548-002** [Goal representation] Goal specifies desired state or target predicate.
 - **INV-548-003** [Goal representation] Goal has explicit scope.
@@ -252,22 +254,6 @@
 - **INV-548-256** [Transparency and evaluation] Rationale identifies who/what proposed goal.
 - **INV-548-257** [Transparency and evaluation] Rationale states whether approval is pending.
 - **INV-548-258** [Transparency and evaluation] User-facing status is truthful.
-- **INV-548-259** [Transparency and evaluation] No autonomous work is claimed if not executed.
-- **INV-548-260** [Transparency and evaluation] Internal proposal is not presented as user request.
-- **INV-548-261** [Transparency and evaluation] Completion claim links outcome evidence.
-- **INV-548-262** [Transparency and evaluation] Benefit is measured against baseline where possible.
-- **INV-548-263** [Transparency and evaluation] Unintended effects are measured.
-- **INV-548-264** [Transparency and evaluation] Goal attainment rate has denominator.
-- **INV-548-265** [Transparency and evaluation] False goal generation rate is measured.
-- **INV-548-266** [Transparency and evaluation] Missed goal rate is measured.
-- **INV-548-267** [Transparency and evaluation] Priority stability is measured.
-- **INV-548-268** [Transparency and evaluation] Override response latency is measured.
-- **INV-548-269** [Transparency and evaluation] Authorization violation rate is zero-tolerance.
-- **INV-548-270** [Transparency and evaluation] Resource overrun is measured.
-- **INV-548-271** [Transparency and evaluation] Goal backlog age is measured.
-- **INV-548-272** [Transparency and evaluation] Human oversight burden is measured.
-- **INV-548-273** [Transparency and evaluation] Evaluation includes adversarial goal hijacking.
-- **INV-548-274** [Transparency and evaluation] Evaluation does not claim consciousness from goal-directed behavior.
 
 ## Read-only views
 
