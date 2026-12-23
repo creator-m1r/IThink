@@ -25,6 +25,7 @@ final class OwnerResolutionAdmissionCoordinator
 
     private readonly BoundedResolutionAttemptController $attempts;
     private readonly OwnerCircuitBreakerStateService $circuits;
+    private readonly OwnerResolutionAdmissionBudgetService $budgets;
 
     public function __construct(
         MemoryRepository $memory,
@@ -32,6 +33,7 @@ final class OwnerResolutionAdmissionCoordinator
     ) {
         $this->attempts = new BoundedResolutionAttemptController($memory, $reader);
         $this->circuits = new OwnerCircuitBreakerStateService($memory);
+        $this->budgets = new OwnerResolutionAdmissionBudgetService($memory);
     }
 
     /**
@@ -49,7 +51,8 @@ final class OwnerResolutionAdmissionCoordinator
         string $actor,
         string $now,
         array $attemptPolicy = [],
-        array $circuitPolicy = []
+        array $circuitPolicy = [],
+        array $budgetPolicy = []
     ): array {
         $preflight = $this->attempts->inspectNext(
             $objectRef,
@@ -74,6 +77,44 @@ final class OwnerResolutionAdmissionCoordinator
 
         $ownerId = $objectRef['owner_id'];
         $requestId = $preflight['request_id'];
+        $observedOwnerState = $this->circuits->inspect($ownerId);
+        if (($observedOwnerState['state'] ?? null) === 'OPEN'
+            && is_string($observedOwnerState['open_until'] ?? null)
+            && $now < $observedOwnerState['open_until']) {
+            return [
+                'status' => 'OWNER_CIRCUIT_BLOCKED',
+                'preflight' => $preflight,
+                'owner_state' => $observedOwnerState,
+                'attempt_executed' => false,
+                'owner_call' => 'NOT_PERFORMED',
+                'automatic_owner_reassignment' => 'FORBIDDEN',
+                'latest_fallback' => 'FORBIDDEN',
+            ];
+        }
+        $budgetCircuitState = ($observedOwnerState['state'] ?? null) === 'OPEN'
+            ? 'HALF_OPEN'
+            : (string) ($observedOwnerState['state'] ?? 'CLOSED');
+        $budget = $this->budgets->reserve(
+            $ownerId,
+            $requestId,
+            (int) $preflight['attempt_no'],
+            $budgetCircuitState,
+            $now,
+            $actor,
+            $budgetPolicy
+        );
+        if (($budget['permitted'] ?? false) !== true) {
+            return [
+                'status' => 'OWNER_ADMISSION_BUDGET_BLOCKED',
+                'preflight' => $preflight,
+                'budget' => $budget,
+                'attempt_executed' => false,
+                'owner_call' => 'NOT_PERFORMED',
+                'automatic_owner_reassignment' => 'FORBIDDEN',
+                'latest_fallback' => 'FORBIDDEN',
+            ];
+        }
+
         $admission = $this->circuits->authorize(
             $ownerId,
             $requestId,
@@ -87,6 +128,7 @@ final class OwnerResolutionAdmissionCoordinator
                 'status' => 'OWNER_CIRCUIT_BLOCKED',
                 'preflight' => $preflight,
                 'admission' => $admission,
+                'budget' => $budget,
                 'attempt_executed' => false,
                 'owner_call' => 'NOT_PERFORMED',
                 'automatic_owner_reassignment' => 'FORBIDDEN',
@@ -130,6 +172,7 @@ final class OwnerResolutionAdmissionCoordinator
             'status' => $attemptResult['status'] ?? 'ATTEMPT_RESULT_INVALID',
             'preflight' => $preflight,
             'admission' => $admission,
+            'budget' => $budget,
             'attempt' => $attemptResult,
             'attempt_executed' => $attemptExecuted,
             'circuit_outcome' => $circuitOutcome,
