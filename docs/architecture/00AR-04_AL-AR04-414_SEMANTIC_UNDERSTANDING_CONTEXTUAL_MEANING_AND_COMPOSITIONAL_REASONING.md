@@ -224,7 +224,7 @@ Append new dialogue/world context, revise active hypotheses and preserve the con
 ### AL414.36 — Emit semantic understanding dossier
 Provide the structured interpretation, alternatives, grounding, evidence, uncertainty, entailments, questions and review boundaries.
 
-## 11. Invariants INV414-01–INV414-48
+## 11. Invariants INV414-01–INV414-49
 
 1. **INV414-01:** Every semantic unit retains a locator into its original source or an explicit reason why exact alignment is unavailable.
 2. **INV414-02:** Lexical ambiguity is preserved until contextual evidence supports sense selection.
