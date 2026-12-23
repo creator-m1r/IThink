@@ -137,6 +137,7 @@ final class RecoveryReceiptManifestProvenanceVerifier
                     'subject_id' => $approval['subject_id'],
                     'certificate_signature_verified' => true,
                     'decision_signature_verified' => true,
+                    'decision_time_window_verified_against_certificate' => true,
                     'event_ledger_integrity_verified_local' => true,
                     'approval_record_hash_verified' => true,
                     'approval_scope_reexecution' => $approval['scope_reexecution'],
