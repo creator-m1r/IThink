@@ -3,7 +3,7 @@
 **Status:** NOT_STARTED  
 **Runtime execution:** NOT_RUN  
 **CI:** NOT_INVOKED  
-**Planned scenarios:** 32  
+**Planned scenarios:** 36  
 **Rule:** authored scenarios are not execution evidence.
 
 - EXP206-001 — Empty Memory Core scope returns a complete empty catalog.
@@ -42,3 +42,8 @@
 ## Execution record
 
 No scenario has been executed by this plan. Record PHP version, command, exact commit SHA, output digest, environment and reviewer approval only after a real run.
+
+- EXP206-033 — An explicitly incomplete scientific assessment remains catalogable without being relabeled complete.
+- EXP206-034 — Unresolved DID revisions remain visible with their unresolved classification.
+- EXP206-035 — Repeated catalog reads produce deterministic record and revision ordering.
+- EXP206-036 — Incomplete assessment status is preserved independently from catalog integrity status.
