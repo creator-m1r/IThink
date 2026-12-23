@@ -114,4 +114,4 @@ $memory->storeRecord([
 $collision = $service->persist($collisionPlan, 'al27278-test');
 al27278Check($collision['status'] === 'REVIEW_PLAN_IDENTITY_CONFLICT', 'deterministic ID collision with different canonical content is never overwritten');
 
-echo "AL-272-78 ReviewPlanPersistenceService: PASS (14 assertions)\\n";
+echo "AL-272-78 ReviewPlanPersistenceService: PASS (14 assertions)\n";
