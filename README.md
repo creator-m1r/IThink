@@ -541,3 +541,8 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [AL-AR04-518 — перенос понимания, обобщение и контрфактическое рассуждение](docs/architecture/00AR-04_AL-AR04-518_UNDERSTANDING_TRANSFER_GENERALIZATION_AND_COUNTERFACTUAL_REASONING_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-518 (72 сценария), Research 106 (12 источников); distinguishes recall, near/far transfer, generalization, analogy, prediction, simulation and counterfactual inference. L1; scenarios NOT_STARTED; depends on unmerged AL-517.
 
 README roadmap registration
+
+
+## README roadmap registration
+
+- [AL-AR04-520 — накопительный синтез свидетельств и консолидация научных знаний](docs/architecture/00AR-04_AL-AR04-520_CUMULATIVE_EVIDENCE_SYNTHESIS_AND_SCIENTIFIC_KNOWLEDGE_CONSOLIDATION_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-520 (72 сценария), Research 108 (12 источников); distinguishes artifacts/reports/studies/results, maps dependence and overlap, qualifies heterogeneity/conflicts/missing evidence, and routes versioned consolidation proposals to canonical owners. L1; scenarios NOT_STARTED; depends on unmerged AL-519.
