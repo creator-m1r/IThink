@@ -1286,3 +1286,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-349 read-only: не создаёт gap reports/instruments/learning plans, не меняет capability status, не обучает и не отзывает навыки, не выдаёт runtime permission.
 - Research 48: `docs/sources/48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md`.
 - EXP-261: 84 сценария, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-350 — Cross-Owner Transfer Claim Integrity & Evidence Reconciliation Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-350_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_AND_EVIDENCE_RECONCILIATION_AUDIT.md`.
+- 36 алгоритмов AL350.01–AL350.36; 44 инварианта INV350-01–INV350-44; 10 transient read-only projections; EXP-262 содержит 84 сценария T262-001–T262-084.
+- AL-350 performs a read-only reconciliation of existing owner-issued transfer claims and evidence across AL-240, AL-249, AL-250, AL-251, AL-252, AL-253, AL-254, AL-201-A44, AL-272-32, AL-335 and AL-338. It checks claim identity/scope, transfer regime, mapping, causal assumptions, frozen estimator prediction, target holdout independence, target-local baseline, validity envelope, consumer context, longitudinal evidence, replay/provenance and certificate lifecycle.
+- AL-350 does not duplicate transfer mapping, causal transportability, estimator calibration, memory/event integration, replay, validity certification, algorithm adaptation, consumer eligibility or longitudinal transfer verification. No new transfer registry or certificate issuer is created.
+- Read-only only: no skill/model/certificate/policy mutation, training, experiment execution, physical action or runtime authorization.
+- Research 49: `docs/sources/49_CROSS_OWNER_TRANSFER_CLAIM_INTEGRITY_EVIDENCE_RECONCILIATION_AND_SAFE_DOMAIN_ADAPTATION.md`.
+- EXP-262: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
