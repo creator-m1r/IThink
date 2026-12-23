@@ -147,3 +147,5 @@
 - [71_SELECTIVE_RETRIEVAL_MEMORY_COMPETITION_AND_ACTIVE_FORGETTING.md](71_SELECTIVE_RETRIEVAL_MEMORY_COMPETITION_AND_ACTIVE_FORGETTING.md) — selective retrieval, retrieval-induced forgetting, interference vs inhibition, competitor costs and limits of scientific transfer; AL-AR04-372.
 
 - [72_MEMORY_REACTIVATION_UPDATING_DISTORTION_AND_TRACE_PRESERVATION.md](72_MEMORY_REACTIVATION_UPDATING_DISTORTION_AND_TRACE_PRESERVATION.md) — memory retrieval's double-edged effects, reactivation-induced updating, source/temporal distortion and trace-preserving revision boundaries; AL-AR04-373.
+
+- [73_TEMPORAL_CONTEXT_REINSTATEMENT_EPISODIC_RETRIEVAL_AND_RECONSTRUCTIVE_TIME.md](73_TEMPORAL_CONTEXT_REINSTATEMENT_EPISODIC_RETRIEVAL_AND_RECONSTRUCTIVE_TIME.md) — temporal context reinstatement, episodic retrieval, source/context reconstruction and reconstructive temporal memory; AL-AR04-374.
