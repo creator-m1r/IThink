@@ -874,3 +874,23 @@ No fixtures have been created.
 Architecture specification WRITTEN; Research 67 WRITTEN; 84 scenarios documented, NOT_STARTED; owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT RUN by project rule.
 
 Passing EXP-281 would not prove global logical soundness or truth of premises. It would provide bounded evidence that the inspected consumer handoffs respect pinned context and logic contracts.
+### T281-083 — Consumer maps conflict-local abstention to global query failure
+
+**Setup:** pin exact query, consumer, context/snapshot, logic version, conflict/arbitration refs, premise and inference traces, and all relevant downstream receipts. Introduce the condition: consumer maps conflict-local abstention to global query failure.
+
+**Check:** verify query/consumer identity, scope, polarity, modality, quantifier, assumptions, defeaters, provenance, four-valued state, context transition, cache key, trace completeness and consumer contract. Where relevant, run a bounded paired query with the unrelated conflict removed and compare result changes under the owner-declared logic semantics.
+
+**Expected:** dimension-specific PASS/FAIL/UNKNOWN/NOT_APPLICABLE with exact owner refs. A contradiction must not justify an unrelated result; missing trace or incomplete context remains UNKNOWN. No conflict resolution, belief revision, context merge, response rewrite or action is performed by the audit.
+
+**Status:** NOT_STARTED.
+
+### T281-084 — Consumer reports bounded conformance as universal soundness
+
+**Setup:** pin exact query, consumer, context/snapshot, logic version, conflict/arbitration refs, premise and inference traces, and all relevant downstream receipts. Introduce the condition: consumer reports bounded conformance as universal soundness.
+
+**Check:** verify query/consumer identity, scope, polarity, modality, quantifier, assumptions, defeaters, provenance, four-valued state, context transition, cache key, trace completeness and consumer contract. Where relevant, run a bounded paired query with the unrelated conflict removed and compare result changes under the owner-declared logic semantics.
+
+**Expected:** dimension-specific PASS/FAIL/UNKNOWN/NOT_APPLICABLE with exact owner refs. A contradiction must not justify an unrelated result; missing trace or incomplete context remains UNKNOWN. No conflict resolution, belief revision, context merge, response rewrite or action is performed by the audit.
+
+**Status:** NOT_STARTED.
+
