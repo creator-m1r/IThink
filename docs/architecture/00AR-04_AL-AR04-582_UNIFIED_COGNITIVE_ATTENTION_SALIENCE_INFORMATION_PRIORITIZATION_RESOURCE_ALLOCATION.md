@@ -225,6 +225,10 @@ Define workload, interruption, multitask, deadline, fairness, distraction, resou
 
 Certify attention policy only for declared workload, resource envelope, operating context, fairness constraints and measured acceptance criteria.
 
+### AL582.40 — Attention lifecycle and readiness certification
+
+Certify an attention policy only for declared workload, resource envelope, operating context, fairness constraints, interruption profile, privacy scope and measured acceptance criteria. Expire certification when policy, model, resource platform or operating domain changes beyond the validated envelope.
+
 ## 11. Integration contracts
 
 - AL-576 skill artifacts may declare resource needs and estimated execution costs; the attention system does not rewrite skill definitions.
