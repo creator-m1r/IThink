@@ -392,7 +392,6 @@ Emit pinned contracts, observed trace boundary, lifecycle discrepancies, tempora
 - **INV356-09:** AL-356 does not replace AL-322 cognitive control plane.
 - **INV356-10:** All internal processes remain functional parts of one Cognitive Identity.
 - **INV356-11:** Every execution instance is pinned to one exact goal and intention revision.
-- **INV356-12:** Every operation has an exact owner, identity, contract version and lifecycle boundary.
 - **INV356-13:** Request, acceptance, queueing, start, completion and commit are distinct lifecycle facts.
 - **INV356-14:** Every state transition requires an owner-defined guard and authoritative event.
 - **INV356-15:** Contradictory terminal states are rejected or explicitly reconciled by canonical owner semantics.
