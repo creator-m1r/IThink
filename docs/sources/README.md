@@ -177,3 +177,5 @@
 - [86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md](86_TEMPORAL_CREDIT_ASSIGNMENT_CAUSAL_EXPERIENCE_LEARNING_AND_PERFORMATIVE_FEEDBACK.md) — temporal credit assignment, causal learning from intervention and dynamics, replay, selective labels and model-induced feedback loops (AL-AR04-387).
 
 - [87_EPISODIC_COUNTERFACTUAL_THINKING_CONSTRUCTIVE_MEMORY_SOURCE_MONITORING_HINDSIGHT_AND_REGRET.md](87_EPISODIC_COUNTERFACTUAL_THINKING_CONSTRUCTIVE_MEMORY_SOURCE_MONITORING_HINDSIGHT_AND_REGRET.md) — episodic counterfactual thinking, constructive memory, source-monitoring interference, hindsight bias, regret and decision review (AL-AR04-388).
+
+- [88_EPISODIC_FUTURE_THINKING_PROSPECTION_PROSPECTIVE_MEMORY_AND_SELF_CONTINUITY.md](88_EPISODIC_FUTURE_THINKING_PROSPECTION_PROSPECTIVE_MEMORY_AND_SELF_CONTINUITY.md) — prospective cognition, episodic future simulation, intention retrieval, prospective memory and self-continuity (AL-AR04-389).
