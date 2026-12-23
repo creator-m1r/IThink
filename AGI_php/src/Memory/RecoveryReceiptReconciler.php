@@ -151,12 +151,12 @@ final class RecoveryReceiptReconciler
             }
             $result['verified_event_count'] = $eventResult['matched'];
             $allEventsMatched = $eventResult['matched'] === count($snapshot['expected_events']);
-            $noEventsMatched = $eventResult['candidate_count'] === 0;
+            $noEventsObserved = $snapshot['observed_events'] === [];
 
             $receipt = $snapshot['receipt'];
             if ($receipt === null) {
                 $result['receipt_state'] = 'ABSENT';
-                if ($participantsAtBefore && $noEventsMatched) {
+                if ($participantsAtBefore && $noEventsObserved) {
                     $result['status'] = 'COMMIT_NOT_OBSERVED';
                     $result['participant_state'] = 'ALL_AT_PRE_TRANSACTION_VERSION';
                     $result['event_state'] = 'NO_EXPECTED_EVENTS_OBSERVED';
