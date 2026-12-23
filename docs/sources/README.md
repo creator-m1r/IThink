@@ -526,3 +526,8 @@ Research index registration
 ## Research 235 — Software Artifact Change Control, Source Provenance and Build Integrity
 
 - [Research 235](235_SOFTWARE_ARTIFACT_CHANGE_CONTROL_SOURCE_AND_BUILD_PROVENANCE.md) — 9 primary sources covering NIST SSDF 1.1 and AI-specific SSDF 800-218A, draft SSDF 1.2 status, SLSA v1.2 source/build provenance, GitHub branch protection/rulesets, CycloneDX 1.7 / ECMA-424 and SPDX 3.0.1. Supports exact source revision identity, technical enforcement vs normative policy, source/build artifact separation, AI contribution provenance, dependency inventory, release and deployment evidence; AL-AR04-083-SW.
+
+
+## Research 236 — JSON Schema, Attestation Binding, Canonicalization and Build Provenance
+
+- [Research 236](236_JSON_SCHEMA_ATTESTATION_CANONICALIZATION_AND_BUILD_PROVENANCE.md) — 6 primary sources covering JSON Schema Draft 2020-12, in-toto Attestation Framework v1.2, SLSA v1.2 Build Provenance and Build Requirements, RFC 8785 JCS and RFC 8259. Supports structural contracts, immutable subject binding, provenance interoperability, deterministic canonical bytes and separation of structural/semantic/cryptographic/authorization checks; AL-AR04-083-SW-DATA.
