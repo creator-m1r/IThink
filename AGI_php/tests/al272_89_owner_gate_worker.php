@@ -6,12 +6,12 @@ require_once __DIR__ . '/../src/autoload.php';
 use IThink\AgiPhp\Analysis\OwnerInFlightConcurrencyGateService;
 use IThink\AgiPhp\Memory\MemoryRepository;
 
-if (($argv[1] ?? '') !== '--worker' || count($argv) !== 7) {
+if (($argv[1] ?? '') !== '--worker' || count($argv) !== 8) {
     fwrite(STDERR, "USAGE: worker --worker DB_PATH OWNER_ID WORKER_ID REQUEST_ID BARRIER_PATH\n");
     exit(64);
 }
 
-[, , $databasePath, $ownerId, $workerId, $requestId, $barrierPath] = $argv;
+[, , , $databasePath, $ownerId, $workerId, $requestId, $barrierPath] = $argv;
 try {
     $deadline = microtime(true) + 15.0;
     while (!is_file($barrierPath)) {
