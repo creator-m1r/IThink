@@ -204,15 +204,21 @@ final class RecoveryReceiptManifestRegistry
             || ($payload['execution_authorized'] ?? null) !== false
             || ($payload['automatic_replay'] ?? null) !== 'FORBIDDEN'
             || ($payload['release_authority'] ?? null) !== 'NONE'
+            || !is_array($payload['provenance_summary'] ?? null)
             || !is_array($payload['contract'] ?? null)) {
             throw new RuntimeException('AL27298_REGISTERED_CONTRACT_BINDING_MISMATCH');
         }
         $contract = $payload['contract'];
         $validated = RecoveryReceiptManifestContract::validate($contract);
+        $provenance = $payload['provenance_summary'];
         if ($validated['contract_id'] !== $contractId
             || $validated['contract_hash'] !== $expectedContractHash
             || $validated['operation_id'] !== $expectedOperationId
-            || ($contract['human_approval']['ledger_id'] ?? null) !== $ledgerId) {
+            || ($contract['human_approval']['ledger_id'] ?? null) !== $ledgerId
+            || ($provenance['origin_content_hash'] ?? null) !== ($contract['origin']['content_hash'] ?? null)
+            || ($provenance['approval_event_id'] ?? null) !== ($contract['human_approval']['event_id'] ?? null)
+            || ($provenance['approval_event_hash'] ?? null) !== ($contract['human_approval']['event_hash'] ?? null)
+            || ($provenance['approval_record_sha256'] ?? null) !== ($contract['human_approval']['approval_record_hash'] ?? null)) {
             throw new RuntimeException('AL27298_EMBEDDED_CONTRACT_IDENTITY_MISMATCH');
         }
         return [
@@ -247,18 +253,27 @@ final class RecoveryReceiptManifestRegistry
      */
     private static function loadAllRegistrations(PDO $pdo): array
     {
-        $query = $pdo->prepare(
-            'SELECT event_json FROM memory_experiment_events WHERE event_type = :type ORDER BY experiment_id, sequence'
+        $ledger = new ExperimentEventLedger($pdo);
+        $heads = $pdo->query(
+            'SELECT experiment_id FROM memory_experiment_event_heads ORDER BY experiment_id'
         );
-        $query->execute([':type' => self::EVENT_TYPE]);
         $events = [];
-        while (($row = $query->fetch(PDO::FETCH_ASSOC)) !== false) {
-            try {
-                $event = json_decode((string) $row['event_json'], false, 512, JSON_THROW_ON_ERROR);
-            } catch (Throwable) {
-                throw new RuntimeException('AL27298_REGISTRATION_EVENT_JSON_INVALID');
+        while (($head = $heads->fetch(PDO::FETCH_ASSOC)) !== false) {
+            $experimentId = (string) $head['experiment_id'];
+            $integrity = $ledger->verifyIntegrity($experimentId);
+            if (($integrity['status'] ?? null) !== 'AL182_INTEGRITY_VERIFIED_LOCAL') {
+                throw new RuntimeException('AL27298_GLOBAL_LEDGER_INTEGRITY_NOT_VERIFIED:' . $experimentId);
             }
-            $events[] = self::toArray($event);
+            $history = $ledger->loadEvents($experimentId);
+            if (($history['status'] ?? null) !== 'AL182_EVENTS_LOADED') {
+                throw new RuntimeException('AL27298_GLOBAL_LEDGER_HISTORY_UNAVAILABLE:' . $experimentId);
+            }
+            foreach ($history['events'] as $value) {
+                $event = self::toArray($value);
+                if (($event['event_type'] ?? null) === self::EVENT_TYPE) {
+                    $events[] = $event;
+                }
+            }
         }
         return $events;
     }
