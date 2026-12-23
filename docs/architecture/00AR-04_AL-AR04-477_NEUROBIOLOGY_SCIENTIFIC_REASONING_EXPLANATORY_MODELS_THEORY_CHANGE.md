@@ -472,3 +472,8 @@ AL-525 may consolidate episodes into candidate concepts, rules and procedures wi
 ## AL-526 interface — scientific and mechanistic review of plans
 
 AL-526 may use scientific models to evaluate plan feasibility and consequences. AL-477 retains scientific/mechanistic validity and theory review. A coherent plan or brain-inspired control analogy is not proof of biological equivalence, scientific correctness or operational safety.
+
+
+## AL-526 interface — scientific and mechanistic review of plans
+
+AL-526 may use scientific models to evaluate plan feasibility and consequences. AL-477 retains scientific/mechanistic validity and theory review. A coherent plan or brain-inspired control analogy is not proof of biological equivalence, scientific correctness or operational safety.
