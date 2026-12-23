@@ -2110,3 +2110,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: embodied identity/body topology, body schema, coordinate frames, state estimation, forward/inverse models, action attribution, contact/tool grounding, capability evidence, lifecycle/faults, sim-to-real transfer and risk boundaries.
 - Ownership: AL-431 physical models; AL-432 perception; AL-433 embodiment; AL-416 planning/authorization; AL-417 outcome verification; AL-386 operational risk; AL-421 quality; AL-422 learning; AL-413 governance.
 - Owner review NOT_STARTED; body/state/sensorimotor runtimes NOT_IMPLEMENTED; hardware and safety integration NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; SQL schema NOT_IMPLEMENTED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-434 — Interoception, Internal State Regulation & Homeostatic Intelligence
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-434_INTEROCEPTION_INTERNAL_STATE_REGULATION_AND_HOMEOSTATIC_INTELLIGENCE.md`.
+- 36 algorithms AL434.01–AL434.36; 62 invariants INV434-01–INV434-62; 10 transient read-only projections; EXP-347 contains 96 authored scenarios T347-001–T347-096 (8 groups × 12).
+- Research dossier 133: Linux cgroup v2, Kubernetes resource requests/limits and pressure eviction, ITU-T L.1802 (07/2026), NIST SP 800-234.
+- Scope: telemetry, internal state estimation, multidimensional pressure, workload accounting, resource budgets, admission/arbitration, memory/storage tiering, energy/thermal management, heterogeneous compute, graceful degradation, bounded recovery and governed regulation.
+- Ownership: AL-419 working memory/attention; AL-420 orchestration; AL-434 resource constraints and regulation; AL-416 planning/authorization; AL-417 outcome verification; AL-386 risk; AL-421 evidence quality; AL-422 learning; AL-413 governance.
+- Owner review NOT_STARTED; telemetry/scheduler/regulation runtimes NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
