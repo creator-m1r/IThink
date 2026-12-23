@@ -1790,3 +1790,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Core distinctions: unit conformity != process stability != process capability != process performance; control limits != specification limits; machine performance != complete process capability; statistical stability != dynamical/control-loop stability.
 - Owners: AL-400 measurement applicability; AL-401 conformity decision rules; AL-114/186 measurement-system and uncertainty; AL-064 knowledge drift; AL-204 dynamical stability; AL-272.48 control systems; AL-386 authority. AL-402 does not calculate indices/control limits, change process, stop production or release products.
 - EXP-315: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-403 — Manufacturing Nonconformance Genealogy, Containment Scope & Corrective-Action Effectiveness Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-403_MANUFACTURING_NONCONFORMANCE_GENEALOGY_CONTAINMENT_AND_CORRECTIVE_ACTION_EFFECTIVENESS_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL403.01–AL403.36; 44 invariants INV403-01–INV403-44; 10 transient read-only projections; EXP-316 contains 84 scenarios T316-001–T316-084.
+- Research 102: ISO/IAF Auditing Practices Group nonconformity review/closing guidance; ISO 9001 nonconforming-output and corrective-action themes; GS1 EPCIS/Global Traceability; FDA CAPA inspection guidance.
+- Scope: read-only audit of manufacturing nonconformance identity, event-backed product/material genealogy, affected vs potentially affected vs unknown population, containment authorization/execution/verification, disposition/concession, correction verification, corrective-action implementation and effectiveness/recurrence evidence.
+- Canonical boundaries: AL-145/327/380 own causal diagnosis and mechanism evidence; AL-382/383/385 own intervention/effect/policy analysis; AL-400/401/402 own measurement/conformity/process-statistics evidence; AL-386 retains decision authority. AL-403 does not operate MES/QMS/ERP, quarantine/release product, classify defects, infer causes, issue recall or close CAPA.
+- EXP-316: 84 authored scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
