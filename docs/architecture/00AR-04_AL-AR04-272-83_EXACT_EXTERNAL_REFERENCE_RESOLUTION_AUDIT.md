@@ -162,8 +162,8 @@ An audit with complete observation coverage can still contain unavailable refere
 ## 10. Validation
 
 - Focused harness: AGI_php/tests/al272_83_exact_external_reference_resolution_audit.php.
-- Authored assertions: 35 (NOT_RUN).
-- EXP-207: 35 scenarios (NOT_STARTED).
+- Authored assertions: 36 (NOT_RUN).
+- EXP-207: 36 scenarios (NOT_STARTED).
 - PHP lint/runtime tests: NOT_RUN.
 - GitHub Actions/CI: NOT_INVOKED.
 
