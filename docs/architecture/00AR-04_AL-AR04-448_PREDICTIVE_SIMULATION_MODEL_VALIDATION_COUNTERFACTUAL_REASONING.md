@@ -325,6 +325,10 @@ Explain a prediction through traceable model components, assumptions, dependenci
 
 Close only after declared prediction/evaluation criteria and unresolved limitations are reported. Suspend on invalid inputs, out-of-domain conditions, unsafe simulation, resource exhaustion or stale model version; escalate high-consequence conclusions for qualified human review.
 
+### AL448.36 — Audit prediction reproducibility and provenance lineage
+
+Verify that a prediction can be reconstructed from immutable canonical model/component versions, source observations, transformations, initial conditions, assumptions, solver/simulator version, numerical settings and stochastic configuration. Record missing lineage, nondeterministic dependencies, incompatible versions and reproducibility limits. A reproducibility failure is not automatically a model-theory failure, but it blocks claims that the result has been independently reproduced.
+
 ## 13. Output contract
 
 Every AL-448 episode returns:
