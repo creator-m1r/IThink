@@ -402,3 +402,8 @@ AL-525 may consolidate recurring temporal/relational patterns into candidate sem
 ## AL-526 interface — action models and causal planning
 
 AL-526 uses AL-522 causal/action-effect semantics to estimate consequences, dependencies and counterfactual alternatives. A plan's predicted action effect is conditional on model assumptions and applicability. Planning is not causal identification; proposed experiments route to AL-519 and AL-522. No intervention is executed merely because it appears in a plan.
+
+
+## AL-526 interface — action models and causal planning
+
+AL-526 uses AL-522 causal/action-effect semantics to estimate consequences, dependencies and counterfactual alternatives. A plan's predicted action effect is conditional on model assumptions and applicability. Planning is not causal identification; proposed experiments route to AL-519 and AL-522. No intervention is executed merely because it appears in a plan.
