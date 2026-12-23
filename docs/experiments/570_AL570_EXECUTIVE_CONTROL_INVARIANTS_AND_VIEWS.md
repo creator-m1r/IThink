@@ -1064,99 +1064,75 @@ change expiry or review date
 
 audit can reconstruct change
 
-### INV-570-276 — Safety and governance
 
 privacy checks precede routing
 
-### INV-570-277 — Safety and governance
 
 license checked before reuse
 
-### INV-570-278 — Safety and governance
 
 least privilege enforced
 
-### INV-570-279 — Safety and governance
 
 tool scope minimized
 
-### INV-570-280 — Safety and governance
 
 sensitive context compartmentalized
 
-### INV-570-281 — Safety and governance
 
 high-impact escalation required
 
-### INV-570-282 — Safety and governance
 
 human approval recorded
 
-### INV-570-283 — Safety and governance
 
 policy conflicts block action
 
-### INV-570-284 — Safety and governance
 
 safety uncertainty escalates
 
-### INV-570-285 — Safety and governance
 
 data retention bounded
 
-### INV-570-286 — Safety and governance
 
 secret material excluded from traces
 
-### INV-570-287 — Safety and governance
 
 access denied not bypassed
 
-### INV-570-288 — Safety and governance
 
 external communication approval checked
 
-### INV-570-289 — Safety and governance
 
 physical action separate from cognitive plan
 
-### INV-570-290 — Safety and governance
 
 financial/legal/medical advice constraints preserved
 
-### INV-570-291 — Safety and governance
 
 irreversible operation double checked
 
-### INV-570-292 — Safety and governance
 
 emergency stop path exists
 
-### INV-570-293 — Safety and governance
 
 shutdown safe and resumable
 
-### INV-570-294 — Safety and governance
 
 governance owner resolvable
 
-### INV-570-295 — Safety and governance
 
 policy version pinned
 
-### INV-570-296 — Safety and governance
 
 incident trace preserved
 
-### INV-570-297 — Safety and governance
 
 audit view read-only
 
-### INV-570-298 — Safety and governance
 
 no automatic canonical write
 
-### INV-570-299 — Safety and governance
 
 no unauthorized background execution
 
