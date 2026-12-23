@@ -225,3 +225,8 @@ This is a documentary architecture specification. It does not claim an implement
 ## 18. Change governance
 
 AL-528 depends on AL-527 and must not be merged before it. No CI or GitHub Actions workflow, SQL migration or autonomous self-modification mechanism is introduced in this phase.
+
+
+## AL-529 interface — skill acquisition and procedural competence
+
+AL-529 consumes AL-528 validated experience lessons to propose skill and procedure refinements. AL-528 retains experience-based error analysis, root-cause investigation, candidate learning governance and revision/rollback assurance; AL-529 retains skill ontology, procedural contracts, curriculum, competence assessment, composition and transfer. A successful practice episode does not automatically update an authoritative skill. Every procedural revision preserves prior versions, applicability, counterexamples and regression evidence.

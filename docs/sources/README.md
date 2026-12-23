@@ -209,3 +209,8 @@ Research index registration
 ## Research 116 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement
 
 - [Research 116 — Learning from Experience, Error Analysis and Adaptive Knowledge Refinement](116_LEARNING_FROM_EXPERIENCE_ERROR_ANALYSIS_AND_ADAPTIVE_KNOWLEDGE_REFINEMENT.md) — 12 references on error-based learning, self-explanation, adaptive feedback, continual learning, stability-plasticity, catastrophic forgetting and causal inference limitations.
+
+
+## Research 117 — Skill Acquisition, Procedural Competence and Knowledge Transfer
+
+- [Research 117 — Skill Acquisition, Procedural Competence and Knowledge Transfer](117_SKILL_ACQUISITION_PROCEDURAL_COMPETENCE_AND_KNOWLEDGE_TRANSFER.md) — 12 references on cognitive skill acquisition, motor learning, deliberate practice, expertise, transfer, hierarchical planning and tool-use competence.

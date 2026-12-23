@@ -484,3 +484,8 @@ AL-527 sends decision episodes, rationale, outcomes and validated lessons to AL-
 ## AL-528 interface — experience memory and consolidation
 
 AL-528 submits traceable episodes and validated lessons to AL-525 shared memory. AL-525 retains memory lifecycle and forgetting governance; AL-528 retains error analysis and validation disposition. Consolidation adds abstractions without deleting original episodes, exceptions or provenance, subject to lawful deletion.
+
+
+## AL-529 interface — shared memory for skills
+
+AL-529 stores skill definitions, episodes, validated procedures and competence evidence as governed records in the shared logical memory fabric. AL-525 retains memory lifecycle and forgetting governance. Domain-specific physical partitions are allowed as scoped projections, not separate private cognitive memories.

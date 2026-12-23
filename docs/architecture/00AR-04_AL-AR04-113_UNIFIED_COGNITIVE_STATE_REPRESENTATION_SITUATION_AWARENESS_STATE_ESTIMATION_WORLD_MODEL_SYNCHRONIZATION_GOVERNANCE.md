@@ -1253,3 +1253,8 @@ AL-528 consumes revision-pinned canonical state and time-aligned observations fr
 ## AL-528 interface — canonical world-state learning boundary
 
 AL-528 consumes revision-pinned canonical state and time-aligned observations from AL-113. It may propose a world-model correction but cannot directly rewrite canonical facts. Accepted updates must pass AL-113 governance, retain observation/inference distinctions and preserve historical as-of state.
+
+
+## AL-529 interface — skill context and canonical world state
+
+AL-529 resolves skill applicability against the revision-pinned canonical world state from AL-113. A skill cannot maintain a competing environment or entity model. Context changes, state uncertainty and time alignment may invalidate preconditions and require safe stop or re-evaluation.

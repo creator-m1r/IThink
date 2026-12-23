@@ -535,3 +535,8 @@ AL-527 links material factual premises and observed consequences to AL-512 reali
 ## AL-528 interface — reality-grounded experience and lesson qualification
 
 AL-528 links experience claims to AL-512 qualified observations and source provenance. A generated explanation, reconstructed episode, simulated result or candidate lesson cannot be represented as a directly observed fact. Approved lessons preserve the boundary between evidence, inference and hypothesis.
+
+
+## AL-529 interface — grounded skill claims
+
+AL-529 qualifies skill instructions, demonstrations and competence claims by AL-512 source and reality correspondence. Generated examples, simulations, inferred procedures and reconstructed traces remain distinctly labeled. A successful simulation is not evidence of real-world competence without suitable external validation.

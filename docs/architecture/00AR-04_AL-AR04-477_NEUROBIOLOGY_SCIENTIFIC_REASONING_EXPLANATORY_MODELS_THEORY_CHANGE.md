@@ -497,3 +497,8 @@ AL-528 proposes scientific and mechanistic revisions with explicit evidence and 
 ## AL-528 interface — scientific validity of learning revisions
 
 AL-528 proposes scientific and mechanistic revisions with explicit evidence and scope; AL-477 retains scientific reasoning, mechanism validity and theory-change governance. Findings from human learning and neural plasticity research motivate design hypotheses but do not establish an artificial mind's learning mechanism.
+
+
+## AL-529 interface — scientific interpretation of skill learning
+
+AL-529 may use human cognitive/motor learning and computational skill-acquisition theories as evidence-informed design sources. AL-477 retains scientific interpretation and theory validity. Biological learning stages are not presumed to map one-to-one onto software architecture; analogies remain labeled as such.

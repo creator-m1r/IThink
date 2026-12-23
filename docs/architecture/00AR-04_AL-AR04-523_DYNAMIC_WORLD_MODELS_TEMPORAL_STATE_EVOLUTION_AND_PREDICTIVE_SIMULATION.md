@@ -486,3 +486,8 @@ AL-527 records time-aligned world-state snapshots, forecast issue times, target 
 ## AL-528 interface — forecast error and environment drift
 
 AL-528 compares forecasts and observations using AL-523 temporal alignment, forecast issue time, target horizon and model revision. It distinguishes forecast error from state-estimation error, stochastic variation and distribution shift. Simulated correction results remain in isolated hypothetical branches.
+
+
+## AL-529 interface — temporal validity of skill competence
+
+AL-529 binds competence evidence to time, environment, tool, standard and model versions. AL-523 retains temporal world state and simulation semantics. A skill validated against an old tool or environment is not automatically valid after a change; simulation remains distinct from real execution.

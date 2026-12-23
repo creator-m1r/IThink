@@ -431,3 +431,8 @@ AL-526 may create epistemic goals and propose experiment-related subgoals. AL-51
 ## AL-528 interface — discriminating tests for error hypotheses
 
 When competing error explanations make different predictions, AL-528 requests discriminating tests through AL-519. AL-519 retains scientific hypothesis lifecycle and test semantics; AL-528 consumes results and manages the experience-to-lesson proposal. Error diagnosis does not bypass hypothesis quality, preregistration or test validity requirements defined by AL-519.
+
+
+## AL-529 interface — scientific skill acquisition tests
+
+AL-529 may propose skill-learning hypotheses and assessment questions; AL-519 retains scientific hypothesis lifecycle and discriminating-test governance. Practice outcomes are not treated as controlled evidence unless sampling, task conditions, comparison and evaluation criteria support that interpretation.
