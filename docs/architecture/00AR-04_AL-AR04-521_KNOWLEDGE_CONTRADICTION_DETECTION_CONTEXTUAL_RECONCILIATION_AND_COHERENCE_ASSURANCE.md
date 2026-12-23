@@ -337,3 +337,8 @@ AL-521 is not a universal theorem prover, global consistency optimizer, source t
 ## 17. Maturity and verification boundary
 
 AL-521 is an L1 documentary architecture specification. Invariants and scenarios are proposed assurance obligations, not runtime evidence. No implementation, database migration, theorem prover, source verification, scientific experiment, model validation, runtime integration, CI or GitHub Actions validation is claimed or introduced.
+
+
+## AL-522 interface — causal model conflicts
+
+AL-521 retains contradiction episodes and contextual reconciliation. AL-522 submits conflicting causal graphs, assumptions, predictions and intervention effects with explicit scope and provenance. AL-521 classifies incompatibility; AL-522 does not resolve a contradiction by selecting a preferred causal model.
