@@ -1695,3 +1695,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: read-only audit of cross-owner resilience under resource pressure: truthful degradation, critical-obligation continuity, deferred work and recovery debt, checkpoint/side-effect evidence, resume/reconstruction/restart distinction, dependency health and bounded recovery claims.
 - Canonical owners remain AL-109/111/112/128/219/246/272-35/272-36, runtime orchestration, AL-222/272-34, AL-121, AL-143/221 and provenance owners. AL-393 does not schedule, allocate, interrupt, checkpoint, resume, recover or update capabilities.
 - EXP-306: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-394 — Perceptual Evidence-to-World-State Admission Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-394_PERCEPTUAL_EVIDENCE_TO_WORLD_STATE_ADMISSION_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL394.01–AL394.36; 44 invariants INV394-01–INV394-44; 10 transient read-only projections; EXP-307 contains 84 scenarios T307-001–T307-084.
+- Research 93: multisensory causal inference, common-cause versus independent-source hypotheses, reliability-weighted integration, temporal binding and uncertainty about causal structure.
+- Scope: read-only cross-owner audit of the chain from sensory observation and modality binding through percept, belief revision and canonical world-state admission. Checks source independence, clock/frame identity, calibration applicability, observation/inference separation, uncertainty, contradictions, validity and downstream exposure.
+- Canonical owners remain AL-114/115/116/173, AL-097/113, AL-149/207, AL-343/352/353/355/369 and evidence/provenance owners. AL-394 does not perceive, fuse, track, calibrate, revise beliefs or update the world model.
+- EXP-307: 84 scenarios, all NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection NOT_STARTED; implementation NOT_IMPLEMENTED; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
