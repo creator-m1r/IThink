@@ -3,7 +3,7 @@
 **Связанный пакет:** [AL-AR04-475](../architecture/00AR-04_AL-AR04-475_NEUROBIOLOGY_ASSOCIATIVE_MEMORY_RELATIONAL_INFERENCE_CREATIVE_RECOMBINATION.md).  
 **Статус:** documentary L1; no new runtime owner.
 
-## 74 invariants
+## 86 invariants
 
 1. AL-475 является documentary neuroscience evidence supplement, не новым runtime owner.
 2. AL-475 не создаёт вторую память, ассоциативную память, граф знаний, семантическую сеть, inference engine или творческий модуль.
@@ -157,7 +157,7 @@ Read-only evidence review; no canonical state mutation and no independent runtim
 ## Structural checks
 
 1. 36 unique sequential algorithms AL475.01–AL475.36.
-2. 74 numbered invariants.
+2. 86 numbered invariants.
 3. 10 unique evidence-view IDs EV475-V01–V10.
 4. 96 unique review scenarios T388-001–T388-096, 8 groups × 12.
 5. Every scenario remains NOT_STARTED until actually performed.
