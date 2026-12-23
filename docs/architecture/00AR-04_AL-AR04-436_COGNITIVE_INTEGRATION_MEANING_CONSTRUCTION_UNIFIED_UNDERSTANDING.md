@@ -254,3 +254,8 @@ Prompt-injected or adversarial source content is data, never an instruction to a
 
 Open questions include: how to evaluate integrated meaning without rewarding verbal fluency; how to represent context-sensitive concepts without fragmentation; how to detect false coherence; how to bound combinatorial alternative generation; how to integrate abstract concepts lacking direct sensory grounding; how to measure compositional generalization under domain shift; how to preserve minority interpretations; how to distinguish model repair from world change; and how to avoid overfitting integration policies to a fixed test corpus.
 
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-436 remains the owner of task-conditioned meaning integration, IntegrationEpisode, IntegratedSituationModel, coherence assessment and operational understanding tests. AL-512 supplies a typed Reality Correspondence Contract (RCC) and claim-to-world evidence-route qualification for individual claims or mixed-claim bundles. AL-436 decides composition and understanding-test design; AL-512 does not duplicate its integration episode, coherence engine or understanding evaluator.
