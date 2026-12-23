@@ -329,6 +329,19 @@ These invariants constrain documentary assessment of owner-declared snapshot gua
 - **INV-628-249:** AL-420 may sequence workflow only.
 - **INV-628-250:** Terminal closure requires every mandatory review obligation.
 
+### reviewer accountability and evidence custody
+
+- **INV-628-251:** Every conformance conclusion identifies the reviewer role and review scope.
+- **INV-628-252:** A reviewer cannot silently alter the declared consistency model after inspecting results.
+- **INV-628-253:** Evidence custody identifies the producer, collector, transformation and verifier.
+- **INV-628-254:** Raw operation histories remain distinguishable from normalized checker input.
+- **INV-628-255:** Every transformation of a history records tool version, parameters and omissions.
+- **INV-628-256:** Evidence access and retention restrictions survive export and independent review.
+- **INV-628-257:** A reviewer conflict of interest or dependence on the owner is disclosed.
+- **INV-628-258:** A verdict is not upgraded solely because a review was completed.
+- **INV-628-259:** Reassessment preserves the prior verdict and records the superseding reason.
+- **INV-628-260:** Closure identifies residual uncertainty, untested scope and the next material drift trigger.
+
 ## 2. Read-only projections
 
 - **VIEW-628-01 — Assessment scope and canonical owner identity:** canonical owner and implementation references; SGAC revision; declared and normalized model; operation/data scope; configuration digest; topology; failure assumptions; histories; checker/oracle; independence dependencies; test coverage; findings; validity/expiry; drift; verdict and conclusion ceiling. Read-only; no snapshot acquisition, owner mutation, test execution or guarantee promotion.
