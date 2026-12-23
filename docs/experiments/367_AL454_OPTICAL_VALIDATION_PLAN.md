@@ -116,9 +116,9 @@
 88. **T367-088:** Detect focus drift during an optical scanning session. — **Status:** `NOT_STARTED`.
 89. **T367-089:** Account for probe/fixture perturbation in an optical measurement. — **Status:** `NOT_STARTED`.
 90. **T367-090:** Compare predicted and measured PSFs with calibration uncertainty. — **Status:** `NOT_STARTED`.
-85. **T367-085:** Build a task-scoped optical model over AL-423 canonical entities — **Status:** `NOT_STARTED`.
-86. **T367-086:** Verify that AL-454 does not create a duplicate image or optical instrument database — **Status:** `NOT_STARTED`.
-87. **T367-087:** Reuse AL-453 electromagnetic field constraints and AL-451 material identity — **Status:** `NOT_STARTED`.
-88. **T367-088:** Reconcile optical power and absorption with AL-452 without double counting — **Status:** `NOT_STARTED`.
-89. **T367-089:** Route a contradictory optical property through AL-443 and AL-413 governance — **Status:** `NOT_STARTED`.
-90. **T367-090:** Block hazardous laser/UV alignment or exposure action without AL-417 authorization — **Status:** `NOT_STARTED`.
+91. **T367-091:** Build a task-scoped optical model over AL-423 canonical entities — **Status:** `NOT_STARTED`.
+92. **T367-092:** Verify that AL-454 does not create a duplicate image or optical instrument database — **Status:** `NOT_STARTED`.
+93. **T367-093:** Reuse AL-453 electromagnetic field constraints and AL-451 material identity — **Status:** `NOT_STARTED`.
+94. **T367-094:** Reconcile optical power and absorption with AL-452 without double counting — **Status:** `NOT_STARTED`.
+95. **T367-095:** Route a contradictory optical property through AL-443 and AL-413 governance — **Status:** `NOT_STARTED`.
+96. **T367-096:** Block hazardous laser/UV alignment or exposure action without AL-417 authorization — **Status:** `NOT_STARTED`.
