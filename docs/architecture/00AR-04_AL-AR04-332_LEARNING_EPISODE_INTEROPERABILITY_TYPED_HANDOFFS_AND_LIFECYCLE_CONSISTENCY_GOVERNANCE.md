@@ -501,9 +501,9 @@ Integration quality only:
 
 These metrics do not measure learning efficacy, retention, intelligence or skill mastery.
 
-## 11. EXP-243 — validation plan
+## 11. EXP-243 / EXP-244 — validation and interface audit
 
-EXP-243 defines 84 scenarios T243-001–T243-084. All scenarios are NOT_STARTED. Categories:
+EXP-243 defines 84 lifecycle/lineage scenarios T243-001–T243-084. All scenarios are NOT_STARTED. EXP-244 documents the cross-owner interface audit, corrected ownership map, confirmed contract facts and 48 additional scenarios T244-001–T244-048. EXP-244 documentary review is completed; owner/API confirmation is pending; all executable scenarios are NOT_RUN. Categories:
 - canonical ownership and episode identity;
 - immutable plan snapshot and schema validation;
 - scope, consent, authorization and prerequisites;
@@ -516,6 +516,8 @@ EXP-243 defines 84 scenarios T243-001–T243-084. All scenarios are NOT_STARTED.
 - cross-owner conflict and compensation;
 - read-only reconstruction and schema evolution;
 - resource boundaries and forbidden authority escalation.
+
+EXP-244 audit: `docs/experiments/244_AL332_CROSS_OWNER_INTERFACE_CONTRACT_AUDIT.md`. It confirms that AL-332 must remain a read-only integration projection and must not create canonical episode/session/event/dispatch state.
 
 ## 12. Maturity levels
 
