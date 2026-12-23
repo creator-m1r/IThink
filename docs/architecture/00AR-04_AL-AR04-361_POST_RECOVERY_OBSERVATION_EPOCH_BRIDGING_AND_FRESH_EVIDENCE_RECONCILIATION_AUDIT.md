@@ -429,9 +429,8 @@ Publish exact source epochs/frontiers, gaps, late/duplicate intervals, clock/con
 - **INV361-40:** AL-361 does not authorize physical actions, external operations, memory writes or model updates.
 - **INV361-41:** Before/after canonical hashes establish that the audit itself did not mutate owner state.
 - **INV361-42:** Identical pinned evidence and owner contracts yield deterministic bridge findings.
-- **INV361-43:** Observation bridge verdicts are bounded to exact source epochs, cursor ranges, clock assumptions and consumer scope.
+- **INV361-43:** Observation bridge verdicts are bounded to exact source epochs, cursor ranges, clock assumptions and consumer scope and do not prove complete external-world perception or subjective continuity.
 - **INV361-44:** A confirmed gap, unknown gap, late event and duplicate overlap remain distinct verdicts.
-- **INV361-45:** Successful observation bridging does not prove complete perception of the external world or subjective continuity.
 
 ## 11. Десять временных read-only projections
 
