@@ -1104,3 +1104,76 @@ partial learning transaction is recoverable.
 
 concurrent promotion conflict is detected.
 
+
+## 2. Read-only views
+
+### V588-01 — LEARNING_CASE_REGISTER
+
+Learning cases, task families, baselines, episode identity, source classes, outcomes, status and closure completeness. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-02 — EXPERIENCE_PROVENANCE_LEDGER
+
+Immutable source references, exact document spans, tool identities, event time, context versions, retention permissions and source quality. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-03 — CANDIDATE_KNOWLEDGE_REGISTRY
+
+Candidate entities, facts, relations, rules, procedures, causal hypotheses, epistemic status, novelty and unresolved ambiguity. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-04 — EVIDENCE_SUPPORT_AND_CONTRADICTION_GRAPH
+
+Supporting and opposing evidence, independence, source quality, contradictions, temporal scope and dependency propagation. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-05 — ALGORITHM_INDUCTION_CATALOG
+
+Procedure candidates, preconditions, postconditions, invariants, failure modes, counterexamples, tests and approval status. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-06 — SKILL_CONTRACT_AND_VERSION_REGISTRY
+
+Skill triggers, inputs, prerequisites, tools, procedure, outputs, verification, limitations, versions and task-family scope. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-07 — LEARNING_VERIFICATION_QUEUE
+
+Candidate verification plans, checker identity/version, independence analysis, failed/inconclusive results and pending review. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-08 — EXPERIMENT_DESIGN_AND_BASELINES
+
+Pinned baselines, controls, task order, holdout sets, sample rules, metrics, stopping criteria and resource budgets. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-09 — CAPABILITY_GAIN_AND_REGRESSION_REPORT
+
+Before/after performance, effect estimates, confidence intervals, task-family strata, acquisition, retention and regression. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-10 — FORGETTING_AND_INTERFERENCE_MONITOR
+
+Prior capability retention, negative transfer, retrieval competition, stale knowledge, replay coverage and resource growth. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-11 — TRANSFER_AND_GENERALIZATION_MATRIX
+
+Source-target task correspondence, domain differences, transfer hypotheses, target validation, boundary conditions and outcomes. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-12 — LEARNING_CHANGE_PROPOSALS
+
+Candidate changes, evidence, benefits, risks, dependencies, cost, privacy, licensing, reviewer and owner decision. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-13 — PROMOTION_ROLLBACK_AND_SUPERSESSION
+
+Approved versions, approvers, effective times, rollback targets, quarantine, supersession and historical validity. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-14 — PRIVACY_SECURITY_AND_DATA_GOVERNANCE
+
+Purpose, lawful basis/consent where applicable, license, tenant, retention, deletion, quarantine and adversarial contamination. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+### V588-15 — LEARNING_RESOURCE_AND_AUDIT_OVERVIEW
+
+Compute, storage, review and latency budgets; curriculum choices; lifecycle events; component links and unresolved risks. The projection preserves learning-case identity, task family, source provenance, candidate epistemic status, evidence polarity, evaluation baseline, version lineage, governance state, privacy constraints and unresolved limitations. A view cannot promote a candidate, rewrite canonical knowledge, create a skill, change policy, grant permission or initiate execution.
+
+## 3. Cross-view integrity
+
+- Every candidate resolves to one or more source episodes or an explicit source-gap state.
+- Every promoted artifact resolves to a proposal, verification evidence, evaluation and owner/reviewer decision.
+- Every capability claim resolves to task-family performance evidence and a versioned skill contract.
+- Every improvement claim resolves to a pinned baseline, performance measure, evaluation distribution and horizon.
+- Every retention claim resolves to prior-capability tests and delayed evaluation where applicable.
+- Every rollback resolves to a previous immutable version and authorized decision.
+- Every data reuse resolves to privacy, licensing, purpose and retention checks.
+- Every external experiment/action remains subject to AL-575 and AL-586.
