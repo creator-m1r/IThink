@@ -216,7 +216,10 @@ Explain current estimated state, available sensors/effectors, capability evidenc
 ### AL433.35 — Governed embodiment learning and integration
 Route model corrections and skill candidates through AL-421 quality, AL-422 learning, AL-413 governance and AL-386 operational authority.
 
-## 14. Invariants INV433-01–INV433-60
+### AL433.36 — Embodied state transition and reset reconciliation
+Reconcile software lifecycle, hardware lifecycle, safety-controller state and independently observed physical state; reject contradictory transitions, preserve reset provenance and require designated authority for recovery.
+
+## 14. Invariants INV433-01–INV433-61
 
 1. **INV433-01:** Embodied identity refers to a configured system instance, not an assumed persistent person-like self.
 2. **INV433-02:** Body topology is versioned and has explicit part identity.
@@ -295,7 +298,48 @@ Route model corrections and skill candidates through AL-421 quality, AL-422 lear
 
 ## 16. Verdict vocabulary
 
-- `undefined`
+- `PASS`
+- `TOOL_FRAME_UNKNOWN`
+- `FRAME_UNTYPED`
+- `CALIBRATION_INVALIDATED`
+- `IDENTITY_COLLISION`
+- `ESTIMATE_AS_MEASUREMENT`
+- `CONFIGURATION_DRIFT`
+- `LIFECYCLE_CONFLICT`
+- `COMMAND_AS_FEEDBACK`
+- `SENSORIMOTOR_CONFLICT`
+- `AGENCY_ASSUMED`
+- `STATE_UNOBSERVED_AS_KNOWN`
+- `PROXY_AS_DIRECT_FORCE`
+- `STATE_STALE`
+- `COLLISION_FEASIBLE`
+- `KINEMATICS_AS_DYNAMICS`
+- `PAYLOAD_LIMIT_EXCEEDED`
+- `PROXIMITY_AS_GRASP`
+- `FRICTION_UNSCOPED`
+- `SIMULATION_AS_REALITY`
+- `CAPABILITY_AS_PERMISSION`
+- `ACK_AS_COMPLETION`
+- `INTERLOCK_BYPASS`
+- `HUMAN_WORKSPACE_CONFLICT`
+- `AGENCY_AMBIGUOUS`
+- `FAULT_NOT_PROPAGATED`
+- `APPROVAL_MISSING`
+- `UNSAFE_DISPATCH`
+- `UNSAFE_PARAMETER_MUTATION`
+- `EXPLORATION_UNAUTHORIZED`
+- `TRANSFER_UNVALIDATED`
+- `SINGLE_CAUSE_ASSUMED`
+- `UNGOVERNED_SELF_MODEL`
+- `PROVENANCE_LOSS`
+- `SIM_AS_REAL`
+- `OVERGENERALIZED_SKILL`
+- `AGENT_IDENTITY_MERGE`
+- `RATING_AS_SAFETY`
+- `HUMAN_NOT_MODELED`
+- `RISK_SCOPE_STALE`
+- `INTERLOCK_AUTHORITY_VIOLATION`
+- `CAPABILITY_EVIDENCE_STALE`
 
 ## 17. Research dossier 132
 

@@ -2105,7 +2105,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-433 — Embodied Cognition, Sensorimotor Grounding & Self-Model
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-433_EMBODIED_COGNITION_SENSORIMOTOR_GROUNDING_AND_SELF_MODEL.md`.
-- 36 algorithms AL433.01–AL433.36; 60 invariants INV433-01–INV433-60; 10 transient read-only projections; EXP-346 contains 96 authored scenarios T346-001–T346-096 (8 groups × 12).
+- 36 algorithms AL433.01–AL433.36; 61 invariants INV433-01–INV433-61; 10 transient read-only projections; EXP-346 contains 96 authored scenarios T346-001–T346-096 (8 groups × 12).
 - Research dossier 132: embodied sensorimotor control review, ROS 2 Control, ISO 10218-2:2025, ISO/TS 15066:2016 and URDF documentation.
 - Scope: embodied identity/body topology, body schema, coordinate frames, state estimation, forward/inverse models, action attribution, contact/tool grounding, capability evidence, lifecycle/faults, sim-to-real transfer and risk boundaries.
 - Ownership: AL-431 physical models; AL-432 perception; AL-433 embodiment; AL-416 planning/authorization; AL-417 outcome verification; AL-386 operational risk; AL-421 quality; AL-422 learning; AL-413 governance.

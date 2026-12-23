@@ -128,7 +128,7 @@ PASS indicates that the architecture preserves the required distinction or contr
 - T346-049–060: calibration, adaptation and self-capability; INV433-08, INV433-27–35, INV433-43–46.
 - T346-061–072: memory, transfer and simulation correspondence; INV433-39–44, INV433-49–58.
 - T346-073–084: risk, human interaction and governance; INV433-37, INV433-47–48, INV433-53–60.
-- T346-085–096: cross-system ownership and evidence handoff; INV433-49–60.
+- T346-085–096: cross-system ownership and evidence handoff; INV433-49–61.
 
 ## Validation record
 
