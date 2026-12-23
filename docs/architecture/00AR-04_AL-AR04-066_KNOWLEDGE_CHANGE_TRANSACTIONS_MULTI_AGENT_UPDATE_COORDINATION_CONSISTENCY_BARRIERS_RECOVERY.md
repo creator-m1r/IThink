@@ -504,3 +504,8 @@ Commit point — однозначно определяемая запись в �
 Следующий этап должен подробно разобрать ситуацию, когда два или более экземпляра исполнения или внешних участника изменили один объект или связанные знания: обнаружение смыслового конфликта, сравнение причин и evidence, сохранение ветвей, безопасное объединение, арбитраж и повторная проверка инвариантов.
 
 
+
+
+## AL-510 interface adoption — world-model change transaction handoff
+
+AL-066 remains canonical owner of change transaction coordination, read/write sets, prepare/commit barriers, publication, idempotency, recovery and compensation. AL-510 provides a semantically decomposed change dossier, participant owner map, version pins, required consistency obligations and acceptance criteria. AL-066 alone determines transaction feasibility and commit/recovery state. AL-510 must distinguish prepared, committed, partially published and verified states; it cannot claim global atomicity when a participant or external consumer is outside the transaction guarantee.
