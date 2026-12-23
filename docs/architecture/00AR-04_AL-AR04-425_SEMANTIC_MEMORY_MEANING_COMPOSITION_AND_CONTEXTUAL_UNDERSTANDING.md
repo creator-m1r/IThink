@@ -235,7 +235,7 @@ Identify unresolved references, missing premises, ambiguous operators, unsupport
 ### AL425.36 — Replay semantic interpretation end to end
 Reconstruct the interpretation from source offsets, parser and lexicon versions, composition rules, context snapshot and grounding decisions.
 
-## 12. Invariants INV425-01–INV425-55
+## 12. Invariants INV425-01–INV425-56
 
 1. **INV425-01:** Every interpretation declares task, language, modality and context boundary.
 2. **INV425-02:** Original signal and source offsets remain recoverable.

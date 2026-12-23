@@ -2025,7 +2025,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-425 — Semantic Memory, Meaning Composition & Contextual Understanding
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-425_SEMANTIC_MEMORY_MEANING_COMPOSITION_AND_CONTEXTUAL_UNDERSTANDING.md`.
-- 36 algorithms AL425.01–AL425.36; 55 invariants INV425-01–INV425-55; 10 transient read-only projections; EXP-338 contains 84 authored scenarios T338-001–T338-084.
+- 36 algorithms AL425.01–AL425.36; 56 invariants INV425-01–INV425-56; 10 transient read-only projections; EXP-338 contains 84 authored scenarios T338-001–T338-084.
 - Research dossier 124: compositional behavior in neural models, computational linguistics, distributional semantics, RDF 1.2 semantics and SHACL 1.2 drafts.
 - Scope: lexical/syntactic analysis, semantic composition, proposition structure, scope, reference, deixis, anaphora, ellipsis, time, modality, pragmatics, discourse, grounding and governed semantic memory.
 - Non-duplication: AL-423 owns world entities and relations; AL-424 owns concept formation; AL-425 interprets communicative artifacts and composes contextual meaning; AL-415 owns specialist logical/causal reasoning; AL-413 governs durable promotion.
