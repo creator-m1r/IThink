@@ -527,6 +527,8 @@ final class OwnerCircuitBreakerStateService
             'consecutive_failures' => 0,
             'half_open_successes' => 0,
             'probe_claims' => [],
+            'processed_request_ids' => [],
+            'policy' => null,
             'opened_at' => null,
             'open_until' => null,
             'open_count' => 0,
