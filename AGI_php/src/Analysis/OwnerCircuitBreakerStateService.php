@@ -123,7 +123,33 @@ final class OwnerCircuitBreakerStateService
             return $this->authorizationResult('PERMITTED_HALF_OPEN_PROBE', $ownerId, $state, $requestId);
         }
 
-        return $this->authorizationResult('PERMITTED_CLOSED', $ownerId, $state, null);
+        if (in_array($requestId, $state['processed_request_ids'], true)
+            || in_array($requestId, $state['authorized_request_ids'], true)) {
+            return $this->authorizationResult('BLOCKED_REQUEST_ALREADY_AUTHORIZED_OR_PROCESSED', $ownerId, $state, $requestId);
+        }
+        $authorized = array_slice(
+            array_merge($state['authorized_request_ids'], [$requestId]),
+            -self::MAX_HISTORY_EVENTS
+        );
+        $state = $this->appendEvent($ownerId, $state, [
+            'event_kind' => 'CLOSED_REQUEST_AUTHORIZED',
+            'occurred_at' => $nowUtc->format('Y-m-d\\TH:i:s\\Z'),
+            'actor' => $actor,
+            'request_id' => $requestId,
+            'state' => 'CLOSED',
+            'consecutive_failures' => $state['consecutive_failures'],
+            'half_open_successes' => $state['half_open_successes'],
+            'probe_claims' => $state['probe_claims'],
+            'processed_request_ids' => $state['processed_request_ids'],
+            'authorized_request_ids' => $authorized,
+            'opened_at' => $state['opened_at'],
+            'open_until' => $state['open_until'],
+            'open_count' => $state['open_count'],
+            'diagnostic_code' => 'CLOSED_STATE_REQUEST_ADMITTED',
+            'manual_override' => null,
+            'policy' => $p,
+        ]);
+        return $this->authorizationResult('PERMITTED_CLOSED', $ownerId, $state, $requestId);
     }
 
     /**
@@ -151,6 +177,11 @@ final class OwnerCircuitBreakerStateService
         $this->assertPolicyCompatibility($state, $p);
         if (in_array($requestId, $state['processed_request_ids'], true)) {
             throw new InvalidArgumentException('AL27286_DUPLICATE_OUTCOME_REQUEST_ID');
+        }
+
+        if ($state['state'] === 'CLOSED'
+            && !in_array($requestId, $state['authorized_request_ids'], true)) {
+            throw new InvalidArgumentException('AL27286_REQUEST_NOT_AUTHORIZED');
         }
 
         if ($state['state'] === 'HALF_OPEN') {
@@ -428,7 +459,8 @@ final class OwnerCircuitBreakerStateService
                 'consecutive_failures' => $event['consecutive_failures'],
                 'half_open_successes' => $event['half_open_successes'],
                 'probe_claims' => $event['probe_claims'],
-                'processed_request_ids' => is_array($event['processed_request_ids'] ?? null) ? $event['processed_request_ids'] : [],
+                'processed_request_ids' => is_array($event['processed_request_ids'] ?? null) ? $event['processed_request_ids'] : $state['processed_request_ids'],
+                'authorized_request_ids' => is_array($event['authorized_request_ids'] ?? null) ? $event['authorized_request_ids'] : $state['authorized_request_ids'],
                 'policy' => is_array($event['policy'] ?? null) ? $event['policy'] : null,
                 'opened_at' => $event['opened_at'],
                 'open_until' => $event['open_until'],
@@ -534,6 +566,7 @@ final class OwnerCircuitBreakerStateService
             'half_open_successes' => 0,
             'probe_claims' => [],
             'processed_request_ids' => [],
+            'authorized_request_ids' => [],
             'policy' => null,
             'opened_at' => null,
             'open_until' => null,
