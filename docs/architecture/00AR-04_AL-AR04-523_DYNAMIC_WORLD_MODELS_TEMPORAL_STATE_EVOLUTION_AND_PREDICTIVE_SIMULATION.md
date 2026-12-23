@@ -491,3 +491,8 @@ AL-528 compares forecasts and observations using AL-523 temporal alignment, fore
 ## AL-529 interface — temporal validity of skill competence
 
 AL-529 binds competence evidence to time, environment, tool, standard and model versions. AL-523 retains temporal world state and simulation semantics. A skill validated against an old tool or environment is not automatically valid after a change; simulation remains distinct from real execution.
+
+
+## AL-530 interface — temporal semantics and dynamic models
+
+AL-530 preserves event time, valid time, forecast time, temporal operators and uncertainty when transforming dynamic representations. AL-523 retains canonical temporal state and simulation semantics. Static notation must not erase temporal ordering, delay, regime or as-of-time constraints.
