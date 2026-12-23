@@ -115,3 +115,5 @@
 - [55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md](55_COGNITIVE_EXECUTION_SEMANTICS_STRUCTURED_CONCURRENCY_DETERMINISM_AND_RUNTIME_VERIFICATION.md) — формальная семантика workflow, structured concurrency, cooperative cancellation, deterministic execution and runtime verification; AL-AR04-356.
 
 - [56_INTENTION_STABILITY_GOAL_PERSISTENCE_EPISODIC_RETURN_AND_RATIONAL_RECONSIDERATION.md](56_INTENTION_STABILITY_GOAL_PERSISTENCE_EPISODIC_RETURN_AND_RATIONAL_RECONSIDERATION.md) — intention stability, rational reconsideration, episodic goal persistence, interruption and return-to-pursuit; AL-AR04-357.
+
+- [57_CROSS_GOAL_INTERACTION_SYNERGY_RESOURCE_INTERFERENCE_AND_PORTFOLIO_COHERENCE.md](57_CROSS_GOAL_INTERACTION_SYNERGY_RESOURCE_INTERFERENCE_AND_PORTFOLIO_COHERENCE.md) — goal interference and synergy, protected conditions, incompatible plans, limited-interaction multi-goal planning and resource conflicts; AL-AR04-358.
