@@ -179,3 +179,8 @@ Research index registration
 ## Research 110 — Causal Knowledge, Mechanism Discovery and Intervention Reasoning
 
 - [110_CAUSAL_KNOWLEDGE_MECHANISM_DISCOVERY_AND_INTERVENTION_REASONING.md](110_CAUSAL_KNOWLEDGE_MECHANISM_DISCOVERY_AND_INTERVENTION_REASONING.md) — 12 references covering structural causal models, potential outcomes, causal graphs and discovery, confounding, estimands, identification, estimation, refutation, counterfactuals and transportability.
+
+
+## Research 111 — Dynamic World Models, Temporal State Evolution and Predictive Simulation
+
+- [111_DYNAMIC_WORLD_MODELS_TEMPORAL_STATE_EVOLUTION_AND_PREDICTIVE_SIMULATION.md](111_DYNAMIC_WORLD_MODELS_TEMPORAL_STATE_EVOLUTION_AND_PREDICTIVE_SIMULATION.md) — 12 references on state estimation, system identification, dynamic forecasting, temporal knowledge, event processes, uncertainty and predictive validation.
