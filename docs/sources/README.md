@@ -167,3 +167,5 @@
 - [81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md](81_INTERVENTION_REALIZATION_IMPLEMENTATION_FIDELITY_AND_CROSS_SCALE_CAUSAL_ATTRIBUTION.md) — cross-scale intervention correspondence vs. actual realization, implementation fidelity, treatment versions, delivery/receipt/adherence, interference and effect-attribution limits (AL-AR04-382).
 
 - [82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md](82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md) — joint intervention strategies, repeated/time-varying treatment, interaction scale, time-varying confounding, interference and estimand continuity (AL-AR04-383).
+
+- [83_DYNAMIC_POLICIES_SEQUENTIAL_SUPPORT_PROPENSITY_PROVENANCE_AND_OFF_POLICY_EVALUATION_LIMITS.md](83_DYNAMIC_POLICIES_SEQUENTIAL_SUPPORT_PROPENSITY_PROVENANCE_AND_OFF_POLICY_EVALUATION_LIMITS.md) — dynamic policies, behavior-policy identity, sequential support, propensity provenance and off-policy evaluation limits (AL-AR04-384).

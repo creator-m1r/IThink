@@ -1596,3 +1596,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Non-duplication: AL-211 owns interaction discovery; AL-135/212 own mechanism/feedback analysis; AL-214 owns counterfactual simulation and order comparisons; AL-327 owns causal estimands and identification; AL-382 owns member-level execution fidelity. AL-383 only audits identity/history/estimand continuity.
 - Research 82: `docs/sources/82_JOINT_INTERVENTION_STRATEGIES_TIME_VARYING_TREATMENTS_INTERACTION_SCALES_AND_INTERFERENCE.md`.
 - EXP-296: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation not performed. GitHub Actions/CI not run.
+
+## AL-AR04-384 — Sequential Policy Evaluation Support & Counterfactual Action-Probability Integrity Audit
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-384_SEQUENTIAL_POLICY_EVALUATION_SUPPORT_AND_COUNTERFACTUAL_ACTION_PROBABILITY_INTEGRITY_AUDIT.md`.
+- 36 algorithms AL384.01–AL384.36; 44 invariants INV384-01–INV384-44; 10 transient read-only projections; EXP-297 contains 84 scenarios T297-001–T297-084.
+- Read-only cross-owner audit of target/behavior policy identity, action-probability provenance, decision-time history, sequential support, trajectory censoring/selection, evaluation leakage, estimator assumptions, weight concentration, distribution shift and claim scope.
+- Non-duplication: AL-248 owns adaptation and behavior-policy change; AL-249 owns nested learning evaluation and leakage; AL-327 owns causal identification and positivity; AL-329 owns drift surveillance; AL-330 owns governed policy revision; AL-337/351/370 own outcome/feedback integrity; AL-383 owns joint strategy identity. AL-384 only audits sequential policy-evaluation support and evidence continuity.
+- Research 83: `docs/sources/83_DYNAMIC_POLICIES_SEQUENTIAL_SUPPORT_PROPENSITY_PROVENANCE_AND_OFF_POLICY_EVALUATION_LIMITS.md`.
+- EXP-297: 84 scenarios, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation not performed. GitHub Actions/CI not run.
