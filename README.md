@@ -678,6 +678,6 @@ The AL-272-76 EXP-200 validation plan now contains 128 scenarios, including exac
 ## AL-272-77 — Управляемая маршрутизация научной перепроверки
 
 - [Архитектура AL-AR04-272-77](docs/architecture/00AR-04_AL-AR04-272-77_GOVERNED_IMPACT_REVIEW_ROUTING.md) — канонические владельцы, компетенции, детерминированные обязательства, конфликты маршрутов и отдельная граница человеческого одобрения.
-- [EXP-201 — проверка маршрутизации](docs/experiments/201_AL272_77_GOVERNED_REVIEW_ROUTING_VALIDATION_PLAN.md) — 66 сценариев; NOT_STARTED.
+- [EXP-201 — проверка маршрутизации](docs/experiments/201_AL272_77_GOVERNED_REVIEW_ROUTING_VALIDATION_PLAN.md) — 68 сценариев; NOT_STARTED.
 
 AL-272-77 partially implements proposal-only review routing from exact, hash-verified DID declarations. Unknown owners and competencies remain unresolved; conflicts are reported rather than silently resolved. No messages or tasks are dispatched. Human approval is a separate fail-closed boundary; the current verifier is an interface contract only. Tests are authored but NOT_RUN.
