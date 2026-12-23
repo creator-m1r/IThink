@@ -313,6 +313,7 @@ final class OwnerInFlightConcurrencyGateService
             'reason' => $reason,
         ]);
         $next['status'] = 'QUARANTINED';
+        $next['phase_before_quarantine'] = $state['phase'];
         $next['phase'] = 'ATTEMPT_OUTCOME_UNKNOWN';
         $next['quarantine_reason'] = $reason;
         $saved = $this->memory->compareAndSwapRecord(
@@ -461,6 +462,7 @@ final class OwnerInFlightConcurrencyGateService
             'owner_id' => $ownerId,
             'gate_status' => $record['content']['status'],
             'phase' => $record['content']['phase'],
+            'phase_before_quarantine' => $record['content']['phase_before_quarantine'] ?? null,
             'operation_id' => $record['content']['operation_id'],
             'worker_id' => $record['content']['worker_id'],
             'fencing_token' => $record['content']['fencing_token'],
