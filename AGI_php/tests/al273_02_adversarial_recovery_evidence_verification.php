@@ -181,6 +181,30 @@ $expectFailure(
     'approval event substitution must be rejected'
 );
 
+$duplicateParticipantClaims = $claims;
+$duplicateParticipantClaims['participants'][] = $duplicateParticipantClaims['participants'][0];
+$expectFailure(
+    static fn() => RecoveryReceiptManifestContract::create($duplicateParticipantClaims),
+    'RECOVERY_MANIFEST_RECORD_IDENTITY_OVERLAP:participant',
+    'duplicate participant identity must be rejected during contract sealing'
+);
+
+$duplicateEventClaims = $claims;
+$duplicateEventClaims['expected_events'][] = $duplicateEventClaims['expected_events'][0];
+$expectFailure(
+    static fn() => RecoveryReceiptManifestContract::create($duplicateEventClaims),
+    'RECOVERY_MANIFEST_EVENT_IDENTITY_DUPLICATED',
+    'duplicate expected event descriptor must be rejected during contract sealing'
+);
+
+$overlapReceiptClaims = $claims;
+$overlapReceiptClaims['expected_receipt']['record_id'] = $overlapReceiptClaims['participants'][0]['record_id'];
+$expectFailure(
+    static fn() => RecoveryReceiptManifestContract::create($overlapReceiptClaims),
+    'RECOVERY_MANIFEST_RECORD_IDENTITY_OVERLAP:receipt',
+    'Receipt and participant identity overlap must be rejected'
+);
+
 $pdo->exec('PRAGMA query_only = ON');
 
 echo json_encode([
