@@ -1088,6 +1088,22 @@ closure requires unresolved item ownership
 
 audit can reconstruct lifecycle
 
+### INV-571-050 — Distributed workspace integrity
+
+global workspace cannot promote an unvalidated local artifact
+
+### INV-571-075 — Distributed workspace integrity
+
+a broadcast cannot exceed the source artifact access scope
+
+### INV-571-100 — Distributed workspace integrity
+
+global state version must identify its complete input event frontier
+
+### INV-571-125 — Distributed workspace integrity
+
+workspace admission and canonical memory certification remain separate decisions
+
 ## 2. Read-only views
 
 ### V571-01 — FUNCTIONAL_DOMAIN_REGISTRY
