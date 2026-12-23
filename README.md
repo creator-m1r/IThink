@@ -635,3 +635,6 @@ README roadmap registration
 
 ## AL-AR04-541 — Cognitive Inquiry, Active Learning, Experimental Design and Information Gain
 - [AL-AR04-541 — исследовательский цикл, активное обучение и ценность информации](docs/architecture/00AR-04_AL-AR04-541_COGNITIVE_INQUIRY_ACTIVE_LEARNING_EXPERIMENTAL_DESIGN_INFORMATION_GAIN.md) — 41 процедура, 250 инвариантов, 15 read-only views, EXP-541 (84 сценария, все NOT_STARTED), Research 129 (15 источников). Определяет обнаружение информационных потребностей, EIG/EVSI, проектирование исследований и экспериментов, active learning, безопасную авторизацию и обучение на ошибках. L1 documentary specification; depends on AL-540.
+
+## AL-AR04-542 — Autonomous Goal Formation, Curiosity, Intrinsic Motivation and Long-Horizon Planning
+- [AL-AR04-542 — формирование целей, любопытство и долгосрочное планирование](docs/architecture/00AR-04_AL-AR04-542_AUTONOMOUS_GOAL_FORMATION_CURIOSITY_INTRINSIC_MOTIVATION_LONG_HORIZON_PLANNING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-542 (84 сценария, все NOT_STARTED), Research 130 (15 источников). Цели формируются из traceable triggers; intrinsic signals разделяются; инициативность отделена от полномочий. L1 documentary specification; depends on AL-541.
