@@ -1362,3 +1362,8 @@ AL-041 remains the owner of interpretation of research results, model-adequacy e
 ## AL-521 interface — contradiction and model adequacy
 
 AL-041 retains scientific conclusion calibration and model-adequacy authority. AL-521 provides scoped contradiction episodes, normalized assertions, temporal/context overlap, four-valued information state and affected inference paths. AL-041 determines whether the conflict changes scientific interpretation or model adequacy; AL-521 cannot resolve model truth by selecting one assertion.
+
+
+## AL-522 interface — causal effect and model adequacy
+
+AL-522 formalizes causal questions, estimands, identification, competing causal models, interventions and counterfactual queries. AL-041 retains scientific result interpretation and model adequacy: it reviews whether causal conclusions are justified by design, assumptions, estimates and uncertainty. A numerical estimate does not become a causal conclusion merely because it is statistically precise.
