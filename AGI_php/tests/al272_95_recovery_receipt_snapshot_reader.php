@@ -159,6 +159,7 @@ $assert(count($snapshot['participants']) === 2, 'both participant heads must be 
 $assert($snapshot['participants'][0]['exact_version']['version_no'] === 2, 'exact immutable participant version must be read');
 $assert(count($snapshot['observed_events']) === 3, 'all matching expected event candidates must be read');
 $assert((int) $pdo->query('PRAGMA query_only')->fetchColumn() === 1, 'reader must enforce query_only on its dedicated connection');
+$assert($pdo->getAttribute(PDO::ATTR_ERRMODE) === PDO::ERRMODE_EXCEPTION, 'reader must enforce exception mode for query failures');
 $assert(!$pdo->inTransaction(), 'reader must close the read transaction before returning');
 $writeBlocked = false;
 try {
