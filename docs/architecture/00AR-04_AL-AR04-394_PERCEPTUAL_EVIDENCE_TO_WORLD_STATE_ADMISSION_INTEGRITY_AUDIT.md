@@ -377,6 +377,17 @@ All projections are transient and read-only. They do not create a second sensor 
 - `NOT_ASSESSABLE`
 - `ABSTAIN_REQUIRED`
 
+Additional scenario outcome tokens used in EXP-307:
+- `PASS`
+- `PASS_WITH_DEPENDENT_SOURCE`
+- `PASS_WITH_SEGREGATION`
+- `PASS_WITH_TYPE_SEPARATION`
+- `COMMON_MODE_DEPENDENCE_UNDERREPORTED`
+- `FAIL`
+- `FAIL_AUTHORITY_BOUNDARY`
+
+PASS variants are scenario-local conformance observations, not a global accuracy or truth score. FAIL indicates a specified invariant or owner boundary is violated.
+
 Verdicts are not perception outputs, truth declarations, belief updates, world-model writes or action permissions.
 
 ## 11. Mandatory abstention conditions
