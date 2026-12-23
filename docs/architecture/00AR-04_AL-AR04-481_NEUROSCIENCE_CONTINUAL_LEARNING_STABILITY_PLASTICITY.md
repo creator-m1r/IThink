@@ -407,3 +407,8 @@ Read-only owner map to AL-073/423/214/074/023/177/178/245/436/437/435/182/183/24
 - Нет нового learner, памяти, адаптационного контура или World Model.
 - Не проводятся клинические процедуры, эксперименты на людях/животных, neural recordings/stimulation, runtime, SQL, CI или GitHub Actions.
 - Структурный аудит не доказывает научную истинность или runtime-корректность.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-481 remains an evidence supplement on stability, plasticity, retention, interference, transfer and continual-learning phenomena. It does not create a learner, calibration controller, update policy or model deployment authority. AL-507 may structure outcomes across comparable episodes, but canonical learning trajectory remains AL-214 and model update governance remains AL-034. Acquisition, retention, retrieval, transfer, flexibility, forgetting and plasticity loss are separate outcomes. Neuroscience analogies are hypotheses about functional requirements, not proof of implementation equivalence.
