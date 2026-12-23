@@ -668,3 +668,6 @@ README roadmap registration
 
 ## AL-AR04-552 — Unified Semantic Understanding and Compositional Reasoning
 - [AL-AR04-552 — формирование понятий, семантические структуры и композиционное рассуждение](docs/architecture/00AR-04_AL-AR04-552_UNIFIED_SEMANTIC_UNDERSTANDING_CONCEPT_FORMATION_COMPOSITIONAL_REASONING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-552 (84 сценария, все NOT_STARTED), Research 140 (15 источников). L1 documentary specification; depends on AL-551.
+
+## AL-AR04-553 — Algorithmic Reasoning, Mathematical Cognition and Executable Knowledge
+- [AL-AR04-553 — алгоритмическое мышление, математическая корректность и исполняемое знание](docs/architecture/00AR-04_AL-AR04-553_ALGORITHMIC_REASONING_MATHEMATICAL_COGNITION_EXECUTABLE_KNOWLEDGE.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-553 (84 сценария, все NOT_STARTED), Research 141 (20 источников). L1 documentary specification; depends on AL-552.
