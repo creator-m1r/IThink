@@ -325,6 +325,130 @@ final class OwnerInFlightConcurrencyGateService
         ];
     }
 
+    /**
+     * Re-open a quarantined gate only after an exact immutable attempt outcome
+     * is found and hash-verified in Memory Core.
+     */
+    public function restoreVerifiedOutcome(
+        string $ownerId,
+        string $requestId,
+        int $fencingToken,
+        string $actor,
+        string $now
+    ): array {
+        $recordId = $this->recordId($ownerId);
+        $record = $this->memory->getRecord($recordId);
+        if ($record === null || !$this->verifyRecord($record, $ownerId)) {
+            throw new InvalidArgumentException('AL27288_GATE_RECORD_INTEGRITY_FAILURE');
+        }
+        $state = $record['content'];
+        if ($state['status'] !== 'QUARANTINED' || $state['operation_id'] !== $requestId
+            || $state['fencing_token'] !== $fencingToken
+            || !is_string($state['attempt_outcome_id'] ?? null)) {
+            return ['status' => 'GATE_OUTCOME_RESTORE_IDENTITY_MISMATCH', 'restored' => false];
+        }
+        $outcome = $this->memory->getRecord($state['attempt_outcome_id'], 1);
+        if ($outcome === null
+            || ($outcome['record_type'] ?? null) !== BoundedResolutionAttemptController::OUTCOME_TYPE
+            || ($outcome['namespace_key'] ?? null) !== BoundedResolutionAttemptController::MEMORY_NAMESPACE
+            || ($outcome['version_no'] ?? null) !== 1
+            || ($outcome['current_version'] ?? null) !== 1
+            || ($outcome['content']['intent_id'] ?? null) !== $state['attempt_intent_id']
+            || !in_array($outcome['content']['decision'] ?? null, ['SUCCEEDED', 'RETRY_SCHEDULED', 'TERMINAL_FAILURE'], true)) {
+            return ['status' => 'GATE_OUTCOME_NOT_VERIFIED', 'restored' => false];
+        }
+        $hash = hash('sha256', MemoryRepository::encodeCanonical($outcome['content']));
+        if (!hash_equals((string) ($outcome['content_hash'] ?? ''), $hash)) {
+            return ['status' => 'GATE_OUTCOME_HASH_MISMATCH', 'restored' => false];
+        }
+        $timestamp = $this->parseUtc($now)->format('Y-m-d\TH:i:s\Z');
+        $next = $this->appendEvent($state, [
+            'event_kind' => 'VERIFIED_OUTCOME_RESTORED_FROM_QUARANTINE',
+            'occurred_at' => $timestamp,
+            'actor' => $actor,
+            'request_id' => $requestId,
+            'worker_id' => $state['worker_id'],
+            'fencing_token' => $fencingToken,
+            'phase' => 'ATTEMPT_OUTCOME_COMMITTED',
+            'verified_outcome_record_id' => $state['attempt_outcome_id'],
+            'verified_outcome_hash' => $hash,
+        ]);
+        $next['status'] = 'HELD';
+        $next['phase'] = 'ATTEMPT_OUTCOME_COMMITTED';
+        $saved = $this->memory->compareAndSwapRecord(
+            $recordId, (int) $record['current_version'], $next,
+            'restore_verified_attempt_outcome', $actor, null, $timestamp
+        );
+        return [
+            'status' => ($saved['status'] ?? null) === 'CAS_UPDATED' ? 'GATE_OUTCOME_RESTORED' : 'GATE_OUTCOME_RESTORE_RACE_LOST',
+            'restored' => ($saved['status'] ?? null) === 'CAS_UPDATED',
+        ];
+    }
+
+    /**
+     * Human-supervised release for a process proven terminated before any
+     * attempt intent existed. No timestamp expiry alone can satisfy this.
+     */
+    public function resolvePreDispatchAbandonment(
+        string $ownerId,
+        string $requestId,
+        int $fencingToken,
+        array $evidence,
+        string $actor,
+        string $now
+    ): array {
+        if (($evidence['worker_terminated'] ?? false) !== true
+            || ($evidence['dispatch_absence_verified'] ?? false) !== true
+            || !is_string($evidence['termination_reference'] ?? null)
+            || trim($evidence['termination_reference']) === ''
+            || strlen($evidence['termination_reference']) > 512) {
+            throw new InvalidArgumentException('AL27288_PRE_DISPATCH_EVIDENCE_INCOMPLETE');
+        }
+        $recordId = $this->recordId($ownerId);
+        $record = $this->memory->getRecord($recordId);
+        if ($record === null || !$this->verifyRecord($record, $ownerId)) {
+            throw new InvalidArgumentException('AL27288_GATE_RECORD_INTEGRITY_FAILURE');
+        }
+        $state = $record['content'];
+        if (!in_array($state['status'], ['HELD', 'QUARANTINED'], true)
+            || $state['operation_id'] !== $requestId
+            || $state['fencing_token'] !== $fencingToken
+            || !in_array($state['phase'], [
+                'GATE_ACQUIRED', 'BUDGET_RESERVED', 'CIRCUIT_AUTHORIZED', 'ATTEMPT_OUTCOME_UNKNOWN',
+            ], true)) {
+            return ['status' => 'GATE_PRE_DISPATCH_RESOLUTION_NOT_APPLICABLE', 'released' => false];
+        }
+        $intentId = $state['attempt_intent_id'] ?? null;
+        if (is_string($intentId) && $this->memory->getRecord($intentId, 1) !== null) {
+            return [
+                'status' => 'ATTEMPT_INTENT_EXISTS_PRE_DISPATCH_RELEASE_FORBIDDEN',
+                'released' => false,
+                'human_review' => 'REQUIRED',
+            ];
+        }
+        $timestamp = $this->parseUtc($now)->format('Y-m-d\TH:i:s\Z');
+        $next = $this->appendEvent($state, [
+            'event_kind' => 'PRE_DISPATCH_ABANDONMENT_HUMAN_VERIFIED',
+            'occurred_at' => $timestamp,
+            'actor' => $actor,
+            'request_id' => $requestId,
+            'worker_id' => $state['worker_id'],
+            'fencing_token' => $fencingToken,
+            'phase' => 'ABANDONED_PRE_DISPATCH_HUMAN_VERIFIED',
+            'evidence' => $evidence,
+        ]);
+        $next['status'] = 'HELD';
+        $next['phase'] = 'ABANDONED_PRE_DISPATCH_HUMAN_VERIFIED';
+        $saved = $this->memory->compareAndSwapRecord(
+            $recordId, (int) $record['current_version'], $next,
+            'human_verify_pre_dispatch_abandonment', $actor, null, $timestamp
+        );
+        if (($saved['status'] ?? null) !== 'CAS_UPDATED') {
+            return ['status' => 'GATE_PRE_DISPATCH_RESOLUTION_RACE_LOST', 'released' => false];
+        }
+        return $this->release($ownerId, $requestId, $fencingToken, $actor, $timestamp);
+    }
+
     public function inspect(string $ownerId): array
     {
         $record = $this->memory->getRecord($this->recordId($ownerId));
@@ -421,9 +545,9 @@ final class OwnerInFlightConcurrencyGateService
     private function isAllowedTransition(string $from, string $to): bool
     {
         $allowed = [
-            'GATE_ACQUIRED' => ['BUDGET_RESERVED', 'ADMISSION_REJECTED', 'CIRCUIT_AUTHORIZED'],
-            'BUDGET_RESERVED' => ['CIRCUIT_AUTHORIZED', 'ADMISSION_REJECTED'],
-            'CIRCUIT_AUTHORIZED' => ['ATTEMPT_INTENT_COMMITTED', 'ADMISSION_REJECTED'],
+            'GATE_ACQUIRED' => ['BUDGET_RESERVED', 'ADMISSION_REJECTED', 'CIRCUIT_AUTHORIZED', 'ABANDONED_PRE_DISPATCH_HUMAN_VERIFIED'],
+            'BUDGET_RESERVED' => ['CIRCUIT_AUTHORIZED', 'ADMISSION_REJECTED', 'ABANDONED_PRE_DISPATCH_HUMAN_VERIFIED'],
+            'CIRCUIT_AUTHORIZED' => ['ATTEMPT_INTENT_COMMITTED', 'ADMISSION_REJECTED', 'ABANDONED_PRE_DISPATCH_HUMAN_VERIFIED'],
             'ATTEMPT_INTENT_COMMITTED' => ['REMOTE_CALL_STARTED', 'ATTEMPT_OUTCOME_COMMITTED', 'ATTEMPT_OUTCOME_UNKNOWN'],
             'REMOTE_CALL_STARTED' => ['ATTEMPT_OUTCOME_COMMITTED', 'ATTEMPT_OUTCOME_UNKNOWN'],
             'ATTEMPT_OUTCOME_COMMITTED' => ['CIRCUIT_OUTCOME_RECORDED', 'ATTEMPT_OUTCOME_UNKNOWN'],
