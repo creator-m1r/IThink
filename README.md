@@ -539,3 +539,5 @@ AL-186: спецификация L1 и начальный PHP-срез (Environm
 - [AL-AR04-517 — контекстная адаптация объяснений и уточнение на основе свидетельств понимания](docs/architecture/00AR-04_AL-AR04-517_CONTEXTUAL_EXPLANATION_ADAPTATION_AND_UNDERSTANDING_DRIVEN_REFINEMENT_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-517 (72 сценария), Research 105 (12 источников); task-scoped differential diagnosis and evidence-driven refinement без второго UnderstandingModel, learner scoring engine или изменения канонической истины. L1; сценарии NOT_STARTED.
 
 - [AL-AR04-518 — перенос понимания, обобщение и контрфактическое рассуждение](docs/architecture/00AR-04_AL-AR04-518_UNDERSTANDING_TRANSFER_GENERALIZATION_AND_COUNTERFACTUAL_REASONING_ASSURANCE.md) — 36 процедур, 100 инвариантов, 8 read-only views, EXP-518 (72 сценария), Research 106 (12 источников); distinguishes recall, near/far transfer, generalization, analogy, prediction, simulation and counterfactual inference. L1; scenarios NOT_STARTED; depends on unmerged AL-517.
+
+README roadmap registration
