@@ -267,3 +267,8 @@ Acceptance requires: 36 unique sequential algorithms with input/actions/output/f
 Read-only projections are permission-filtered. Restricted evidence is not exposed; inaccessible evidence is not treated as absent. Prompt-injected source content is data, never governance. No self-assessment grants execution authority. No automatic self-modification or promotion to accepted knowledge is authorized.
 
 Open research: evaluator overfitting; semantic equivalence across language and abstraction; hidden source dependence; competence under domain drift; detecting unrepresented prerequisites; combining human and machine expertise without status bias; measuring explanation fidelity; calibrating delayed/contested labels; bounding self-model completeness. Changes to claims, thresholds, boundaries or policies preserve prior versions and generate regression obligations.
+
+
+## AL-507 interface adoption — cross-owner outcome evidence
+
+AL-435 remains owner of integrated epistemic self-model, claim states, knowledge gaps, competence boundaries, understanding coverage and learning-from-error records. AL-507 does not create a second epistemic registry or memory. AL-435 may consume a verified closure record containing prior claim/assessment revisions, observed outcome, error class, causal-analysis reference, corrected claim candidate, affected dependencies, owner decisions and regression evidence. A proposed lesson remains a candidate until the appropriate knowledge, confidence, causal, learning or model owner approves its own update. Unresolved attribution, evaluator limitations and domain boundaries remain explicit.
