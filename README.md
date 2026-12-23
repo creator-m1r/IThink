@@ -1542,3 +1542,12 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - AL-377 не создаёт forecast/outcome engine, residual calculator, anomaly/drift/change-point detector, causal diagnosis engine, experiment/intervention runner, belief revision, world-model writer, approval/deployment/rollback engine или второе хранилище. Не дублирует AL-142 (prediction/outcome, residual, drift/anomaly, candidate model update); AL-113 (world-model state/proposal/commit); AL-131 (epistemic error localization/KnowledgeRevision); AL-145 (causal fault diagnosis/repair); AL-137 (scientific hypothesis/experiment/revision); AL-135 (multilevel causal mechanisms); AL-144 (internal computation causal provenance); AL-149/207 (temporal semantics); AL-130 and AL-050/054/074 (trace/provenance/evidence).
 - Research 76: `docs/sources/76_SEQUENTIAL_CHANGE_DETECTION_PREDICTIVE_MODEL_CRITICISM_AND_REVISION_EVIDENCE.md`.
 - EXP-290: 84 сценария, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-378 — Cross-Formalism Causal Query & Counterfactual Semantic Equivalence Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-378_CROSS_FORMALISM_CAUSAL_QUERY_AND_COUNTERFACTUAL_SEMANTIC_EQUIVALENCE_AUDIT.md`.
+- 36 алгоритмов AL378.01–AL378.36; 44 инварианта INV378-01–INV378-44; 10 transient read-only projections; EXP-291 содержит 84 сценария T291-001–T291-084.
+- AL-378 — read-only cross-owner audit точности причинных запросов, estimands, семантики вмешательств, эквивалентности SCM/potential outcomes/counterfactual simulation и границ безопасного объединения результатов.
+- AL-378 не создаёт causal inference engine, identifiability solver, counterfactual simulator, model converter, transportability estimator, causal graph, query registry или equivalence engine. Не дублирует AL-327, AL-272-38/60, AL-214, AL-213, AL-249, AL-216, AL-202, AL-135 и AL-144; проверяет межсистемную семантическую совместимость и силу заявленной эквивалентности.
+- Research 77: `docs/sources/77_CROSS_FORMALISM_COUNTERFACTUAL_SEMANTICS_EQUIVALENCE_AND_TRANSPORT.md`.
+- EXP-291: 84 сценария, NOT_STARTED. Owner review NOT_STARTED; runtime API/schema inspection PARTIAL; implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
