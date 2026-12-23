@@ -301,3 +301,5 @@ Research index registration
 | [173_DECISION_ANALYSIS_MULTICRITERIA_RISK_AND_GOVERNED_PLANNING.md](173_DECISION_ANALYSIS_MULTICRITERIA_RISK_AND_GOVERNED_PLANNING.md) | Теория решений, многокритериальный выбор, анализ рисков, ценность информации, ограниченная рациональность и управляемое планирование; AL-AR04-585 |
 
 | [174_AGENT_AUTHORIZATION_PRIVILEGE_LIFECYCLE_POLICY_ENFORCEMENT_FUNCTIONAL_SAFETY.md](174_AGENT_AUTHORIZATION_PRIVILEGE_LIFECYCLE_POLICY_ENFORCEMENT_FUNCTIONAL_SAFETY.md) | Авторизация AI-агентов, управление привилегиями, PDP/PEP, Zero Trust, JIT grants, функциональная безопасность и промышленные роботы; AL-AR04-586 |
+
+| [175_METACOGNITION_CONFIDENCE_CALIBRATION_ERROR_MONITORING_COGNITIVE_INTEGRITY.md](175_METACOGNITION_CONFIDENCE_CALIBRATION_ERROR_MONITORING_COGNITIVE_INTEGRITY.md) | Метакогниция, мониторинг ошибок, калибровка уверенности, селективное предсказание, проверка и целостность когнитивных процессов; AL-AR04-587 |
