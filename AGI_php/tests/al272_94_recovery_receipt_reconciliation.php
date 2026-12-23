@@ -105,6 +105,7 @@ $assert($result['verified_event_count'] === 3, 'all three expected events must b
 $assert(count($result['verified_participants']) === 2, 'both exact participant revisions must be reported');
 $assert($result['automatic_replay'] === 'FORBIDDEN', 'automatic replay must always remain forbidden');
 $assert($result['release_authority'] === 'NONE', 'reconciliation must never grant release authority');
+$assert($result['database_identity'] === 'test-db-sha256:fixture-001', 'database identity must remain attached to the result');
 
 $snapshot = $makeSnapshot();
 $snapshot['receipt'] = null;
@@ -122,6 +123,7 @@ $snapshot['receipt'] = null;
 $snapshot['observed_events'] = [];
 $result = RecoveryReceiptReconciler::reconcile($snapshot);
 $assert($result['status'] === 'COMMIT_PARTIAL_OR_CORRUPT', 'advanced participant without receipt must be partial/corrupt');
+$assert($result['automatic_replay'] === 'FORBIDDEN' && $result['release_authority'] === 'NONE', 'partial/corrupt result must never authorize replay or release');
 
 $snapshot = $makeSnapshot();
 $snapshot['receipt'] = null;
@@ -177,6 +179,7 @@ $snapshot = $makeSnapshot();
 $snapshot['consistent'] = false;
 $result = RecoveryReceiptReconciler::reconcile($snapshot);
 $assert($result['status'] === 'COMMIT_UNKNOWN', 'inconsistent read snapshot must remain unknown');
+$assert($result['automatic_replay'] === 'FORBIDDEN' && $result['release_authority'] === 'NONE', 'unknown result must never authorize replay or release');
 
 $snapshot = $makeSnapshot();
 $snapshot['unexpected'] = 'must not be silently ignored';
@@ -228,6 +231,6 @@ echo json_encode([
     'test' => 'AL-272-94 Recovery Receipt Reconciliation',
     'status' => 'PASS',
     'assertions' => $assertions,
-    'runtime_execution' => 'NOT_RUN',
+    'runtime_execution' => 'EXECUTED_IF_THIS_SCRIPT_REACHES_OUTPUT',
     'ci' => 'NOT_INVOKED',
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL;
