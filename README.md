@@ -1306,3 +1306,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - No new feedback/event/metric/objective registry. No causal inference, selection-bias correction, forecast recalibration, reward optimization, training, model/policy mutation or runtime authorization.
 - Research 50: `docs/sources/50_FEEDBACK_SIGNAL_INTEGRITY_PERFORMATIVE_EFFECTS_PROXY_GAMING_AND_LEARNING_LOOP_CONTAMINATION.md`.
 - EXP-263: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
+
+## AL-AR04-352 — Knowledge Consolidation Fidelity & Epistemic Preservation Audit
+
+- Спецификация: `docs/architecture/00AR-04_AL-AR04-352_KNOWLEDGE_CONSOLIDATION_FIDELITY_AND_EPISTEMIC_PRESERVATION_AUDIT.md`.
+- 36 алгоритмов AL352.01–AL352.36; 44 инварианта INV352-01–INV352-44; 10 transient read-only projections; EXP-264 содержит 84 сценария T264-001–T264-084.
+- AL-352 — read-only cross-owner audit of semantic/provenance fidelity across knowledge consolidation, evidence synthesis, concept formation, contradiction handling, graph/world-model admission, scientific memory binding, representation conversion, retrieval reconstruction and revision history.
+- Проверяет source/output lineage, joint vs alternative derivations, claim semantics, context/time/units, exceptions/counterexamples, unknowns, evidence roles, conflict coexistence, information-loss disclosure, completeness boundary and owner-receipt compatibility.
+- Не дублирует AL-050/054/098/237/243/272-41/272-65/209/339/330 и не создаёт второе хранилище, graph, ontology, conflict engine или memory subsystem. Не adjudicates truth, не merges entities, не performs synthesis/consolidation, не mutates memory or belief state.
+- Research 51: `docs/sources/51_KNOWLEDGE_CONSOLIDATION_FIDELITY_PROVENANCE_PRESERVATION_AND_PARACONSISTENT_REPRESENTATION.md`.
+- EXP-264: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
