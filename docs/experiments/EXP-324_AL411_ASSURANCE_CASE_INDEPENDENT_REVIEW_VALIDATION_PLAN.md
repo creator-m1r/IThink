@@ -33,6 +33,7 @@ PASS means the assurance-case integrity contract is satisfied for the bounded sc
 - **T324-021:** Argument conclusion exceeds premise scope → `INFERENCE_SCOPE_OVERREACH`.
 - **T324-022:** Alternative plausible interpretation is retained → `PASS`.
 - **T324-023:** Inference rule is documented but applicability conditions absent → `WARRANT_APPLICABILITY_INCOMPLETE`.
+- **T324-024:** Warrant applicability conditions are explicit and match the claim context → `PASS`.
 
 ## C. Evidence provenance and applicability
 - **T324-025:** Source issuer, version and acquisition method recorded → `PASS`.
