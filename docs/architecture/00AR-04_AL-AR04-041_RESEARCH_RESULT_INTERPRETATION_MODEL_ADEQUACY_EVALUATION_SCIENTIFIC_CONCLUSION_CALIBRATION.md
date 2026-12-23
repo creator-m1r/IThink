@@ -1407,3 +1407,8 @@ AL-528 sends error-localization hypotheses, evidence-qualified discrepancies, ca
 ## AL-529 interface — skill evaluation and model adequacy
 
 AL-529 provides task-family and context-specific competence evidence, validation protocols, uncertainty and transfer limits to AL-041. AL-041 retains interpretation, model adequacy and calibrated conclusions. Fluency, speed or a successful benchmark alone is not evidence of broad competence.
+
+
+## AL-530 interface — formalization and semantic claim calibration
+
+AL-530 supplies explicit representation contracts, formal assumptions, scope and transformation receipts to AL-041. AL-041 retains interpretation, model adequacy and scientific conclusion calibration. A syntactically valid or formally derivable expression is not automatically an empirically adequate model or true claim.
