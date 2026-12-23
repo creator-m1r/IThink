@@ -38,6 +38,7 @@
 | [23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md](23_HIPPOCAMPAL_REPLAY_SEQUENTIAL_REACTIVATION_AND_EXPERIENCE_BASED_LEARNING.md) | hippocampal replay, forward/reverse and compositional recall, offline learning, temporal credit assignment, lineage-safe evidence accounting; AL-AR04-324 |
 | [24_ASSOCIATIVE_MEMORY_PATTERN_COMPLETION_SEPARATION_AND_RELATIONAL_ACCESS.md](24_ASSOCIATIVE_MEMORY_PATTERN_COMPLETION_SEPARATION_AND_RELATIONAL_ACCESS.md) | associative memory, pattern completion/separation, partial-cue retrieval, relational paths, compositional memory and interference control; AL-AR04-325 |
 | [25_ABSTRACTION_HIERARCHICAL_CONCEPTS_INVARIANCE_AND_APPLICABILITY.md](25_ABSTRACTION_HIERARCHICAL_CONCEPTS_INVARIANCE_AND_APPLICABILITY.md) | hierarchical abstraction, invariant stability, applicability envelopes, abstraction loss, task-conditioned concepts and transfer scope; AL-AR04-326 |
+| [26_CAUSAL_DISCOVERY_IDENTIFIABILITY_INTERVENTIONS_AND_COUNTERFACTUAL_SEMANTICS.md](26_CAUSAL_DISCOVERY_IDENTIFIABILITY_INTERVENTIONS_AND_COUNTERFACTUAL_SEMANTICS.md) | causal discovery, Markov equivalence, identifiability, confounding, off-target interventions, adaptive experiments and counterfactual semantics; AL-AR04-327 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
