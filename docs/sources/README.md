@@ -43,6 +43,7 @@
 
 | [29_COGNITIVE_CONTROL_GOAL_MAINTENANCE_TASK_SWITCHING_PERFORMANCE_MONITORING.md](29_COGNITIVE_CONTROL_GOAL_MAINTENANCE_TASK_SWITCHING_PERFORMANCE_MONITORING.md) | executive cognitive control, goal maintenance, task switching, operation selection, performance monitoring, conflict and recovery; AL-AR04-441 || `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
+| [30_FORMAL_INFERENCE_INDUCTION_ABDUCTION_ANALOGY_ARGUMENTATION.md](30_FORMAL_INFERENCE_INDUCTION_ABDUCTION_ANALOGY_ARGUMENTATION.md) | formal deduction, defeasible inference, induction, abduction, analogy, argumentation semantics, proof provenance and neuro-symbolic grounding; AL-AR04-442 |
 ## Преобразование исторического опыта
 
 - [Граф происхождения исторических знаний](../principles/HISTORICAL_KNOWLEDGE_LINEAGE_GRAPH_SPEC.md) — обязательная структура связей от источника до гражданского применения и проверки.
