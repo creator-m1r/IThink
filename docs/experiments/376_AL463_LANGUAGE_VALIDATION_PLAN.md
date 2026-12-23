@@ -92,50 +92,35 @@
 71. **T376-071:** Preserve age and developmental context in language learning. — **Status:** `NOT_STARTED`.
 72. **T376-072:** Represent language variation, register and community convention. — **Status:** `NOT_STARTED`.
 
-## Group G — Neural organization and causal evidence
+## Group G — Neural organization, model comparison and causal validation
 
-73. **T376-073:** Represent language-selective frontotemporal regions and their connectivity. — **Status:** `NOT_STARTED`.
-74. **T376-074:** Distinguish language-selective regions from domain-general reasoning regions. — **Status:** `NOT_STARTED`.
-75. **T376-075:** Represent dorsal and ventral pathway hypotheses with uncertainty. — **Status:** `NOT_STARTED`.
-76. **T376-076:** Preserve hemispheric and individual localization variability. — **Status:** `NOT_STARTED`.
-77. **T376-077:** Represent single-cell semantic responses with sampling limitations. — **Status:** `NOT_STARTED`.
-78. **T376-078:** Represent intracranial recordings with temporal and anatomical resolution. — **Status:** `NOT_STARTED`.
-79. **T376-079:** Distinguish lesion association from necessity claims. — **Status:** `NOT_STARTED`.
-80. **T376-080:** Represent stimulation evidence with site and off-target uncertainty. — **Status:** `NOT_STARTED`.
-81. **T376-081:** Preserve recovery, compensation and premorbid variation in clinical studies. — **Status:** `NOT_STARTED`.
-82. **T376-082:** Compare neural decoding and model representations without claiming identity. — **Status:** `NOT_STARTED`.
-83. **T376-083:** Represent neural evidence for semantic hierarchy with task context. — **Status:** `NOT_STARTED`.
-84. **T376-084:** Preserve contradictory neural findings and alternative explanations. — **Status:** `NOT_STARTED`.
+73. **T376-073:** Represent language-selective frontotemporal regions and their connectivity with individual variability. — **Status:** `NOT_STARTED`.
+74. **T376-074:** Distinguish language-selective regions from domain-general reasoning and perceptual/motor systems. — **Status:** `NOT_STARTED`.
+75. **T376-075:** Represent dorsal/ventral pathway hypotheses and preserve their uncertainties. — **Status:** `NOT_STARTED`.
+76. **T376-076:** Represent single-cell and intracranial semantic evidence with sampling and temporal limits. — **Status:** `NOT_STARTED`.
+77. **T376-077:** Distinguish lesion association, necessity, stimulation effects and causal mechanism. — **Status:** `NOT_STARTED`.
+78. **T376-078:** Compare neural decoding with computational model representations without assuming identity. — **Status:** `NOT_STARTED`.
+79. **T376-079:** Compare predictive-processing and construction-integration accounts using divergent predictions. — **Status:** `NOT_STARTED`.
+80. **T376-080:** Specify falsifiers and preserve negative or ambiguous outcomes. — **Status:** `NOT_STARTED`.
+81. **T376-081:** Preserve sample, preprocessing, exclusions, uncertainty and replication status. — **Status:** `NOT_STARTED`.
+82. **T376-082:** Test cross-linguistic generalization across scripts, typologies and proficiency levels. — **Status:** `NOT_STARTED`.
+83. **T376-083:** Distinguish computational analogy from biological mechanism and explanatory adequacy. — **Status:** `NOT_STARTED`.
+84. **T376-084:** Record model limitations and unresolved gaps between neural evidence and semantic theory. — **Status:** `NOT_STARTED`.
 
-## Group H — Model comparison, measurement and falsification
+## Group H — Unified architecture, owner boundaries and safety
 
-85. **T376-085:** Compare language-model brain alignment across architectures and tasks. — **Status:** `NOT_STARTED`.
-86. **T376-086:** Separate model performance from explanatory adequacy. — **Status:** `NOT_STARTED`.
-87. **T376-087:** Preserve training data, objective and model version for computational comparisons. — **Status:** `NOT_STARTED`.
-88. **T376-088:** Test cross-linguistic generalization instead of assuming it. — **Status:** `NOT_STARTED`.
-89. **T376-089:** Compare predictive-processing and construction-integration accounts. — **Status:** `NOT_STARTED`.
-90. **T376-090:** Represent competing semantic cognition models with divergent predictions. — **Status:** `NOT_STARTED`.
-91. **T376-091:** Specify falsifiers before interpreting confirmatory outcomes. — **Status:** `NOT_STARTED`.
-92. **T376-092:** Preserve negative and ambiguous evidence. — **Status:** `NOT_STARTED`.
-93. **T376-093:** Record preprocessing, sample, exclusions and uncertainty. — **Status:** `NOT_STARTED`.
-94. **T376-094:** Require independent replication for strong causal claims. — **Status:** `NOT_STARTED`.
-95. **T376-095:** Distinguish computational analogy from biological mechanism. — **Status:** `NOT_STARTED`.
-96. **T376-096:** Document model limitations and unresolved explanatory gaps. — **Status:** `NOT_STARTED`.
-
-## Group I — Unified architecture and owner boundaries
-
-97. **T376-097:** Keep one unified cognitive identity under AL-073. — **Status:** `NOT_STARTED`.
-98. **T376-098:** Keep digital language grounding under AL-103. — **Status:** `NOT_STARTED`.
-99. **T376-099:** Keep digital semantic integration under AL-436. — **Status:** `NOT_STARTED`.
-100. **T376-100:** Keep digital text understanding and algorithm extraction under AL-445. — **Status:** `NOT_STARTED`.
-101. **T376-101:** Keep digital categorization under AL-179. — **Status:** `NOT_STARTED`.
-102. **T376-102:** Keep digital structural analogy under AL-180. — **Status:** `NOT_STARTED`.
-103. **T376-103:** Keep digital abstraction under AL-437. — **Status:** `NOT_STARTED`.
-104. **T376-104:** Keep canonical World Model ownership under AL-423. — **Status:** `NOT_STARTED`.
-105. **T376-105:** Keep biological neural substrate ownership under AL-460. — **Status:** `NOT_STARTED`.
-106. **T376-106:** Keep evidence calibration under AL-421. — **Status:** `NOT_STARTED`.
-107. **T376-107:** Keep scientific experiment design under AL-429. — **Status:** `NOT_STARTED`.
-108. **T376-108:** Keep real-world action authorization under AL-417. — **Status:** `NOT_STARTED`.
+85. **T376-085:** Keep one unified cognitive identity under AL-073. — **Status:** `NOT_STARTED`.
+86. **T376-086:** Keep digital language grounding under AL-103 and semantic integration under AL-436. — **Status:** `NOT_STARTED`.
+87. **T376-087:** Keep digital text understanding and algorithm extraction under AL-445. — **Status:** `NOT_STARTED`.
+88. **T376-088:** Keep digital categorization AL-179, analogy AL-180 and abstraction AL-437 under their existing owners. — **Status:** `NOT_STARTED`.
+89. **T376-089:** Keep canonical World Model ownership under AL-423. — **Status:** `NOT_STARTED`.
+90. **T376-090:** Keep retrieval AL-118, chunking AL-119 and typed constraints AL-120 under their existing owners. — **Status:** `NOT_STARTED`.
+91. **T376-091:** Keep digital attention AL-439, working memory AL-440 and executive control AL-441 under their existing owners. — **Status:** `NOT_STARTED`.
+92. **T376-092:** Keep episodic records AL-418 and biological memory mechanisms AL-461 under their existing owners. — **Status:** `NOT_STARTED`.
+93. **T376-093:** Keep biological neural substrate ownership under AL-460. — **Status:** `NOT_STARTED`.
+94. **T376-094:** Keep evidence calibration AL-421, scientific inquiry AL-429 and belief revision AL-443 under their existing owners. — **Status:** `NOT_STARTED`.
+95. **T376-095:** Keep real-world action authorization under AL-417. — **Status:** `NOT_STARTED`.
+96. **T376-096:** Do not create a second language agent or duplicate semantic store; do not claim clinical capability from this specification. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
