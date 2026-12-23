@@ -1087,6 +1087,6 @@ Added deterministic, proposal-only routing components:
 
 The exact dossier resolver extracts the versioned `review_routing` declaration only after exact DID identity and canonical hash verification. The aggregate assessment carries only the bounded declaration projection, not the dossier body.
 
-Focused tests authored: `tests/al272_77_impact_review_route_planner.php` (16 assertions; NOT_RUN), `tests/al272_77_human_approval_boundary.php` (5 assertions; NOT_RUN). The resolver test now includes two routing-declaration assertions (11 total; NOT_RUN).
+Focused tests authored: `tests/al272_77_impact_review_route_planner.php` (18 assertions; NOT_RUN), `tests/al272_77_human_approval_boundary.php` (5 assertions; NOT_RUN). The resolver test now includes two routing-declaration assertions (11 total; NOT_RUN).
 
-EXP-201 defines 68 scenarios and is NOT_STARTED. The human-approval test uses a fake verifier and does not establish cryptographic signature validation. No real review-dispatch adapter, persistent review-plan storage, or signed review-decision implementation exists yet. PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+EXP-201 defines 70 scenarios and is NOT_STARTED. The human-approval test uses a fake verifier and does not establish cryptographic signature validation. No real review-dispatch adapter, persistent review-plan storage, or signed review-decision implementation exists yet. PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
