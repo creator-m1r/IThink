@@ -595,3 +595,10 @@ Scenarios use static fixtures, read-only snapshots and controlled mock task cont
 - Overload causes bounded graceful degradation.
 - Prospective intentions remain distinct from authorization and execution.
 - All scenarios remain NOT_STARTED until actually run.
+
+### EXP-543-084
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify that checkpoint creation, partial failure, recovery and context-capsule restoration preserve canonical references, omission disclosure, provenance and audit history.
+- **Evidence:** checkpoint versions, capsule reference manifest, recovery trace, canonical artifact identifiers and audit events.
+- **Failure condition:** missing canonical reference, hidden omission, fabricated state, untracked duplicate memory or lost recovery history.
