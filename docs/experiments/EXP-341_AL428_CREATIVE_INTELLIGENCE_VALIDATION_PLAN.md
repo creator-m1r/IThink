@@ -2,7 +2,7 @@
 
 **Status:** NOT_STARTED  
 **Target:** AL-AR04-428  
-**Scenario count:** 84 (T341-001–T341-084; seven groups × twelve)  
+**Scenario count:** 92 (T341-001–T341-092; seven groups: six groups × twelve and one group × twenty)  
 **Execution status:** authored validation plan only; fixtures NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED; GitHub Actions/CI NOT_RUN by repository rule.
 
 PASS means the relevant boundary, provenance, uncertainty or validation distinction is preserved. It does not establish that a generated concept is novel, feasible or correct.
@@ -123,8 +123,8 @@ PASS means the relevant boundary, provenance, uncertainty or validation distinct
 - T341-037–048: concept synthesis and mechanism modeling; INV428-20–27, INV428-49.
 - T341-049–060: feasibility, counterexamples and system effects; INV428-28–36.
 - T341-061–072: validation, simulation and prototyping; INV428-37–44.
-- T341-073–084: revision, governance, transfer and authority; INV428-45–57.
+- T341-073–092: revision, governance, transfer and authority; INV428-45–57.
 
 ## Validation record
 
-All 84 scenarios are authored plans, not executed tests. Fixtures NOT_CREATED. Production creative engine NOT_IMPLEMENTED. Contradiction and inventive-method registry NOT_IMPLEMENTED. Solution-space graph runtime NOT_IMPLEMENTED. Prior-art retrieval integration NOT_IMPLEMENTED. Mechanism evaluator NOT_IMPLEMENTED. Experiment orchestration NOT_IMPLEMENTED. Invention SQL schema NOT_IMPLEMENTED. Evaluation corpus NOT_CREATED. Tests NOT_RUN. Independent validation NOT_STARTED. GitHub Actions/CI NOT_RUN by repository rule.
+All 92 scenarios are authored plans, not executed tests. Fixtures NOT_CREATED. Production creative engine NOT_IMPLEMENTED. Contradiction and inventive-method registry NOT_IMPLEMENTED. Solution-space graph runtime NOT_IMPLEMENTED. Prior-art retrieval integration NOT_IMPLEMENTED. Mechanism evaluator NOT_IMPLEMENTED. Experiment orchestration NOT_IMPLEMENTED. Invention SQL schema NOT_IMPLEMENTED. Evaluation corpus NOT_CREATED. Tests NOT_RUN. Independent validation NOT_STARTED. GitHub Actions/CI NOT_RUN by repository rule.

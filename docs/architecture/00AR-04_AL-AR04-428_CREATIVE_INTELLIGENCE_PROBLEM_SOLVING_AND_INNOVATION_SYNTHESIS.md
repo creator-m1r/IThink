@@ -1,7 +1,7 @@
 # AL-AR04-428 — Creative Intelligence, Problem Solving & Innovation Synthesis
 
 **Status:** SPECIFICATION_DRAFT / RESEARCH_GROUNDED / OWNER_REVIEW_REQUIRED  
-**Parent:** AL-AR04-427 · **Research dossier:** 127 · **Validation plan:** EXP-341 (84 authored scenarios)  
+**Parent:** AL-AR04-427 · **Research dossier:** 127 · **Validation plan:** EXP-341 (92 authored scenarios)  
 **Maturity:** L1 specification only. No production creative engine or empirical validation is asserted.  
 **Normative invariant:** `ITHINK_NO_SIMPLIFICATION = TRUE`
 
@@ -269,7 +269,7 @@ Store candidate concepts and methods with provenance; durable knowledge, policie
 ### AL428.36 — Audit creative search completeness and stop conditions
 Measure explored branches, strategy diversity, evidence coverage, resource consumption and stopping reasons; state what remains unexplored.
 
-## 13. Invariants INV428-01–INV428-56
+## 13. Invariants INV428-01–INV428-57
 
 1. **INV428-01:** Every creative episode is linked to a versioned goal or explicitly labeled exploratory mandate.
 2. **INV428-02:** Problem context, boundary, stakeholders and time scope are explicit.
