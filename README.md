@@ -1908,7 +1908,7 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 ## AL-AR04-414 — Semantic Understanding, Contextual Meaning & Compositional Reasoning
 
 - Architecture: `docs/architecture/00AR-04_AL-AR04-414_SEMANTIC_UNDERSTANDING_CONTEXTUAL_MEANING_AND_COMPOSITIONAL_REASONING.md`.
-- 36 algorithms AL414.01–AL414.36; 48 invariants INV414-01–INV414-48; 10 transient read-only projections; EXP-327 contains 84 authored scenarios T327-001–T327-084.
+- 36 algorithms AL414.01–AL414.36; 49 invariants INV414-01–INV414-49; 10 transient read-only projections; EXP-327 contains 84 authored scenarios T327-001–T327-084.
 - Research 113: W3C RDF 1.1 Concepts and Primer; Berkeley FrameNet; ISO 24617-2:2020 (confirmed current in 2026).
 - Scope: lexical/syntactic composition, frames, reference, context, scope, modality, temporal meaning, discourse, pragmatic function, multimodal grounding, situation models and explainable inference.
 - Non-duplication: AL-413 governs knowledge formation/revision; AL-414 constructs source-linked semantic interpretations and submits candidate knowledge to AL-413.
