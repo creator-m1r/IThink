@@ -1090,3 +1090,8 @@ AL-AR04-034 разделяет обучение, сохранение компе
 ## AL-507 interface adoption — cross-owner outcome evidence
 
 AL-034 remains the sole owner of model/component update lifecycle, including data governance, training, candidate validation, retention/regression analysis, approval, deployment, monitoring and rollback. AL-507 cannot train, recalibrate, approve, promote or deploy a model. AL-034 may receive typed calibration evidence and change proposals with immutable forecast/outcome pairs, evaluator/cohort versions, exposure ledger, target semantics, sample adequacy, uncertainty, subgroup results, drift, provenance and unresolved attribution. Feedback is not automatically a training label, reward, training example or permission to fine-tune. AL-034 independently checks licensing/consent, poisoning, contamination, leakage, baseline integrity, retention, critical slices, reproducibility and approval. A candidate remains separate from the active artifact until AL-034 gates pass.
+
+
+## AL-508 interface adoption — competence envelope and transfer evidence
+
+AL-034 remains the sole owner of continual learning, candidate model/skill updates, validation, transfer governance, approval, deployment, monitoring and rollback. AL-508 may submit a scoped change proposal containing source/target competence dossiers, prerequisite mapping, target-domain probe results, retention and regression evidence, applicability limits, evaluator independence, provenance, uncertainty, license/consent checks and rollback baseline. A transfer hypothesis or improved proxy metric is not permission to update. AL-034 independently validates candidates and decides whether any model/skill change is approved. No AL-508 operation trains, recalibrates, promotes or deploys a model.

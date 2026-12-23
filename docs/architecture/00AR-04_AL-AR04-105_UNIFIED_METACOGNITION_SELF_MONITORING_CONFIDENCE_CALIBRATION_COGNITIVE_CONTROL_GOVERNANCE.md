@@ -953,3 +953,8 @@ This specification is ready for implementation experiments when:
 ## AL-507 interface adoption — cross-owner outcome evidence
 
 AL-105 remains canonical operational owner of confidence monitoring, calibration models/profiles and metacognitive control. AL-507 does not create another confidence estimator or calibration engine. AL-105 may receive matched proposition-bound cohorts with confidence as issued, proposition/task scope, outcome definition, horizon, adjudication, evaluator version, source independence, sample size, uncertainty, subgroup and drift. Calibration, discrimination, sensitivity, criterion bias and first-order task accuracy remain separate. AL-105 determines cohort validity, recalibration and independent evaluation. Unbound confidence and unresolved outcomes are not eligible evidence.
+
+
+## AL-508 interface adoption — competence and confidence separation
+
+AL-105 remains canonical owner of confidence monitoring, calibration profiles and metacognitive control. AL-508 does not create another confidence estimator or recalibration engine. AL-105 may supply proposition/task-bound calibrated confidence evidence to AL-508; AL-508 returns competence-performance mismatches, applicability boundaries and scoped evidence references. Confidence is not competence, correctness, transfer or authorization. Calibration validity remains conditional on cohort, task, evaluator, time horizon and distribution; no competence state is derived from confidence alone.
