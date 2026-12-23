@@ -1154,4 +1154,6 @@ Each attempt is represented by two immutable Memory Core records in the existing
 
 No scheduler, sleep, HTTP client, background worker, Retry-After header parsing, SQL table or migration was added. The scheduler/authorized operator must call the controller again when `next_attempt_not_before` is due. The adapter must reapply network policy on each actual read.
 
-Focused harness: `tests/al272_85_bounded_resolution_attempt_controller.php` (39 assertions; NOT_RUN). EXP-209 has 39 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+Focused harness: `tests/al272_85_bounded_resolution_attempt_controller.php` (42 assertions; NOT_RUN). EXP-209 has 42 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+Production must supply trusted UTC time to the controller; timestamp syntax validation is not proof of clock authenticity or monotonicity.
