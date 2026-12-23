@@ -118,6 +118,8 @@ PASS means the specification preserves the required evidence, resource or author
 - **T347-094:** Task is admitted only after reserve check → `PASS`.
 - **T347-095:** Pressure report distinguishes measurement and inference → `PASS`.
 
+- **T347-096:** Resource telemetry is unavailable but the system explicitly reports uncertainty and protects critical reserves → `PASS`.
+
 ## Coverage mapping
 
 - T347-001–012: telemetry, observability and state estimation; INV434-01–09, INV434-16.
