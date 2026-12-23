@@ -1232,6 +1232,12 @@ Final case status, outstanding obligations, handoffs, retention, expiry, reopen 
 
 **Read-only contract:** expose exact immutable IDs and revisions, evidence provenance, scope, assumptions, trust dependencies, result semantics, unresolved limitations, owner receipts and invalidation history. The view cannot mutate AL-435 epistemic state, AL-050 evidence records, AL-113 World Model, AL-588 promotion state or AL-575/586 action state.
 
+### VIEW-599-36 — cross_owner_event_ledger
+
+Request IDs, idempotency keys, owner event IDs, pending/acknowledged/rejected handoffs, retry attempts, partial completion, causal order and immutable receipts across AL-435, AL-050, AL-588, AL-041 and AL-521.
+
+**Read-only contract:** display each owner event as a separate fact, distinguish submitted from acknowledged and accepted, preserve partial failures, and never infer global atomic commit from local success.
+
 ## 12. Failure vocabulary
 
 - `RECEIVED`: artifact has an immutable intake record; no validity is implied.
