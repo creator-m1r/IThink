@@ -416,6 +416,14 @@ All projections are transient and read-only. They do not create a second schedul
 - `NOT_ASSESSABLE`
 - `ABSTAIN_REQUIRED`
 
+Additional scenario outcome tokens used in EXP-309:
+- `PASS`
+- `PASS_WITH_SERVICE_GAP`
+- `PASS_WITH_SEPARATE_TRIGGER_STAGES`
+- `FAIL`
+
+PASS variants are scenario-local conformance observations, not global accuracy or truth scores. FAIL indicates a specified invariant or authority boundary is violated.
+
 Verdicts are evidence classifications for one declared acquisition contract. They are not sensor-health scores, guarantees of observability, sampling optimizers or permissions to alter hardware.
 
 ## 11. Mandatory abstention conditions
