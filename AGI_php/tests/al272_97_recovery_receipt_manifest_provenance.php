@@ -9,8 +9,6 @@ use IThink\AgiPhp\Memory\MemoryRepository;
 use IThink\AgiPhp\Memory\RecoveryReceiptManifestContract;
 use IThink\AgiPhp\Memory\RecoveryReceiptManifestProvenanceVerifier;
 use IThink\AgiPhp\ReplayPlanValidator;
-use RuntimeException;
-use Throwable;
 
 if (!extension_loaded('sodium') || !extension_loaded('pdo_sqlite')) {
     throw new RuntimeException('AL27297_TEST_PREREQUISITE_MISSING:sodium,pdo_sqlite');
@@ -54,8 +52,8 @@ $origin = $memory->storeRecord([
     'change_reason' => 'AL27297_SYNTHETIC_FIXTURE',
 ]);
 $originHash = $hash($originContent);
-$assert(($origin['status'] ?? null) === 'CREATED', 'origin fixture must be stored');
-$assert(($origin['record']['content_hash'] ?? null) === $originHash, 'origin fixture hash must use Memory Core canonical content');
+$assert(($origin['record_id'] ?? null) === 'origin-al27297-001', 'origin fixture must be stored');
+$assert(($origin['content_hash'] ?? null) === $originHash, 'origin fixture hash must use Memory Core canonical content');
 
 $ledger = new ExperimentEventLedger($pdo);
 $experimentId = 'EXP-AL27297-001';
