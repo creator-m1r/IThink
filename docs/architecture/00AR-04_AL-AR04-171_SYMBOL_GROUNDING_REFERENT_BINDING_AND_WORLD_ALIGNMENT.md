@@ -872,3 +872,8 @@ W3C. *PROV-O: The PROV Ontology*. W3C Recommendation, 30 April 2013. https://www
 - провести независимое повторение и только после него пересматривать зрелость.
 
 **Архитектурный итог:** AL-171 формирует проверяемую связь между тем, что система читает или получает как сигнал, тем смыслом, который она выбирает, понятием, к которому относится употребление, референтом в конкретном мире/формальной системе и свидетельствами, поддерживающими эту привязку. Он не делает символ «осмысленным» декларацией и не подменяет grounding ассоциацией слов. Он создаёт трассируемую, контекстную, опровержимую и пересматриваемую связь с явной областью действия.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-171 remains the sole owner of symbol/sense/referent grounding, grounding anchors, reference resolution and grounding status. AL-512 consumes exact AL-171 receipts and qualifies which claim-to-target correspondence relation and evidence route are admissible for the declared claim class. AL-512 must not repeat referent resolution, create a second grounding status ladder or infer grounding from multimodal agreement alone.

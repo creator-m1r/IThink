@@ -414,3 +414,8 @@ AL-511 использует эти результаты как основани�
 - Все интеграции сохраняют каноническое владение.
 - Коллизия AL-234 явно обозначена и не исправляется без отдельного решения владельца.
 - Ни одна спецификация не объявляется реализацией или доказательством AGI.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-511 remains owner of intended-use epistemic coverage, boundary statements and residual unknown coverage. AL-512 supplies typed correspondence statuses, admissible evidence-route results and prohibited category substitutions as inputs to AL-511's coverage dossier. AL-512 does not calculate coverage, completeness or residual epistemic risk.

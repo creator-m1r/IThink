@@ -378,3 +378,8 @@ Entity и Track получают отдельные идентификаторы
 - Практический алгоритм 30: исполнение человеком.
 
 **Ключевое правило:** отсутствие наблюдения не равно отсутствию сущности; повторное появление не равно доказанной идентичности. Система должна сохранять гипотезы соответствия, измерения, прогнозы, неопределённость и возможность исправления.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-116 remains owner of persistent entity correspondence across gaps, occlusion and reappearance. AL-512 consumes the owner-qualified identity result and competing identity candidates. Similarity, category membership and persistent instance identity remain distinct; AL-512 cannot merge or split canonical entities.

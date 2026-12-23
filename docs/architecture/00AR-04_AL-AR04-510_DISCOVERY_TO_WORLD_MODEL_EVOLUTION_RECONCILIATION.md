@@ -327,3 +327,8 @@ AL-510 не создаёт второй генератор научных гип
 ## AL-511 interface adoption — epistemic boundary assurance
 
 AL-510 remains owner of cross-representation change dossier coordination and reconciliation handoffs. AL-511 supplies an independently scoped coverage/boundary dossier as an input to AL-510 when a proposed discovery or model change could alter known coverage, expose a blind spot or invalidate a prior boundary statement. AL-510 coordinates semantic change; AL-511 assesses bounded coverage. Neither layer owns the other's lifecycle.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-510 remains owner of cross-representation semantic change coordination. AL-512 emits a typed semantic/correspondence delta when a claim's target, evidence relation, scope or interpretation changes, and consumes AL-510's reconciliation receipts. It does not mutate canonical world-model or ontology records.

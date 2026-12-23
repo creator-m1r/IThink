@@ -1337,3 +1337,8 @@ AL-AR04-041 определяет архитектурный контракт и�
 ## AL-511 interface adoption — epistemic boundary assurance
 
 AL-041 remains canonical owner of model-adequacy evaluation, interpretation of research results and calibration of scientific conclusions. AL-511 consumes AL-041's model-criticism findings, discrepancy definitions, validation scope and residual limitations. AL-511 does not introduce another adequacy metric or replace scientific interpretation. A model that passes declared checks is only supported against those checks and does not thereby establish universal completeness.
+
+
+## AL-512 interface contract — reality correspondence qualification
+
+AL-041 remains owner of model adequacy and scientific-result interpretation. AL-512 routes model-structure, predictive and causal claims to AL-041 or the relevant causal owner, and consumes their exact adequacy/limitation receipts. AL-512 does not define a competing model score or declare scientific adequacy.
