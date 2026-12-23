@@ -1332,3 +1332,10 @@ AL-AR04-111 is complete as a research-to-engineering specification only when:
 The next research document should address the state being attended to and acted upon: **AL-AR04-107 — Unified Cognitive State Representation, Situation Awareness, State Estimation & World-Model Synchronization Governance**. It should connect perception, memory, causal models, prediction, action feedback, uncertainty, and time-dependent state updates without collapsing observation, inference, and simulation into one record.
 
 **Research status:** this document specifies candidate algorithms and measurable contracts. It does not claim that IThink already implements them, that all listed mechanisms are settled neuroscience, or that the architecture constitutes AGI. AGI remains the long-term research objective; progress must be demonstrated by reproducible breadth, transfer, reliability, autonomy under constraints, and independently evaluated performance.
+
+
+## AL-506 interface adoption — normative owner resolution
+
+This broad research/functional specification is an evidence and decomposition reference. Runtime ownership remains with the narrower canonical owners: AL-439 for attentional selection, AL-045 for within-task metareasoning and stopping, AL-046 for cross-task resource portfolio, AL-434 for physical resource grants, AL-427/032 for strategic decision value, AL-441 for cognitive sequencing, AL-420 for workflow scheduling and AL-073 for runtime.
+
+AL-506 defines only the handoff contract and audit lineage between these owners. A generic resource-budget or attention algorithm in this document must not be instantiated as a second controller when a canonical owner already exists. Selection, working-memory admission, resource admission, execution and durable storage remain separate transitions.

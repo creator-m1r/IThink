@@ -1546,3 +1546,12 @@ AL-AR04-046 определяет архитектурный контракт с�
 **Семантическое управление вниманием:** только через AL-025.  
 **Исполнение:** через AL-028 и соответствующие исполнительные контуры.  
 **Основной выход:** ResourceCoordinationPlan с подтверждёнными allocations, защищёнными резервами, расписанием, условиями вытеснения/восстановления и воспроизводимым аудитом.
+
+
+## AL-506 interface adoption — global portfolio boundary
+
+AL-046 remains the owner of cross-task resource coordination, portfolio arbitration, reservations, allocation plans, fairness/resource debt and global load adaptation. AL-506 does not allocate global capacity, create a scheduler or determine strategic goal value.
+
+AL-046 consumes versioned `EpistemicEffortRequest` records with multidimensional demand, minimum/expected/maximum estimates, dependencies, deadlines, fairness age, displaced-work references and protected verification/recovery reserves. It returns granted/denied/partial/queued/deferred/blocked/unknown outcomes with resource dimensions, lease validity and explicit rationale. AL-434 remains the physical telemetry and hard-grant owner; a portfolio admission is not a physical grant. AL-420 owns workflow dispatch, AL-441 cognitive sequencing and AL-073 execution.
+
+A common scalar across CPU, GPU, RAM, energy, money, human effort and time is prohibited unless a declared, versioned conversion model and authorized valuation frame justify it. Non-comparable demands remain a partial order and are escalated rather than hidden.

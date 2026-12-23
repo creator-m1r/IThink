@@ -50,6 +50,7 @@ AL-441 answers:
 | AL-427 | value evaluation and strategic choice | supplies authorized goal/priority decisions and resolves strategic trade-offs |
 | AL-429 | scientific inquiry | owns scientific questions, hypotheses, study design, evidence evaluation and conclusions |
 | AL-434 | homeostasis and hardware resource budget | supplies hard resource grants and throttling |
+| AL-505 | cross-owner temporal coordination contracts | supplies clock-aware readiness, temporal constraints and auditable handoff records; does not schedule or dispatch |
 | AL-435 | epistemic self-state/metacognition | supplies confidence, uncertainty, limitations and self-monitoring assessments |
 | AL-436 | cognitive integration and meaning construction | constructs integrated meaning from information |
 | AL-437 | conceptual abstraction and hierarchical generalization | supplies abstraction operations and validates abstraction ownership |
@@ -154,6 +155,7 @@ AL-441 answers:
 41. **Control explanations are traceable.** Selection, inhibition, retry and handoff decisions cite the control state and evidence.
 42. **Policy learning is governed.** Repeated outcomes may suggest a policy update but cannot self-modify durable policy without AL-413 governance.
 43. **No biological overclaim.** Functional resemblance to executive control does not establish neural equivalence or consciousness.
+44. **Temporal contracts are delegated.** AL-441 consumes AL-505 clock-domain assessments, temporal readiness, freshness, deadline and dependency evidence; AL-420 retains scheduling/dispatch and AL-073 retains runtime execution.
 
 ## 5. Control-state architecture
 
@@ -182,19 +184,19 @@ goal_node_id; goal_ref; parent_node_ref; decomposition_kind; child_goal_refs; de
 task_set_ref; source_owner; source_revision; goal_ref; relevant_inputs; active_rules; role_mappings; expected_outputs; stop_conditions; context_ref; activation_reason; version.
 
 ### 6.4 CognitiveOperationContract
-operation_id; owner; skill_ref; operation_kind; input_schema; preconditions; output_schema; side_effects; idempotency; reversibility; resource_estimate; verification_contract; authorization_requirements; timeout_or_budget; version.
+operation_id; owner; skill_ref; operation_kind; input_schema; preconditions; output_schema; side_effects; idempotency; reversibility; resource_estimate; verification_contract; authorization_requirements; timeout_or_budget; temporal_contract_ref; trigger_contract_ref; clock_domain_refs; cancellation_contract_ref; version.
 
 ### 6.5 OperationCandidate
-candidate_id; operation_ref; goal_node_ref; dependency_refs; input_refs; precondition_results; context_compatibility; resource_grant_ref; authorization_status; eligibility_status; deferral_reason; version.
+candidate_id; operation_ref; goal_node_ref; dependency_refs; input_refs; precondition_results; context_compatibility; temporal_readiness_ref; temporal_dependency_refs; clock_assessment_refs; resource_grant_ref; authorization_status; eligibility_status; deferral_reason; version.
 
 ### 6.6 ExecutiveControlState
 control_state_id; cognitive_identity_ref; authorized_goal_refs; operative_goal_ref; goal_hierarchy_ref; task_set_ref; control_policy_ref; eligible_operation_refs; inhibited_operation_refs; active_constraints; progress_state_ref; control_debt_ref; owner_revisions; version.
 
 ### 6.7 OperationDispatch
-dispatch_id; operation_ref; candidate_ref; control_state_revision; goal_node_ref; input_refs; precondition_evidence; authorization_evidence; resource_grant_ref; dispatch_reason; expected_output; verification_contract; status; timestamp.
+dispatch_id; operation_ref; candidate_ref; control_state_revision; goal_node_ref; input_refs; precondition_evidence; authorization_evidence; resource_grant_ref; dispatch_reason; expected_output; verification_contract; temporal_readiness_ref; deadline_ref; clock_domain_refs; timing_trace_ref; cancellation_contract_ref; status; timestamp.
 
 ### 6.8 OperationOutcome
-outcome_id; dispatch_ref; owner; output_refs; actual_side_effects; result_status; verification_result; deviation_refs; resource_actuals; failure_class; timestamp; version.
+outcome_id; dispatch_ref; owner; output_refs; actual_side_effects; result_status; verification_result; deviation_refs; resource_actuals; failure_class; event_time; dispatch_time; start_time; completion_time; verification_time; clock_domain_refs; timing_trace_ref; timestamp; version.
 
 ### 6.9 ProgressObservation
 observation_id; goal_node_ref; expected_milestone; observed_evidence_refs; progress_class; completion_criteria_result; confidence_ref; source_owner; timestamp; version.
@@ -225,15 +227,15 @@ explanation_id; control_state_revision; selected_or_inhibited_operation; candida
 
 **AL441.03 — Select the operative goal.** Consume goal/priority decisions from AL-427 or originating authority; verify validity, context and conflicts; activate one or more goals under the approved concurrency policy. Do not rank strategic value independently. Verify operative goal has an authorized selection record.
 
-**AL441.04 — Maintain goal constraints.** Propagate safety, scope, evidence, permission, resource and temporal constraints through all dependent nodes and operations. Detect constraint loss during decomposition or plan updates. Verify every dispatch references inherited constraints.
+**AL441.04 — Maintain goal constraints.** Propagate safety, scope, evidence, permission, resource and temporal constraints through all dependent nodes and operations. For time-dependent constraints, preserve AL-505 clock domain, uncertainty, validity window, deadline class and consequence owner; never translate an unknown time into a guessed deadline. Detect constraint loss during decomposition or plan updates. Verify every dispatch references inherited constraints and the applicable temporal assessment.
 
 **AL441.05 — Activate or construct an operative task set.** Retrieve a known task set through AL-118 or request construction from the relevant skill/owner; validate mapping to current goal and context; register with AL-440. Verify rules, expected outputs and stop conditions align with the authorized goal.
 
-**AL441.06 — Register cognitive operation contracts.** Discover eligible operations from skill owners; validate input/output schemas, preconditions, owner, side effects, idempotency, reversibility, resource estimate and verification. Reject incomplete contracts for autonomous dispatch. Verify owner authority and contract version.
+**AL441.06 — Register cognitive operation contracts.** Discover eligible operations from skill owners; validate input/output schemas, preconditions, owner, side effects, idempotency, reversibility, resource estimate and verification. For time-sensitive operations, require explicit trigger, clock domain, deadline/validity semantics and cancellation contract through AL-505. Reject incomplete contracts for autonomous dispatch. Verify owner authority and contract version.
 
 **AL441.07 — Generate operation candidates.** Derive candidate operations from unmet goal-node requirements, available evidence, active task rules and owner capabilities. Preserve alternatives and reasons. Do not dispatch during candidate generation. Verify every candidate maps to a goal node or authorized maintenance obligation.
 
-**AL441.08 — Evaluate operation eligibility.** Check preconditions, input availability, context compatibility, permissions, safety, dependency completion, owner status and resource grant. Classify READY, BLOCKED, DEFERRED, REJECTED or NEEDS_AUTHORIZATION. Verify no blocked candidate enters dispatch.
+**AL441.08 — Evaluate operation eligibility.** Check preconditions, input availability, context compatibility, permissions, safety, dependency completion, owner status and resource grant. For time-sensitive candidates, consume AL-505 TemporalReadinessAssessment and reject stale/unknown clock assessments, expired windows, unresolved predecessor order or stale inputs. Classify READY, BLOCKED, DEFERRED, REJECTED or NEEDS_AUTHORIZATION. Verify no blocked candidate enters dispatch.
 
 **AL441.09 — Select the next cognitive operation.** Select among eligible candidates using declared dependency order, goal-progress policy, control constraints and owner-provided recommendations. Keep strategic value/priority with AL-427. Record alternatives and reason. Verify selection is reproducible from candidate set and policy version.
 
@@ -245,7 +247,7 @@ explanation_id; control_state_revision; selected_or_inhibited_operation; candida
 
 **AL441.13 — Monitor goal maintenance and goal drift.** Compare current operative goal, hierarchy, task set and constraints with authorized versions at control checkpoints. Detect accidental scope change, missing constraints or orphaned subgoals. Verify drift creates a deviation record and blocks affected operations where necessary.
 
-**AL441.14 — Monitor operation execution.** Track dispatch state, owner acknowledgement, output arrival, side effects, timeout and verification contract. Distinguish dispatched, running, returned, verified, failed, cancelled and unknown. Verify no return is equated with success.
+**AL441.14 — Monitor operation execution.** Track dispatch state, owner acknowledgement, output arrival, side effects, timeout and verification contract. Consume AL-505 ExecutionTimingRecord and preserve queue, dispatch, start, completion, integration and verification times in their declared clock domains. Distinguish timeout from non-execution and cancel request from confirmed cancellation. Distinguish dispatched, running, returned, verified, failed, cancelled and unknown. Verify no return is equated with success.
 
 **AL441.15 — Evaluate progress against milestones.** Compare observed evidence with explicit completion criteria for goal nodes. Classify progress as ADVANCED, UNCHANGED, REGRESSED, UNCERTAIN or COMPLETE. Activity metrics alone are insufficient. Verify each progress claim cites evidence and criteria.
 
@@ -259,7 +261,7 @@ explanation_id; control_state_revision; selected_or_inhibited_operation; candida
 
 **AL441.20 — Inhibit unsafe, premature or incompatible operations.** Apply precondition, permission, safety, dependency and conflict gates. Record inhibition reason, evidence, owner and reconsideration condition. Defer rather than discard when future eligibility is plausible. Verify no inhibition bypasses AL-417 authorization.
 
-**AL441.21 — Manage operation retries.** Retry only when allowed by contract and budget, and when inputs, transient condition or retry rationale justify it. Check idempotency and side effects; use compensation/rollback owner where required. Verify repeated identical failure cannot loop indefinitely.
+**AL441.21 — Manage operation retries.** Retry only when allowed by contract and budget, and when inputs, transient condition or retry rationale justify it. Before retry, consume AL-505 timeout/cancellation state, confirm whether the prior dispatch may still be running, check idempotency and side effects, and require an owner acknowledgement or explicit reconciliation rule. Use compensation/rollback owner where required. Verify repeated identical failure cannot loop indefinitely.
 
 **AL441.22 — Select bounded recovery responses.** Choose among retry, alternative operation, additional evidence request, context restoration, rollback request, deferral, escalation or replan request according to failure class and authority. Preserve the failed path. Verify recovery action has a stopping condition.
 
@@ -267,9 +269,9 @@ explanation_id; control_state_revision; selected_or_inhibited_operation; candida
 
 **AL441.24 — Coordinate multiple authorized goals.** Maintain separate goal hierarchies, constraints and progress records; identify resource or logical conflicts; request AL-427 priority resolution when trade-offs are strategic. Prevent starvation using declared fairness policy. Verify one goal cannot overwrite another's state.
 
-**AL441.25 — Coordinate parallel cognitive operations.** Permit concurrency only when operation contracts declare compatible inputs, independent mutable state or safe shared-state semantics. Use AL-440 transaction/version controls and owner synchronization. Verify dependencies and side effects cannot race silently.
+**AL441.25 — Coordinate parallel cognitive operations.** Permit concurrency only when operation contracts declare compatible inputs, independent mutable state or safe shared-state semantics. Use AL-440 transaction/version controls and owner synchronization; consume AL-505 partial-order, barrier and clock-uncertainty assessments where timing affects shared state. Verify dependencies and side effects cannot race silently.
 
-**AL441.26 — Control operation sequencing and dependency closure.** Build a partial order from goal-node dependencies, preconditions and operation contracts. Dispatch only nodes whose required predecessors are verified or explicitly waived by an authorized owner. Verify no cycle or missing predecessor is hidden.
+**AL441.26 — Control operation sequencing and dependency closure.** Build a partial order from goal-node dependencies, preconditions and operation contracts; use AL-505 to distinguish proven temporal order from incomparable events and technical tie-breaks. Dispatch only nodes whose required predecessors are verified or explicitly waived by an authorized owner. Verify no cycle, missing predecessor or fabricated total order is hidden.
 
 **AL441.27 — Manage control policy adaptation.** Update local control settings from observed task demand and verified outcomes using bounded, reversible policy adjustments. Keep proactive stability and switch readiness separately parameterized. Durable policy learning requires AL-413 governance. Verify no self-modification bypasses approval.
 
@@ -281,7 +283,7 @@ explanation_id; control_state_revision; selected_or_inhibited_operation; candida
 
 **AL441.31 — Track control debt and pending obligations.** Register unresolved verification, deferred candidates, open conflicts, overdue checkpoints, blocked dependencies and pending handoffs. Assign owner, review condition and resolution criteria. Verify no task is marked closed while blocking debt remains unaccounted.
 
-**AL441.32 — Create control checkpoints and resume.** Snapshot goal hierarchy, task set, policy revision, operation history, pending dispatches, conflicts, debt and owner revisions through AL-440. On resume, validate goal authority, context, operation contracts and resource grants. Verify stale checkpoints trigger replan or BLOCKED.
+**AL441.32 — Create control checkpoints and resume.** Snapshot goal hierarchy, task set, policy revision, operation history, pending dispatches, conflicts, debt and owner revisions through AL-440. On resume, validate goal authority, context, operation contracts, AL-505 clock assessment, deadlines, temporal windows, event cursor and resource grants. Reconcile dispatches with UNKNOWN execution state before retry. Verify stale checkpoints trigger replan or BLOCKED.
 
 **AL441.33 — Produce control explanations.** Explain operation selection, inhibition, retry, switch, deferral and handoff using candidate set, eligibility, goal progress, constraints, policy and evidence. Distinguish observed facts from inferred rationale. Verify every explanation links to a control-state revision.
 

@@ -731,3 +731,10 @@ AL-AR04-032 формализует переход от причинного зн
 
 **Статус документа: L1 — инженерная спецификация описана.** Тестовые сценарии T-001—T-100 являются планом проверки; их фактический запуск, реализация алгоритма, измеренная точность и независимая валидация не заявляются. Переход на следующий уровень возможен только по результатам реализации, зарегистрированных испытаний и аудита.
 
+
+
+## AL-506 interface adoption — decision-value boundary
+
+AL-032 remains the owner of decision-theoretic utility, risk-sensitive choice, preferences, decision-dependent value of information and strategic trade-offs. AL-506 consumes a versioned decision frame from AL-032/AL-427; it does not invent preferences, beneficiaries, utility scales or risk tolerance.
+
+A VOI estimate must state the decision it may change, baseline, probability model, utility/constraint frame, horizon, uncertainty and acquisition cost. Entropy reduction or curiosity alone is not decision value. Joint information effects may be non-additive. If the frame is absent or not commensurable, return NOT_COMPUTABLE/qualitative and preserve the uncertainty. AL-045 retains EVC for internal computation; AL-046 retains global resource allocation; AL-434 retains hard physical capacity.
