@@ -1341,5 +1341,5 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - 36 алгоритмов AL355.01–AL355.36; 44 инварианта INV355-01–INV355-44; 10 transient read-only projections; EXP-267 содержит 84 сценария T267-001–T267-084.
 - AL-355 — read-only cross-owner audit of typed dependency integrity, exact versioned input reads, declared/observed/inferred edge separation, joint premises vs alternative derivations, recursive dependency contracts, under/over-invalidation, readiness barriers, update-wave deduplication and incremental/full recomputation equivalence.
 - Не создаёт второй граф зависимостей, хранилище, scheduler или invalidation engine. Повторно использует владельцев AL-065, AL-272-65/76, AL-130, AL-334, AL-129, AL-330, ALG-LOGIC-005 и ALG-EXPR-DEP-001 и существующие PHP-компоненты.
-- Research 54: `docs/sources/54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_AND_PROVENANCE.md`.
+- Research 54: `docs/sources/54_CROSS_PROCESS_DEPENDENCY_INTEGRITY_INCREMENTAL_REASONING_AND_PROVENANCE.md`.
 - EXP-267: 84 scenarios, NOT_STARTED. Owner review, API/schema inspection, implementation, fixtures, tests and independent validation не выполнены. GitHub Actions/CI не запускались.
