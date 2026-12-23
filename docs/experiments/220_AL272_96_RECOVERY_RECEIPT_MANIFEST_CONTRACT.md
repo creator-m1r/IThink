@@ -36,7 +36,7 @@ Verify that a pre-execution intent manifest is strict, immutable by digest, tied
 24. Stored participant hash must equal precommitted hash.
 25. Snapshot event manifest must equal sealed event manifest.
 26. Recomputed participant content hash must equal precommitted hash.
-27. Oversized event manifest is rejected before sealing.
+27. Oversized event manifest is rejected before sealing;\n28. Origin record cannot be the receipt record;\n29. Evidence verification rejects an unidentified or inconsistent snapshot.
 
 ## Execution
 
