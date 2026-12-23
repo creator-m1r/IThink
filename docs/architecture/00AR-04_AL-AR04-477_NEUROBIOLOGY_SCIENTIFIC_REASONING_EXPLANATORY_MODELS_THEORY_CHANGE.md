@@ -432,3 +432,8 @@ AL-477 remains owner of scientific reasoning, explanation-family analysis, hypot
 ## AL-516 interface — scientific explanation order
 
 AL-516 consumes AL-477/domain-reviewed explanation-mode and theory-comparison receipts. It MUST keep empirical support, model assumptions, explanatory mechanism, prediction, contrast and unresolved anomalies distinguishable. A preferred pedagogical order cannot upgrade a hypothesis or theory into an established fact.
+
+
+## AL-519 interface — scientific reasoning and theory revision
+
+AL-477 retains authority for scientific/mechanistic model validity and theory-change review. AL-519 coordinates question framing, competing hypothesis sets, prediction derivation, discriminating test design and evidence dossiers, then requests AL-477 review for mechanism and model claims. Failed predictions trigger explicit audit of hypothesis, auxiliary assumptions, measurement and execution; no unbounded ad hoc rescue is permitted.
