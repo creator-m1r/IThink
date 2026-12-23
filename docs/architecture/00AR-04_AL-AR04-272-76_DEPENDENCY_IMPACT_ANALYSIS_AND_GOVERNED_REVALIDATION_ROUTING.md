@@ -17,7 +17,17 @@ This stage is a read-only dependency analysis followed by persistence of a new c
 
 **Core rule:** a source-state change creates a dependency-review obligation, not an automatic truth-value change.
 
-## 2. Ownership and reuse
+## 2. Research basis and engineering interpretation
+
+- W3C PROV-O models provenance through entities, activities and agents, with explicit usage, generation, derivation and responsibility relations. AL-272-76 uses this as a conceptual reference for source-to-derivation-to-output traces while retaining IThink's owner-qualified ObjectRef and typed algorithm contracts: https://www.w3.org/TR/prov-o/
+- W3C PROV Primer explains that revisions are distinct entities and that derivation links can preserve the relationship between a previous entity and a new one. This supports exact-revision traversal rather than stable-ID-only dependency matching: https://www.w3.org/TR/prov-primer/
+- DataCite recommends explicit version relations such as IsNewVersionOf and IsPreviousVersionOf for major resource versions. AL-272-76 therefore preserves exact revision identity and never silently retargets a dependency to a newer version: https://support.datacite.org/docs/versioning
+- Crossref documents separate correction/retraction records linked to the work they update, preserving the scholarly record rather than invisibly replacing it: https://www.crossref.org/documentation/register-maintain-records/maintaining-your-metadata/registering-updates
+- RFC 9110 distinguishes 404 (which does not establish whether absence is temporary or permanent) from 410 (Gone). IThink must not infer revocation or deletion from a generic not-found response: https://www.rfc-editor.org/rfc/rfc9110.html
+
+These standards provide provenance and versioning patterns; they do not prove source authenticity, scientific truth or the validity of any affected conclusion.
+
+## 3. Ownership and reuse
 
 - AL-050 remains the canonical owner of source identity and source provenance.
 - AL-272-71 OwnerAdapterRegistry remains the exact owner-resolution boundary.
