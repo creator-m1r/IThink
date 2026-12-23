@@ -280,3 +280,6 @@
 
 
 - [128_SCIENTIFIC_DISCOVERY_HYPOTHESIS_TESTING_AND_EVIDENCE_SYNTHESIS.md](128_SCIENTIFIC_DISCOVERY_HYPOTHESIS_TESTING_AND_EVIDENCE_SYNTHESIS.md) — scientific method, hypothesis testing, research data provenance, preregistration, verification/validation and reproducibility/replicability (AL-AR04-429).
+
+
+- [129_MATHEMATICAL_INTELLIGENCE_FORMAL_SYSTEMS_AND_COMPUTATIONAL_REASONING.md](129_MATHEMATICAL_INTELLIGENCE_FORMAL_SYSTEMS_AND_COMPUTATIONAL_REASONING.md) — formal proof systems, typed mathematics, SMT theories, floating-point arithmetic and measurement uncertainty (AL-AR04-430).
