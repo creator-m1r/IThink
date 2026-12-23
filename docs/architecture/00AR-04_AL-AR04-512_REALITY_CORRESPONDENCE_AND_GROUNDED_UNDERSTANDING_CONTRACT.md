@@ -505,3 +505,8 @@ AL-512 retains qualification of observations, measurements, forecasts and outcom
 ## AL-524 interface — acquisition is not qualification
 
 AL-524 decides what information may be useful and how to acquire it within permission constraints. AL-512 retains qualification of claims, measurements and observations against reality. Successful retrieval, source popularity, expected information gain or attention priority cannot promote content to canonical fact.
+
+
+## AL-525 interface — remembered content and reality correspondence
+
+AL-525 preserves what was observed, reported, inferred, imagined or reconstructed and links every representation to its origin. AL-512 retains qualification of claims and evidence against reality. Faithful memory of a statement does not establish the statement's truth; memory capture fidelity and proposition truth remain separate.

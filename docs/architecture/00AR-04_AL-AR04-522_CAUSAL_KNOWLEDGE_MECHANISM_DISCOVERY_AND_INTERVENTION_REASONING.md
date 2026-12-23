@@ -392,3 +392,8 @@ AL-523 consumes AL-522 causal models and intervention semantics to construct tim
 ## AL-524 interface — information acquisition for causal understanding
 
 AL-524 identifies and prioritizes missing causal-relevant observations and source coverage using AL-522 model structure and uncertainty. AL-522 retains causal graph, identification and intervention semantics. Experimental tests remain under AL-519 and domain authorization; AL-524 may suggest information needs but cannot execute or authorize interventions.
+
+
+## AL-525 interface — memory does not prove causation
+
+AL-525 may consolidate recurring temporal/relational patterns into candidate semantic memories while preserving counterexamples, source dependence and context. AL-522 retains causal graph and identification semantics; episodic co-occurrence or repeated retrieval does not establish a causal mechanism. Candidate causal generalizations route to AL-519/522 and domain review.

@@ -1377,3 +1377,8 @@ AL-041 retains model adequacy, scientific interpretation and calibrated conclusi
 ## AL-524 interface — metacognitive acquisition value
 
 AL-524 supplies predicted versus actual information value, source reliability, gap-resolution outcomes, missed signals and acquisition-policy calibration. AL-041 retains scientific interpretation and model adequacy. Attention-policy metrics are not a substitute for epistemic or scientific validation.
+
+
+## AL-525 interface — memory confidence and epistemic interpretation
+
+AL-525 exposes capture fidelity, provenance completeness, retrieval relevance, reconstruction dependence, contradiction and applicability as separate dimensions. AL-041 retains scientific interpretation and model adequacy. No single memory score substitutes for evidence quality or epistemic calibration.

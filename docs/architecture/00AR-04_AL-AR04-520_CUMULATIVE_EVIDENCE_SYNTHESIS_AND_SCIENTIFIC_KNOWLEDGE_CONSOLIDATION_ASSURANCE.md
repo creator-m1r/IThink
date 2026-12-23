@@ -366,3 +366,8 @@ AL-523 supplies frozen forecast records, target horizons, state/model revisions,
 ## AL-524 interface — evidence acquisition and source dependence
 
 AL-524 supplies acquisition intent, candidate source diversity, source lineage and dependence warnings. AL-520 retains evidence synthesis, dependency analysis and consolidation. Distinct presentations or URLs are not treated as independent evidence when they share upstream data, authorship or measurement pipelines.
+
+
+## AL-525 interface — memory consolidation versus evidence synthesis
+
+AL-525 consolidates experience into traceable candidate semantic/procedural representations. AL-520 retains evidential synthesis, dependence and scientific knowledge consolidation. Repeated memories or duplicated source traces are not independent evidence; abstraction lineage must preserve the evidence graph and source dependence.

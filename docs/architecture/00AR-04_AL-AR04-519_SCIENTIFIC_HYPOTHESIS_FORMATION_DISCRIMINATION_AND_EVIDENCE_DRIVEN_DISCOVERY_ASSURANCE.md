@@ -411,3 +411,8 @@ AL-523 provides residual patterns, change-point candidates, regime shifts and al
 ## AL-524 interface — boundary between information seeking and scientific testing
 
 AL-524 owns general information-gap detection, attention allocation and permitted acquisition-option comparison. AL-519 retains scientific hypothesis lifecycle, discriminating test design, experimental protocol and test orchestration. When a candidate acquisition is an experiment or consequential measurement, AL-524 routes it to AL-519 and domain owners; it cannot bypass their authorization.
+
+
+## AL-525 interface — learned regularities are not established hypotheses
+
+AL-525 may propose patterns, candidate rules and unresolved questions from linked episodes. AL-519 retains scientific hypothesis formation, discriminating tests and experimental orchestration. Consolidation does not establish a hypothesis or authorize an experiment; counterexamples and scope limits must travel with every candidate pattern.
