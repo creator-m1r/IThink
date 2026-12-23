@@ -181,8 +181,11 @@ function al27293RunScenario(string $mode, string $journalMode): array
                 @fclose($pipe);
             }
         }
-        foreach ([$markerPath, $markerPath . '.tmp.' , $databasePath, $databasePath . '-journal', $databasePath . '-wal', $databasePath . '-shm'] as $file) {
+        foreach ([$markerPath, $databasePath, $databasePath . '-journal', $databasePath . '-wal', $databasePath . '-shm'] as $file) {
             @unlink($file);
+        }
+        foreach (glob($markerPath . '.tmp.*') ?: [] as $temporaryMarker) {
+            @unlink($temporaryMarker);
         }
         @rmdir($directory);
     }
