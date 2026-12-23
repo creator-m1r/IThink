@@ -5,7 +5,7 @@
 **Version:** 1.0.0  
 **Date:** 2026-12-22  
 **Status:** architecture specification added to the existing draft branch  
-**Implementation:** PARTIAL — bounded historical manifest-version enumeration, exact ObjectRef dependency index, intra-DID derivation impact propagation, and bounded inter-DID traversal added; orchestration NOT_IMPLEMENTED  
+**Implementation:** PARTIAL — bounded historical manifest-version enumeration, exact ObjectRef dependency index, intra-DID derivation impact propagation, bounded inter-DID traversal, exact dependent-DID body verification, and read-only impact orchestration added; manifest enumeration from persisted storage, assessment persistence and governed routing NOT_IMPLEMENTED  
 **Fixtures:** NOT_STARTED  
 **Execution:** NOT_RUN
 
@@ -130,6 +130,21 @@ This component deliberately does not resolve source owners, load dossiers, trave
 8. The result explicitly reports `scientific_validation=NOT_PERFORMED`, `claim_truth_changed=false` and `revision_substitution=FORBIDDEN`.
 
 The component is read-only and does not persist assessments, route owner reviews or perform source revalidation. Its test plan is authored in `tests/al272_76_inter_dossier_impact_traversal.php`; it has NOT_RUN.
+
+
+## 4.7 Implemented exact DID resolution and assessment orchestration
+
+Three components establish the exact-read boundary:
+
+- `ExactObjectRevisionReader` defines the owner adapter contract. An adapter must return the requested immutable revision or an explicit non-success status; it must never silently return a current head.
+- `MemoryCoreExactObjectRevisionReader` reads `MemoryRepository::getRecord(stable_id, revision_id)` and returns the exact record identity, type, version, stored hash and body. Other owners require separately registered adapters; no network or owner lookup is invented by this component.
+- `ExactDependentDossierResolver` validates the four-field DID ObjectRef, returned record identity/type/revision, canonical body hash, and the manifest-pinned dossier hash. Any missing owner, missing revision, envelope mismatch or hash mismatch returns `EXACT_REVISION_UNRESOLVED`; no fallback revision is attempted.
+
+`DependencyImpactAssessmentService` composes the bounded inter-DID traversal with exact body resolution for every discovered node. It reports a complete assessment only when the graph closure is complete and every discovered exact DID revision has been verified. Otherwise it reports `DEPENDENCY_IMPACT_ASSESSMENT_INCOMPLETE` with explicit unresolved records and diagnostics. Verified bodies are not copied into the aggregate assessment result; only exact references, hashes and verification metadata are retained.
+
+The service is read-only: `persistence=NOT_ATTEMPTED`, `owner_review_routing=NOT_PERFORMED`, `scientific_validation=NOT_PERFORMED`, `claim_truth_changed=false`, and `canonical_promotion=NOT_PROMOTED`. It does not yet enumerate manifest versions from Memory Core itself; it consumes an index whose exact manifest revisions have already been loaded and hash-verified by its caller.
+
+Focused tests are authored in `tests/al272_76_exact_dependent_dossier_resolver.php` (8 assertions) and `tests/al272_76_dependency_impact_assessment_service.php` (6 assertions); both are NOT_RUN.
 
 ## 5. Source-state interpretation
 
@@ -264,4 +279,4 @@ AL-272-76 does not decide truth, invalidate claims, revise DIDs, replace sources
 
 ## 12. Implementation and verification state
 
-Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. Analysis::ExactDependencyIndex builds a deterministic index keyed by the SHA-256 of the canonical four-field ObjectRef and independently rehashes each supplied manifest content before indexing. Analysis::DerivationImpactAnalyzer performs bounded, origin-aware intra-DID derivation reachability and exact strongly connected component detection. Hash-mismatched or structurally incomplete manifests are excluded and reported; duplicate exact manifest revisions and malformed ObjectRefs fail closed. Focused test files for enumeration, exact matching and derivation propagation are authored. DependencyImpactAssessmentService, exact dependent-DID body read-back/hash verification, governed review routing and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; all focused test files have NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
+Repository foundation partially implemented: MemoryRepository::listRecordVersionsByType() provides bounded, deterministic, read-only enumeration of exact historical record versions filtered by record type and namespace. Analysis::ExactDependencyIndex builds a deterministic index keyed by the SHA-256 of the canonical four-field ObjectRef and independently rehashes each supplied manifest content before indexing. Analysis::DerivationImpactAnalyzer performs bounded, origin-aware intra-DID derivation reachability and exact strongly connected component detection. Hash-mismatched or structurally incomplete manifests are excluded and reported; duplicate exact manifest revisions and malformed ObjectRefs fail closed. Focused test files for enumeration, exact matching and derivation propagation are authored. automatic persisted manifest enumeration, candidate assessment persistence/read-back, governed review routing and full EXP-200 fixtures remain NOT_IMPLEMENTED. EXP-200 is NOT_STARTED. PHP lint/tests are NOT_RUN; all focused test files have NOT_RUN. GitHub Actions/CI are NOT_INVOKED.
