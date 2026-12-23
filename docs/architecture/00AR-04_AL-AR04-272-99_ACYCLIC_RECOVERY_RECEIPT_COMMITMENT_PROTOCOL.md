@@ -109,12 +109,6 @@ Runtime NOT_RUN. CI NOT_INVOKED. This stage uses pure PHP and MemoryRepository c
 
 ## 7. Next stage
 
-AL-273-00 should version the manifest/Receipt binding schema and integrate the staged commitment protocol into:
-1. contract creation;
-2. AL-272-98 registration payload;
-3. Receipt content creation;
-4. AL-272-94 reconciliation;
-5. exact snapshot reader;
-6. end-to-end crash-recovery fixtures.
+AL-273-00 now provides a read-only orchestration path across exact AL-182 registration, AL-272-99 intent reconstruction, the AL-272-95 consistent snapshot reader, AL-272-96 contract evidence verification, and AL-272-94 reconciliation. Its pure proof helpers do not authenticate caller-supplied registration objects; the authoritative reconcile() method resolves registration itself.
 
-Only after the versioned schema and reconciliation agree on the same binding semantics should a separately authorized transaction executor be designed.
+AL-273-01 must add a real SQLite integration fixture with two separate PDO connections, exercise COMMIT_CONFIRMED / COMMIT_NOT_OBSERVED / partial / unknown outcomes, and add crash points around the transaction commit and acknowledgement. A transaction executor remains out of scope until separate execution authorization and all outstanding provenance gates are implemented.
