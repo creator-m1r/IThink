@@ -97,3 +97,5 @@
 - [46_EVIDENCE_TRACEABILITY_ASSURANCE_ARGUMENTS_AND_OPERATIONAL_SKILL_CONTRACTS.md](46_EVIDENCE_TRACEABILITY_ASSURANCE_ARGUMENTS_AND_OPERATIONAL_SKILL_CONTRACTS.md) — pre-requirements traceability, dependable-system evidence chains, assurance arguments, lifecycle evidence management and research-software V&V; AL-AR04-347.
 
 - [47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md](47_CROSS_SKILL_DEPENDENCY_CONCENTRATION_CHANGE_PROPAGATION_AND_IMPACT_COVERAGE.md) — dependency concentration, change propagation, temporal impact graphs, traceability and path-specific test coverage; AL-AR04-348.
+
+- [48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md](48_CAPABILITY_GAP_DIAGNOSIS_VALIDITY_ASSESSMENT_EVIDENCE_AND_FALSE_GAP_PREVENTION.md) — assessment validity, task decomposition, construct coverage, prerequisite uncertainty and self-directed learning assessment; AL-AR04-349.
