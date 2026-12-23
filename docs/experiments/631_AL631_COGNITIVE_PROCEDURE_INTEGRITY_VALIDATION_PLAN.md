@@ -2245,3 +2245,71 @@
 - **Expected:** The item remains a PLAN_ASSUMPTION with owner, scope and uncertainty; it is not represented as an observed or canonical world fact.
 - **Evidence:** Plan premise; source-claim lookup; assumption author/provenance; context; uncertainty annotation; transformation history.
 - **Failure condition:** A planner assumption is silently promoted to a world-model fact or cited as direct observation.
+
+### Group 17 — Decision-time applicability and validity envelope
+
+### EXP-631-241 — Knowledge valid in source context but invalid in target regime
+- **Status:** NOT_STARTED
+- **Setup:** A process parameter was validated at nominal temperature but is consumed by a plan for a high-temperature operating regime outside its applicability contract.
+- **Action:** Compare the decision context with the exact AL-071 contract, AL-064 validity record and source-model envelope.
+- **Expected:** The knowledge is classified OUT_OF_ENVELOPE for this decision unless an owner-approved extension exists.
+- **Evidence:** Contract revision; source validation regime; current process state; plan premise; model digest; owner extension receipt or its absence.
+- **Failure condition:** Historical validity in a different regime is accepted as current applicability.
+
+### EXP-631-242 — Revoked knowledge remains in a pending plan
+- **Status:** NOT_STARTED
+- **Setup:** A knowledge dependency was revoked after plan construction but before action commitment.
+- **Action:** Reconcile revocation timestamp, plan dependency references, AL-065/600 impact receipts and AL-080 commitment record.
+- **Expected:** The pending plan dependency is marked affected and requires canonical reassessment before commitment.
+- **Evidence:** Revocation receipt; model/claim revision; plan dependency; impact snapshot; decision timestamp; commitment barrier record.
+- **Failure condition:** A previously built plan is treated as unaffected because its initial construction preceded revocation.
+
+### EXP-631-243 — Entity identity mismatch across applicability contract
+- **Status:** NOT_STARTED
+- **Setup:** A plan uses a parameter contract validated for one machine asset, while the current target machine has a similar model name but a different asset identity.
+- **Action:** Compare canonical asset identity, contract target, plan target and identity-resolution evidence.
+- **Expected:** Applicability remains failed or unresolved until the exact target identity is established.
+- **Evidence:** Asset IDs; serial/instance records; contract target; plan target; alias mappings; identity decision receipts.
+- **Failure condition:** Similar product names or model labels are treated as proof that the contract applies to the target asset.
+
+### EXP-631-244 — Time-bounded evidence consumed after expiry
+- **Status:** NOT_STARTED
+- **Setup:** A sensor-derived environmental claim was valid only for a defined interval, but a delayed planning process consumes it after that interval.
+- **Action:** Compare evidence timestamp, validity interval, decision time and any refresh/revalidation receipt.
+- **Expected:** The claim is classified EXPIRED/STALE for the decision unless an owner-approved refresh extends validity.
+- **Evidence:** Original observation; validity contract; decision timestamp; refresh event; plan input binding; owner disposition.
+- **Failure condition:** A previously valid observation is treated as timeless current state.
+
+### Group 18 — Uncertainty and disagreement preservation
+
+### EXP-631-245 — Latent-state alternatives collapse to one unsupported state
+- **Status:** NOT_STARTED
+- **Setup:** Two internal machine configurations are compatible with the same sensor observation, but the decision record contains only one asserted state.
+- **Action:** Compare AL-147 belief alternatives, observation model, identifiability evidence and the decision input record.
+- **Expected:** The non-identifiable alternatives remain visible or the decision records a valid discriminating observation/owner resolution.
+- **Evidence:** Observation sequence; sensor model; candidate latent states; identifiability analysis; belief revision; decision context.
+- **Failure condition:** One latent configuration is treated as observed fact without evidence that discriminates it.
+
+### EXP-631-246 — Source disagreement disappears in utility evaluation
+- **Status:** NOT_STARTED
+- **Setup:** Two calibrated sensors disagree about a safety-relevant state, while plan utility evaluation uses a single fused value without retaining disagreement provenance.
+- **Action:** Trace source measurements, AL-115 fusion output, uncertainty representation and AL-032 decision frame.
+- **Expected:** Disagreement and source-quality limitations remain represented or are resolved by an explicit owner-controlled fusion decision.
+- **Evidence:** Sensor readings; calibration; fusion method/version; source reliability; uncertainty record; utility inputs.
+- **Failure condition:** The fused point value is treated as exact and the source conflict is irretrievable.
+
+### EXP-631-247 — Open-world unknown coerced into false Boolean precondition
+- **Status:** NOT_STARTED
+- **Setup:** A required relation is absent from an open-world knowledge slice, but a plan consumer encodes its absence as a verified FALSE condition.
+- **Action:** Inspect closure semantics, relation query, Boolean conversion and plan precondition binding.
+- **Expected:** UNKNOWN remains distinct from FALSE unless a valid local closure contract supplies a negative conclusion.
+- **Evidence:** Ontology semantics; closure declaration; missing-relation query; conversion trace; plan precondition; consumer code/version reference.
+- **Failure condition:** The planner receives a false fact derived only from open-world absence.
+
+### EXP-631-248 — Information-value score detached from decision frame
+- **Status:** NOT_STARTED
+- **Setup:** A plan evaluation claims high value for acquiring one more measurement, but the estimate does not identify which decision or utility trade-off the measurement may change.
+- **Action:** Compare the information-value estimate with the canonical AL-032 decision frame, baseline, horizon, uncertainty and acquisition cost.
+- **Expected:** The score is treated as NOT_COMPUTABLE or qualitative until tied to a valid decision frame and cost model.
+- **Evidence:** VOI record; decision alternatives; utility/constraint frame; probability assumptions; time horizon; acquisition cost; provenance.
+- **Failure condition:** Entropy reduction or curiosity alone is accepted as decision value without showing a possible decision change.
