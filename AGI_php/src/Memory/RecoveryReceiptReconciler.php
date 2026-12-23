@@ -40,7 +40,7 @@ final class RecoveryReceiptReconciler
      *
      * @return array{status:string,snapshot_id:?string,database_identity:?string,receipt_state:string,
      *   participant_state:string,event_state:string,reasons:list<string>,
-     *   verified_participants:list<array{record_id:string,version_no:int,content_hash:string}>,
+     *   verified_participants:list<array{record_id:string,version_no:int,content_hash:string,current_version:int,head_advanced_after_commit:bool}>,
      *   verified_event_count:int,automatic_replay:string,release_authority:string}
      */
     public static function reconcile(array $snapshot): array
