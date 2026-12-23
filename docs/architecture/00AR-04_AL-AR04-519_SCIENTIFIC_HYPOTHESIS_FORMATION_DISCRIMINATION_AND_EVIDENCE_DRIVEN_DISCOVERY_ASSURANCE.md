@@ -436,3 +436,8 @@ When competing error explanations make different predictions, AL-528 requests di
 ## AL-529 interface — scientific skill acquisition tests
 
 AL-529 may propose skill-learning hypotheses and assessment questions; AL-519 retains scientific hypothesis lifecycle and discriminating-test governance. Practice outcomes are not treated as controlled evidence unless sampling, task conditions, comparison and evaluation criteria support that interpretation.
+
+
+## AL-530 interface — hypotheses about composition and meaning
+
+AL-530 may formulate hypotheses about semantic rules, representation mappings and generalization failures. AL-519 retains scientific hypothesis lifecycle and discriminating experiment governance. Candidate composition rules remain hypotheses until tests distinguish them from alternatives.
