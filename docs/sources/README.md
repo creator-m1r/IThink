@@ -34,6 +34,7 @@
 | [19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md](19_CAUSAL_ACTIVE_EXPERIMENT_DESIGN_AND_HYPOTHESIS_DISCRIMINATION.md) | адаптивный дизайн причинных экспериментов, различение гипотез, интервенционные временные ряды, латентные причинные переменные и value of information; AL-AR04-248 |
 | [20_CAUSAL_MECHANISM_TRANSFER_AND_CROSS_DOMAIN_VALIDATION.md](20_CAUSAL_MECHANISM_TRANSFER_AND_CROSS_DOMAIN_VALIDATION.md) | междоменный перенос причинных механизмов, causal abstraction, invariant mechanisms, domain shifts, отрицательные эмпирические результаты и проверка переносимости; AL-AR04-249 |
 | [21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md](21_TRANSFERABILITY_ESTIMATION_META_CALIBRATION_AND_NEGATIVE_TRANSFER.md) | transferability estimation, source-free/source-dependent постановки, метакалибровка, отрицательный перенос, task confounders и независимая оценка доменов/задач; AL-AR04-250 |
+| [22_EPISTEMIC_STATE_KNOWLEDGE_PROVENANCE_AND_METACOGNITIVE_EVALUATION.md](22_EPISTEMIC_STATE_KNOWLEDGE_PROVENANCE_AND_METACOGNITIVE_EVALUATION.md) | W3C PROV, происхождение утверждений, независимость доказательств, оценка компетенций и понимания, метакогнитивные ограничения; AL-AR04-435 |
 | `03_SOURCE_CARDS/` | (будет создаваться) индивидуальные карточки источников и их связи с алгоритмами. Каталог ещё не создан, поэтому ссылка на него не оформляется как переход |
 
 ## Преобразование исторического опыта
