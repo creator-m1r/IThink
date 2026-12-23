@@ -748,3 +748,7 @@ README roadmap registration
 
 ## AL-AR04-574 — Unified Cognitive Planning and Prospective Simulation
 - [AL-AR04-574 — планирование, перспективное моделирование и выбор целенаправленных действий](docs/architecture/00AR-04_AL-AR04-574_UNIFIED_COGNITIVE_PLANNING_PROSPECTIVE_SIMULATION_GOAL_DIRECTED_ACTION_SELECTION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-574 (120 сценариев, все NOT_STARTED), Research 162 (28 источников). L1 documentary specification; depends on AL-573.
+
+
+## AL-AR04-575 — Unified Cognitive Action Execution and Outcome Verification
+- [AL-AR04-575 — исполнение действий, замкнутый контроль и проверка результатов](docs/architecture/00AR-04_AL-AR04-575_UNIFIED_COGNITIVE_ACTION_EXECUTION_CLOSED_LOOP_CONTROL_OUTCOME_VERIFICATION.md) — 40 процедур, 275 инвариантов, 15 read-only views, EXP-575 (120 сценариев, все NOT_STARTED), Research 163 (28 источников). L1 documentary specification; depends on AL-574.
