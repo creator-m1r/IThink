@@ -390,3 +390,8 @@ Research index registration
 ## Research 203 — Context propagation, operation-scoped provenance and consumer lineage
 
 - [Research 203](203_CONTEXT_PROPAGATION_OPERATION_PROVENANCE_CONSUMER_LINEAGE.md) — 10 W3C, OpenTelemetry and OpenLineage sources on trace-context propagation, execution-scoped context, provenance, operation lineage and exact resource targeting; AL-AR04-615. These sources inform structural contracts only and do not establish cognitive truth or reasoning validity.
+
+
+## Research 204 — Blackboard result semantics, workflow intermediates and provenance continuity
+
+- [Research 204](204_BLACKBOARD_RESULT_SEMANTICS_WORKFLOW_INTERMEDIATES_PROVENANCE.md) — 10 ETSI, W3C, OpenLineage and workflow-provenance sources on partial/alternative/completed outputs, intermediate artifacts, semantic validation and derivation lineage; AL-AR04-616.
