@@ -108,9 +108,9 @@ final class MemoryRepository
             $this->event('MEMORY_RECORD_CREATED', 'memory_record', (string) $record['record_id'], (string) $now, (string) $actor, (string) $reason, [
                 'record_type' => $record['record_type'], 'content_hash' => $contentHash,
             ]);
-            $this->pdo->commit();
+            $this->commitScope();
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) {
+            if ($this->transactionScopes !== []) {
                 $this->rollbackScope();
             }
             throw $error;
@@ -144,10 +144,10 @@ final class MemoryRepository
             $this->event('MEMORY_RECORD_REVISED', 'memory_record', $recordId, $now, $actor, $reason, [
                 'version' => $version, 'content_hash' => $hash,
             ]);
-            $this->pdo->commit();
+            $this->commitScope();
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
             }
             throw $error;
         }
@@ -185,12 +185,12 @@ final class MemoryRepository
             $query->execute([':id' => $recordId]);
             $row = $query->fetch();
             if (!$row) {
-                $this->pdo->rollBack();
+                $this->rollbackScope();
                 return ['status' => 'CAS_RECORD_NOT_FOUND'];
             }
             $currentVersion = (int) $row['current_version'];
             if ($currentVersion !== $expectedCurrentVersion) {
-                $this->pdo->rollBack();
+                $this->rollbackScope();
                 return [
                     'status' => 'CAS_VERSION_CONFLICT',
                     'observed_version' => $currentVersion,
@@ -223,9 +223,9 @@ final class MemoryRepository
                 'new_version' => $nextVersion,
                 'content_hash' => $hash,
             ]);
-            $this->pdo->commit();
+            $this->commitScope();
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) $this->rollbackScope();
             throw $error;
         }
 
@@ -870,8 +870,8 @@ final class MemoryRepository
             );
             $this->commitDidPersistence();
         } catch (\PDOException $error) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
             }
             $databaseMessage = strtolower($error->getMessage());
             if (str_contains($databaseMessage, 'unique constraint failed')
@@ -885,8 +885,8 @@ final class MemoryRepository
             }
             throw $error;
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
             }
             throw $error;
         }
@@ -908,10 +908,10 @@ final class MemoryRepository
     private function commitDidPersistence(): void
     {
         try {
-            $this->pdo->commit();
+            $this->commitScope();
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
             }
             throw new RuntimeException(
                 'DID_COMMIT_OUTCOME_UNCERTAIN: reread the exact dossier revision before retry',
@@ -1377,7 +1377,7 @@ final class MemoryRepository
                     && $current['metadata_json'] === $metadataJson
                     && $current['importer_version'] === ($document['importer_version'] ?? '1.0.0');
                 if ($sameSnapshot) {
-                    $this->pdo->commit();
+                    $this->commitScope();
                     return ['status' => 'UNCHANGED', 'document_id' => $document['document_id'], 'version_no' => $currentVersion, 'content_sha256' => $actualHash];
                 }
                 $version = $currentVersion + 1;
@@ -1415,11 +1415,11 @@ final class MemoryRepository
                 'source_path' => $document['source_path'], 'version_no' => $version,
                 'content_sha256' => $actualHash, 'source_id' => $sourceId,
             ]);
-            $this->pdo->commit();
+            $this->commitScope();
             return ['status' => 'IMPORTED', 'document_id' => $document['document_id'], 'version_no' => $version, 'content_sha256' => $actualHash, 'source_id' => $sourceId];
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
             }
             throw $error;
         }
@@ -1492,11 +1492,11 @@ final class MemoryRepository
                     'extracted_text_sha256' => $extraction['extracted_text_sha256'],
                 ]);
             }
-            $this->pdo->commit();
+            $this->commitScope();
             return ['status' => $stmt->rowCount() > 0 ? 'EXTRACTED' : 'UNCHANGED', 'extraction_id' => $stored['extraction_id']];
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
             }
             throw $error;
         }
@@ -1521,10 +1521,10 @@ final class MemoryRepository
             $this->event('MEMORY_DOCUMENT_EXTRACTION_REVIEWED', 'memory_document_extraction', $extractionId, $now, $reviewerId, $reason, [
                 'review_id' => $reviewId, 'decision' => $decision,
             ]);
-            $this->pdo->commit();
+            $this->commitScope();
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
             }
             throw $error;
         }
@@ -1782,7 +1782,7 @@ final class MemoryRepository
                     'candidate_status' => 'CANDIDATE',
                 ]);
             }
-            $this->pdo->commit();
+            $this->commitScope();
             $revisionLookup = $this->pdo->prepare('SELECT candidate_revision FROM memory_structured_candidates WHERE candidate_id=:id');
             $revisionLookup->execute([':id' => $candidate['candidate_id']]);
             return [
@@ -1791,8 +1791,8 @@ final class MemoryRepository
                 'candidate_revision' => (int) $revisionLookup->fetchColumn(),
             ];
         } catch (\Throwable $error) {
-            if ($this->pdo->inTransaction()) {
-                $this->pdo->rollBack();
+            if ($this->transactionScopes !== []) {
+                $this->rollbackScope();
             }
             throw $error;
         }
