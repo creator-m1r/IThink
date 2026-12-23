@@ -1069,6 +1069,21 @@ These procedures assess how existing model artifacts are consumed by goal, plann
 
 **Verification obligation:** A reviewer can reconstruct whether the model and plan were current at each decision/commitment boundary and whether observed divergence reached the correct canonical owner.
 
+
+### AL631.66 — Verify decision-to-action handoff preserves model constraints and authority barriers
+
+**Purpose:** Assess whether a selected plan or action derived from the world model is rechecked against current facts, applicability, hard constraints, authority, consent and execution preconditions before any side effect.
+
+**Inputs:** AL-071 runtime guardrails and revocation; AL-075 authority/capability boundaries; AL-076 resource arbitration; AL-080 decision/action authorization and commitment; AL-028 dispatch/runtime coordination; AL-079 plan/action references; AL-032 decision frame; AL-130/144/072 decision trace; current AL-113/147/148 state and owner-issued receipts.
+
+**Operations:** Trace the selected action from plan output through current-state revalidation, applicability and revocation checks, capability attenuation, consent/authorization, resource lease, idempotency and execution preconditions. Verify that plan selection, recommendation, assignment, authorization, dispatch, start and completed side effect remain distinct states. Check whether changed model assumptions invalidate pending authority or require renewed approval. Do not authorize, dispatch, execute, cancel or compensate any action.
+
+**Output:** A decision-to-action barrier audit linking each model-dependent action to current precondition evidence, authority and applicability receipts, resource/consent checks and actual execution state.
+
+**Failure and recovery:** Any missing, expired, contradictory or stale barrier receipt prevents a positive handoff-integrity conclusion; a plan or prior authorization is never treated as sufficient authority for a later changed action.
+
+**Verification obligation:** A reviewer can establish which checks occurred before the side effect, which owner supplied each receipt and whether the action matched the authorized and currently applicable decision.
+
 ## 9. Assessment order and dependencies
 
 The procedures are not a mandatory single linear pipeline. Identity and provenance are prerequisites for all semantic findings. Semantic-unit extraction precedes terminology, typing, flow and invariant assessment. Control-flow reconstruction precedes reachability and progress assessment. Failure/recovery analysis depends on operation and state identification. Final disposition depends on coverage, evidence admissibility and finding status. For answer-chain assessments, AL631.28 precedes source and transformation binding; AL631.29–31 establish source use and step preservation; AL631.32–33 reconcile branches and corrections; AL631.34 determines bounded chain closure; AL631.35 checks final answer coverage. For decision-process reconstruction, AL631.36 pins the subject; AL631.37–38 establish framing and actual context; AL631.39–40 assess branches and selection; AL631.41–42 assess continuity and feedback; AL631.43 checks the resulting explanation. For research-cycle assurance, AL631.44 verifies the gap; AL631.45 assesses question discrimination; AL631.46 checks method suitability and authority; AL631.47 assesses value-policy justification; AL631.48 checks actual acquisition integrity; AL631.49 compares predictions and observations; AL631.50 checks model-change and independent-confirmation evidence; AL631.51 assesses closure and residual unknowns. For world-model adequacy assurance, AL631.52 pins purpose and scope; AL631.53 assesses entity/concept coverage; AL631.54 checks relation semantics; AL631.55 assesses hierarchical and cross-scale composition; AL631.56 checks observability and latent-state boundaries; AL631.57 assesses dynamic/predictive/causal fit; AL631.58 checks transfer and domain boundaries; AL631.59 reconciles discrepancies and routes them to canonical owners. These are dependency constraints, not a requirement to execute unrelated procedures or a new scheduler.
