@@ -1105,4 +1105,4 @@ Added read-only `Analysis/ReviewPlanTemporalReconciliationService.php`. It compa
 
 The catalog now exposes verified exact route-plan snapshots, exact ObjectRefs and Memory Core version provenance (creation time, actor and change reason). Reconciliation enforces comparison-count and canonical-byte budgets, and refuses completeness when the catalog is truncated or historical entries cannot be verified. Differences are observations, not causal proof. No history mutation, scientific truth change, approval, dispatch or canonical promotion occurs.
 
-Focused test authored: `tests/al272_80_review_plan_temporal_reconciliation.php` (28 assertions; NOT_RUN). EXP-204 contains 26 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+Focused test authored: `tests/al272_80_review_plan_temporal_reconciliation.php` (29 assertions; NOT_RUN). EXP-204 contains 27 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
