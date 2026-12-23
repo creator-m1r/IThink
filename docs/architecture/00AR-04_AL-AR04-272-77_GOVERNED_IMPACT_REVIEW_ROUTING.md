@@ -164,6 +164,8 @@ AL-AR04-257 is not reused as a generic review approval API: its current contract
 1. Route planning consumes exact verified DID revisions only.
 2. Routing declarations are read from the exact hash-verified dossier body.
 3. The declaration schema version is explicit.
+3a. Review type and reason code are drawn from a closed machine-readable vocabulary.
+3b. A declared routing object must contain at least one review requirement.
 4. Missing declarations remain unresolved.
 5. Malformed declarations remain unresolved.
 6. Canonical owner is resolved only by exact registry key.
