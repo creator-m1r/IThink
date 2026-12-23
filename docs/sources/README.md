@@ -161,3 +161,5 @@
 - [78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md](78_REPLICATION_DIAGNOSTICITY_INDEPENDENT_EVIDENCE_AND_MECHANISM_CONFIRMATION.md) — computational reproducibility vs scientific replicability, diagnosticity prior claims, dependence across studies, preregistration limitations, selective reporting and phenomenon/mechanism confirmation boundaries; AL-AR04-379.
 
 - [79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md](79_MECHANISM_EVIDENCE_QUALITY_AND_FEATURE_LEVEL_CONFIRMATION.md) — механизм как организованные сущности и активности; feature-level доказательства; оценка методов, реализации и стабильности результатов; роль симуляций, противодействующих процессов и ограничений механистических утверждений; AL-AR04-380.
+
+- [80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md](80_EMERGENT_PROPERTIES_CAUSAL_EMERGENCE_AND_COMPOSITIONAL_ATTRIBUTION.md) — эмерджентные свойства, локальные уровни механизмов, различие агрегирования и организации, причинная эмерджентность, композиционная ошибка абстракции и границы AL-AR04-381.
