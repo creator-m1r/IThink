@@ -482,3 +482,56 @@
 
 **V563_CANONICAL_OWNER_HANDOFFS — proposal versions, owners, receipts and dispositions**
 
+
+## Additional invariants — conceptual governance and semantic interoperability
+
+**INV-563-226 — Governance and semantic interoperability:** Concept identifiers remain stable across label changes when semantic identity is preserved.
+
+**INV-563-227 — Governance and semantic interoperability:** A label change alone does not establish a concept merge.
+
+**INV-563-228 — Governance and semantic interoperability:** Concept identity changes require an explicit revision relation.
+
+**INV-563-229 — Governance and semantic interoperability:** External ontology imports retain source ontology and version.
+
+**INV-563-230 — Governance and semantic interoperability:** Imported axioms are not treated as locally validated merely because they are standards-based.
+
+**INV-563-231 — Governance and semantic interoperability:** Mapping between two ontologies records equivalence, subsumption, overlap or unresolved relation distinctly.
+
+**INV-563-232 — Governance and semantic interoperability:** An exact-match mapping is not inferred from lexical synonymy alone.
+
+**INV-563-233 — Governance and semantic interoperability:** Concept mappings retain the direction and scope of subsumption.
+
+**INV-563-234 — Governance and semantic interoperability:** Deprecated external terms remain resolvable for historical documents.
+
+**INV-563-235 — Governance and semantic interoperability:** Concept identifiers are never reused for a semantically different concept.
+
+**INV-563-236 — Governance and semantic interoperability:** Concept candidates record whether they are descriptive, prescriptive, scientific or operational.
+
+**INV-563-237 — Governance and semantic interoperability:** Normative categories are not silently mixed with empirical categories.
+
+**INV-563-238 — Governance and semantic interoperability:** Roles are time- and context-dependent where the bearer can change roles.
+
+**INV-563-239 — Governance and semantic interoperability:** Process concepts specify temporal or state-transition characteristics where material.
+
+**INV-563-240 — Governance and semantic interoperability:** Mechanism concepts identify components, organization and boundary conditions.
+
+**INV-563-241 — Governance and semantic interoperability:** Principle candidates distinguish empirical regularities from definitions and conventions.
+
+**INV-563-242 — Governance and semantic interoperability:** Meta-model changes are versioned separately from instance-level concept changes.
+
+**INV-563-243 — Governance and semantic interoperability:** Concept granularity is recorded when comparison depends on level of detail.
+
+**INV-563-244 — Governance and semantic interoperability:** An abstraction may retain multiple incompatible but scoped interpretations.
+
+**INV-563-245 — Governance and semantic interoperability:** Ontology alignment uncertainty is preserved in downstream inference.
+
+**INV-563-246 — Governance and semantic interoperability:** Cross-language mappings record culturally or technically specific meaning differences.
+
+**INV-563-247 — Governance and semantic interoperability:** An imported hierarchy cannot overwrite locally documented counterexamples.
+
+**INV-563-248 — Governance and semantic interoperability:** Concept owner and ontology maintainer are separate roles unless explicitly assigned together.
+
+**INV-563-249 — Governance and semantic interoperability:** Canonical mappings include acceptance criteria and rollback instructions.
+
+**INV-563-250 — Governance and semantic interoperability:** Semantic interoperability claims are tested against concrete competency questions.
+
