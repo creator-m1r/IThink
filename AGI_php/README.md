@@ -1065,3 +1065,5 @@ Implemented repository foundation: MemoryRepository::listRecordVersionsByType() 
 
 
 Exact dependency index progress: added `Analysis/ExactDependencyIndex.php`. It rehashes each supplied manifest content, rejects duplicate exact manifest revisions, indexes input bindings by canonical full four-field ObjectRef identity, sorts results deterministically, and excludes hash-mismatched/incomplete manifests with explicit diagnostics. Added `tests/al272_76_exact_dependency_index.php` (10 assertions authored; NOT_RUN).
+
+Derivation impact progress: added `Analysis/DerivationImpactAnalyzer.php`. The analyzer performs bounded, origin-aware propagation from affected input nodes through premise-to-output derivation steps, preserves alternate affected premises and independent origins, reports exact cyclic strongly connected components using iterative traversal, and returns incomplete status when a visit budget is exceeded. Added `tests/al272_76_derivation_impact_analyzer.php` (10 assertions authored; NOT_RUN).
