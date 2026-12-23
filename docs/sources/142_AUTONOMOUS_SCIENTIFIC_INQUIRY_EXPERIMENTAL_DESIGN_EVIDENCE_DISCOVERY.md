@@ -21,7 +21,7 @@ Scientific inquiry as a disciplined cycle: question formation, evidence mapping,
 15. Munafò, M. R. et al. (2017). A manifesto for reproducible science. *Nature Human Behaviour*, 1, 0021. https://doi.org/10.1038/s41562-016-0021 — reproducibility practices.
 16. Lu, C. et al. (2024). The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery. https://arxiv.org/abs/2408.06292 — integrated automated research workflow and limitations.
 17. Ghareeb, A. E. et al. (2025). Robin: A multi-agent system for automating scientific discovery. https://arxiv.org/abs/2505.13400 — iterative hypothesis, experiment and analysis workflow.
-18. Huang, K. et al. (2025). Automated Hypothesis Validation with Agentic Sequential Falsifications. https://arxiv.org/abs/2505.188 — sequential falsification and error control.
+18. Huang, K. et al. (2025). Automated Hypothesis Validation with Agentic Sequential Falsifications. https://arxiv.org/abs/2502.09858 — sequential falsification and error control.
 19. AutoDiscovery (NeurIPS 2025). Open-ended Scientific Discovery via Bayesian Surprise. https://papers.neurips.cc/paper_files/paper/2025/file/23b127521af7ca7a42f5cdb7507be4f2-Paper-Conference.pdf — surprise-guided exploration.
 20. Casler, M. D. (2015). Fundamentals of Experimental Design. *Agronomy Journal*, 107(2), 692–705. https://doi.org/10.2134/agronj2013.0114 — practical design choices.
 21. Percie du Sert, N. et al. (2017). The Experimental Design Assistant. *PLoS Biology*, 15(9), e2003779. https://doi.org/10.1371/journal.pbio.2003779 — structured experimental planning.
