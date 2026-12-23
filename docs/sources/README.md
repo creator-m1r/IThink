@@ -292,3 +292,6 @@
 
 
 - [132_EMBODIED_COGNITION_SENSORIMOTOR_GROUNDING_AND_SELF_MODEL.md](132_EMBODIED_COGNITION_SENSORIMOTOR_GROUNDING_AND_SELF_MODEL.md) — embodied sensorimotor control, hardware interfaces, industrial/collaborative robot safety and body-description formats (AL-AR04-433).
+
+
+- [133_INTEROCEPTION_INTERNAL_STATE_REGULATION_AND_HOMEOSTATIC_INTELLIGENCE.md](133_INTEROCEPTION_INTERNAL_STATE_REGULATION_AND_HOMEOSTATIC_INTELLIGENCE.md) — internal telemetry, multidimensional resource pressure, resource limits/eviction, energy-aware deep-learning infrastructure and HPC security (AL-AR04-434).
