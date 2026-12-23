@@ -465,3 +465,23 @@ Research index registration
 ## Research 218 — Cross-Owner Contract Composition and End-to-End Guarantee Derivation
 
 - [Research 218](218_CROSS_OWNER_CONTRACT_COMPOSITION_AND_GUARANTEE_DERIVATION.md) — 10 sources on assume-guarantee reasoning, contract refinement, interface compatibility, compositional verification and hierarchical contract systems; AL-AR04-630.
+
+## Research 219 — Procedure Specification Integrity, Completeness and Executability
+
+- [Research 219](219_PROCEDURE_SPECIFICATION_INTEGRITY_COMPLETENESS_EXECUTABILITY_VERIFICATION.md) — 10 sources on requirements engineering, systems/software V&V, traceability, Hoare pre/postconditions, guarded nondeterminism, temporal logic/model checking, counterexamples and formal-methods limitations; AL-AR04-631.
+
+## Research 220 — Knowledge-Gap, Active Information Acquisition and Research-Cycle Assurance
+
+- [Research 220](220_KNOWLEDGE_GAP_RESEARCH_CYCLE_AND_EXPERIMENTAL_DESIGN_ASSURANCE.md) — 10 sources on active data selection, Bayesian experimental design, scientific automation, physical experimentation, reproducibility, uncertainty, independent confirmation and claim-specific discovery assessment; AL-AR04-631 procedures AL631.44–51.
+
+## Research 221 — World-Model, Ontology and Knowledge-Structure Adequacy Evaluation
+
+- [Research 221](221_WORLD_MODEL_ONTOLOGY_AND_KNOWLEDGE_STRUCTURE_ADEQUACY_EVALUATION.md) — 10 sources on ontology verification/validation, knowledge-graph completeness under open-world assumptions, competency-question evaluation, entity/relation semantics, world-model benchmarks and claim-specific generalization; AL-AR04-631 procedures AL631.52–59.
+
+## Research 222 — World-Model Consumption, Planning, Decision and Execution Assurance
+
+- [Research 222](222_WORLD_MODEL_CONSUMPTION_PLANNING_DECISION_AND_EXECUTION_ASSURANCE.md) — 9 sources on model-to-planning handoffs, descriptive versus operational action models, uncertainty-aware and closed-loop decision-making, plan executability, exogenous events, causal consequence support and semantic errors in generated planning representations; AL-AR04-631 procedures AL631.60–67.
+
+## Research 223 — End-to-End Cognitive Cycle: Perception, Action, Feedback and Learning
+
+- [Research 223](223_END_TO_END_COGNITIVE_CYCLE_PERCEPTION_ACTION_FEEDBACK_AND_LEARNING.md) — 9 sources on perception–action coupling, active perception, cognitive robotics, distributed sensorimotor control, integrated planning/learning, predictive processing, sim-to-real discrepancy and cumulative adaptation; AL-AR04-631 procedures AL631.68–75.
