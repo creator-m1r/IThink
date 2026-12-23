@@ -277,3 +277,6 @@
 
 
 - [127_CREATIVE_INTELLIGENCE_PROBLEM_SOLVING_AND_INNOVATION_SYNTHESIS.md](127_CREATIVE_INTELLIGENCE_PROBLEM_SOLVING_AND_INNOVATION_SYNTHESIS.md) — TRIZ/OTSM, systematic invention, Design Science Research and artifact evaluation (AL-AR04-428).
+
+
+- [128_SCIENTIFIC_DISCOVERY_HYPOTHESIS_TESTING_AND_EVIDENCE_SYNTHESIS.md](128_SCIENTIFIC_DISCOVERY_HYPOTHESIS_TESTING_AND_EVIDENCE_SYNTHESIS.md) — scientific method, hypothesis testing, research data provenance, preregistration, verification/validation and reproducibility/replicability (AL-AR04-429).

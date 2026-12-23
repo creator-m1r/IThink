@@ -2060,3 +2060,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - Scope: problem discovery and reframing, system evolution, contradictions, resource inventory, inventive strategies, analogy, concept synthesis, mechanism hypotheses, feasibility, counterexamples, validation and invention lineage.
 - Ownership: AL-426 supplies goals; AL-428 generates and validates concepts; AL-427 evaluates choices; AL-416 owns planning and CAN/MAY/SHOULD; AL-417 verifies observations; AL-413 governs durable knowledge; AL-422 governs skill acquisition; AL-386 retains operational risk authority.
 - Owner review NOT_STARTED; production creative engine NOT_IMPLEMENTED; contradiction registry NOT_IMPLEMENTED; solution-space runtime NOT_IMPLEMENTED; prior-art integration NOT_IMPLEMENTED; mechanism evaluator NOT_IMPLEMENTED; experiment orchestration NOT_IMPLEMENTED; invention SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
+
+
+## AL-AR04-429 — Scientific Discovery, Hypothesis Testing & Evidence Synthesis
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-429_SCIENTIFIC_DISCOVERY_HYPOTHESIS_TESTING_AND_EVIDENCE_SYNTHESIS.md`.
+- 36 algorithms AL429.01–AL429.36; 57 invariants INV429-01–INV429-57; 10 transient read-only projections; EXP-342 contains 96 authored scenarios T342-001–T342-096 (8 groups × 12).
+- Research dossier 128: NOAA scientific research standards, National Academies reproducibility/replicability report, NIST Research Data Framework, preregistration guidance, NASA verification/validation and scientific integrity principles.
+- Scope: epistemic gap detection, question formulation, hypothesis competition, prediction derivation, study design, causal identification, controls, sampling, measurement uncertainty, preregistration, data custody, analysis, falsification, negative results, reproduction, replication and evidence synthesis.
+- Ownership: AL-428 frames and generates concepts; AL-429 conducts the scientific inquiry lifecycle; AL-421 assesses claim quality; AL-413 governs durable knowledge; AL-417 verifies real-world observations; AL-416/AL-386 retain operational authorization and risk authority.
+- Owner review NOT_STARTED; production research engine NOT_IMPLEMENTED; hypothesis registry NOT_IMPLEMENTED; study-design planner NOT_IMPLEMENTED; measurement uncertainty engine NOT_IMPLEMENTED; preregistration store NOT_IMPLEMENTED; data custody layer NOT_IMPLEMENTED; analysis runtime NOT_IMPLEMENTED; evidence synthesis engine NOT_IMPLEMENTED; reproduction/replication harness NOT_IMPLEMENTED; SQL schema NOT_IMPLEMENTED; evaluation corpus NOT_CREATED; tests/benchmarks NOT_RUN; independent validation NOT_STARTED. GitHub Actions/CI not run.
