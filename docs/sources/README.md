@@ -328,3 +328,6 @@ Research index registration
 
 
 | [184_MULTIMODAL_PERCEPTION_SENSOR_FUSION_ATTENTION_REALITY_GROUNDING.md](184_MULTIMODAL_PERCEPTION_SENSOR_FUSION_ATTENTION_REALITY_GROUNDING.md) | сенсорные модели и калибровка, ROS 2 sensor messages/time synchronization, coordinate frames, camera/IMU calibration, point clouds, cross-modal association, fusion, uncertainty, active perception, attention, object grounding, tactile/audio/vision, benchmark limitations; AL-AR04-596 |
+
+
+| [185_SEMANTIC_INTERPRETATION_LEXICAL_MEANING_DISCOURSE_KNOWLEDGE_REPRESENTATION.md](185_SEMANTIC_INTERPRETATION_LEXICAL_MEANING_DISCOURSE_KNOWLEDGE_REPRESENTATION.md) | lexical form and sense, morphology, semantic roles, compositional semantics, discourse, pragmatics, multilingual mapping, ISO terminology/LMF, RDF/OWL/SKOS/SHACL, provenance, concept theories and symbol grounding; AL-AR04-597 |
