@@ -342,3 +342,8 @@ AL-521 is an L1 documentary architecture specification. Invariants and scenarios
 ## AL-522 interface — causal model conflicts
 
 AL-521 retains contradiction episodes and contextual reconciliation. AL-522 submits conflicting causal graphs, assumptions, predictions and intervention effects with explicit scope and provenance. AL-521 classifies incompatibility; AL-522 does not resolve a contradiction by selecting a preferred causal model.
+
+
+## AL-523 interface — temporal contradiction episodes
+
+AL-523 supplies scope-rich temporal records to AL-521 when observations, event orderings, state estimates, forecasts or revisions conflict. Event time, valid time, observation time, transaction time, forecast issue time and target time must remain separately represented; reconciliation cannot erase original timestamps or mutate an issued forecast.

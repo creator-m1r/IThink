@@ -559,3 +559,11 @@ README roadmap registration
 - Assurance: 36 operational procedures, 120 invariants, 8 read-only views, 72 validation scenarios (all NOT_STARTED), Research 110 (12 sources).
 - Scope: causal question and estimand, competing causal models, mechanism traceability, confounding/selection, identification before estimation, refutation and sensitivity, intervention semantics, counterfactual queries, transportability, uncertainty and domain action authorization.
 - Dependency: AL-AR04-521 branch `al-ar04-521-knowledge-contradiction-detection-contextual-reconciliation`; this PR remains documentary L1 and depends on the unmerged AL-521 chain.
+
+
+## AL-AR04-523 — Dynamic World Models, Temporal State Evolution and Predictive Simulation
+
+- Architecture: `docs/architecture/00AR-04_AL-AR04-523_DYNAMIC_WORLD_MODELS_TEMPORAL_STATE_EVOLUTION_AND_PREDICTIVE_SIMULATION.md`.
+- Assurance: 36 operational procedures, 160 invariants, 8 read-only views, 72 validation scenarios (all NOT_STARTED), Research 111 (12 sources).
+- Scope: unified temporal world model; revisioned state and belief-state records; event/process history; asynchronous state estimation; dynamic transitions; immutable forecasts; isolated scenario branches; forecast verification; prediction-error learning and as-of-time queries.
+- Dependency: AL-AR04-522 branch `al-ar04-522-causal-knowledge-mechanism-discovery-intervention-reasoning`; documentary L1; scenarios NOT_STARTED.

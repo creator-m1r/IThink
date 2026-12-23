@@ -302,3 +302,8 @@ AL-435 retains epistemic self-state authority. AL-521 represents supported, refu
 ## AL-522 interface — epistemic status of causal knowledge
 
 AL-522 supplies scoped causal claims, model alternatives, identification status and uncertainty decomposition. AL-435 retains epistemic-state authority and decides whether evidence changes the system's knowledge state. Association, discovered graph edges, simulated effects and unobserved counterfactuals MUST NOT be promoted as established causal facts by AL-522.
+
+
+## AL-523 interface — epistemic state and temporal knowledge
+
+AL-435 retains epistemic-state authority. AL-523 distinguishes what was observed, what was estimated as of a cutoff, what is predicted, what was simulated and what became known retrospectively. Later evidence may revise a historical estimate but cannot rewrite what was available at the earlier time.

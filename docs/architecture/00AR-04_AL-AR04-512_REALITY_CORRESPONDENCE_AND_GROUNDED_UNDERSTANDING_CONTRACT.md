@@ -495,3 +495,8 @@ AL-512 retains claim/evidence qualification and reality correspondence. AL-521 p
 ## AL-522 interface — causal claim correspondence
 
 AL-512 retains reality correspondence and claim/evidence qualification. AL-522 records the causal target, intervention semantics, evidence, assumptions, identification and sensitivity. It cannot qualify its own causal claims or convert model assumptions into observed reality.
+
+
+## AL-523 interface — temporal reality correspondence
+
+AL-512 retains qualification of observations, measurements, forecasts and outcome evidence against reality. AL-523 records temporal alignment, state estimate, forecast verification and uncertainty but cannot qualify its own predictions or promote a simulated trajectory to observed fact.
