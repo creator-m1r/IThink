@@ -51,8 +51,8 @@ Informal logic evaluates relevance, sufficiency and acceptability in context; pr
 3. Pollock, J. L. (1995). *Cognitive Carpentry: A Blueprint for How to Build a Person*. MIT Press. https://mitpress.mit.edu/9780262661053/cognitive-carpentry/
 4. Dung, P. M. (1995). On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games. *Artificial Intelligence*, 77(2), 321–357. https://doi.org/10.1016/0004-3702(94)00041-X
 5. Walton, D., Reed, C., & Macagno, F. (2008). *Argumentation Schemes*. Cambridge University Press. https://doi.org/10.1017/CBO9780511802034
-6. Prakken, H., & Sartor, G. (1997). Argument-based extended logic programming with defeasible priorities. *Journal of Applied Non-Classical Logics*, 7(1–2), 25–75. https://doi.org/10.1080/11663081.1997.105109
-7. Nute, D. (1994). Defeasible logic. In *Handbook of Logic in Artificial Intelligence and Logic Programming*, Vol. 3. Oxford University Press.
+6. Prakken, H., & Sartor, G. (1997). Argument-based extended logic programming with defeasible priorities. *Journal of Applied Non-Classical Logics*, 7(1–2), 25–75. https://doi.org/10.1080/11663081.1997.10510900
+7. Nute, D. (1994). Defeasible logic. In D. Gabbay, C. J. Hogger & J. A. Robinson (eds.), *Handbook of Logic in Artificial Intelligence and Logic Programming*, Vol. 3, pp. 353–395. Oxford University Press. https://doi.org/10.1093/oso/9780198537472.003.0007
 8. Reiter, R. (1980). A logic for default reasoning. *Artificial Intelligence*, 13(1–2), 81–132. https://doi.org/10.1016/0004-3702(80)90014-4
 9. Kraus, S., Lehmann, D., & Magidor, M. (1990). Nonmonotonic reasoning, preferential models and cumulative logics. *Artificial Intelligence*, 44(1–2), 167–207. https://doi.org/10.1016/0004-3702(90)90101-5
 10. van Eemeren, F. H., Grootendorst, R., & Snoeck Henkemans, A. F. (2002). *Argumentation: Analysis, Evaluation, Presentation*. Lawrence Erlbaum Associates.
