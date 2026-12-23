@@ -955,3 +955,13 @@ AL-272-89 уточняет гарантию AL-272-88: single-flight может 
 - The Receipt creation event is deliberately excluded from the pre-Receipt intent event manifest because its payload contains the Receipt content hash; including it would recreate the AL-272-99 hash cycle. Receipt identity, version, canonical content hash, and intent binding are checked separately.
 - Added EXP-225. 15 assertion call sites yield 50 AL-273-01 assertion executions across the six crash runs and one-time classifications; the included AL-272-98 prerequisite fixture has 31 additional assertions.
 - Runtime NOT_RUN: PHP 8.4.24 has PDO and Sodium but lacks pdo_sqlite. CI NOT_INVOKED. No runtime pass is claimed.
+
+
+### AL-273-02 — Adversarial Recovery Evidence Verification
+
+- Added an isolated fixture adapter for the established AL-272-98 signed provenance/approval/registration fixture.
+- Added adversarial checks for exact registration, contract-hash and operation-ID substitution, a validly resealed but unregistered contract, AL-182 head-checkpoint tampering and restoration, Receipt content mutation, Receipt binding substitution even after attacker-side hash recomputation, registration proof substitution, origin digest substitution, and approval event hash substitution.
+- Added rejection checks for duplicate participant identity, duplicate expected-event descriptors, and Receipt/participant identity overlap.
+- The AL-182 checkpoint test demonstrates detection of local chain inconsistency only; it does not claim resistance to a privileged administrator replacing all local history and checkpoints.
+- Added architecture specification and EXP-226. Runtime NOT_RUN because pdo_sqlite is unavailable; CI NOT_INVOKED. No test pass is claimed.
+- Snapshot participant advancement, duplicate physical Memory Core events, WAL reopen cycles, per-query read-failure injection, and complete fixture extraction are explicitly deferred to AL-273-03.
