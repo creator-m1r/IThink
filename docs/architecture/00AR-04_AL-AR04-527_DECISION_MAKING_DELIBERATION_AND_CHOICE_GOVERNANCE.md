@@ -189,3 +189,8 @@ AL-527 depends on AL-526 and must not be merged ahead of it. It introduces no Gi
 ## AL-528 interface — decision outcome and choice-process learning
 
 AL-528 analyzes decision outcomes against the evidence and criteria available at decision time. AL-527 retains deliberation, alternatives, values and decision status. Outcome regret alone does not prove a decision process was irrational; lessons must distinguish process quality, evidence quality, calibration and realized outcome.
+
+
+## AL-529 interface — choosing among skills and methods
+
+AL-529 provides validated candidate skills, applicability, uncertainty and risks to AL-527. AL-527 retains deliberation and choice. A skill cannot select itself as the only option or bypass decision criteria; abstention, deferral and escalation remain admissible.
