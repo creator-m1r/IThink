@@ -156,4 +156,49 @@ try {
 }
 al27282Check($ownerClaimRejected, 'unverified owner confirmation claim is rejected');
 
-echo "AL-272-83 ExactExternalReferenceResolutionAuditService: PASS (30 assertions)\n";
+$badTransport = $observations;
+$badTransport[0]['outcome'] = 'NOT_FOUND';
+$badTransport[0]['transport_status'] = 503;
+$badTransportRejected = false;
+try {
+    $service->audit($snapshotRef, $snapshotHash, $badTransport, 'al27283-test', 'run-transport-conflict');
+} catch (InvalidArgumentException $error) {
+    $badTransportRejected = $error->getMessage() === 'AL27283_OUTCOME_TRANSPORT_STATUS_MISMATCH';
+}
+al27282Check($badTransportRejected, 'resolver outcome cannot contradict HTTP transport status');
+
+$unknownField = $observations;
+$unknownField[0]['instruction'] = 'ignored payload';
+$unknownFieldRejected = false;
+try {
+    $service->audit($snapshotRef, $snapshotHash, $unknownField, 'al27283-test', 'run-unknown-field');
+} catch (InvalidArgumentException $error) {
+    $unknownFieldRejected = $error->getMessage() === 'AL27283_OBSERVATION_UNKNOWN_FIELDS:0';
+}
+al27282Check($unknownFieldRejected, 'resolver observations reject unrecognized fields');
+
+$gone = $observations;
+$gone[0]['outcome'] = 'GONE';
+$gone[0]['transport_status'] = 410;
+unset($gone[0]['observed_object_ref'], $gone[0]['observed_content_hash']);
+$goneAudit = $service->audit($snapshotRef, $snapshotHash, $gone, 'al27283-test', 'run-gone');
+$goneRecord = $memory->getRecord($goneAudit['record_id'], 1);
+$goneEntry = array_values(array_filter(
+    $goneRecord['content']['observations'],
+    static fn(array $item): bool => $item['outcome'] === 'GONE'
+))[0];
+al27282Check($goneEntry['availability'] === 'GONE', 'permanent unavailability signal remains distinct from ordinary not-found');
+
+$timeout = $observations;
+$timeout[0]['outcome'] = 'TIMEOUT';
+$timeout[0]['transport_status'] = 504;
+unset($timeout[0]['observed_object_ref'], $timeout[0]['observed_content_hash']);
+$timeoutAudit = $service->audit($snapshotRef, $snapshotHash, $timeout, 'al27283-test', 'run-timeout');
+$timeoutRecord = $memory->getRecord($timeoutAudit['record_id'], 1);
+$timeoutEntry = array_values(array_filter(
+    $timeoutRecord['content']['observations'],
+    static fn(array $item): bool => $item['outcome'] === 'TIMEOUT'
+))[0];
+al27282Check($timeoutEntry['availability'] === 'TIMEOUT', 'gateway timeout is not misclassified as missing resource');
+
+echo "AL-272-83 ExactExternalReferenceResolutionAuditService: PASS (35 assertions)\n";
