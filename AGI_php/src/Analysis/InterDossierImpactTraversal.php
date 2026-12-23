@@ -81,15 +81,18 @@ final class InterDossierImpactTraversal
             $depth = $item['depth'];
             if (isset($expanded[$sourceKey])) continue;
             $expanded[$sourceKey] = true;
+            $sourceRef = $knownNodes[$sourceKey]['object_ref'];
+            $matches = ExactDependencyIndex::objectRefKey($sourceRef);
+            $outgoingBindings = $dependencyIndex[$matches] ?? [];
             if ($depth >= $maxDepth) {
-                $diagnostics[] = ['code'=>'MAX_DEPTH_REACHED','object_ref_key'=>$sourceKey];
-                $truncated = true;
+                if ($outgoingBindings !== []) {
+                    $diagnostics[] = ['code'=>'MAX_DEPTH_REACHED','object_ref_key'=>$sourceKey];
+                    $truncated = true;
+                }
                 continue;
             }
 
-            $sourceRef = $knownNodes[$sourceKey]['object_ref'];
-            $matches = ExactDependencyIndex::objectRefKey($sourceRef);
-            foreach ($dependencyIndex[$matches] ?? [] as $binding) {
+            foreach ($outgoingBindings as $binding) {
                 if (!is_array($binding) || !is_array($binding['dossier_ref'] ?? null)) {
                     $diagnostics[] = ['code'=>'DEPENDENCY_INDEX_ENTRY_INVALID','source_object_ref_key'=>$sourceKey];
                     $truncated = true;
