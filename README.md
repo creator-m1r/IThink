@@ -824,3 +824,7 @@ README roadmap registration
 
 ## AL-AR04-593 — Unified Cognitive Robotics
 - [AL-AR04-593 — robotics, mechatronics, autonomous systems and physical world interaction](docs/architecture/00AR-04_AL-AR04-593_UNIFIED_COGNITIVE_ROBOTICS_MECHATRONICS_AUTONOMOUS_SYSTEMS_PHYSICAL_WORLD_INTERACTION.md) — 40 procedures, 300 unique contiguous invariants, 26 read-only views, EXP-593 (120 scenarios, all NOT_STARTED), Research 181 (28 sources). L1 documentary specification; simulation and planning do not authorize physical execution.
+
+
+## AL-AR04-594 — Unified Cognitive Spatial Intelligence
+- [AL-AR04-594 — spatial intelligence, navigation, mapping and dynamic environment understanding](docs/architecture/00AR-04_AL-AR04-594_UNIFIED_COGNITIVE_SPATIAL_INTELLIGENCE_NAVIGATION_MAPPING_DYNAMIC_ENVIRONMENT_UNDERSTANDING.md) — 40 procedures, 300 unique contiguous invariants, 31 read-only views, EXP-594 (120 scenarios, all NOT_STARTED), Research 182 (28 sources). L1 documentary specification; mapping, prediction and navigation planning do not authorize physical execution.

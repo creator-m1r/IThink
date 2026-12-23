@@ -319,3 +319,6 @@ Research index registration
 
 
 | [181_ROBOTICS_MECHATRONICS_AUTONOMOUS_SYSTEMS_PHYSICAL_INTERACTION.md](181_ROBOTICS_MECHATRONICS_AUTONOMOUS_SYSTEMS_PHYSICAL_INTERACTION.md) | робототехника, мехатроника, кинематика, динамика, системы координат, датчики, управление, локальная координация конечностей, ROS 2, функциональная безопасность, кибербезопасность и физическая валидация; AL-AR04-593 |
+
+
+| [182_SPATIAL_INTELLIGENCE_MAPPING_LOCALIZATION_NAVIGATION.md](182_SPATIAL_INTELLIGENCE_MAPPING_LOCALIZATION_NAVIGATION.md) | пространственные системы координат, GIS, геометрия и топология, сенсорные наблюдения, SLAM, локализация, occupancy maps, динамические объекты, исследование неизвестного пространства, навигация и валидация; AL-AR04-594 |
