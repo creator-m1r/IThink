@@ -34,8 +34,8 @@ All outcomes are read-only assurance classifications. Scenarios do not select ru
 ## C. Measurement and uncertainty binding
 - **T314-021:** Measurement, item and measurand IDs match requirement → MEASUREMENT_BINDING_MATCH.
 - **T314-022:** Measurement belongs to a different item → MEASUREMENT_BINDING_MISMATCH.
-- **T314-023:** AL-400 says applicability supported for the declared scope → AL400_APPLICABILITY_SUPPORTED.
-- **T314-024:** AL-400 applicability is unknown/not assessable → AL400_APPLICABILITY_NOT_ASSESSABLE.
+- **T314-023:** The exact AL-400 receipt supports the declared measurement and decision scope → AL400_APPLICABILITY_SUPPORTED.
+- **T314-024:** The exact AL-400 receipt is unknown or not assessable for the declared scope → AL400_APPLICABILITY_NOT_ASSESSABLE.
 - **T314-025:** Uncertainty report matches exact measurement/configuration → PASS.
 - **T314-026:** Uncertainty report refers to another calibration/model → UNCERTAINTY_SCOPE_MISMATCH.
 - **T314-027:** No uncertainty report is supplied → UNCERTAINTY_REPORT_MISSING.
