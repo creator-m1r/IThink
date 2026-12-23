@@ -58,6 +58,7 @@ final class RecoveryReceiptReconciler
 
             self::requireText($snapshot['snapshot_id'], 'SNAPSHOT_ID_INVALID');
             self::requireText($snapshot['database_identity'], 'DATABASE_IDENTITY_INVALID');
+            $result['database_identity'] = $snapshot['database_identity'];
             if ($snapshot['consistent'] !== true) {
                 return self::unknown($result, 'DATABASE_SNAPSHOT_NOT_PROVEN_CONSISTENT');
             }
@@ -207,7 +208,7 @@ final class RecoveryReceiptReconciler
         }
     }
 
-    /** @return array{status:string,matched:int,reason:string} */
+    /** @return array{status:string,matched:int,candidate_count?:int,reason:string} */
     private static function verifyEvents(array $expected, array $observed): array
     {
         $seenIds = [];
@@ -276,34 +277,7 @@ final class RecoveryReceiptReconciler
 
     private static function hashPayload(array $payload): string
     {
-        return hash('sha256', self::canonicalJson($payload));
-    }
-
-    private static function canonicalJson(array $value): string
-    {
-        $normalized = self::normalize($value);
-        return json_encode(
-            $normalized,
-            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION
-        );
-    }
-
-    private static function normalize(mixed $value): mixed
-    {
-        if (!is_array($value)) {
-            if (is_object($value) || is_resource($value)) {
-                throw new InvalidArgumentException('RECONCILIATION_PAYLOAD_TYPE_INVALID');
-            }
-            return $value;
-        }
-        if (array_is_list($value)) {
-            return array_map([self::class, 'normalize'], $value);
-        }
-        ksort($value, SORT_STRING);
-        foreach ($value as $key => $child) {
-            $value[$key] = self::normalize($child);
-        }
-        return $value;
+        return hash('sha256', MemoryRepository::encodeCanonical($payload));
     }
 
     private static function requireExactKeys(array $value, array $expected, string $error): void
@@ -342,6 +316,7 @@ final class RecoveryReceiptReconciler
         return [
             'status' => 'COMMIT_UNKNOWN',
             'snapshot_id' => $snapshotId,
+            'database_identity' => null,
             'receipt_state' => 'UNASSESSED',
             'participant_state' => 'UNASSESSED',
             'event_state' => 'UNASSESSED',
