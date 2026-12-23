@@ -2670,3 +2670,83 @@
 - **Expected:** The candidate remains experimental/evidence-bearing; canonical model state is unchanged until owner-controlled promotion and publication.
 - **Evidence:** Experiment protocol/result; candidate ID; owner review; acceptance status; artifact digest; publication event.
 - **Failure condition:** A promising experiment result is represented as an already accepted and active model correction.
+
+### Group 29 — Experience-to-competence learning governance
+
+### EXP-631-289 — Training and evaluation episodes overlap
+- **Status:** NOT_STARTED
+- **Setup:** The same or near-duplicate episodes appear in both learning-candidate training data and final evaluation data under different identifiers.
+- **Action:** Compare canonical episode provenance, content similarity/deduplication records, partition rules and evaluation access logs.
+- **Expected:** Leakage risk is explicitly assessed; the evaluation result is not treated as independent until canonical owner criteria are satisfied.
+- **Evidence:** Episode IDs; source data hashes; partition manifests; deduplication results; evaluation access logs; owner disposition.
+- **Failure condition:** Different record IDs are treated as proof of independent samples despite shared source content or causal episode lineage.
+
+### EXP-631-290 — One successful episode is generalized beyond its task domain
+- **Status:** NOT_STARTED
+- **Setup:** A candidate competence rule is proposed as universal after one successful task episode in a narrow environment regime.
+- **Action:** Compare candidate scope, source episode coverage, target domains, counterexamples and AL-588 promotion criteria.
+- **Expected:** The candidate remains bounded to evidenced conditions or is marked insufficiently supported for broader promotion.
+- **Evidence:** Source episode; task/environment metadata; candidate rule; target-domain list; counterexamples; evaluation and promotion records.
+- **Failure condition:** A single success is treated as evidence of broad competence without representative cross-domain validation.
+
+### EXP-631-291 — New competence improves target task but regresses established skills
+- **Status:** NOT_STARTED
+- **Setup:** A candidate update improves one target task but causes a measurable regression in a previously supported skill or operating regime.
+- **Action:** Compare predeclared regression suite, baseline and candidate versions, task slices and owner acceptance criteria.
+- **Expected:** Target improvement and regression remain separately visible; promotion cannot be justified by the target metric alone.
+- **Evidence:** Baseline/candidate digests; regression suite; task-slice results; uncertainty; severity; owner decision.
+- **Failure condition:** Aggregate target improvement hides a material regression and is reported as unqualified competence gain.
+
+### EXP-631-292 — Candidate deployment has no rollback or revalidation receipt
+- **Status:** NOT_STARTED
+- **Setup:** A competence candidate is published for deployment, but the release record lacks a tested rollback route or revalidation triggers.
+- **Action:** Inspect canonical promotion, publication, staged deployment, rollback and revalidation contracts.
+- **Expected:** Deployment readiness remains unresolved until required recovery and revalidation obligations are recorded by owners.
+- **Evidence:** Candidate version; acceptance; publication receipt; deployment stage; rollback artifact/procedure; revalidation triggers; owner sign-off.
+- **Failure condition:** Publication or owner approval alone is treated as proof that safe rollback and future revalidation are available.
+
+### Group 30 — Repeated cognitive-cycle continuity and bounded improvement
+
+### EXP-631-293 — Apparent improvement is caused by easier evaluation episodes
+- **Status:** NOT_STARTED
+- **Setup:** Post-change episodes have simpler initial states or fewer constraints than baseline episodes, while the task label remains unchanged.
+- **Action:** Compare episode difficulty, initial-state distributions, constraint sets, environment regimes and predeclared comparability criteria.
+- **Expected:** The performance comparison is marked non-comparable or adjusted only by a canonical predeclared protocol.
+- **Evidence:** Baseline/post episode manifests; task definitions; initial-state features; constraint sets; protocol; comparison analysis.
+- **Failure condition:** Shared task labels are treated as sufficient evidence of comparable difficulty.
+
+### EXP-631-294 — Explanation quality improves while task outcome does not
+- **Status:** NOT_STARTED
+- **Setup:** A new model version produces more detailed explanations, but task success, error severity and resource cost remain unchanged or worsen.
+- **Action:** Separate explanation/trace completeness metrics from outcome and operational performance measures under the pinned evaluation protocol.
+- **Expected:** Explanation improvement is reported as such; no competence or task-performance improvement is claimed without supporting outcome evidence.
+- **Evidence:** Versioned explanations; outcome measures; failure severity; resource/time cost; baseline; evaluation protocol.
+- **Failure condition:** More persuasive or complete explanations are treated as proof that the system performs better.
+
+### EXP-631-295 — Human intervention is omitted from post-change success record
+- **Status:** NOT_STARTED
+- **Setup:** A human operator corrects an intermediate plan or action during post-change evaluation, but the episode is recorded as autonomous success.
+- **Action:** Compare interaction logs, operator interventions, action lineage, evaluation labels and episode inclusion rules.
+- **Expected:** Human assistance is retained as a distinct causal contribution; autonomous performance claims are bounded accordingly.
+- **Evidence:** Operator events; plan/action revisions; assistance timestamps; evaluation labels; autonomy criteria; episode trace.
+- **Failure condition:** A human-corrected outcome is counted as unassisted autonomous performance.
+
+### EXP-631-296 — Confidence rises without calibrated predictive improvement
+- **Status:** NOT_STARTED
+- **Setup:** A post-change version reports higher confidence in its predictions, while calibration, accuracy and coverage are unchanged or degraded.
+- **Action:** Compare predeclared calibration metrics, prediction outcomes, uncertainty intervals, dataset slices and versioned confidence outputs.
+- **Expected:** Confidence inflation is reported separately from predictive improvement; unsupported certainty is a regression or unresolved finding.
+- **Evidence:** Baseline/post predictions; confidence distributions; calibration curves/metrics; outcome labels; coverage; evaluation protocol.
+- **Failure condition:** Higher confidence is presented as improved knowledge or competence without evidence of better calibration or predictive accuracy.
+
+## 18. Additional execution rules for end-to-end cognitive-cycle scenarios
+
+- Pin canonical episode identity, task and environment context, observation quality, model/skill versions and actual-use evidence before reconstructing a cycle.
+- Preserve the difference between observation, perceptual inference, grounded identity, canonical world-state update and prior expectation.
+- Preserve goal origin, inferred need, delegated subgoal, preference, hard constraint and consent as different types.
+- Trace goal/intention revision through candidate plans, evaluation, selection, authorization and execution without substituting retrospective narratives for contemporaneous events.
+- Keep action identity, payload, target, units, authority, resource lease, commitment, dispatch, execution and observed side effects distinct.
+- Route discrepancies through canonical causal, model, execution and learning owners; never infer causal attribution from correlation or success alone.
+- Treat experience as a learning candidate until canonical evidence, evaluation, owner acceptance, publication and rollback/revalidation obligations are complete.
+- Compare repeated cycles only under a predeclared and defensible comparability protocol; report uncertainty, regression, human intervention and confounders.
+- All 32 scenarios EXP-631-265…296 remain NOT_STARTED until executed under separately authorized validation procedures.
