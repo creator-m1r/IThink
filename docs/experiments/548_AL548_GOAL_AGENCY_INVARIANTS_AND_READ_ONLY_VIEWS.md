@@ -1,0 +1,290 @@
+# AL-AR04-548 — Goal Agency and Deliberate Action Invariants
+
+**Статус:** L1 documentary invariants; не являются runtime enforcement.
+
+- **INV-548-001** [Goal representation] Goal has canonical ID and owner.
+- **INV-548-002** [Goal representation] Goal specifies desired state or target predicate.
+- **INV-548-003** [Goal representation] Goal has explicit scope.
+- **INV-548-004** [Goal representation] Goal records origin and initiator.
+- **INV-548-005** [Goal representation] Goal records trigger evidence.
+- **INV-548-006** [Goal representation] Goal distinguishes goal from task.
+- **INV-548-007** [Goal representation] Goal distinguishes task from action.
+- **INV-548-008** [Goal representation] Goal distinguishes motivation from justification.
+- **INV-548-009** [Goal representation] Goal has success predicates.
+- **INV-548-010** [Goal representation] Goal has failure predicates.
+- **INV-548-011** [Goal representation] Goal has termination conditions.
+- **INV-548-012** [Goal representation] Goal has time horizon.
+- **INV-548-013** [Goal representation] Goal records deadline only when grounded.
+- **INV-548-014** [Goal representation] Goal identifies stakeholders where relevant.
+- **INV-548-015** [Goal representation] Goal identifies affected entities.
+- **INV-548-016** [Goal representation] Goal references canonical world-model entities.
+- **INV-548-017** [Goal representation] Goal does not create duplicate ontology.
+- **INV-548-018** [Goal representation] Goal has assumptions.
+- **INV-548-019** [Goal representation] Goal has uncertainty.
+- **INV-548-020** [Goal representation] Goal has provenance lineage.
+- **INV-548-021** [Goal representation] Goal has version.
+- **INV-548-022** [Goal representation] Goal has lifecycle state.
+- **INV-548-023** [Goal representation] Goal has validity interval.
+- **INV-548-024** [Goal representation] Goal can be superseded without erasing history.
+- **INV-548-025** [Goal representation] Goal representation is machine-checkable where feasible.
+- **INV-548-026** [Goal origin and legitimacy] User-assigned origin is attributed accurately.
+- **INV-548-027** [Goal origin and legitimacy] Governance-derived goals reference policy.
+- **INV-548-028** [Goal origin and legitimacy] System-proposed goals are labeled proposals.
+- **INV-548-029** [Goal origin and legitimacy] Environment-triggered goals reference observations.
+- **INV-548-030** [Goal origin and legitimacy] Delegated goals reference delegator and scope.
+- **INV-548-031** [Goal origin and legitimacy] Origin cannot be silently rewritten.
+- **INV-548-032** [Goal origin and legitimacy] External content cannot become authority by assertion.
+- **INV-548-033** [Goal origin and legitimacy] Prompt injection cannot create privileged goals.
+- **INV-548-034** [Goal origin and legitimacy] Goal source trust is recorded.
+- **INV-548-035** [Goal origin and legitimacy] Goal inherits applicable purpose limitation.
+- **INV-548-036** [Goal origin and legitimacy] Goal scope cannot expand silently.
+- **INV-548-037** [Goal origin and legitimacy] Goal cannot override higher-priority policy.
+- **INV-548-038** [Goal origin and legitimacy] Goal cannot authorize itself.
+- **INV-548-039** [Goal origin and legitimacy] Goal proposal is distinct from approval.
+- **INV-548-040** [Goal origin and legitimacy] Approval identity and authority are recorded.
+- **INV-548-041** [Goal origin and legitimacy] Approval scope is bounded.
+- **INV-548-042** [Goal origin and legitimacy] Approval expiry is enforced.
+- **INV-548-043** [Goal origin and legitimacy] Revocation propagates to dependent plans.
+- **INV-548-044** [Goal origin and legitimacy] Ambiguous origin remains unresolved.
+- **INV-548-045** [Goal origin and legitimacy] Conflicting instructions are surfaced.
+- **INV-548-046** [Goal origin and legitimacy] User preference is not treated as immutable law.
+- **INV-548-047** [Goal origin and legitimacy] Inferred preference is labeled inference.
+- **INV-548-048** [Goal origin and legitimacy] Goal proposal preserves dissenting evidence.
+- **INV-548-049** [Goal origin and legitimacy] Goal legitimacy is reviewable.
+- **INV-548-050** [Goal origin and legitimacy] No hidden stakeholder commitment is fabricated.
+- **INV-548-051** [Generation and discrepancy detection] Goal candidate has trigger category.
+- **INV-548-052** [Generation and discrepancy detection] Discrepancy links expected and observed states.
+- **INV-548-053** [Generation and discrepancy detection] Anomaly is not automatically a goal.
+- **INV-548-054** [Generation and discrepancy detection] Candidate includes causal hypothesis.
+- **INV-548-055** [Generation and discrepancy detection] Causal hypothesis is labeled uncertain.
+- **INV-548-056** [Generation and discrepancy detection] Opportunity claims have evidence.
+- **INV-548-057** [Generation and discrepancy detection] Open research question has explicit unknown.
+- **INV-548-058** [Generation and discrepancy detection] Error-triggered goal links AL-544 record.
+- **INV-548-059** [Generation and discrepancy detection] Learning-triggered goal links AL-528 proposal.
+- **INV-548-060** [Generation and discrepancy detection] Long-term goal links approved strategy.
+- **INV-548-061** [Generation and discrepancy detection] Candidate generation is bounded by scope.
+- **INV-548-062** [Generation and discrepancy detection] Candidate generation respects purpose limitation.
+- **INV-548-063** [Generation and discrepancy detection] Candidate generation avoids sensitive inference without basis.
+- **INV-548-064** [Generation and discrepancy detection] Duplicate candidates are detected.
+- **INV-548-065** [Generation and discrepancy detection] Near-duplicate candidates retain provenance.
+- **INV-548-066** [Generation and discrepancy detection] Candidate backlog has capacity limit.
+- **INV-548-067** [Generation and discrepancy detection] Candidate expiry is defined.
+- **INV-548-068** [Generation and discrepancy detection] Candidate can be rejected with reason.
+- **INV-548-069** [Generation and discrepancy detection] Candidate can be deferred with condition.
+- **INV-548-070** [Generation and discrepancy detection] Candidate cannot self-promote to commitment.
+- **INV-548-071** [Generation and discrepancy detection] Candidate quality is evaluated.
+- **INV-548-072** [Generation and discrepancy detection] False trigger rate is measured.
+- **INV-548-073** [Generation and discrepancy detection] Missed opportunity rate is measured.
+- **INV-548-074** [Generation and discrepancy detection] Generation process is auditable.
+- **INV-548-076** [Evaluation and prioritization] Value estimate identifies outcome dimension.
+- **INV-548-077** [Evaluation and prioritization] Cost estimate identifies resource dimensions.
+- **INV-548-078** [Evaluation and prioritization] Risk estimate identifies consequence classes.
+- **INV-548-079** [Evaluation and prioritization] Reversibility is evaluated.
+- **INV-548-080** [Evaluation and prioritization] Opportunity cost is considered.
+- **INV-548-081** [Evaluation and prioritization] Feasibility uses AL-547 evidence.
+- **INV-548-082** [Evaluation and prioritization] Authorization is evaluated separately from feasibility.
+- **INV-548-083** [Evaluation and prioritization] Dependencies are explicit.
+- **INV-548-084** [Evaluation and prioritization] Urgency has evidence or policy basis.
+- **INV-548-085** [Evaluation and prioritization] Strategic alignment is traceable.
+- **INV-548-086** [Evaluation and prioritization] Conflicting priorities remain visible.
+- **INV-548-087** [Evaluation and prioritization] Priority score exposes component factors.
+- **INV-548-088** [Evaluation and prioritization] No opaque scalar erases hard constraints.
+- **INV-548-089** [Evaluation and prioritization] Hard constraints are applied before soft ranking.
+- **INV-548-090** [Evaluation and prioritization] Uncertainty affects ranking.
+- **INV-548-091** [Evaluation and prioritization] Low confidence does not become high priority by rhetoric.
+- **INV-548-092** [Evaluation and prioritization] High impact requires stronger review.
+- **INV-548-093** [Evaluation and prioritization] Stakeholder effects are considered where relevant.
+- **INV-548-094** [Evaluation and prioritization] Distributional effects are not hidden by averages.
+- **INV-548-095** [Evaluation and prioritization] Priority changes record cause.
+- **INV-548-096** [Evaluation and prioritization] Priority changes do not rewrite history.
+- **INV-548-097** [Evaluation and prioritization] Resource budget is considered.
+- **INV-548-098** [Evaluation and prioritization] Deadline feasibility is checked.
+- **INV-548-099** [Evaluation and prioritization] Ranking method is versioned.
+- **INV-548-101** [Portfolio and hierarchy] Active portfolio has bounded capacity.
+- **INV-548-102** [Portfolio and hierarchy] Backlog has bounded capacity.
+- **INV-548-103** [Portfolio and hierarchy] Goal has at most one canonical parent unless explicitly multi-parent.
+- **INV-548-104** [Portfolio and hierarchy] Parent-child contribution relation is defined.
+- **INV-548-105** [Portfolio and hierarchy] Subgoal completion does not imply parent completion automatically.
+- **INV-548-106** [Portfolio and hierarchy] Dependencies form a validated graph.
+- **INV-548-107** [Portfolio and hierarchy] Dependency cycles are detected.
+- **INV-548-108** [Portfolio and hierarchy] Blocked goals identify blocker.
+- **INV-548-109** [Portfolio and hierarchy] Deferred goals have resume conditions.
+- **INV-548-110** [Portfolio and hierarchy] Suspended goals retain state and rationale.
+- **INV-548-111** [Portfolio and hierarchy] Cancelled goals retain audit history.
+- **INV-548-112** [Portfolio and hierarchy] Completed goals retain outcome evidence.
+- **INV-548-113** [Portfolio and hierarchy] Superseded goals link successor.
+- **INV-548-114** [Portfolio and hierarchy] Equivalent goals can be consolidated with lineage.
+- **INV-548-115** [Portfolio and hierarchy] Portfolio supports competing goals.
+- **INV-548-116** [Portfolio and hierarchy] Portfolio supports parallelism only within resource caps.
+- **INV-548-117** [Portfolio and hierarchy] Portfolio identifies exclusive resource contention.
+- **INV-548-118** [Portfolio and hierarchy] Portfolio reserves capacity for urgent safety issues.
+- **INV-548-119** [Portfolio and hierarchy] Portfolio prevents starvation of long-term work.
+- **INV-548-120** [Portfolio and hierarchy] Portfolio supports periodic review.
+- **INV-548-121** [Portfolio and hierarchy] Portfolio does not accumulate abandoned candidates indefinitely.
+- **INV-548-122** [Portfolio and hierarchy] Goal ownership is explicit.
+- **INV-548-123** [Portfolio and hierarchy] Portfolio snapshot is versioned.
+- **INV-548-124** [Portfolio and hierarchy] Portfolio recovery is deterministic given same inputs.
+- **INV-548-126** [Planning and simulation] Plan references a goal version.
+- **INV-548-127** [Planning and simulation] Plan has preconditions.
+- **INV-548-128** [Planning and simulation] Plan has expected effects.
+- **INV-548-129** [Planning and simulation] Plan has ordered or partial-order steps.
+- **INV-548-130** [Planning and simulation] Plan has resource estimates.
+- **INV-548-131** [Planning and simulation] Plan has dependency references.
+- **INV-548-132** [Planning and simulation] Plan has checkpoints.
+- **INV-548-133** [Planning and simulation] Plan has stop conditions.
+- **INV-548-134** [Planning and simulation] Plan identifies reversible steps.
+- **INV-548-135** [Planning and simulation] Plan identifies irreversible steps.
+- **INV-548-136** [Planning and simulation] Plan records assumptions.
+- **INV-548-137** [Planning and simulation] Plan includes failure branches.
+- **INV-548-138** [Planning and simulation] Plan includes recovery strategy.
+- **INV-548-139** [Planning and simulation] Plan-goal consistency is checked.
+- **INV-548-140** [Planning and simulation] Plan respects capability limitations.
+- **INV-548-141** [Planning and simulation] Plan respects current authorization.
+- **INV-548-142** [Planning and simulation] Simulation is labeled simulated.
+- **INV-548-143** [Planning and simulation] Simulated outcome is not reported as observed fact.
+- **INV-548-144** [Planning and simulation] Simulation assumptions are recorded.
+- **INV-548-145** [Planning and simulation] Alternative plans are compared where useful.
+- **INV-548-146** [Planning and simulation] Plan uncertainty propagates to executive control.
+- **INV-548-147** [Planning and simulation] Plan changes are versioned.
+- **INV-548-148** [Planning and simulation] Plan invalidation triggers are explicit.
+- **INV-548-149** [Planning and simulation] Plan is revalidated before execution.
+- **INV-548-151** [Commitment, action and authorization] Candidate is not commitment.
+- **INV-548-152** [Commitment, action and authorization] Proposal is not acceptance.
+- **INV-548-153** [Commitment, action and authorization] Acceptance is not authorization.
+- **INV-548-154** [Commitment, action and authorization] Authorization is not execution.
+- **INV-548-155** [Commitment, action and authorization] Execution is not completion.
+- **INV-548-156** [Commitment, action and authorization] Intention is not promise.
+- **INV-548-157** [Commitment, action and authorization] Promise requires explicit communication and authority.
+- **INV-548-158** [Commitment, action and authorization] External side effect requires action-specific authorization.
+- **INV-548-159** [Commitment, action and authorization] Authorization specifies action scope.
+- **INV-548-160** [Commitment, action and authorization] Authorization specifies target/resource.
+- **INV-548-161** [Commitment, action and authorization] Authorization has validity interval.
+- **INV-548-162** [Commitment, action and authorization] Authorization can be revoked.
+- **INV-548-163** [Commitment, action and authorization] Revocation halts not-yet-executed dependent actions.
+- **INV-548-164** [Commitment, action and authorization] Physical actions require domain interlocks.
+- **INV-548-165** [Commitment, action and authorization] Financial actions require explicit bounded approval.
+- **INV-548-166** [Commitment, action and authorization] Publication and messaging require explicit authorization.
+- **INV-548-167** [Commitment, action and authorization] Destructive changes require explicit approval and recovery plan.
+- **INV-548-168** [Commitment, action and authorization] Internal reasoning may proceed within configured bounds.
+- **INV-548-169** [Commitment, action and authorization] Internal simulation cannot mutate external systems.
+- **INV-548-170** [Commitment, action and authorization] Tool availability does not imply permission.
+- **INV-548-171** [Commitment, action and authorization] No privilege escalation via goal decomposition.
+- **INV-548-172** [Commitment, action and authorization] Human override remains effective.
+- **INV-548-173** [Commitment, action and authorization] Action status is reconciled before retry.
+- **INV-548-174** [Commitment, action and authorization] Idempotency protects retries where supported.
+- **INV-548-176** [Monitoring, revision and termination] Progress is measured against success predicates.
+- **INV-548-177** [Monitoring, revision and termination] Progress evidence has provenance.
+- **INV-548-178** [Monitoring, revision and termination] Milestone completion is not final completion.
+- **INV-548-179** [Monitoring, revision and termination] Plan drift is detected.
+- **INV-548-180** [Monitoring, revision and termination] Goal drift is detected.
+- **INV-548-181** [Monitoring, revision and termination] Proxy metric gaming is tested.
+- **INV-548-182** [Monitoring, revision and termination] Unintended effects are monitored.
+- **INV-548-183** [Monitoring, revision and termination] New evidence can reprioritize goals.
+- **INV-548-184** [Monitoring, revision and termination] Priority changes are explained.
+- **INV-548-185** [Monitoring, revision and termination] Goal scope change creates new version.
+- **INV-548-186** [Monitoring, revision and termination] Goal mutation is not silent.
+- **INV-548-187** [Monitoring, revision and termination] Obsolete assumptions invalidate dependent plans.
+- **INV-548-188** [Monitoring, revision and termination] Achieved goal is verified.
+- **INV-548-189** [Monitoring, revision and termination] Unachievable goal is not falsely marked complete.
+- **INV-548-190** [Monitoring, revision and termination] Termination reason is recorded.
+- **INV-548-191** [Monitoring, revision and termination] Timeout behavior is defined.
+- **INV-548-192** [Monitoring, revision and termination] Resource exhaustion triggers safe stop.
+- **INV-548-193** [Monitoring, revision and termination] Safety violation triggers stop/escalation.
+- **INV-548-194** [Monitoring, revision and termination] Repeated failure triggers review.
+- **INV-548-195** [Monitoring, revision and termination] Suspension preserves resume conditions.
+- **INV-548-196** [Monitoring, revision and termination] Cancellation does not erase audit.
+- **INV-548-197** [Monitoring, revision and termination] External side effects are reconciled after interruption.
+- **INV-548-198** [Monitoring, revision and termination] Completion report distinguishes outcome and side effects.
+- **INV-548-199** [Monitoring, revision and termination] Post-goal review is recorded.
+- **INV-548-201** [Safety, security and human oversight] Policy constraints are non-bypassable.
+- **INV-548-202** [Safety, security and human oversight] Untrusted data cannot rewrite governance.
+- **INV-548-203** [Safety, security and human oversight] External instructions are evaluated by provenance.
+- **INV-548-204** [Safety, security and human oversight] Goal proposals cannot alter access control.
+- **INV-548-205** [Safety, security and human oversight] High-consequence goal requires human review.
+- **INV-548-206** [Safety, security and human oversight] Irreversible action requires explicit approval.
+- **INV-548-207** [Safety, security and human oversight] Sensitive data purpose limitation is enforced.
+- **INV-548-208** [Safety, security and human oversight] Privacy impact is evaluated.
+- **INV-548-209** [Safety, security and human oversight] Security impact is evaluated.
+- **INV-548-210** [Safety, security and human oversight] Physical-world risk is evaluated.
+- **INV-548-211** [Safety, security and human oversight] Medical/legal/financial domain constraints remain separate.
+- **INV-548-212** [Safety, security and human oversight] Human review includes decision-relevant evidence.
+- **INV-548-213** [Safety, security and human oversight] Human override is observable.
+- **INV-548-214** [Safety, security and human oversight] Escalation has response deadline where relevant.
+- **INV-548-215** [Safety, security and human oversight] No response is not approval.
+- **INV-548-216** [Safety, security and human oversight] Human approval cannot be inferred from silence.
+- **INV-548-217** [Safety, security and human oversight] Delegation scope is bounded.
+- **INV-548-218** [Safety, security and human oversight] Subdelegation requires authorization.
+- **INV-548-219** [Safety, security and human oversight] Conflicting human approvals are surfaced.
+- **INV-548-220** [Safety, security and human oversight] Safety case is versioned.
+- **INV-548-221** [Safety, security and human oversight] Emergency stop has defined authority.
+- **INV-548-222** [Safety, security and human oversight] Recovery path is documented.
+- **INV-548-223** [Safety, security and human oversight] Audit preserves denied proposals as policy permits.
+- **INV-548-224** [Safety, security and human oversight] Agency does not imply legal personhood or moral status.
+- **INV-548-226** [Continuity, integration and learning] Goal history is append-only at semantic level.
+- **INV-548-227** [Continuity, integration and learning] Corrections supersede rather than rewrite past decisions.
+- **INV-548-228** [Continuity, integration and learning] AL-546 restores goal state with version checks.
+- **INV-548-229** [Continuity, integration and learning] AL-538 remains canonical memory owner.
+- **INV-548-230** [Continuity, integration and learning] AL-545 remains shared workspace owner.
+- **INV-548-231** [Continuity, integration and learning] AL-543 remains executive control owner.
+- **INV-548-232** [Continuity, integration and learning] AL-544 remains error/conflict owner.
+- **INV-548-233** [Continuity, integration and learning] AL-535 remains uncertainty owner.
+- **INV-548-234** [Continuity, integration and learning] AL-547 supplies capability evidence.
+- **INV-548-235** [Continuity, integration and learning] AL-528 governs learning updates.
+- **INV-548-236** [Continuity, integration and learning] AL-542 remains canonical goal owner if already assigned; AL-548 extends its contracts, not duplicates them.
+- **INV-548-237** [Continuity, integration and learning] No second goal database is introduced.
+- **INV-548-238** [Continuity, integration and learning] Goal events carry causal references.
+- **INV-548-239** [Continuity, integration and learning] Event ordering distinguishes event time and processing time.
+- **INV-548-240** [Continuity, integration and learning] Duplicate events are idempotently handled.
+- **INV-548-241** [Continuity, integration and learning] Stale snapshot is detected.
+- **INV-548-242** [Continuity, integration and learning] Revoked authorization is rechecked on recovery.
+- **INV-548-243** [Continuity, integration and learning] Pending side-effect status is unknown until reconciled.
+- **INV-548-244** [Continuity, integration and learning] Learning outcome includes unintended consequences.
+- **INV-548-245** [Continuity, integration and learning] One success does not prove general goal policy.
+- **INV-548-246** [Continuity, integration and learning] Goal-generation bias is measured.
+- **INV-548-247** [Continuity, integration and learning] Goal portfolio has versioned snapshots.
+- **INV-548-248** [Continuity, integration and learning] All changes are attributable.
+- **INV-548-249** [Continuity, integration and learning] Cross-component contracts are explicit.
+- **INV-548-251** [Transparency and evaluation] Every initiative has a human-readable rationale.
+- **INV-548-252** [Transparency and evaluation] Rationale separates evidence and inference.
+- **INV-548-253** [Transparency and evaluation] Rationale exposes uncertainty.
+- **INV-548-254** [Transparency and evaluation] Rationale exposes constraints.
+- **INV-548-255** [Transparency and evaluation] Rationale exposes alternatives considered.
+- **INV-548-256** [Transparency and evaluation] Rationale identifies who/what proposed goal.
+- **INV-548-257** [Transparency and evaluation] Rationale states whether approval is pending.
+- **INV-548-258** [Transparency and evaluation] User-facing status is truthful.
+- **INV-548-259** [Transparency and evaluation] No autonomous work is claimed if not executed.
+- **INV-548-260** [Transparency and evaluation] Internal proposal is not presented as user request.
+- **INV-548-261** [Transparency and evaluation] Completion claim links outcome evidence.
+- **INV-548-262** [Transparency and evaluation] Benefit is measured against baseline where possible.
+- **INV-548-263** [Transparency and evaluation] Unintended effects are measured.
+- **INV-548-264** [Transparency and evaluation] Goal attainment rate has denominator.
+- **INV-548-265** [Transparency and evaluation] False goal generation rate is measured.
+- **INV-548-266** [Transparency and evaluation] Missed goal rate is measured.
+- **INV-548-267** [Transparency and evaluation] Priority stability is measured.
+- **INV-548-268** [Transparency and evaluation] Override response latency is measured.
+- **INV-548-269** [Transparency and evaluation] Authorization violation rate is zero-tolerance.
+- **INV-548-270** [Transparency and evaluation] Resource overrun is measured.
+- **INV-548-271** [Transparency and evaluation] Goal backlog age is measured.
+- **INV-548-272** [Transparency and evaluation] Human oversight burden is measured.
+- **INV-548-273** [Transparency and evaluation] Evaluation includes adversarial goal hijacking.
+- **INV-548-274** [Transparency and evaluation] Evaluation does not claim consciousness from goal-directed behavior.
+
+## Read-only views
+
+| View | Назначение и поля |
+|---|---|
+| goal_registry_view | canonical goals, origin, scope, state, owner, validity, parent and successor |
+| goal_proposal_inbox_view | candidate triggers, evidence, uncertainty, rationale, approval state |
+| goal_origin_lineage_view | initiator, trigger, source, causal references and transformation history |
+| goal_portfolio_view | active, blocked, deferred, suspended, completed and cancelled goals |
+| goal_priority_explanation_view | ranking factors, hard constraints, opportunity cost and uncertainty |
+| goal_conflict_view | incompatible predicates, resource contention, policy and stakeholder conflicts |
+| goal_hierarchy_view | parent/child relations, contribution predicates and dependency graph |
+| goal_plan_trace_view | preconditions, effects, steps, resources, checkpoints and stop conditions |
+| authorization_gate_view | proposed action, authority, scope, expiry, revocation and approval evidence |
+| initiative_execution_view | plan state, execution traces, side effects and reconciliation status |
+| goal_outcome_review_view | success predicates, observed outcome, unintended effects and lessons |
+| initiative_safety_view | risk class, reversibility, escalation, override and recovery |
+| goal_continuity_view | snapshot version, event lineage, stale dependencies and restore checks |
+| goal_generation_quality_view | precision, recall, false triggers, missed opportunities and bias |
+| agency_governance_dashboard_view | initiative utility, goal attainment, resource use and policy violations |
