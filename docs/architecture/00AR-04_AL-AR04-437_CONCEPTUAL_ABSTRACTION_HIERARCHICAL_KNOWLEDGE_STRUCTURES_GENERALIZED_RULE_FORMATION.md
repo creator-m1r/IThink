@@ -289,3 +289,8 @@ AL-437 owns abstraction discovery, hierarchical knowledge structures, generaliza
 ## AL-518 interface — transfer and generalization evidence
 
 AL-437 remains the sole owner of abstraction discovery, hierarchical knowledge structures and accepted generalized rules. AL-518 supplies characterized source/target cases, candidate structural mappings, boundary cases, counterexamples and transfer evidence for AL-437 review. AL-518 MUST NOT promote a candidate abstraction to an accepted rule without a versioned AL-437/domain-owner generalization receipt that states quantifier, validity domain, preconditions, counterexamples and uncertainty. Transfer success in a finite set of cases does not establish an unrestricted universal rule.
+
+
+## AL-519 interface — hypothesis and generalization handoff
+
+AL-437 remains the owner of abstraction discovery and generalized structures. AL-519 may submit observation-derived regularity candidates, alternative rule formulations, counterexamples and scope tests. AL-437 reviews and issues any accepted abstraction/generalization receipt. AL-519 MUST NOT independently promote an observed pattern or finite sample to a general rule.
