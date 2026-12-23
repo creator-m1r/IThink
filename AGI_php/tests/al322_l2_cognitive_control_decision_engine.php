@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/autoload.php';
 
-use IThink\\AgiPhp\\CognitiveControlDecisionEngine;
+use IThink\AgiPhp\CognitiveControlDecisionEngine;
 
 function al322L2Check(bool $condition, string $message): void
 {
@@ -78,7 +78,7 @@ al322L2Check($selected['journal_persisted'] === false, 'engine does not pretend 
 al322L2Check($selected['resource_availability_after_reserve_and_consumption']['cpu_ms'] === 700.0, 'protected reserve and consumption are deducted');
 al322L2Check($selected['resource_availability_after_reserve_and_consumption']['network_calls'] === 1.0, 'resource units remain separate');
 
-$replayed = $engine->decide($cycle, [$high, $low], $budget);
+$replayed = $engine->decide($cycle, [$low, $high], $budget);
 al322L2Check($replayed['decision_id'] === $selected['decision_id'], 'candidate input order does not change deterministic decision identity');
 al322L2Check($replayed['decision_digest'] === $selected['decision_digest'], 'same snapshot and policy produce identical decision digest');
 
@@ -102,7 +102,8 @@ $knownValue['option_id'] = 'option:known-value';
 $knownValue['expected_net_value'] = 0.1;
 $knownValue['estimate_status'] = 'CALIBRATED';
 $unknownVsKnown = $engine->decide($cycle, [$unknownValue, $knownValue], $budget);
-al322L2Check($unknownVsKnown['selected_option_id'] === 'option:known-value', 'unknown value is retained as unknown and does not become zero');
+al322L2Check($unknownVsKnown['selected_option_id'] === 'option:known-value', 'known and unknown estimates remain separate during deterministic tie-breaking');
+al322L2Check($unknownVsKnown['rejected_options'] === [], 'unknown estimate does not itself make an otherwise admissible option invalid');
 
 $approval = $base;
 $approval['option_id'] = 'option:irreversible';
@@ -179,4 +180,4 @@ $unknownCost['resource_costs'] = [];
 $unknownCostResult = $engine->decide($cycle, [$unknownCost], $budget);
 al322L2Check(in_array('AL322_RESOURCE_COSTS_UNKNOWN', $unknownCostResult['rejected_options'][0]['reason_codes'], true), 'unknown resource cost is not guessed');
 
-echo "AL322 L2 deterministic decision-engine assertions passed: 28\\n";
+echo "AL322 L2 deterministic decision-engine assertions passed: 28\n";
