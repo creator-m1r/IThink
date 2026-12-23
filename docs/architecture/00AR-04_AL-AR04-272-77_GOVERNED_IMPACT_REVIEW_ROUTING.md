@@ -37,7 +37,7 @@ The planner accepts only an assessment produced by the exact-revision impact ass
 
 The planner does not accept a free-form owner or competency guess. Owner and competency directories are explicit inputs from the trusted deployment configuration. Their entries are identifiers and references, not communication endpoints. No email, webhook, task queue, external service, or network dispatch is performed.
 
-The current implementation uses an in-process typed contract between AL-272-76 and AL-272-77. It does not yet cryptographically seal the complete assessment object for cross-process transport. A future persisted review-plan record must pin the assessment digest and exact directory/taxonomy revisions before leaving this trust boundary.
+The current implementation uses an in-process typed contract between AL-272-76 and AL-272-77. It computes a deterministic routing_policy_digest over the supplied owner and competency registries and includes that digest in each obligation identity. It does not yet cryptographically seal the complete assessment object or authenticate registry snapshots for cross-process transport. A future persisted review-plan record must pin the assessment digest and exact directory/taxonomy revisions before leaving this trust boundary.
 
 ## 4. Versioned DID routing declaration
 
@@ -189,6 +189,7 @@ AL-AR04-257 is not reused as a generic review approval API: its current contract
 23. Approval cannot authorize experiment execution.
 24. Approval cannot authorize canonical promotion.
 25. No scientific truth value is modified.
+26. The routing-policy digest binds the exact supplied owner and competency registry contents.
 
 ## 9. Implementation and verification state
 
