@@ -60,6 +60,7 @@ PASS means the assurance-case integrity contract is satisfied for the bounded sc
 - **T324-045:** Finding marked closed with no closure evidence → `REVIEW_FINDING_UNVERIFIED`.
 - **T324-046:** Minority technical dissent is preserved → `PASS`.
 - **T324-047:** Dissent removed after majority approval → `DISSENT_ERASURE`.
+- **T324-048:** Reviewer independence is supported by documented role, competence and conflict review → `PASS`.
 
 ## E. Requirements and normative compliance
 - **T324-049:** Applicable requirement baseline and edition pinned → `PASS`.
@@ -106,7 +107,7 @@ PASS means the assurance-case integrity contract is satisfied for the bounded sc
 ## Coverage mapping
 
 - T324-001–012: case identity and semantic integrity, INV411-01–04, INV411-35.
-- T324-013–024: argument logic and warrants, INV411-05–07, INV411-16, INV411-31–32, INV411-42.
+- T324-013–024: argument logic and warrants, INV411-05–07, INV411-16, INV411-31–32, INV411-42, INV411-46.
 - T324-025–036: evidence provenance and applicability, INV411-06–10, INV411-18, INV411-40–41.
 - T324-037–048: independence and review, INV411-12–14, INV411-29–30, INV411-43.
 - T324-049–060: requirements and normative compliance, INV411-20–22, INV411-27–28, INV411-44.
