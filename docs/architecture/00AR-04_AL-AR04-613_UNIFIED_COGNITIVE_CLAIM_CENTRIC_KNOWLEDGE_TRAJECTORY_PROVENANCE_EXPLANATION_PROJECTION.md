@@ -115,13 +115,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-435 claim ID/revision; proposition snapshot; stable owner identity; aliases; explicit SAME_OBJECT/NEW_REVISION/LINKED_VARIANT/SUPERSEDES receipts.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Resolve the AL-435 canonical claim ID and exact ClaimRevision chain.
+2. Compare owner-confirmed predecessor, successor, variant and supersession links; preserve ambiguous identity candidates as separate branches.
+3. Record proposition hashes and semantic fingerprints for every accepted subject member.
+4. Return a subject manifest; do not broaden the subject to all lexically similar claims.
 
 **Output:** Subject manifest with identity confidence, exact revisions and unresolved identity frontier.
 
@@ -136,13 +133,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Subject manifest; user question; requested as-of time; scope; access policy; consumer purpose.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Translate the natural-language request into an explicit trajectory question class: origin, evidence use, inference, change, applicability, disagreement or current status.
+2. Resolve cutoff semantics and audience disclosure needs; distinguish 'what happened' from 'what was available to the system'.
+3. Set traversal depth, allowed owner sources, inclusion/exclusion rules and completion criteria before retrieval.
+4. Hash and pin the query contract so later views can be compared.
 
 **Output:** Trajectory query contract with question type, cutoff, scope, depth and disclosure constraints.
 
@@ -157,13 +151,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-435 ClaimRevision/EpistemicAssessment; AL-050/182/183 provenance refs; AL-520 synthesis; AL-521 contradiction; AL-566 assessment/certificate; AL-538 memory lifecycle; AL-600 coordination; AL-144 execution traces; AL-612 mappings.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Issue read-only, owner-specific requests using canonical identifiers and exact revision constraints.
+2. Collect owner response IDs, watermarks, schema versions, retrieval times, consistency guarantees and access denials.
+3. Build a per-owner manifest; deduplicate only exact canonical references, not semantically similar payloads.
+4. Record requested-but-not-returned owners as explicit gaps.
 
 **Output:** Owner-pinned anchor manifest with per-owner watermark, revision, read time, completeness and access result.
 
@@ -178,13 +169,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Owner-native event types, schemas, record types, AL-612 lifecycle correspondence and provenance metadata.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Map native event types to descriptive event-role categories without replacing their source labels.
+2. Distinguish occurrence, assertion, acquisition, assessment, test, decision, publication, memory operation and projection-generation events.
+3. Attach type-definition provenance and mapping revision to each classification.
+4. Quarantine unrecognized event types as opaque nodes pending owner clarification.
 
 **Output:** Typed trajectory event catalogue; native event labels remain intact.
 
@@ -199,13 +187,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Event IDs, owner identity, source hashes, payload hashes, alternate/specialization links, correlation IDs and exact revision.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Check stable event IDs and owner namespaces before comparing payloads or timestamps.
+2. Use hashes and explicit alternate/specialization/correlation relations to distinguish same event from alternate description and repeated occurrence.
+3. Retain conflicting identity claims as competing resolutions with evidence.
+4. Never merge events solely because they share time, text, actor or content hash.
 
 **Output:** Event identity map with SAME_EVENT, ALTERNATE_DESCRIPTION, DUPLICATE_REFERENCE, DISTINCT_EVENT or UNRESOLVED decisions.
 
@@ -220,13 +205,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Canonical provenance relations; AL-144 execution links; AL-520 evidence dependencies; AL-521 contradiction references; AL-435 claim lineage.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Retrieve only owner-declared relations from provenance and dependency authorities.
+2. Normalize relation metadata into a typed edge envelope while preserving native relation code and source revision.
+3. Separate derivation, usage, generation, attribution, evidence support, contradiction, semantic mapping, correlation and citation-only relations.
+4. Reject any edge whose direction, endpoints or provenance cannot be resolved.
 
 **Output:** Typed link set with source owner, relation, direction, scope, exact revisions and provenance.
 
@@ -241,13 +223,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Event time fields; sequence numbers; logical clocks; clock uncertainty; valid intervals; OWL-Time-compatible interval relations; owner watermarks.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Collect all supported temporal coordinates and interval boundaries without choosing a preferred clock prematurely.
+2. Derive only those pairwise ordering relations entailed by exact timestamps, logical clocks, sequence numbers or interval evidence.
+3. Construct a directed acyclic partial-order projection; retain incomparable pairs and report cycles as temporal inconsistency.
+4. Never break ties by arbitrary lexical or retrieval order.
 
 **Output:** Temporal partial order with BEFORE/AFTER/MEETS/OVERLAPS/UNKNOWN relations and incomparable event pairs.
 
@@ -262,13 +241,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Observation/event time; source publication time; acquisition time; system receipt time; assessment time; decision time; valid-time interval; cutoff.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. For each record, separately calculate event occurrence, publication, acquisition, assessment, decision and system-availability predicates against cutoff.
+2. Exclude information not yet available to the system from the 'known then' view, even if its described event occurred earlier.
+3. Keep retrospective source reports visible in a separate 'later learned about earlier event' lane.
+4. Record which cutoff interpretation was applied to every inclusion decision.
 
 **Output:** Dual/ multi-temporal event availability profile and knowledge-as-of eligibility labels.
 
@@ -283,13 +259,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-435 ClaimRevision snapshots; semantic fingerprints; AL-597 interpretation refs; AL-612 correspondence; owner-approved predecessor/successor links.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Load exact ClaimRevision proposition snapshots and owner-approved lineage links.
+2. Compare normalized proposition components: entities, relations, quantifiers, units, modality, conditions, population, domain and temporal scope.
+3. Produce a field-level delta and mark unknown dimensions rather than inferring unchanged semantics.
+4. Keep correction, narrowing, broadening, variant creation and supersession as separate relation kinds.
 
 **Output:** Revision lineage with field-level semantic delta across entities, relations, quantifiers, units, modality, population, domain and time.
 
@@ -304,13 +277,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-050/182/183 provenance; AL-520 Result Records/EDG; AL-512 qualification; AL-566 assessments; AL-435 evidence refs.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Build separate evidence stages: published, acquired, parsed, assessed, qualified, eligible and actually used.
+2. Join AL-520 Result Records and EDG references to the exact AL-435/AL-566 assessment that consumed them.
+3. Preserve non-use reasons, exclusions, inaccessible evidence and later-arriving evidence.
+4. Do not infer actual use from citation presence or temporal proximity.
 
 **Output:** Evidence-to-claim trajectory with separate existence, acquisition, assessment, eligibility and actual-use edges.
 
@@ -325,13 +295,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-144 value/version lineage and execution events; AL-435 inference records; rules, model versions, inputs, outputs and replay refs.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Follow AL-144 value/version lineage and recorded execution dependencies from input to derived result.
+2. Attach exact rule, model, code, environment and input revisions to each inferential step.
+3. Classify replayability from captured inputs and nondeterminism envelope; expose missing instrumentation.
+4. Do not construct a local causal graph or claim causality from mere derivation/sequence.
 
 **Output:** Inference lineage subgraph with reproducibility class, missing steps and exact tool/rule versions.
 
@@ -346,13 +313,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-106/519 hypothesis/inquiry refs; AL-521 contradiction dossiers; AL-566 test/replication assessments; experiment records and outcomes.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Link hypothesis creation and revision to predicted observations and pre-existing test plans.
+2. Distinguish prospective predictions from retrospective explanations by their recorded timestamps and provenance.
+3. Attach executed test protocols, raw result refs, failed runs, null outcomes and independent replications.
+4. Preserve alternative hypotheses and tests not performed; do not infer support from test intention.
 
 **Output:** Hypothesis branch lineage with predicted observations, test plan, observed result and unresolved alternatives.
 
@@ -367,13 +331,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-611 discrepancy/heterogeneity handoffs; AL-521 conflict episodes; AL-601 uncertainty; AL-520 synthesis; AL-566 appraisal.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Retrieve AL-611 discrepancy records and AL-601 uncertainty objects by exact case/claim references.
+2. Display each disagreement dimension and uncertainty type in its owner-native form with scope and cutoff.
+3. Link AL-521 contradiction episode and AL-520 synthesis only as supporting context; do not recalculate them.
+4. Expose unresolved dissent and non-comparable findings as separate trajectory branches.
 
 **Output:** Dissent and uncertainty trajectory segments with native owner statuses and exact versions.
 
@@ -388,13 +349,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-612 LCA mapping; AL-435 epistemic states; AL-566 ClaimLifecycle/certificate; AL-538 memory; AL-520 KCP; AL-521 CE; AL-600 case status.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Join AL-612 correspondence assertions to each native state record using exact schema and mapping versions.
+2. Render claim, appraisal, certificate, memory, synthesis, contradiction and coordination states in separate lanes.
+3. For each lane show owner, revision, valid interval, mapping relation, conditions and unmapped status.
+4. Block any cross-axis status inference not explicitly approved by owner semantics.
 
 **Output:** Multi-axis trajectory state annotations pinned to owner revisions and mapping versions.
 
@@ -409,13 +367,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Claim revisions; AL-597 semantic interpretation; AL-595 temporal records; AL-566 assessment scope; AL-512 qualification.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Compare exact before/after scope declarations for population, domain, conditions, units, environment, modality, intended use and temporal validity.
+2. Represent scope changes as interval-bounded applicability events linked to exact claim revisions.
+3. Distinguish supported subset, untested expansion, changed context and invalidated condition.
+4. Do not generalize a narrow result to a broader domain.
 
 **Output:** Scope-change ledger and applicability intervals linked to claim revisions.
 
@@ -430,13 +385,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Experiment/result records; AL-520 Result Records; AL-566 appraisal; AL-521 conflict; AL-601 uncertainty; acquisition completeness.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Classify each outcome using owner-native labels: negative, null, failed, inconclusive, censored, not measured, unreported, inaccessible or missing.
+2. Attach detection limits, power, sample size, protocol deviations and coverage metadata when available.
+3. Preserve exact raw result references and whether the result was actually assessed by an owner.
+4. Do not transform absence, null or failed measurement into numeric zero or universal refutation.
 
 **Output:** Negative-evidence timeline with result class, detection limits, power/coverage and missingness state where available.
 
@@ -451,13 +403,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-600 case IDs, baseline snapshots, dependency slices, revalidation requests/receipts, AL-435 revisions.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Resolve AL-600 coordination case IDs and exact baseline, dependency slice, revalidation requests and receipts.
+2. Link each change trigger to affected claim revisions only where the canonical coordinator supplies the impact relation.
+3. Show per-owner pending, accepted, rejected, partial and unavailable receipts as case-native states.
+4. Never compute transitive impact or initiate revalidation locally.
 
 **Output:** Trigger-to-impact references with bounded dependency semantics and owner decisions.
 
@@ -472,13 +421,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** AL-600 competing branches; AL-521 unresolved conflict; AL-562 alternatives; AL-519 hypotheses; owner receipts.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Enumerate active and historical alternatives from AL-521, AL-562, AL-519 and AL-600.
+2. Construct branch lineage with origin event, branch assumptions, scope, evidence dependencies and owner disposition.
+3. Represent merges, splits, abandonment and supersession only when owner records explicitly assert them.
+4. Keep unresolved and rejected branches queryable; do not choose a winner.
 
 **Output:** Branch-aware trajectory with active, historical, rejected, pending and unresolved alternatives.
 
@@ -493,13 +439,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Pinned owner snapshots, event watermarks, AL-595 temporal relations, AL-600 historical reconstruction receipts, historical AL-612 mappings.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Freeze the source manifest and all owner watermarks at the requested cutoff.
+2. Apply historical schema and AL-612 mapping versions effective/available under the declared temporal semantics.
+3. Reconstruct only from owner snapshots and receipts that support the cutoff; preserve unavailable segments.
+4. Emit an as-of projection with clock and coverage uncertainty, not a guessed complete past.
 
 **Output:** As-of trajectory projection with completeness and clock uncertainty.
 
@@ -514,13 +457,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Two query contracts; immutable owner manifests; trajectory projection versions; change provenance.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Build two independently pinned manifests for cutoff A and cutoff B.
+2. Compare node/edge inclusion, revision changes, owner decisions, mapping changes, newly acquired evidence and changes in availability.
+3. Classify differences as added, revised, reclassified, unavailable, access-changed or explicitly deleted.
+4. Require an owner deletion event before using 'deleted' as the reason for absence.
 
 **Output:** Differential trajectory report with added, removed-from-view, revised, reclassified and unavailable items.
 
@@ -535,13 +475,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Trajectory graph; explanation templates; evidence links; uncertainty; scope; audience; AL-144 ExplanationClaim where applicable.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Generate explanation clauses from typed nodes and edges using controlled templates and exact source references.
+2. Label every clause as direct owner fact, source assertion, deterministic projection, owner classification, view classification or inference.
+3. Attach clause-level source IDs, revisions, evidence class, scope and uncertainty.
+4. Do not write a causal narrative unless AL-144 or another canonical causal owner supplies it.
 
 **Output:** Claim trajectory explanation with sentence-level provenance and explicit evidence class.
 
@@ -556,13 +493,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Generated explanation; source-node/edge references; coverage profile; AL-144 explanation evidence classes; AL-435 assessment.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Parse the explanation into atomic factual clauses and resolve every clause to its source node/edge.
+2. Check authority, scope, temporal validity, mapping version, evidence class and access permission for each clause.
+3. Detect unsupported causal verbs, omitted contradictory evidence, missing qualifications and overbroad generalization.
+4. Return corrections and omissions as an audit report; do not silently rewrite owner records.
 
 **Output:** Explanation audit report with supported, partially supported, unsupported and omitted-critical-context findings.
 
@@ -577,13 +511,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Owner retrieval receipts; hashes; watermarks; schema versions; access policy; integrity checks; AL-600 partial completion.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Classify each gap by owner unavailable, record absent, denied, deleted, corrupt, stale, not indexed, not assessed, not reported or inconsistent snapshot.
+2. Compare hashes, signatures, watermarks and schema checks where owner contracts provide them.
+3. Issue recovery requests to canonical owners and preserve previous failed retrieval attempts.
+4. Never synthesize an event or replace a missing historical snapshot with current state.
 
 **Output:** History integrity and coverage report with recovery requests and explicit uncertainty frontiers.
 
@@ -598,13 +529,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Access decisions; sensitivity labels; AL-538 retention/deletion; source permissions; AL-AC security and data minimization contracts.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Evaluate access at the field and relationship level using source permissions, sensitivity labels and retention decisions.
+2. Apply redaction while preserving safe structural placeholders and reason codes where policy permits.
+3. Prevent derived views, hashes or graph structure from leaking protected content through inference or differencing.
+4. Bind each view to the authorization decision and retention policy version.
 
 **Output:** Redacted or access-filtered trajectory view with redaction provenance and retained structural placeholders.
 
@@ -619,13 +547,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Query contract; anchor manifest; projection schema/version; mapping revisions; deterministic ordering rules; hashes.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Serialize the query contract, owner manifests, mapping versions, temporal model, projection rules and all hashes into a replay package.
+2. Define deterministic ordering only for already comparable events; preserve partial-order ties and nondeterministic owner data.
+3. Replay projection construction without executing original experiments, tools or external actions.
+4. Compare output hashes and emit explicit nondeterminism when source snapshots or projection engines differ.
 
 **Output:** Immutable projection manifest and replay package referencing owner records.
 
@@ -640,13 +565,10 @@ A visually continuous timeline is not a completeness guarantee. No synthetic eve
 **Inputs:** Projection manifest; consumer subscriptions; owner correction events; AL-600 coordination receipt; AL-612 mapping changes.
 
 **Operations:**
-1. Resolve the canonical subject and bind the request to one Cognitive Identity, Task ID, Working State version and explicit as-of cutoff. Do not infer identity from text similarity.
-2. Query only the canonical owner interfaces relevant to this procedure. Preserve owner-native IDs, revisions, schema versions, event types, statuses, scope, time fields, permissions and receipts.
-3. Build projection nodes and typed edges from returned references. Record exact relation semantics, direction, evidence class, provenance and owner source. Keep temporal precedence, provenance, derivation, support, correlation and causation separate.
-4. Preserve partial order and all uncertainty. Do not fabricate missing timestamps, total order, owner decisions, causal edges or historical states.
-5. Apply AL-612 correspondence only for the exact declared use and version; retain native labels and unmapped frontier.
-6. Generate a read-only projection segment and a manifest entry with source references, hash, coverage and limitations. Route owner-level corrections to the canonical owner and AL-600 where revision coordination is required.
-7. Verify that every display statement can be traced to canonical source nodes/edges or is explicitly labeled as projection classification/inference.
+1. Publish a read-only projection version with freshness, completeness, access scope and source manifest.
+2. On owner correction or mapping drift, create a new projection revision and link it to the prior one; notify consumers through existing owner contracts.
+3. Retire stale projections from default retrieval while preserving historical manifests and access controls.
+4. Never promote claims, mutate memory, alter certificates or authorize actions through projection publication.
 
 **Output:** Published read-only trajectory view with version, freshness, supersession and correction links.
 
