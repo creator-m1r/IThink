@@ -1004,6 +1004,108 @@ research closure records unresolved questions.
 
 future review trigger is explicit.
 
+
+
+### INV-589-251 — Research archive and longitudinal validity
+
+research archive has immutable case identifier.
+
+### INV-589-252 — Research archive and longitudinal validity
+
+research archive has creation timestamp.
+
+### INV-589-253 — Research archive and longitudinal validity
+
+research archive has closure timestamp or open status.
+
+### INV-589-254 — Research archive and longitudinal validity
+
+research snapshot pins world-model version.
+
+### INV-589-255 — Research archive and longitudinal validity
+
+research snapshot pins evidence-graph version.
+
+### INV-589-256 — Research archive and longitudinal validity
+
+research snapshot pins relevant component versions.
+
+### INV-589-257 — Research archive and longitudinal validity
+
+search log records engine and query parameters.
+
+### INV-589-258 — Research archive and longitudinal validity
+
+source retrieval result records retrieval timestamp.
+
+### INV-589-259 — Research archive and longitudinal validity
+
+screening decision records reviewer or process.
+
+### INV-589-260 — Research archive and longitudinal validity
+
+protocol artifact has integrity digest where supported.
+
+### INV-589-261 — Research archive and longitudinal validity
+
+raw-data access restrictions are preserved.
+
+### INV-589-262 — Research archive and longitudinal validity
+
+analysis artifact records software dependency lock.
+
+### INV-589-263 — Research archive and longitudinal validity
+
+analysis artifact records random seed where relevant.
+
+### INV-589-264 — Research archive and longitudinal validity
+
+result figure has data and code lineage.
+
+### INV-589-265 — Research archive and longitudinal validity
+
+research conclusion has explicit epistemic label.
+
+### INV-589-266 — Research archive and longitudinal validity
+
+conclusion has scope and applicability boundary.
+
+### INV-589-267 — Research archive and longitudinal validity
+
+uncertainty statement links supporting analysis.
+
+### INV-589-268 — Research archive and longitudinal validity
+
+retracted source triggers dependent-claim review.
+
+### INV-589-269 — Research archive and longitudinal validity
+
+superseded protocol remains historically addressable.
+
+### INV-589-270 — Research archive and longitudinal validity
+
+archive export is integrity-verifiable.
+
+### INV-589-271 — Research archive and longitudinal validity
+
+archive restoration procedure is documented.
+
+### INV-589-272 — Research archive and longitudinal validity
+
+retention policy is evaluated at closure.
+
+### INV-589-273 — Research archive and longitudinal validity
+
+deletion request propagates to derived research artifacts.
+
+### INV-589-274 — Research archive and longitudinal validity
+
+research case preserves dissenting review.
+
+### INV-589-275 — Research archive and longitudinal validity
+
+future review trigger has owner and due condition.
+
 ## 2. Read-only views
 
 ### V589-01 — RESEARCH_QUESTION_REGISTER
