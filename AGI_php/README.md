@@ -1133,3 +1133,14 @@ Added Analysis/ExactExternalReferenceResolutionAuditService.php. It requires an 
 The service persists a deterministic immutable audit entity in existing Memory Core. It does not perform network requests, redirects, retries, latest-version substitution, scientific validation, truth mutation, approval, dispatch, or execution authorization. No SQL tables or migrations were added.
 
 Focused test authored: tests/al272_83_exact_external_reference_resolution_audit.php (36 assertions; NOT_RUN). EXP-207 contains 36 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
+
+
+## AL-272-84 — Owner Resolution Adapter Contract
+
+Added `Analysis/OwnerResolutionAdapterRegistry.php`, implementing the existing `ExactObjectRevisionReader` interface. Owner-specific adapters are injected through trusted configuration and selected only by an exact allow-listed owner ID. The registry accepts only a four-field exact ObjectRef; it rejects URL, endpoint and redirect locators; validates the exact returned ID/type/revision; canonicalizes returned content; recomputes SHA-256; and applies an 8 MiB post-return canonical content limit. Failure status strings are allow-listed and exception messages are not exposed.
+
+The existing `ExactDependentDossierResolver` can consume the registry as an exact reader. No new SQL table, migration or parallel knowledge registry is introduced.
+
+Important boundary: this is not an HTTP/DNS client. Network-backed adapters must independently implement strict endpoint allow-lists, DNS/IP validation and connection pinning, TLS hostname verification, redirect denial, bounded connect/handshake/first-byte/total timeouts, streaming byte limits, read-only operations and credential isolation. The PHP registry cannot pre-empt synchronous adapter code; its byte limit applies after adapter return.
+
+Focused harness: `tests/al272_84_owner_resolution_adapter_registry.php` (24 assertions; NOT_RUN). EXP-208 has 24 scenarios (NOT_STARTED). PHP lint/tests NOT_RUN; GitHub Actions/CI NOT_INVOKED.
