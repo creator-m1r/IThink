@@ -73,7 +73,8 @@ final class UnifiedRecoveryEvidenceBinding
         return [
             'schema_id' => self::SCHEMA_ID,
             'schema_version' => self::SCHEMA_VERSION,
-            'status' => 'AL27300_UNIFIED_EVIDENCE_RECONCILED',
+            'status' => $reconciliation['status'],
+            'orchestration_status' => 'AL27300_UNIFIED_EVIDENCE_RECONCILED',
             'evidence_binding_status' => $bindingStatus,
             'registration' => [
                 'ledger_id' => $registration['ledger_id'],
