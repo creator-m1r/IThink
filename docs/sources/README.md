@@ -255,3 +255,5 @@ Research index registration
 | [150_BELIEF_REVISION_PARACONSISTENT_REASONING_EPISTEMIC_CONSISTENCY.md](150_BELIEF_REVISION_PARACONSISTENT_REASONING_EPISTEMIC_CONSISTENCY.md) | AGM belief revision, truth-maintenance systems, paraconsistent and four-valued logic, epistemic entrenchment, dynamic epistemic logic, provenance and knowledge graphs; AL-AR04-562 |
 
 | [151_CONCEPT_FORMATION_ONTOLOGY_LEARNING_ABSTRACTION.md](151_CONCEPT_FORMATION_ONTOLOGY_LEARNING_ABSTRACTION.md) | Concept formation, conceptual clustering, prototypes and exemplars, analogy, ontology learning, description logics, knowledge graphs, RDF/SKOS and provenance; AL-AR04-563 |
+
+| [152_CAUSAL_DISCOVERY_STRUCTURAL_MODELS_MECHANISMS.md](152_CAUSAL_DISCOVERY_STRUCTURAL_MODELS_MECHANISMS.md) | Причинное открытие, структурные причинные модели, графовые методы, интервенции, контрфактические запросы, идентифицируемость, инвариантное предсказание, механистические объяснения и научные принципы; AL-AR04-564 |

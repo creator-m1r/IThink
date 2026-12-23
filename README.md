@@ -704,3 +704,7 @@ README roadmap registration
 
 ## AL-AR04-563 — Unified Knowledge Abstraction and Concept Formation
 - [AL-AR04-563 — формирование понятий и иерархическая модель мира](docs/architecture/00AR-04_AL-AR04-563_UNIFIED_KNOWLEDGE_ABSTRACTION_CONCEPT_FORMATION_HIERARCHICAL_WORLD_MODELING.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-563 (120 сценариев, все NOT_STARTED), Research 151 (26 источников). L1 documentary specification; depends on AL-562.
+
+
+## AL-AR04-564 — Unified Causal Discovery and Mechanism Formation
+- [AL-AR04-564 — причинное открытие, формирование механизмов и научных принципов](docs/architecture/00AR-04_AL-AR04-564_UNIFIED_CAUSAL_DISCOVERY_MECHANISM_FORMATION_SCIENTIFIC_PRINCIPLE_INDUCTION.md) — 40 процедур, 250 инвариантов, 15 read-only views, EXP-564 (120 сценариев, все NOT_STARTED), Research 152 (26 источников). L1 documentary specification; depends on AL-563.
