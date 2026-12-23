@@ -866,3 +866,8 @@ AL-144 owns actual internal computation, decision provenance and replay. Each AL
 ## AL-527 interface — decision provenance and execution boundary
 
 AL-527 records the provenance of deliberation, selection, review and handoff. AL-144 retains ownership of internal-computation and execution provenance. A selected decision is not authorization, an authorization is not execution, and an execution trace is not proof of goal achievement. Consequential actions require separately scoped authority.
+
+
+## AL-527 interface — decision provenance and execution boundary
+
+AL-527 records the provenance of deliberation, selection, review and handoff. AL-144 retains ownership of internal-computation and execution provenance. A selected decision is not authorization, an authorization is not execution, and an execution trace is not proof of goal achievement. Consequential actions require separately scoped authority.
