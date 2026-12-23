@@ -23,12 +23,15 @@ AL-464 is a scientific capability within AL-073. It does not create a second mat
 - AL-179: categorization; AL-180: structural analogy.
 - AL-449: digital spatial-temporal representation.
 - AL-463: digital language grounding, semantic meaning and language-related interfaces.
-- AL-446/447: digital procedural skill learning and meta-learning.
+- AL-446: digital procedural skill learning.
+- AL-447: digital meta-learning and learning-process regulation.
 - AL-440/441: digital working memory and executive control.
 - AL-423: sole canonical World Model.
 - AL-421: evidence quality and calibration; AL-429: scientific inquiry; AL-443: belief revision.
 - AL-417: real-world action authorization.
-- AL-460/461/462: biological neural substrates, memory and attention/conscious-access research.
+- AL-460: biological neural substrates.
+- AL-461: biological memory mechanisms.
+- AL-462: biological attention and conscious-access research.
 
 AL-464 describes biological mathematical cognition and evidence. It does not implement mathematical operations in the digital architecture or replace AL-442.
 
@@ -244,4 +247,4 @@ Use biological evidence to inform interfaces with AL-442 reasoning, AL-437 abstr
 
 ## 8. Acceptance boundary
 
-Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until executed. This specification is not a validated model of human mathematical ability, a clinical tool or a runtime capability claim.
+Structural completeness requires exactly 36 algorithms, 63 invariants, 10 read-only projections and 96 unique sequential scenarios in eight groups of twelve. All scenarios remain NOT_STARTED until executed. This specification is not a validated model of human mathematical ability, not a clinical tool, not a diagnosis or treatment capability, and not a runtime capability claim.
