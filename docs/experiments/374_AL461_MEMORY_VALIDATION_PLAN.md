@@ -108,35 +108,20 @@
 83. **T374-083:** Distinguish normal variability from clinical pathology. — **Status:** `NOT_STARTED`.
 84. **T374-084:** Represent compensation and reserve without making prognosis claims. — **Status:** `NOT_STARTED`.
 
-## Group H — Measurement, model comparison and causal evidence
+## Group H — Measurement, model comparison, evidence and architecture boundaries
 
-85. **T374-085:** Represent behavioral assay conditions and scoring criteria. — **Status:** `NOT_STARTED`.
-86. **T374-086:** Preserve retention interval and retrieval test context. — **Status:** `NOT_STARTED`.
-87. **T374-087:** Distinguish neural tagging from longitudinal tracking. — **Status:** `NOT_STARTED`.
-88. **T374-088:** Represent calcium imaging as an indirect activity measure. — **Status:** `NOT_STARTED`.
-89. **T374-089:** Preserve electrophysiological sampling and temporal resolution. — **Status:** `NOT_STARTED`.
-90. **T374-090:** Represent lesion evidence with affected structures and compensatory limits. — **Status:** `NOT_STARTED`.
-91. **T374-091:** Represent optogenetic/chemogenetic perturbations with specificity and off-target concerns. — **Status:** `NOT_STARTED`.
-92. **T374-092:** Distinguish necessity from sufficiency. — **Status:** `NOT_STARTED`.
-93. **T374-093:** Distinguish causal perturbation from observational correlation. — **Status:** `NOT_STARTED`.
-94. **T374-094:** Compare engram-network and multiple-trace models by predictions. — **Status:** `NOT_STARTED`.
-95. **T374-095:** Preserve non-identifiability when several models fit the same data. — **Status:** `NOT_STARTED`.
-96. **T374-096:** Validate predictions with held-out and longitudinal observations. — **Status:** `NOT_STARTED`.
-
-## Group I — Digital architecture boundaries and governance
-
-97. **T374-097:** Trace a biological memory explanation from molecular to systems scale. — **Status:** `NOT_STARTED`.
-98. **T374-098:** Keep neural substrate ownership under AL-460. — **Status:** `NOT_STARTED`.
-99. **T374-099:** Keep digital episodic memory ownership under AL-418. — **Status:** `NOT_STARTED`.
-100. **T374-100:** Keep durable knowledge governance under AL-413. — **Status:** `NOT_STARTED`.
-101. **T374-101:** Keep digital retrieval under AL-118. — **Status:** `NOT_STARTED`.
-102. **T374-102:** Keep digital working memory under AL-440. — **Status:** `NOT_STARTED`.
-103. **T374-103:** Keep belief revision under AL-443. — **Status:** `NOT_STARTED`.
-104. **T374-104:** Keep digital procedural and meta-learning ownership under AL-446 and AL-447. — **Status:** `NOT_STARTED`.
-105. **T374-105:** Keep canonical World Model ownership under AL-423. — **Status:** `NOT_STARTED`.
-106. **T374-106:** Do not create a second digital memory store or learner. — **Status:** `NOT_STARTED`.
-107. **T374-107:** Preserve evidence provenance and source-use constraints. — **Status:** `NOT_STARTED`.
-108. **T374-108:** Keep all unexecuted scenarios marked NOT_STARTED. — **Status:** `NOT_STARTED`.
+85. **T374-085:** Represent behavioral assay conditions, task definition, scoring and response bias. — **Status:** `NOT_STARTED`.
+86. **T374-086:** Preserve encoding conditions, retention interval and retrieval-test context. — **Status:** `NOT_STARTED`.
+87. **T374-087:** Distinguish activity-dependent engram tagging from longitudinal ensemble tracking. — **Status:** `NOT_STARTED`.
+88. **T374-088:** Represent calcium imaging as an indirect activity measure with temporal kinetics. — **Status:** `NOT_STARTED`.
+89. **T374-089:** Preserve electrophysiological sampling, electrode geometry and temporal resolution. — **Status:** `NOT_STARTED`.
+90. **T374-090:** Represent lesion evidence with affected structures, compensation and inference limits. — **Status:** `NOT_STARTED`.
+91. **T374-091:** Represent perturbation timing, specificity, controls and off-target effects. — **Status:** `NOT_STARTED`.
+92. **T374-092:** Distinguish necessity, sufficiency, rescue and observational correlation. — **Status:** `NOT_STARTED`.
+93. **T374-093:** Compare engram-network, systems-consolidation and multiple-trace/transformation models by predictions. — **Status:** `NOT_STARTED`.
+94. **T374-094:** Preserve non-identifiability and validate predictions with held-out longitudinal observations. — **Status:** `NOT_STARTED`.
+95. **T374-095:** Trace a biological memory explanation from molecular mechanisms to systems-level behavior without duplicating AL-460 or AL-436 ownership. — **Status:** `NOT_STARTED`.
+96. **T374-096:** Preserve digital memory owners AL-418/413/118/440/443, canonical World Model AL-423, evidence lineage and AL-417 authorization; prohibit a second digital memory store. — **Status:** `NOT_STARTED`.
 
 ## Execution record requirements
 
