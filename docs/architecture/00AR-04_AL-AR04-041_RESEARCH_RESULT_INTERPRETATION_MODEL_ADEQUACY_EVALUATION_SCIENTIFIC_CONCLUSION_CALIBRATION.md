@@ -1347,3 +1347,8 @@ AL-041 remains owner of model adequacy and scientific-result interpretation. AL-
 ## AL-513 interface contract — cross-representation identity and invariance
 
 AL-041 remains owner of model adequacy and scientific-result interpretation. AL-513 routes geometry/model/measurement equivalence claims to AL-041 or the relevant domain validator and consumes exact adequacy/limitation receipts. A correspondence dossier is not evidence that a digital model is empirically adequate.
+
+
+## AL-514 interface contract — context-dependent property significance
+
+AL-041 remains owner of scientific interpretation, engineering/practical significance, model adequacy, decision relevance, applicability domains, transferability and uncertainty qualification. AL-514 consumes AL-041's exact effect-size, model-sensitivity, engineering-threshold, safety-significance and applicability receipts when property relevance depends on empirical or modeled behavior. AL-514 organizes the property-to-task/function/constraint trace; it does not introduce another model-adequacy evaluator, statistical significance method, safety assessment or decision-relevance score. If AL-041 or the domain validator is unavailable, the dependent pathway remains unresolved or blocked.
