@@ -1001,3 +1001,7 @@ README roadmap registration
 
 - [AL083-SW-SEMANTIC-REASONING-001 — проверяемое рассуждение над семантическими представлениями](docs/architecture/00AR-04_AL-AR04-083_SW_SEMANTIC_REASONING_AND_PROOF_CHAINS.md) — deduction/induction/abduction/analogy, necessity/sufficiency, causal and temporal analysis, proof obligations, counterexamples, falsification, abstention and immutable lineage. Specification only; no reasoning runtime is claimed.
 - [EXP-083-SW-RSN](docs/experiments/083_SW_SEMANTIC_REASONING_VALIDATION_PLAN.md) — 150 prospective scenarios RSN-001…RSN-150, all NOT_STARTED; no tests or CI were run.
+
+
+- [AL083-SW-REASONING-ADMISSION-001 — допуск доказательств рассуждения и передача решений каноническим владельцам](docs/architecture/00AR-04_AL-AR04-083_SW_REASONING_EVIDENCE_ADMISSION_AND_OWNER_HANDOFF.md) — package-scoped handoff from semantic reasoning to canonical proof, claim, evidence, contradiction, revision, safety, memory and decision owners. No duplicate truth-maintenance, proof, dependency, evidence or memory subsystem is created.
+- [EXP-083-SW-REASONING-ADMISSION](docs/experiments/083_SW_REASONING_ADMISSION_VALIDATION_PLAN.md) — 80 prospective scenarios RA-001…RA-080, all NOT_STARTED; no tests or CI were run.
