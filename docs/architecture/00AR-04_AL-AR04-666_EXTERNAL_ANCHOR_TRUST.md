@@ -56,4 +56,4 @@ Malformed fields, unsupported algorithms, unknown keys, unavailable sodium verif
 
 ## Validation
 
-Sixteen deterministic assertions cover valid signature, trusted-key lookup, payload tampering, signature failure, replay/fork, sequence continuity, cryptographic binding of sequence and predecessor, and explicit trust-boundary flags. The test skips only when the PHP sodium signing extension is unavailable. PHP lint/runtime tests have not been executed; GitHub Actions are not run.
+Eighteen deterministic assertions cover valid signature, trusted-key lookup, payload tampering, signature failure, replay/fork, sequence continuity, cryptographic binding of sequence and predecessor, and explicit trust-boundary flags. The test skips only when the PHP sodium signing extension is unavailable. PHP lint/runtime tests have not been executed; GitHub Actions are not run.
