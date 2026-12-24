@@ -19,7 +19,7 @@
 
 ## Evidence semantics
 
-- `EXACT_OBJECT_REVISION_RETRIEVED` means the adapter returned bytes while claiming the requested object ID and exact revision; the verifier independently checked the returned ID and revision.
+- `EXACT_OBJECT_IDENTITY_RETRIEVED` means the adapter returned bytes while claiming the requested version-specific object ID and provenance revision; the verifier independently checked the returned ID and provenance revision. The adapter remains responsible for resolving the version-specific ID against its own source-store version model.
 - `SHA256_MATCH` means the bytes returned in this read attempt hash to the inventory's claimed digest.
 - `RETRIEVED_DURING_THIS_READ_ATTEMPT` is time-scoped. It does not prove future availability, durable retention, independent store integrity, authorization for a restore, or successful restoration.
 - A read receipt is not authenticated by this component. A future adapter may provide a verifiable signed receipt, but AL-657 does not assume one.
