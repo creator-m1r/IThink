@@ -1013,3 +1013,7 @@ README roadmap registration
 
 - [AL083-SW-TRANSFORMATION-CHAIN-ASSURANCE-001 — сквозная целостность цепочек семантических преобразований](docs/architecture/00AR-04_AL-AR04-083_SW_TRANSFORMATION_CHAIN_ASSURANCE.md) — package-scoped validation of multi-hop receipts, boundary continuity, invariants, typed losses, uncertainty lineage, replay and owner closure.
 - [EXP-083-SW-TRANSFORMATION-CHAIN-ASSURANCE](docs/experiments/083_SW_TRANSFORMATION_CHAIN_ASSURANCE_VALIDATION_PLAN.md) — 120 prospective scenarios TCA-001…TCA-120, all NOT_STARTED; no tests or CI were run.
+
+
+- [AL083-SW-COGNITIVE-STATE-CHANGE-IMPACT-001 — оценка влияния программных изменений на согласованность когнитивного состояния](docs/architecture/00AR-04_AL-AR04-083_SW_COGNITIVE_STATE_CHANGE_IMPACT_ASSURANCE.md) — package-scoped evidence closure for changes to shared Working State, branch/merge, snapshot, causal publication, recovery and unified identity; reuses canonical owner receipts and does not create a new state coordinator.
+- [EXP-083-SW-COGNITIVE-STATE-CHANGE-IMPACT](docs/experiments/083_SW_COGNITIVE_STATE_CHANGE_IMPACT_VALIDATION_PLAN.md) — 96 prospective scenarios CSCIA-001…CSCIA-096, all NOT_STARTED; no tests or CI were run.
