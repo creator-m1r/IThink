@@ -1029,3 +1029,7 @@ README roadmap registration
 
 - [AL-636-TUB-001 — Temporal knowledge-use boundary and historical input-consumption assurance](docs/architecture/00AR-04_AL-AR04-636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_ASSURANCE.md) — read-only integration assurance distinguishing world validity, system-known state, context availability, actual operation consumption, output support and decision use without duplicating AL-600/614/615/130/144/607/613.
 - [EXP-636-TUB](docs/experiments/636_AL636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_VALIDATION_PLAN.md) — 64 prospective cross-owner temporal-use scenarios TUB-001…TUB-064, all NOT_STARTED.
+
+
+- [AL631-CRCA-001 — Cognitive reasoning causal attribution and clause-level contribution closure](docs/architecture/00AR-04_AL-AR04-631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_CLOSURE.md) — cross-owner read-only closure from exact output clause and AL-615 actual input use through AL-144 computation causal slice, counterfactual limits and historical cutoff; no duplicate causal engine.
+- [EXP-631-CRCA](docs/experiments/631_AL631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_VALIDATION_PLAN.md) — 72 prospective causal-attribution composition scenarios CRCA-001…CRCA-072, all NOT_STARTED.
