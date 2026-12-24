@@ -50,7 +50,7 @@ Only `long_term_memory` is connected in this stage. Procedure registry, goal reg
 
 ## Validation
 
-The standalone test contains 22 assertions covering immutable version enumeration, exact node identities, explicit edge direction, evidence provenance, local read consistency declaration, cross-store caveat, read-only behavior, truncation, missing metadata, corrupted content hashes, missing-domain reporting, absence of synthetic receipts and input bounds.
+The standalone test contains 25 assertions covering immutable version enumeration, exact node identities, explicit edge direction, evidence provenance, local read consistency declaration, cross-store caveat, read-only behavior, truncation, missing metadata, corrupted content hashes, missing-domain reporting, absence of synthetic receipts and input bounds.
 
 Local commands (not executed):
 - php -l src/Memory/MemoryRepository.php

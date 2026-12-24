@@ -101,4 +101,4 @@ $badLimit = false;
 try { $provider->provide(4, 10001); } catch (InvalidArgumentException) { $badLimit = true; }
 al648Check($badLimit, 'limit above hard maximum is rejected');
 
-echo "AL-648 Memory Core dependency provider: PASS (22 assertions)\n";
+echo "AL-648 Memory Core dependency provider: PASS (25 assertions)\n";
