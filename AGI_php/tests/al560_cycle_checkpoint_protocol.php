@@ -27,6 +27,7 @@ $checkpoint = [
     'state_version' => 17,
     'sequence' => 3,
     'policy_versions' => ['decision-policy' => '4', 'memory-contract' => '2'],
+    'payload' => $payload,
     'payload_digest' => $digest,
     'checkpoint_digest' => str_repeat('a', 64),
     'previous_checkpoint_digest' => str_repeat('b', 64),

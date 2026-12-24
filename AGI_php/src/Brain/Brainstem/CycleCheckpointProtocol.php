@@ -57,7 +57,7 @@ final class CycleCheckpointProtocol
         foreach ([
             'system_identity', 'cycle_id', 'checkpoint_id', 'stage',
             'lifecycle_state', 'state_version', 'sequence',
-            'policy_versions', 'payload_digest', 'checkpoint_digest',
+            'policy_versions', 'payload', 'payload_digest', 'checkpoint_digest',
             'previous_checkpoint_digest', 'pending_operation_ids', 'provenance_refs',
         ] as $field) {
             if (!array_key_exists($field, $checkpoint)) {
@@ -74,7 +74,7 @@ final class CycleCheckpointProtocol
             !is_int($checkpoint['sequence']) || $checkpoint['sequence'] < 1) {
             return $reject('INVALID_CHECKPOINT', 'CHECKPOINT_VERSION_OR_SEQUENCE_INVALID');
         }
-        if (!is_array($checkpoint['policy_versions']) ||
+        if (!is_array($checkpoint['policy_versions']) || !is_array($checkpoint['payload']) ||
             !is_array($checkpoint['pending_operation_ids']) ||
             !array_is_list($checkpoint['pending_operation_ids']) ||
             !is_array($checkpoint['provenance_refs']) ||
@@ -91,6 +91,9 @@ final class CycleCheckpointProtocol
             (!is_string($checkpoint['previous_checkpoint_digest']) ||
              !preg_match('/\A[a-f0-9]{64}\z/D', $checkpoint['previous_checkpoint_digest']))) {
             return $reject('INVALID_CHECKPOINT', 'CHECKPOINT_PREVIOUS_DIGEST_INVALID');
+        }
+        if (!hash_equals($checkpoint['payload_digest'], $this->digestPayload($checkpoint['payload']))) {
+            return $reject('INVALID_CHECKPOINT', 'CHECKPOINT_PAYLOAD_DIGEST_MISMATCH');
         }
         if (($request['integrity_verified'] ?? false) !== true ||
             ($request['verified_checkpoint_digest'] ?? null) !== $checkpoint['checkpoint_digest']) {

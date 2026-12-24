@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cctype>
+#include <cstdint>
 #include <iostream>
 #include <map>
 #include <set>
@@ -65,7 +66,7 @@ struct ResumeAssessment {
 bool is_hex_digest(const std::string& value) {
     return value.size() == 64 &&
         std::all_of(value.begin(), value.end(), [](unsigned char ch) {
-            return std::isxdigit(ch) != 0;
+            return (ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f');
         });
 }
 
