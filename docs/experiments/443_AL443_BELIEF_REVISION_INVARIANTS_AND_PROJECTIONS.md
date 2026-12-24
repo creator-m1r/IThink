@@ -2,7 +2,7 @@
 
 Companion to [AL-AR04-443](../architecture/00AR-04_AL-AR04-443_BELIEF_REVISION_CONTRADICTION_RESOLUTION_KNOWLEDGE_STATE_COHERENCE.md). Documentary constraints; not evidence of runtime enforcement.
 
-## 63 invariants
+## 159 invariants (63 existing + 96 DLCA)
 
 1. Revision belongs to the single shared Cognitive Identity.
 2. Every revision event has immutable identity and provenance.
@@ -68,7 +68,7 @@ Companion to [AL-AR04-443](../architecture/00AR-04_AL-AR04-443_BELIEF_REVISION_C
 62. Prior states are reconstructable within retention/governance limits.
 63. Belief revision does not establish consciousness or human-equivalent understanding.
 
-## 10 read-only projections
+## 28 read-only projections (10 existing + 18 DLCA)
 
 1. **IM443-P01 Belief-State Version Ledger:** snapshots, parent versions, context scopes, policy versions and canonical owner version vectors.
 2. **IM443-P02 Revision Event and Operation Ledger:** expansion, contraction, revision, consolidation, restoration, source correction and trigger history.
@@ -84,3 +84,29 @@ Companion to [AL-AR04-443](../architecture/00AR-04_AL-AR04-443_BELIEF_REVISION_C
 ## Verdict vocabulary
 
 PASS, FAIL, BLOCKED, INDETERMINATE, PARTIAL, NOT_APPLICABLE, NOT_STARTED. Planned scenarios are not executed tests.
+
+
+## Supplementary diagnostic localization and correction assurance
+
+The AL443-DLCA-001 profile adds **96 normative invariants** across eight groups and **18 read-only projections**. They are assessment-local compositions of canonical AL-435, AL-443, AL-640, AL-144, AL-130, AL-615, AL-600, AL631-CRCA and AL-641 records; no second diagnosis or correction store is created.
+
+- **IM443-DLCA-P11: DiagnosticTargetManifest.**
+- **IM443-DLCA-P12: ObservedSymptomAndExpectedInvariantMatrix.**
+- **IM443-DLCA-P13: DetectionOpportunityAndObservabilityVector.**
+- **IM443-DLCA-P14: CanonicalIdentityAndFirstDivergenceMap.**
+- **IM443-DLCA-P15: OwnerNativeDependencyAndCausalSlice.**
+- **IM443-DLCA-P16: CompetingFaultDiagnosisSet.**
+- **IM443-DLCA-P17: MinimalConflictAndDiagnosisCoverage.**
+- **IM443-DLCA-P18: DiagnosticIdentifiabilityAndAlternativeMatrix.**
+- **IM443-DLCA-P19: LocalizationLevelAndConclusionCeiling.**
+- **IM443-DLCA-P20: AffectedKnowledgeAndBehaviorFootprint.**
+- **IM443-DLCA-P21: MinimumCorrectionCandidateComparison.**
+- **IM443-DLCA-P22: CollateralImpactAndReversibilityMatrix.**
+- **IM443-DLCA-P23: PostCorrectionVerificationObligations.**
+- **IM443-DLCA-P24: RegressionAndHeldOutCoverageMap.**
+- **IM443-DLCA-P25: OwnerRoutedDiagnosticFrontier.**
+- **IM443-DLCA-P26: HistoricalDiagnosticAndRevisionTimeline.**
+- **IM443-DLCA-P27: UnresolvedEvidenceAndResourceBoundary.**
+- **IM443-DLCA-P28: DiagnosticLocalizationCorrectionAssuranceDossier.**
+
+The 96 invariants are specified in `docs/architecture/00AR-04_AL-AR04-443_DIAGNOSTIC_LOCALIZATION_AND_CORRECTION_ASSURANCE.md`; the 64 prospective scenarios DLCA-001…DLCA-064 are in `docs/experiments/443_AL443_DIAGNOSTIC_LOCALIZATION_VALIDATION_PLAN.md`, all NOT_STARTED.
