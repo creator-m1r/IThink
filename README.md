@@ -1039,5 +1039,9 @@ README roadmap registration
 - [EXP-443-DLCA](docs/experiments/443_AL443_DIAGNOSTIC_LOCALIZATION_VALIDATION_PLAN.md) — 64 prospective scenarios DLCA-001…DLCA-064, all NOT_STARTED.
 
 
-- [AL508-CSEA-001 — Compositional Skill Evidence Assurance](docs/architecture/00AR-04_AL-AR04-508_COMPOSITIONAL_SKILL_EVIDENCE_ASSURANCE.md) — 12 procedures, 108 invariants across nine groups, 18 read-only projections; evidence contract proving that individually assessed skill versions compose under explicit topology, handoff contracts, end-to-end invariants, resource/authority limits, failure semantics and composite evaluation. No duplicate skill registry, contract algebra or composition engine.
+- [AL508-CSEA-001 — Compositional Skill Evidence Assurance](docs/architecture/00AR-04_AL-AR04-508_COMPOSITIONAL_SKILL_EVIDENCE_ASSURANCE.md) — 12 procedures, 120 invariants across ten groups, 18 read-only projections; evidence contract proving that individually assessed skill versions compose under explicit topology, handoff contracts, end-to-end invariants, resource/authority limits, failure semantics and composite evaluation. No duplicate skill registry, contract algebra or composition engine.
 - [EXP-508-CSEA](docs/experiments/508_AL508_COMPOSITIONAL_SKILL_EVIDENCE_VALIDATION_PLAN.md) — 81 prospective scenarios CSEA-001…CSEA-081, all NOT_STARTED.
+
+
+- [AL-AR04-150 — сквозная целостность жизненного цикла синтеза алгоритмов](docs/architecture/00AR-04_AL-AR04-150_ALGORITHM_SYNTHESIS_LIFECYCLE_CONTINUITY_ASSURANCE.md) — 17 cross-stage assurance procedures, 96 invariants, 18 read-only projections; checks exact continuity across AL-124 discovery, AL-125 composition, AL-126 search/pruning, AL-127 heuristic influence, AL-128 metareasoning, independent verification, counterexample-driven refinement, generalization and governed learning. Does not create a second synthesizer, search engine, verifier, candidate registry or learner. L1 documentary only.
+- [EXP-150 — AL-150 validation plan](docs/experiments/150_AL150_ALGORITHM_SYNTHESIS_LIFECYCLE_VALIDATION_PLAN.md) — 64 prospective scenarios SLC-001…SLC-064, all NOT_STARTED.

@@ -793,3 +793,8 @@ IThink не должен сводить приоритет к одному не�
 AL-128 is a resource-bounded metareasoning foundation. Current runtime ownership of within-task strategy selection, EVC, verification reserve and stop/continue belongs to AL-045; cross-task allocation belongs to AL-046; attentional selection belongs to AL-439; physical capacity belongs to AL-434.
 
 AL-506 provides a typed handoff and audit contract only. It must not be interpreted as a second metareasoning controller. Partial results, interruption, resume, uncertainty and cost accounting preserve their original owner contracts and AL-505 temporal provenance.
+
+
+## AL-150 interface — metareasoning and lifecycle completeness
+
+AL-128 remains the canonical owner of compute budgets, value-of-computation, attention allocation, checkpointing and resumable execution. AL-150 consumes exact budget, resource-use, safe-point, checkpoint and stop receipts to preserve the distinction between resource-limited, interrupted, exhaustive and proven-unsatisfiable synthesis. AL-150 does not schedule computation or resume a search.

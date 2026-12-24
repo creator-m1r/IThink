@@ -760,3 +760,8 @@ AL-124 сначала проверяет:
 ## 19. История изменений
 
 - **1.0 / 2026-12-15:** создана спецификация AL-AR04-124; определены 13 алгоритмов, 42 инварианта, 32 проектных сценария, состояния, контракты, ошибки, связь с Algorithm Candidate Registry, критерии зрелости и научные ограничения. Реализация и прохождение тестов не заявляются.
+
+
+## AL-150 interface — discovery-to-synthesis lifecycle continuity
+
+AL-124 remains the canonical owner of novelty/mechanism discovery and candidate algorithm formation. When a discovered mechanism is handed to AL-125, the AL-150 cross-stage dossier requires exact observation/source lineage, competing mechanism hypotheses, formalizability status, counterexamples, applicability envelope and primitive/candidate classification. A mechanism hypothesis cannot satisfy a verified operation contract. AL-150 checks handoff continuity only; it does not duplicate discovery or registry governance.

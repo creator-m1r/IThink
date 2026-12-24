@@ -714,3 +714,8 @@ AL-AR04-125 — функциональный навык единого когн�
 ## 19. История изменений
 
 - **1.0 / 2026-12-15:** первичная подробная спецификация AL-AR04-125; определены 15 алгоритмов синтеза, 42 инварианта, 30 проектных сценариев, входной/выходной контракты, lifecycle, метрики, ограничения переноса и governance.
+
+
+## AL-150 interface — end-to-end synthesis lifecycle assurance
+
+AL-125 remains the canonical owner of compositional algorithm synthesis. AL-150 adds a read-only cross-stage closure assessment over the exact AL-125 task specification, operation versions, grammar, composition candidates, verification receipts and generalization evidence. It checks continuity to AL-124 discovery, AL-126 search, AL-127 heuristics, AL-128 metareasoning and AL-588 governed learning. AL-150 does not generate candidates, rank them, prove contracts or promote algorithms.

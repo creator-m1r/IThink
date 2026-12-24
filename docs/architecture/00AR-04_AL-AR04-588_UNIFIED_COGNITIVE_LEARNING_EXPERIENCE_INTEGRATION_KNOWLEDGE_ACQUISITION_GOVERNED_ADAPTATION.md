@@ -307,3 +307,8 @@ Close each learning case with outcome, retained/rejected changes, residual uncer
 ## 13. Implementation boundary
 
 L1 documentary specification only. No executable learning controller, knowledge extractor, algorithm inducer, skill learner, curriculum scheduler, replay manager, calibration trainer, SQL migration, benchmark execution or runtime test is claimed. All 120 validation scenarios remain NOT_STARTED. No GitHub Actions workflow is added.
+
+
+## AL-150 interface — algorithm synthesis lifecycle closure
+
+AL-588 remains the canonical learning and promotion owner. AL-150 supplies a read-only cross-stage dossier containing exact primitive/grammar/search/candidate/verifier revisions, counterexamples, refinement lineage, independent generalization, resource and completeness limits, provenance and owner dispositions. AL-588 decides whether this evidence is admissible for a learning proposal and governed promotion. A synthesized candidate, formal proof, Registry proposal or successful task does not itself create a learned skill or update canonical memory/self-model.
