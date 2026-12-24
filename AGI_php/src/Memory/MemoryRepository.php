@@ -314,6 +314,143 @@ final class MemoryRepository
         return $rows;
     }
 
+    /**
+     * Export immutable Memory Core versions as an explicit dependency receipt.
+     * The checkpoint revision is coordinator-asserted; there is no distributed
+     * transaction clock shared with Working State.
+     *
+     * @return array<string,mixed>
+     */
+    public function exportDependencyInventoryReceipt(int $sourceRevisionNo, int $limit = 10000): array
+    {
+        if ($sourceRevisionNo < 1) throw new InvalidArgumentException('MEMORY_DEPENDENCY_EXPORT_SOURCE_REVISION_INVALID');
+        if ($limit < 1 || $limit > 10000) throw new InvalidArgumentException('MEMORY_DEPENDENCY_EXPORT_LIMIT_INVALID');
+        $ownsTransaction = !$this->pdo->inTransaction();
+        if ($ownsTransaction) $this->pdo->beginTransaction();
+        try {
+            $totalRows = (int) $this->pdo->query('SELECT COUNT(*) FROM memory_record_versions')->fetchColumn();
+            $stmt = $this->pdo->prepare(
+                'SELECT r.record_id,r.record_type,r.current_version,v.version_no,v.content_json,v.content_hash
+                 FROM memory_records r INNER JOIN memory_record_versions v ON v.record_id=r.record_id
+                 ORDER BY r.record_id ASC,v.version_no ASC LIMIT :limit'
+            );
+            $stmt->bindValue(':limit', $limit + 1, PDO::PARAM_INT);
+            $stmt->execute();
+            $rows = $stmt->fetchAll();
+            $truncated = count($rows) > $limit;
+            if ($truncated) array_pop($rows);
+
+            $nodes = [];
+            $edges = [];
+            $unresolved = [];
+            $manifestRows = [];
+            foreach ($rows as $row) {
+                $recordId = (string) $row['record_id'];
+                $versionNo = (int) $row['version_no'];
+                $expectedNodeId = 'memory-record:' . $recordId . '@' . $versionNo;
+                $contentJson = (string) $row['content_json'];
+                $content = json_decode($contentJson, true, 512, JSON_THROW_ON_ERROR);
+                if (!is_array($content) || !hash_equals((string) $row['content_hash'], hash('sha256', $contentJson))) {
+                    $unresolved[] = ['code' => 'MEMORY_VERSION_CONTENT_HASH_MISMATCH', 'record_id' => $recordId, 'version_no' => $versionNo];
+                    continue;
+                }
+                $metadata = $content['dependency_metadata'] ?? null;
+                if (!is_array($metadata)) {
+                    $unresolved[] = ['code' => 'MEMORY_VERSION_DEPENDENCY_METADATA_MISSING', 'record_id' => $recordId, 'version_no' => $versionNo];
+                    $manifestRows[] = ['record_id' => $recordId, 'version_no' => $versionNo, 'content_hash' => $row['content_hash'], 'metadata_present' => false];
+                    continue;
+                }
+                $payload = $content;
+                unset($payload['dependency_metadata']);
+                $payloadHash = hash('sha256', self::encodeCanonical($payload));
+                $valid = ($metadata['node_id'] ?? null) === $expectedNodeId
+                    && is_string($metadata['kind'] ?? null) && trim($metadata['kind']) !== ''
+                    && is_int($metadata['created_revision_no'] ?? null) && $metadata['created_revision_no'] >= 1 && $metadata['created_revision_no'] <= $sourceRevisionNo
+                    && is_int($metadata['created_state_version'] ?? null) && $metadata['created_state_version'] >= 0
+                    && is_int($metadata['created_cycle'] ?? null) && $metadata['created_cycle'] >= 0
+                    && is_string($metadata['content_sha256'] ?? null)
+                    && preg_match('/^[a-f0-9]{64}$/D', $metadata['content_sha256']) === 1
+                    && hash_equals($metadata['content_sha256'], $payloadHash);
+                if (!$valid) {
+                    $unresolved[] = ['code' => 'MEMORY_VERSION_DEPENDENCY_METADATA_INVALID', 'record_id' => $recordId, 'version_no' => $versionNo];
+                    $manifestRows[] = ['record_id' => $recordId, 'version_no' => $versionNo, 'content_hash' => $row['content_hash'], 'metadata_present' => true, 'metadata_valid' => false];
+                    continue;
+                }
+                $nodes[] = [
+                    'id' => $expectedNodeId,
+                    'kind' => $metadata['kind'],
+                    'created_revision_no' => $metadata['created_revision_no'],
+                    'created_state_version' => $metadata['created_state_version'],
+                    'created_cycle' => $metadata['created_cycle'],
+                    'content_sha256' => $metadata['content_sha256'],
+                ];
+                $references = $metadata['dependency_refs'] ?? null;
+                if (!is_array($references) || !array_is_list($references)) {
+                    $unresolved[] = ['code' => 'MEMORY_VERSION_DEPENDENCY_REFS_INVALID', 'record_id' => $recordId, 'version_no' => $versionNo];
+                } else {
+                    foreach ($references as $index => $reference) {
+                        if (!is_array($reference)
+                            || !is_string($reference['target_id'] ?? null) || trim($reference['target_id']) === ''
+                            || !is_string($reference['relation'] ?? null) || trim($reference['relation']) === ''
+                            || !is_string($reference['evidence_ref'] ?? null) || trim($reference['evidence_ref']) === '') {
+                            $unresolved[] = ['code' => 'MEMORY_VERSION_DEPENDENCY_REF_INVALID', 'record_id' => $recordId, 'version_no' => $versionNo, 'reference_index' => $index];
+                            continue;
+                        }
+                        $edges[] = [
+                            'source_id' => $reference['target_id'],
+                            'dependent_id' => $expectedNodeId,
+                            'relation' => $reference['relation'],
+                            'evidence_ref' => $reference['evidence_ref'],
+                        ];
+                    }
+                }
+                $manifestRows[] = [
+                    'record_id' => $recordId,
+                    'version_no' => $versionNo,
+                    'record_type' => (string) $row['record_type'],
+                    'current_version' => (int) $row['current_version'],
+                    'content_hash' => (string) $row['content_hash'],
+                    'metadata_present' => true,
+                    'metadata_valid' => true,
+                ];
+            }
+            $enumerationComplete = !$truncated && count($rows) === $totalRows;
+            $digest = hash('sha256', self::encodeCanonical([
+                'domain' => 'long_term_memory',
+                'source_revision_no' => $sourceRevisionNo,
+                'total_version_count' => $totalRows,
+                'rows' => $manifestRows,
+                'nodes' => $nodes,
+                'edges' => $edges,
+                'unresolved' => $unresolved,
+            ]));
+            $receipt = [
+                'domain' => 'long_term_memory',
+                'snapshot_id' => 'memory-core-read:' . $digest,
+                'source_revision_no' => $sourceRevisionNo,
+                'coverage_complete' => $enumerationComplete && $unresolved === [],
+                'enumeration_complete' => $enumerationComplete,
+                'evidence_ref' => 'memory-core-manifest-sha256:' . $digest,
+                'enumerated_node_count' => count($nodes),
+                'enumerated_edge_count' => count($edges),
+                'enumerated_record_version_count' => count($rows),
+                'total_record_version_count' => $totalRows,
+                'nodes' => $nodes,
+                'edges' => $edges,
+                'unresolved_records' => $unresolved,
+                'snapshot_consistency' => 'single_sqlite_read_transaction',
+                'checkpoint_revision_binding' => 'coordinator_asserted_not_cross_store_atomic',
+                'receipt_sha256' => $digest,
+                'mutation_performed' => false,
+            ];
+            if ($ownsTransaction) $this->pdo->commit();
+            return $receipt;
+        } catch (\Throwable $error) {
+            if ($ownsTransaction && $this->pdo->inTransaction()) $this->pdo->rollBack();
+            throw $error;
+        }
+    }
+
     /** @return list<array<string,mixed>> */
     public function search(string $query, ?string $recordType = null, int $limit = 50): array
     {

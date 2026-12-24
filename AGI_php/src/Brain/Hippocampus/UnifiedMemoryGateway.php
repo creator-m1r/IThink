@@ -12,6 +12,8 @@ use IThink\AgiPhp\Brain\Brainstem\WorkingStateRecoveryImpactAnalyzer;
 use IThink\AgiPhp\Brain\Brainstem\WorkingStateDependencyInventoryBuilder;
 
 use IThink\AgiPhp\Memory\MemoryRepository;
+use IThink\AgiPhp\Memory\DependencyInventoryProviderCoordinator;
+use IThink\AgiPhp\Memory\MemoryRepositoryDependencyInventoryProvider;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
 use InvalidArgumentException;
 
@@ -545,6 +547,18 @@ final class UnifiedMemoryGateway
      *
      * @return array<string,mixed>
      */
+    /**
+     * Collect only receipts from installed providers; missing domains stay explicit.
+     */
+    public function collectWorkingStateDependencyReceipts(int $sourceRevisionNo, int $limit = 10000): array
+    {
+        $providers = [];
+        if ($this->memory !== null) {
+            $providers[] = new MemoryRepositoryDependencyInventoryProvider($this->memory);
+        }
+        return (new DependencyInventoryProviderCoordinator($providers))->collect($sourceRevisionNo, $limit);
+    }
+
     public function inspectWorkingStateCheckpointHistory(string $systemId, int $maxVersions = 10000): array
     {
         if (trim($systemId) === '' || $maxVersions < 1 || $maxVersions > 10000) {
