@@ -6,7 +6,7 @@ namespace IThink\AgiPhp\Memory;
 /**
  * AL-657 read-only adapter contract.
  *
- * Implementations must retrieve the exact immutable object revision and return
+ * Implementations must resolve the exact version-specific object ID without substituting another revision, and return
  * the original payload bytes. They must not repair, rewrite, migrate, restore,
  * execute, replay, or silently substitute a newer revision.
  */
