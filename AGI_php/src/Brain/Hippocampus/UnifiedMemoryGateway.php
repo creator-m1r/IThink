@@ -604,7 +604,7 @@ final class UnifiedMemoryGateway
         }
 
         $coverageComplete = $firstVersion === 1 && count($revisions) === $currentVersion;
-        $report = (new \\IThink\\AgiPhp\\Brain\\Brainstem\\WorkingStateCheckpointHistoryVerifier())
+        $report = (new WorkingStateCheckpointHistoryVerifier())
             ->inspect($revisions, $currentVersion, $coverageComplete);
         $report['record_id'] = $recordId;
         $report['coverage_start_version'] = $firstVersion;
