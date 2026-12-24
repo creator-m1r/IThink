@@ -4311,7 +4311,45 @@
           "minLength": 1
         },
         "semanticExpression": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "rootOperator": {
+              "enum": [
+                "AND",
+                "OR",
+                "XOR",
+                "IMPLIES",
+                "IFF",
+                "UNLESS",
+                "EXCEPT",
+                "ONLY_IF",
+                "IF_AND_ONLY_IF",
+                "SEQUENCE",
+                "ORDERED_BEFORE",
+                "AT_LEAST",
+                "EXACTLY",
+                "AT_MOST",
+                "FOR_ALL",
+                "EXISTS",
+                "NEGATION",
+                "ATOM",
+                "UNKNOWN"
+              ]
+            },
+            "semanticRoleBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SemanticRoleBinding"
+              }
+            },
+            "discourseRelations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DiscourseRelation"
+              }
+            }
+          },
+          "additionalProperties": false
         },
         "sourceSegmentIds": {
           "type": "array",
@@ -4513,6 +4551,65 @@
             "type": "string"
           },
           "uniqueItems": true
+        },
+        "propositionKind": {
+          "enum": [
+            "NORMATIVE_DIRECTIVE",
+            "NORMATIVE_PROHIBITION",
+            "CONDITION",
+            "EXCEPTION",
+            "DEFINITION",
+            "EVIDENCE_OBLIGATION",
+            "REPORTED_CLAIM",
+            "INFERRED_RELATION",
+            "EXAMPLE",
+            "UNKNOWN"
+          ]
+        },
+        "semanticRoleBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SemanticRoleBinding"
+          }
+        },
+        "discourseRelations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiscourseRelation"
+          }
+        },
+        "epistemicStatus": {
+          "enum": [
+            "SOURCE_ASSERTED",
+            "OWNER_INTERPRETED",
+            "MODEL_INFERRED",
+            "REPORTED",
+            "HYPOTHETICAL",
+            "UNKNOWN"
+          ]
+        },
+        "speechAttribution": {
+          "type": "object",
+          "properties": {
+            "speakerRef": {
+              "type": "string"
+            },
+            "quotedSegmentIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "attributionState": {
+              "enum": [
+                "EXPLICIT",
+                "INFERRED",
+                "AMBIGUOUS",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -4839,6 +4936,156 @@
           "items": {
             "type": "string"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "SemanticRoleBinding": {
+      "type": "object",
+      "required": [
+        "role",
+        "entityRef",
+        "sourceSegmentIds",
+        "resolutionState",
+        "provenanceKind"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entityRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceSegmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "resolutionState": {
+          "enum": [
+            "EXPLICIT",
+            "COREFERENCE_RESOLVED",
+            "ELLIPTICAL_INFERENCE",
+            "AMBIGUOUS",
+            "UNRESOLVED"
+          ]
+        },
+        "provenanceKind": {
+          "enum": [
+            "SOURCE_EXPLICIT",
+            "SOURCE_IMPLICIT",
+            "OWNER_INTERPRETATION",
+            "MODEL_INFERENCE",
+            "UNKNOWN"
+          ]
+        },
+        "antecedentSegmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "DiscourseRelation": {
+      "type": "object",
+      "required": [
+        "relationType",
+        "sourceSegmentIds",
+        "targetRefs",
+        "provenanceKind",
+        "resolutionState"
+      ],
+      "properties": {
+        "relationType": {
+          "enum": [
+            "CAUSE",
+            "PURPOSE",
+            "CONDITION",
+            "CONTRAST",
+            "CONCESSION",
+            "SEQUENCE",
+            "BEFORE",
+            "AFTER",
+            "DURING",
+            "DURATION",
+            "FREQUENCY",
+            "SPEECH_ATTRIBUTION",
+            "BELIEF",
+            "HYPOTHETICAL",
+            "CLAIM",
+            "DEFINITION_DEPENDENCY",
+            "COREFERENCE",
+            "GROUP_MEMBERSHIP",
+            "OTHER"
+          ]
+        },
+        "sourceSegmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "targetRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "speakerRef": {
+          "type": "string"
+        },
+        "epistemicStatus": {
+          "enum": [
+            "FACT_ASSERTED",
+            "BELIEF",
+            "CLAIM",
+            "HYPOTHETICAL",
+            "CONDITIONAL",
+            "WISH",
+            "REPORTED",
+            "EXAMPLE",
+            "UNKNOWN"
+          ]
+        },
+        "provenanceKind": {
+          "enum": [
+            "SOURCE_EXPLICIT",
+            "SOURCE_IMPLICIT",
+            "OWNER_INTERPRETATION",
+            "MODEL_INFERENCE",
+            "UNKNOWN"
+          ]
+        },
+        "resolutionState": {
+          "enum": [
+            "RESOLVED",
+            "PARTIALLY_RESOLVED",
+            "AMBIGUOUS",
+            "UNRESOLVED"
+          ]
+        },
+        "rationale": {
+          "type": "string"
         }
       },
       "additionalProperties": false
