@@ -485,3 +485,8 @@ Bein & Niv (2025) обсуждают schema learning через prediction error
 - Graesser, A. C. & Nakamura, G. V. (1982). *The Impact of a Schema on Comprehension and Memory*. Psychology of Learning and Motivation 16, 59–109. DOI: https://doi.org/10.1016/S0079-7421(08)60547-2.
 
 **Научная оговорка:** AL-120 — инженерный контракт для типизированной параметризации и проверки конкретизации. Он не утверждает, что человеческая абстракция или схема мозга буквально реализована таким способом.
+
+
+## AL-151 interface — typed invariant instantiation
+
+AL-120 remains the canonical owner of invariant parameterization, typed slots, parameter domains and constraint-preserving instantiation. AL-151 consumes its exact typed-slot and invariant receipts to check that an abstract operator's polymorphic signature constrains semantic types, units, cardinality, context and parameter dependencies. A type-compatible binding is not automatically semantically compatible. AL-151 does not create another type or parameterization system.

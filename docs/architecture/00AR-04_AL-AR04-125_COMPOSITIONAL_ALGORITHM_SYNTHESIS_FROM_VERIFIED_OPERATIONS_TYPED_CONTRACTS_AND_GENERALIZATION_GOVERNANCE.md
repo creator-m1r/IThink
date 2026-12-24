@@ -719,3 +719,8 @@ AL-AR04-125 — функциональный навык единого когн�
 ## AL-150 interface — end-to-end synthesis lifecycle assurance
 
 AL-125 remains the canonical owner of compositional algorithm synthesis. AL-150 adds a read-only cross-stage closure assessment over the exact AL-125 task specification, operation versions, grammar, composition candidates, verification receipts and generalization evidence. It checks continuity to AL-124 discovery, AL-126 search, AL-127 heuristics, AL-128 metareasoning and AL-588 governed learning. AL-150 does not generate candidates, rank them, prove contracts or promote algorithms.
+
+
+## AL-151 interface — abstract operation semantic refinement
+
+AL-125 remains the owner of compositional algorithm synthesis and concrete OperationPrimitive admission. AL-151 consumes exact AL-133 abstraction-derived operation candidates and AL-125 concrete operation contracts to assess the formal semantic bridge: typed abstract signature, concrete/abstract correspondence, abstract transformer soundness, independent completeness/precision/exactness dimensions, algebraic laws and concrete realization refinement. AL-151 does not synthesize implementations, admit primitives or execute operations. A candidate lacking the required soundness/refinement receipt remains non-executable and cannot be treated as a verified primitive.

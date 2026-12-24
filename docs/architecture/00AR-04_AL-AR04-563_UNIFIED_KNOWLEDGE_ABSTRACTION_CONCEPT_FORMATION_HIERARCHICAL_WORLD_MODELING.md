@@ -369,3 +369,8 @@ L1 documentary architecture only. Не заявляются runtime concept lear
 
 **AL563.41 — Meta-abstraction audit.** Проверять, не создал ли сам AL-563 ложные инварианты, потерю qualifiers, overfitting, неверную иерархию или неподтверждённое обобщение.
 
+
+
+## AL-151 interface — concept and invariant candidates to abstract operations
+
+AL-563 remains the owner of concept formation, invariant candidates, abstraction levels and conceptual proposals. AL-151 consumes only exact owner-reviewed candidates and tests the additional operational obligations required before a concept or invariant may define a reusable abstract operation. A concept, relation pattern or invariant is not an executable operation until signature, semantics, effects and concrete refinement are independently specified and admitted by canonical owners.

@@ -290,3 +290,8 @@ AL-530 не изменяет эти подсистемы напрямую. Он 
 ## 17. Запрет на упрощение и контроль изменений
 
 Все определения, scope, assumptions, контрпримеры, исключения, provenance, uncertainty, invariants и negative cases должны сохраняться. Нельзя сокращать существующие спецификации ради объединения. Добавление AL-530 — это интеграция и уточнение контрактов, а не удаление или замена прежней работы. Никакой SQL migration, CI/GitHub Actions workflow, automatic self-modification or unapproved external execution is introduced.
+
+
+## AL-151 interface — operator semantics and refinement receipts
+
+AL-530 remains the canonical owner of typed symbolic and compositional semantics. AL-151 requires each abstraction-derived operator to bind an exact AL-530 semantic contract, including types, scope, argument roles, units, modality, unknown/error behavior and effects. It assesses whether abstract and concrete interpretations preserve the declared observable semantics. AL-151 does not create a second semantic representation, parser, interpreter or transformation engine.
