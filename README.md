@@ -39,6 +39,8 @@ IThink — не утверждение, что мозг работает как 
 - [Ручная и PHP-спецификация KB pipeline](docs/brain/Hippocampus/RITA_KB_FULL_TRANSFER_MANUAL_ALGORITHM.md) — пошаговые алгоритмы для выполнения на бумаге и команды PHP; [EXP-110](docs/brain/Hippocampus/EXP-110_RITA_KB_FULL_TRANSFER_PIPELINE.md) — локальный отчёт проверки.
 - [Единый мозг: интеграция возможностей и capability runtime](docs/brain/Brainstem/UNIFIED_BRAIN_CAPABILITY_RUNTIME.md) — новая параллельная версия: одна Cognitive Identity, один Working State, одна память `unified_memory`, единый реестр внутренних процедур; [EXP-111](docs/brain/Brainstem/EXP-111_UNIFIED_MIND_CAPABILITY_RUNTIME_VALIDATION.md) — локальный отчёт проверки.
 
+- **AL-AR04-655 — Checkpoint-Bound Recovery Evidence Reconciliation:** [спецификация](docs/architecture/00AR-04_AL-AR04-655_CHECKPOINT_BOUND_RECOVERY_EVIDENCE.md), [PHP-компонент](AGI_php/src/Memory/WorkingStateRecoveryEvidenceReconciler.php), [EXP-655](docs/experiments/655_AL655_CHECKPOINT_BOUND_RECOVERY_EVIDENCE.md) — связывает точный хеш Working State checkpoint, отчёт проверки истории, шестидоменный inventory и аудит AL-654; разделяет структурные дефекты и неполноту свидетельств, не выбирает точку восстановления и не разрешает restore/replay.
+
 ## Единый разум IThink
 
 **Архитектурная константа:** IThink — одна когнитивная система с одной идентичностью, единым рабочим состоянием, общей долговременной памятью, моделью мира и контуром целей, решений и обучения. Восприятие, память, внимание, рассуждение, планирование и другие области — функции и навыки одного разума, а не самостоятельные внутренние агенты.
