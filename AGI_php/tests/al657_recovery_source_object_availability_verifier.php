@@ -92,7 +92,7 @@ $wrongIdentity = al657Available($a, 'alpha'); $wrongIdentity['object_id'] = 'OTH
 $identityReader = new AL657FixtureReader(['A' => $wrongIdentity, 'B' => al657Available($b, 'beta')]);
 $ir = RecoverySourceObjectAvailabilityVerifier::verify($inventory, $closure, $identityReader);
 al657Check($ir['counts']['identity_or_revision_mismatch'] === 1, 'different object identity is rejected');
-$badResponseReader = new AL657FixtureReader(['A' => 'invalid', 'B' => al657Available($b, 'beta')]);
+$badResponseReader = new AL657FixtureReader(['A' => [], 'B' => al657Available($b, 'beta')]);
 $br = RecoverySourceObjectAvailabilityVerifier::verify($inventory, $closure, $badResponseReader);
 al657Check($br['counts']['other_unverified'] === 1, 'malformed adapter response is not treated as missing or valid');
 $partialInventory = $inventory; $partialInventory['coverage_complete'] = false;
