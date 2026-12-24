@@ -11,7 +11,7 @@
 3. Recompute the inventory digest and require it to match the digest embedded in AL-656. This prevents a closure from being replayed against a different inventory.
 4. Require every closure node ID to resolve to exactly one inventory descriptor. Ambiguous duplicate IDs block all reads.
 5. Sort exact object IDs and call `readExact(node)` once per object. The reader contract is read-only and must not substitute a newer revision, repair bytes, migrate data, or trigger recovery.
-6. Classify `NOT_FOUND`, `ACCESS_DENIED`, `TRANSIENT_ERROR`, `SOURCE_UNAVAILABLE`, malformed responses and thrown exceptions separately.
+6. Classify `NOT_FOUND`, `ACCESS_DENIED`, `TRANSIENT_ERROR`, `SOURCE_UNAVAILABLE`, adapter-reported identity/revision mismatch, content digest mismatch, missing dependency metadata, invalid payload bytes, malformed responses and thrown exceptions separately.
 7. For an `AVAILABLE` response, compare the returned object ID and provenance revision to the exact inventory descriptor. The provenance revision is the Working State revision at which the dependency descriptor was created; it is not automatically the storage system's own version number. The object ID must itself be an exact, version-specific locator, and the adapter must resolve that locator without substituting a newer object.
 8. Require raw payload bytes and recompute SHA-256 over those exact bytes. Compare the result to the inventory's claimed content digest.
 9. Record whether a non-empty read receipt was supplied. The receipt is treated as unauthenticated adapter metadata, not cryptographic proof.
