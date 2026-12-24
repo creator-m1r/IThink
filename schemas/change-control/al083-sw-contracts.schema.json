@@ -1037,6 +1037,18 @@
               "items": {
                 "$ref": "#/$defs/ReasoningHandoffRequest"
               }
+            },
+            "interfaceContractBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/InterfaceContractBinding"
+              }
+            },
+            "interfaceCompatibilityAssessments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CompatibilityAssessment"
+              }
             }
           }
         }
@@ -1969,6 +1981,12 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/ReasoningAdmissionAssessment"
+              }
+            },
+            "interfaceCompatibilityAssessments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CompatibilityAssessment"
               }
             }
           }
@@ -6647,6 +6665,423 @@
           "items": {
             "$ref": "#/$defs/OwnerDispositionReceipt"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "InterfaceContractBinding": {
+      "type": "object",
+      "required": [
+        "bindingId",
+        "nativeOwner",
+        "contractId",
+        "contractVersion",
+        "contractRevision",
+        "contractDigest",
+        "schemaDialect",
+        "bindingStatus"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nativeOwner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contractId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contractVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contractRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contractDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "contractRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "authorityEvidenceRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "schemaDialect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "effectiveUntil": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "bindingStatus": {
+          "enum": [
+            "PINNED",
+            "UNRESOLVED",
+            "UNTRUSTED",
+            "STALE",
+            "REVOKED",
+            "SUPERSEDED"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "InterfaceSurfaceBinding": {
+      "type": "object",
+      "required": [
+        "surfaceId",
+        "operationId",
+        "producerBindingRef",
+        "consumerBindingRef",
+        "direction",
+        "surfaceKind",
+        "scope",
+        "status"
+      ],
+      "properties": {
+        "surfaceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producerBindingRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consumerBindingRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "PRODUCER_TO_CONSUMER",
+            "CONSUMER_TO_PRODUCER"
+          ]
+        },
+        "surfaceKind": {
+          "enum": [
+            "RECORD",
+            "EVENT",
+            "COMMAND",
+            "QUERY",
+            "RESPONSE",
+            "CALLBACK",
+            "LIFECYCLE_OPERATION",
+            "ERROR",
+            "OTHER"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "status": {
+          "enum": [
+            "INVENTORIED",
+            "MAPPED",
+            "PARTIALLY_MAPPED",
+            "UNKNOWN",
+            "UNSUPPORTED",
+            "STALE"
+          ]
+        },
+        "fieldMappingRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "FieldCompatibilityMapping": {
+      "type": "object",
+      "required": [
+        "mappingId",
+        "sourceField",
+        "targetField",
+        "mappingKind",
+        "sourceType",
+        "targetType",
+        "semanticStatus"
+      ],
+      "properties": {
+        "mappingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceField": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetField": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mappingKind": {
+          "enum": [
+            "IDENTITY",
+            "RENAMED_WITH_OWNER_APPROVAL",
+            "ONE_TO_ONE",
+            "ONE_TO_MANY",
+            "MANY_TO_ONE",
+            "TRANSFORMED",
+            "DROPPED",
+            "UNMAPPED",
+            "AMBIGUOUS"
+          ]
+        },
+        "sourceType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semanticStatus": {
+          "enum": [
+            "EQUIVALENT_OWNER_CONFIRMED",
+            "COMPATIBLE_WITH_CONDITIONS",
+            "INCOMPATIBLE",
+            "UNKNOWN",
+            "NOT_REVIEWED"
+          ]
+        },
+        "ownerDispositionRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "transformationRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "lossProfile": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompatibilityFinding": {
+      "type": "object",
+      "required": [
+        "findingId",
+        "dimension",
+        "severity",
+        "direction",
+        "status",
+        "explanation"
+      ],
+      "properties": {
+        "findingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimension": {
+          "enum": [
+            "IDENTITY",
+            "AUTHORITY",
+            "STRUCTURE",
+            "FIELD_IDENTITY",
+            "TYPE",
+            "SEMANTICS",
+            "EPISTEMIC_CLASS",
+            "PROVENANCE",
+            "SCOPE",
+            "TEMPORAL",
+            "UNITS",
+            "LIFECYCLE",
+            "ERROR_ABSTENTION",
+            "PRIVACY_LICENSE",
+            "EVOLUTION",
+            "TRANSFORMATION",
+            "OWNER_REVIEW",
+            "DRIFT",
+            "OTHER"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "INFO",
+            "WARNING",
+            "BLOCKING",
+            "CRITICAL"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "PRODUCER_TO_CONSUMER",
+            "CONSUMER_TO_PRODUCER",
+            "BIDIRECTIONAL_DECLARED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "status": {
+          "enum": [
+            "COMPATIBLE",
+            "CONDITIONALLY_COMPATIBLE",
+            "INCOMPATIBLE",
+            "UNKNOWN",
+            "BLOCKED",
+            "STALE",
+            "NOT_RUN"
+          ]
+        },
+        "affectedSurfaceRef": {
+          "type": "string"
+        },
+        "affectedFieldRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "ownerDispositionRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompatibilityAssessment": {
+      "type": "object",
+      "required": [
+        "assessmentId",
+        "producerContractRef",
+        "consumerContractRef",
+        "direction",
+        "operationIds",
+        "contextDigest",
+        "outcome",
+        "findings",
+        "evaluatedAt"
+      ],
+      "properties": {
+        "assessmentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producerContractRef": {
+          "$ref": "#/$defs/InterfaceContractBinding"
+        },
+        "consumerContractRef": {
+          "$ref": "#/$defs/InterfaceContractBinding"
+        },
+        "direction": {
+          "enum": [
+            "PRODUCER_TO_CONSUMER",
+            "CONSUMER_TO_PRODUCER"
+          ]
+        },
+        "operationIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "contextDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "surfaceBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InterfaceSurfaceBinding"
+          }
+        },
+        "fieldMappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldCompatibilityMapping"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompatibilityFinding"
+          }
+        },
+        "ownerDispositionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "outcome": {
+          "enum": [
+            "COMPATIBLE_FOR_DECLARED_DIRECTION",
+            "CONDITIONALLY_COMPATIBLE",
+            "INCOMPATIBLE",
+            "UNKNOWN",
+            "BLOCKED",
+            "STALE",
+            "NOT_RUN"
+          ]
+        },
+        "supersedesAssessmentRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
         }
       },
       "additionalProperties": false
