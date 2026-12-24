@@ -294,6 +294,8 @@ A missing field is not reconstructed from prose or a current database value. Exa
 
 ## 7. Normative invariants
 
+This profile defines **108 normative invariants across nine groups**.
+
 - **CRCA-INV-001 (identity-and-scope):** Every causal-attribution assessment pins exact output artifact, clause, operation, branch, trace and revisions.
 - **CRCA-INV-002 (identity-and-scope):** Task identity is not substituted for operation identity.
 - **CRCA-INV-003 (identity-and-scope):** Sibling branch inputs never cross into the target branch without owner-governed correspondence.
