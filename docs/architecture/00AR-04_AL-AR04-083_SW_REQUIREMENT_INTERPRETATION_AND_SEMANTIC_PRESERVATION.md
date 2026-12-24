@@ -774,3 +774,20 @@ The profile remains L1 / PROPOSED / OWNER_REVIEW_REQUIRED until reviewed by AL-0
 - AL-074: unified long-term memory fabric and consolidation transactions.
 
 External standards are not silently incorporated by this draft. If a later owner-approved scope requires a specific external normative standard, its exact edition, rights, source status, clauses and provenance must be added through AL083-SW-TRACE.
+
+
+## 21. Semantic representation and canonicalization hand-off
+
+The extraction profile may emit one or more SemanticRepresentation candidates for each RequirementParseAlternative. Each representation remains bound to exact source segments, semantic roles, discourse relations, logical scope, context, parser version and unresolved alternatives.
+
+The following distinction is mandatory:
+- extraction determines what source content and candidate interpretation were produced;
+- semantic representation encodes the interpreted proposition;
+- canonicalization applies a frozen set of approved transformations;
+- equivalence assessment compares two representations within an explicit scope;
+- reconstruction generates formal or human-readable projections;
+- preservation assessment checks that no material dimension was lost or invented.
+
+No canonical representation may replace originalRequirementRef, SourceTextSegment text, source digests or exact source locators. A canonical digest is not a source digest and does not prove that the interpretation is correct.
+
+The canonicalization profile may not resolve source ambiguity by selecting a parse on confidence alone. Multiple materially different parse alternatives remain separate and are routed to the canonical domain owner / AL-067 where conflict arbitration is required. The extraction assessment links to the resulting canonicalization and reconstruction assessments without transferring owner authority.

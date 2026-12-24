@@ -464,3 +464,33 @@ Until then this document is a design contract only, not a functioning control.
 ## 14. Normative requirement interpretation profile
 
 [AL083-SW-REQ-INTERPRETATION-001](00AR-04_AL-AR04-083_SW_REQUIREMENT_INTERPRETATION_AND_SEMANTIC_PRESERVATION.md) defines the extraction and semantic-preservation contract. The validator does not become the parser or normative owner. It validates immutable extraction receipts, exact source-span lineage, structural/context closure, parent-child ARU relations, semantic dimension results, omission gaps, parser/evaluator versions and owner-review receipts. Any mandatory semantic loss or unresolved critical interpretation prevents transition eligibility. The profile remains subordinate to AL083-SW-TRACE and AL-083; AL-624 retains safety ACO ownership.
+
+
+## 15. Semantic canonicalization assessment integration
+
+The validator consumes semantic representation and canonicalization receipts as evidence; it does not become the parser, canonicalizer, ontology owner or equivalence authority.
+
+Before transition eligibility can rely on a semantic claim, the validator must resolve:
+- exact SemanticRepresentation and selected parse alternative;
+- immutable source snapshot and source-span lineage;
+- canonicalization profile, schema, parser, ontology, role dictionary and unit registry versions;
+- transformation ledger and all rule approval bindings;
+- canonical payload digest and exact serialization profile;
+- SemanticEquivalenceAssessment scope, method, assumptions and typed outcome;
+- SemanticReconstructionAssessment and round-trip dimension coverage;
+- unresolved/unsupported content and owner-review receipts.
+
+Structural identity, formal equivalence, domain equivalence, pragmatic similarity, entailment and refinement are separate outcomes. A similarity score or model consensus cannot satisfy an equivalence gate. UNKNOWN, UNRESOLVED, NOT_ASSESSED, stale or revoked evidence cannot satisfy a mandatory gate.
+
+Changes to parser semantics, canonicalization profile, serializer, ontology, unit registry, role mapping, source context or equivalence scope invalidate dependent assessments. Historical receipts remain bound to the exact versions they consumed. The validator reports these states through the existing ValidationAssessmentReceipt and AL-083 ChangeRecord lineage; it creates no new ledger or transition authority.
+
+RFC 8785 is not treated as adopted until an exact AL-083 owner decision binds its scope and contract version. No runtime canonicalizer, semantic solver, graph canonical labeling algorithm or round-trip evaluator is implemented by this specification.
+
+
+## 16. Semantic reasoning receipt validation
+
+Treat SemanticReasoningAssessment only as a derived, version-bound evidence receipt. Verify frozen ReasoningCase/input digest; exact semantic and canonicalization references; premise/assumption ledgers and epistemic classes; rule-pack version and preconditions for each InferenceStep; graph lineage and scope; typed ProofObligation statuses with matching evidence; counterexample bounds/completeness/limitations; unknowns, contradictions, excluded premises and abstentions; resource and determinism manifest; owner-routing and independent-review receipts where required.
+
+PROVED_IN_SCOPE is acceptable only if all mandatory obligations are DISCHARGED, every rule is valid in scope, no blocking contradiction or required unknown remains, and the complete derivation graph resolves. SUPPORTED_NOT_PROVED, PLAUSIBLE_HYPOTHESIS, PARTIALLY_RESOLVED, UNKNOWN, NOT_RUN, BLOCKED, STALE and REFUTED_IN_SCOPE must never be coerced into proof.
+
+Citations, model confidence, consensus, tests or failure to find a counterexample cannot independently discharge an obligation. Revoked or stale premise/rule/ontology/unit/role/owner receipts invalidate dependent conclusions. Report through existing AL083 assessment and ChangeRecord lineage; create no new authority or ledger.

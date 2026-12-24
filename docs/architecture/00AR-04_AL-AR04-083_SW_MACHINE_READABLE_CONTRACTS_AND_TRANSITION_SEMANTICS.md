@@ -834,3 +834,12 @@ The schema adds six reusable nested definitions: SourceTextSegment, NormativeStr
 ## 21. Discourse semantics and semantic completeness
 
 The requirement interpretation profile additionally preserves semantic-role bindings, coreference, ellipsis, speaker attribution, epistemic status and causal/temporal discourse relations. It uses the D-643m semantic completeness research note as a design input for reversibility, canonical invariance and question-answer coverage; this research note does not become normative authority and does not replace deontic requirement review.
+
+
+## 22. Semantic representation and canonicalization profile
+
+[AL083-SW-SEMANTIC-CANONICALIZATION-001](00AR-04_AL-AR04-083_SW_SEMANTIC_CANONICALIZATION_AND_RECONSTRUCTION.md) defines the typed semantic representation, deterministic canonicalization, scoped equivalence, formal/human-readable reconstruction and round-trip preservation. It is subordinate to AL083-SW-REQ-INTERPRETATION-001 and AL-083; it does not create a new owner, ontology authority, World Model, memory, or decision controller.
+
+The schema adds six reusable nested definitions: SemanticRepresentation, SemanticNode, SemanticRelation, CanonicalizationAssessment, SemanticEquivalenceAssessment and SemanticReconstructionAssessment. Root record count remains 16. Existing RequirementParseAlternative, RequirementExtractionAssessment and NormativeRequirementBinding gain optional references to these nested assessments. The new references are not independent root records or registries.
+
+The profile distinguishes structural identity, formal equivalence, domain equivalence, pragmatic similarity, directional entailment, refinement, NOT_EQUIVALENT and UNKNOWN/UNRESOLVED. Canonical digest is an identifier for a frozen serialization profile, not proof of semantic correctness. RFC 8785 remains a candidate pending explicit AL-083 owner approval. No canonicalizer or equivalence runtime is claimed.
