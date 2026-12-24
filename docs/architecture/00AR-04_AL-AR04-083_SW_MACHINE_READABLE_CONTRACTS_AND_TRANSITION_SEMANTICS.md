@@ -881,3 +881,12 @@ Canonical owners retain their algorithms and receipts: AL-148 semantic IR/canoni
 This is deliberately not a new cognitive-state owner. Repository audit [Parallel Cognition Coordination](audits/ARCHITECTURE_GAP_AUDIT_PARALLEL_COGNITION_COORDINATION_2026-12-23.md) explicitly rejects a new AL-643 owner because AL-129/545/571/559/560/570/614/616/617/627/628/629/630/632/633 already own the relevant mechanisms and assurance. AL083 only checks that a software change package identifies the affected owners, pins exact contracts/receipts, includes candidate-specific evidence, preserves invariant coverage and routes invalidation. It never creates or mutates Working State, merges branches, resolves semantic conflicts, assembles snapshots, publishes cross-owner transactions or resumes cycles.
 
 The schema adds four reusable nested definitions: CognitiveStateChangeImpactBinding, StateOwnerEvidenceBinding, StateInvariantCoverage and CognitiveStateChangeAssessment. Existing SoftwareChangePackage may carry the package impact binding; existing ValidationAssessmentReceipt may carry the read-only assessment. Root record count remains 16.
+
+
+## 27. Cross-owner contract composition change-impact assurance
+
+[AL083-SW-COMPOSITION-IMPACT-001](00AR-04_AL-AR04-083_SW_COMPOSITION_IMPACT_ASSURANCE.md) defines a package-scoped assessment for software changes that may invalidate or alter an existing AL-630 composition candidate, participant contract, assumption, guarantee, interface, operator, environment, proof obligation, proof evidence, validity envelope or consumer admission.
+
+**AL-630 remains the sole canonical owner** of contract composition, assume-guarantee closure, composition algebra, proof-obligation semantics, top-level guarantee derivation, composition verdicts, validity and recomposition decisions. AL083 only determines whether a software change affects a composition candidate, pins exact before/after revisions and ensures that current AL-630 dispositions are attached to the package. It does not duplicate AL-630's CCCA/CPM/TAP/TGP/ICM/ASO/GEO/COR/CPOS/PEB/TLGD/CDIA/RDR/CCAR records.
+
+The schema adds three nested AL083 package-assurance definitions: CompositionChangeImpactBinding, CompositionParticipantImpactBinding and ContractCompositionImpactAssessment. Existing SoftwareChangePackage and ValidationAssessmentReceipt carry references/assessment; root record count remains 16. AL-630's canonical records remain external owner references, not new AL083 root records.

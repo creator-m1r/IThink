@@ -1017,3 +1017,7 @@ README roadmap registration
 
 - [AL083-SW-COGNITIVE-STATE-CHANGE-IMPACT-001 — оценка влияния программных изменений на согласованность когнитивного состояния](docs/architecture/00AR-04_AL-AR04-083_SW_COGNITIVE_STATE_CHANGE_IMPACT_ASSURANCE.md) — package-scoped evidence closure for changes to shared Working State, branch/merge, snapshot, causal publication, recovery and unified identity; reuses canonical owner receipts and does not create a new state coordinator.
 - [EXP-083-SW-COGNITIVE-STATE-CHANGE-IMPACT](docs/experiments/083_SW_COGNITIVE_STATE_CHANGE_IMPACT_VALIDATION_PLAN.md) — 96 prospective scenarios CSCIA-001…CSCIA-096, all NOT_STARTED; no tests or CI were run.
+
+
+- [AL083-SW-COMPOSITION-IMPACT-001 — assurance влияния программных изменений на композицию межсистемных контрактов](docs/architecture/00AR-04_AL-AR04-083_SW_COMPOSITION_IMPACT_ASSURANCE.md) — identifies affected AL-630 composition candidates, pins exact before/after participant revisions, routes invalidation/recomposition and preserves canonical top-level guarantee verdicts without duplicating AL-630.
+- [EXP-083-SW-COMPOSITION-IMPACT](docs/experiments/083_SW_COMPOSITION_IMPACT_VALIDATION_PLAN.md) — 96 prospective change-impact scenarios CCIA-001…CCIA-096, all NOT_STARTED; AL-630's separate 104-scenario plan remains canonical for composition semantics.
