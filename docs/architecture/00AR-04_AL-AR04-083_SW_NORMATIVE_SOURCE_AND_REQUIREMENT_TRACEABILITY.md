@@ -76,16 +76,20 @@ The initial source inventory is pinned to the PR #417 head snapshot, commit:
 
 \`a322a5c7d277504e9a7bc37e6397f8092ef86480\`.
 
-| Source ID | Canonical path | Source blob SHA | Frozen source tree SHA | Authority class | Initial status |
+| Source ID | Canonical path | Source blob SHA | Frozen source tree SHA | Authority class | Source status | Version / maturity |
 |---|---|---|---|---|
-| SRC-CONST-001 | `docs/architecture/00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md` | `c720196ff3a0077e88aba8c31c65c64986b87e87` | `fdd1b7864af85092692024a6c8d318a06b0be434` | CONSTITUTIONAL | normative architecture specification, v1.0 |
-| SRC-AGENTS-001 | `AGENTS.md` | `7edb8cf90a1bb8f62268f3174305d489ab811003` | `fdd1b7864af85092692024a6c8d318a06b0be434` | REPOSITORY_ROOT_GOVERNANCE | normative root document |
-| SRC-CL-001 | `docs/governance/CL_GITHUB_ACTIONS_PROHIBITION_AND_LOCAL_VALIDATION.md` | `493a57e3ada086c55ede9e5c33f03f0c1580de4b` | `fdd1b7864af85092692024a6c8d318a06b0be434` | REPOSITORY_NORMATIVE_RULE | NORMATIVE / ACTIVE |
-| SRC-AL083-001 | `docs/architecture/00AR-04_AL-AR04-083_UNIFIED_COGNITIVE_LEARNING_GOVERNANCE_SAFE_SELF_MODIFICATION_CAPABILITY_CHANGE_CONTROL.md` | `157ca5e2b05221ab82dee3772bdcad5e34c965e8` | `fdd1b7864af85092692024a6c8d318a06b0be434` | CANONICAL_AL_OWNER | L1 architecture specification |
-| SRC-SW-001 | `docs/architecture/00AR-04_AL-AR04-083_SW_SOFTWARE_ARTIFACT_CHANGE_CONTROL_PROFILE.md` | `91c0fa1aaba81c710635cb7737b63dba7a6cfd83` | `fdd1b7864af85092692024a6c8d318a06b0be434` | SPECIALIZED_OWNER_PROFILE | L1 / PROPOSED / OWNER_REVIEW_REQUIRED |
-| SRC-POL-001 | `docs/architecture/00AR-04_AL-AR04-083_SW_POLICY_MODEL_AND_TRANSITION_GOVERNANCE.md` | `a59a230eab9efe0528960322a802d2151cc372dd` | `fdd1b7864af85092692024a6c8d318a06b0be434` | POLICY_PROJECTION | L1 / PROPOSED / OWNER_REVIEW_REQUIRED |
+| SRC-CONST-001 | `docs/architecture/00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md` | `c720196ff3a0077e88aba8c31c65c64986b87e87` | `fdd1b7864af85092692024a6c8d318a06b0be434` | CONSTITUTIONAL | NORMATIVE | architecture specification v1.0 |
+| SRC-AGENTS-001 | `AGENTS.md` | `7edb8cf90a1bb8f62268f3174305d489ab811003` | `fdd1b7864af85092692024a6c8d318a06b0be434` | REPOSITORY_ROOT_GOVERNANCE | NORMATIVE | repository-wide root instructions |
+| SRC-CL-001 | `docs/governance/CL_GITHUB_ACTIONS_PROHIBITION_AND_LOCAL_VALIDATION.md` | `493a57e3ada086c55ede9e5c33f03f0c1580de4b` | `fdd1b7864af85092692024a6c8d318a06b0be434` | REPOSITORY_NORMATIVE_RULE | NORMATIVE_ACTIVE | CL / 2026-12-19 |
+| SRC-AL083-001 | `docs/architecture/00AR-04_AL-AR04-083_UNIFIED_COGNITIVE_LEARNING_GOVERNANCE_SAFE_SELF_MODIFICATION_CAPABILITY_CHANGE_CONTROL.md` | `157ca5e2b05221ab82dee3772bdcad5e34c965e8` | `fdd1b7864af85092692024a6c8d318a06b0be434` | CANONICAL_AL_OWNER | UNKNOWN | L1 / v1.0 architecture specification; approval status not inferred |
+| SRC-SW-001 | `docs/architecture/00AR-04_AL-AR04-083_SW_SOFTWARE_ARTIFACT_CHANGE_CONTROL_PROFILE.md` | `91c0fa1aaba81c710635cb7737b63dba7a6cfd83` | `fdd1b7864af85092692024a6c8d318a06b0be434` | SPECIALIZED_OWNER_PROFILE | PROPOSED | L1 / OWNER_REVIEW_REQUIRED |
+| SRC-POL-001 | `docs/architecture/00AR-04_AL-AR04-083_SW_POLICY_MODEL_AND_TRANSITION_GOVERNANCE.md` | `a59a230eab9efe0528960322a802d2151cc372dd` | `fdd1b7864af85092692024a6c8d318a06b0be434` | POLICY_PROJECTION | PROPOSED | L1 / OWNER_REVIEW_REQUIRED |
 
 The frozen source tree SHA is `fdd1b7864af85092692024a6c8d318a06b0be434` for commit `a322a5c7d277504e9a7bc37e6397f8092ef86480`. Blob SHA is the repository's immutable Git object identifier, not a claim that the source has been cryptographically signed or independently authenticated. The canonical source-manifest digest and clause-level content digests have not yet been computed; no PolicyBundleRecord instance has been created. The table is a documentary inventory, not a cryptographically attested bundle. A later source revision creates a new source snapshot and new bindings; it must not overwrite this historical inventory.
+`SRC-AL083-001` deliberately has `sourceStatus=UNKNOWN`: its L1 architectural maturity and canonical ownership do not by themselves prove an explicit approval/activation state. `SRC-SW-001`, `SRC-POL-001` and this trace profile are PROPOSED and cannot be treated as active authority until their owner-governed status changes.
+
+`NTR-POL-001…004` describe constraints of the proposed policy profile itself. They cannot be used to self-authorize that profile or bootstrap its own ACTIVE state; until owner authorization they are design constraints only.
+
 
 The source snapshot itself must include repository identity, commit SHA, tree SHA, path, blob SHA, file mode, source status/version, retrieval time semantics and digest algorithm. A branch name alone is not a source identity.
 
