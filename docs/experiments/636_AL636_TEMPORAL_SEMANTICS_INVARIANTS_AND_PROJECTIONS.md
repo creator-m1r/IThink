@@ -122,3 +122,27 @@
 7. Forecast, plan, intention, scheduled event and hypothetical proposition never become observation merely because their target time has arrived.
 8. A no-deviation result is limited to the exact owner versions, cutoffs, records, temporal roles, clock evidence and handoffs inspected.
 9. AL-636 is read-only and cannot normalize canonical timestamps, correct clocks, revise claims, resolve conflicts, mutate the World Model, memory or downstream consumers.
+
+
+## 4. Supplementary temporal knowledge-use boundary projections
+
+The following 16 projections are defined by AL-636-TUB-001. They are read-only compositions of canonical owner references and do not create new stores:
+
+- **PROJ-636-TUB-001: TemporalUseQueryScope.**
+- **PROJ-636-TUB-002: DualCutoffBoundaryManifest.**
+- **PROJ-636-TUB-003: ContextEnvelopeTemporalCompatibility.**
+- **PROJ-636-TUB-004: OperationToInputRevisionBinding.**
+- **PROJ-636-TUB-005: InputAvailabilityVersusConsumption.**
+- **PROJ-636-TUB-006: PerInputTemporalApplicability.**
+- **PROJ-636-TUB-007: TransformationTemporalScopeLineage.**
+- **PROJ-636-TUB-008: OperationTimeEpistemicState.**
+- **PROJ-636-TUB-009: MemoryAndIndexVisibilityAtCutoff.**
+- **PROJ-636-TUB-010: OutputClauseToConsumedPremiseMapping.**
+- **PROJ-636-TUB-011: DecisionKnowledgeAndAuthorityTimeline.**
+- **PROJ-636-TUB-012: CrossCutoffFirstDivergence.**
+- **PROJ-636-TUB-013: TemporalUseCompletenessVector.**
+- **PROJ-636-TUB-014: OwnerCoverageAndMissingnessFrontier.**
+- **PROJ-636-TUB-015: ReplayEligibilityForHistoricalUse.**
+- **PROJ-636-TUB-016: TemporalKnowledgeUseBoundaryAssessment.**
+
+The 84 TUB invariants are specified in `docs/architecture/00AR-04_AL-AR04-636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_ASSURANCE.md`. The 64 scenarios are specified in `docs/experiments/636_AL636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_VALIDATION_PLAN.md`; all remain NOT_STARTED.
