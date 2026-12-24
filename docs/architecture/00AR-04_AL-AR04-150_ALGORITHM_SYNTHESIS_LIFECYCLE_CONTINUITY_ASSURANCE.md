@@ -512,7 +512,7 @@ These sources motivate the separation of generator/verifier, exact synthesis bou
 
 L1 documentary assurance only. No algorithm synthesis runtime, grammar interpreter, search engine, heuristic learner, solver, verifier, counterexample generator, checkpoint manager, candidate registry, learning engine, benchmark, SQL schema or deployed algorithm is implemented by this profile. No algorithm correctness, AGI capability or autonomous self-improvement is claimed.
 
-All 80 scenarios remain `NOT_STARTED`. No tests, CI, GitHub Actions, builds, database writes, migrations, runtime execution, simulations, interventions, owner API mutations, candidate promotion, memory/self-model writes, permissions, deployments or consequential actions are authorized by AL-150.
+All 64 scenarios remain `NOT_STARTED`. No tests, CI, GitHub Actions, builds, database writes, migrations, runtime execution, simulations, interventions, owner API mutations, candidate promotion, memory/self-model writes, permissions, deployments or consequential actions are authorized by AL-150.
 
 
 ## AL-151 interface — abstract-operation semantic refinement
