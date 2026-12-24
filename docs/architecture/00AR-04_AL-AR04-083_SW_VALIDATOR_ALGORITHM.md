@@ -533,3 +533,12 @@ The validator must:
 COMPATIBLE_FOR_DECLARED_DIRECTION is limited to the exact contract revisions, operation, direction and scope assessed. It is not a global contract health verdict, merge approval, migration authorization, runtime permission, memory write or knowledge promotion. Results link to existing ValidationAssessmentReceipt and ChangeRecord lineage.
 
 The validator does not create a contract registry, semantic-equivalence authority, schema migration engine, dependency index or runtime adapter. Unresolved owner interfaces remain UNKNOWN/BLOCKED. No owner contract is modified.
+
+
+## 19. End-to-end transformation chain assurance
+
+The validator consumes AL083-SW-TRANSFORMATION-CHAIN-ASSURANCE-001 as a package-scoped read-only assessment. It requires frozen package digest and scope; complete directed topology; exact hop/owner receipt bindings; predecessor-output/successor-input continuity or an explicit owner-approved bridge; pinned rule/implementation/configuration identity; chain-wide invariant coverage; typed loss records and downstream impact; AL-601 uncertainty lineage and receiver acknowledgement; epistemic, attribution, scope, temporal, spatial and quantity preservation; branch/merge closure; reconstruction level R1/R2/R3; bounded replay classification; independent challenge; and exact owner dispositions.
+
+Local hop success is not end-to-end chain success. Forward/reverse replay using the same faulty mapping is not independent proof. Deterministic replay is not correctness. Missing mandatory receipts, boundaries, invariant coverage, loss acknowledgements or owner dispositions block positive chain closure.
+
+The outcome links to existing ValidationAssessmentReceipt and ChangeRecord. It does not execute transformations, calculate uncertainty, resolve semantic conflicts, activate adapters, authorize migrations, write memory, promote knowledge, approve merge/deployment or authorize actions. Canonical owner algorithms and records remain unchanged.
