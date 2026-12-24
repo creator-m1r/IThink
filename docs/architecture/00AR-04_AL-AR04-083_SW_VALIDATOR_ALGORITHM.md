@@ -96,12 +96,13 @@ The phases are ordered. A later phase MUST NOT reinterpret a failed prerequisite
 2. Authenticate the caller according to the existing identity owner policy.
 3. Resolve the parent ChangeRecord reference.
 4. Confirm that the package belongs to exactly that parent ChangeRecord.
-5. Capture exact candidate/base refs, schema digest, policy version, trust-store version and evaluation time.
+5. Capture exact candidate/base refs, schema digest, policy version, trust-store version, normative source snapshot commit/tree/digest, source binding set and evaluation time.
 6. Reject ambiguous repository identity, missing immutable revisions, conflicting package parentage or unsupported schema dialect.
 7. Assign a unique evaluation run ID and immutable context digest.
 8. Record every unavailable or untrusted input as UNKNOWN/BLOCKED, never as absent-but-safe.
+9. Freeze source status, authority class, canonical owner and source-defined precedence evidence. Later phases cannot silently refresh a source from a mutable branch.
 
-Output: AdmissionReceipt.
+Output: AdmissionReceipt with immutable normative source snapshot binding.
 
 ### Phase 1 — Safe parsing and structural validation
 
@@ -158,7 +159,7 @@ Output: SourceAndArtifactBindingReceipt.
 
 ### Phase 4 — Requirement and architecture impact closure
 
-1. Resolve the canonical requirement and invariant references.
+1. Resolve the canonical requirement, invariant and NTR normative trace references.
 2. Map each requirement to artifact paths, review criteria, checks and intended release artifacts.
 3. Map each changed artifact back to one or more requirements or an explicit rationale.
 4. Identify direct, transitive and potential architecture dependencies.
@@ -168,8 +169,9 @@ Output: SourceAndArtifactBindingReceipt.
 8. Treat an absent owner response as UNKNOWN/BLOCKED, not as confirmation of no impact.
 9. Reject self-issued owner receipts where the issuer lacks authority for the affected domain.
 10. Do not merge conflicting domain assessments; create CONFLICT requiring the canonical owner to resolve.
+11. Preserve the source snapshot, clause identity, normalized requirement, owner and policy/gate mapping as distinct links; a requirement summary is not a source binding.
 
-Output: ImpactClosureReceipt.
+Output: ImpactClosureReceipt with RequirementTraceMap and exact normative source lineage.
 
 ### Phase 5 — Authorship, identity, and contribution provenance
 
@@ -206,6 +208,25 @@ For each required check:
 Output: VerificationAssessmentReceipt.
 
 ### Phase 7 — Policy evaluation, human decision and authority binding
+
+**Normative source traceability subphase**
+
+1. Resolve the exact source snapshot by repository identity, commit SHA, tree SHA and snapshot digest; branch names and mutable URLs are not sufficient.
+2. Resolve every NormativeSourceBinding to exact source path, blob SHA, content digest, source status, authority class and canonical owner.
+3. Verify that source status is supported by source metadata and authorized history; file existence, heading text or recency does not establish normative activation.
+4. Resolve every source clause anchor and compare its clause digest with the frozen source snapshot.
+5. Resolve every NormativeRequirementBinding; verify requirement ID/version, original source anchor, original text digest, semantic-preservation note, owner, scope, applicability and mapping status.
+6. Verify that every mandatory PolicyRule carries normativeRequirementIds and normativeSourceBindingIds and that all references resolve.
+7. For each applicable mandatory source requirement, verify a mapped rule or explicit owner-routed human-review obligation; unmapped mandatory requirements block eligibility.
+8. Compare rule effect, scope, required checks, exception/waiver semantics and authority against the source requirement; reject silent weakening, narrowing or widening.
+9. Resolve source-defined precedence and owner delegation. Do not invent precedence where sources are silent; unresolved mandatory conflicts remain CONFLICT.
+10. Verify that AGENTS no-simplification exceptions and CL Actions authorizations are backed by their own exact prior owner decisions; PolicyExceptionBinding alone is insufficient.
+11. Calculate the multidimensional coverage vector with denominators, exclusions, method and uncertainty; no scalar score can conceal a mandatory gap.
+12. Compare source snapshots with prior assessments; mark dependent decisions STALE when a source, clause, authority, requirement or precedence changes.
+13. Produce NormativeTraceAssessment with clause-level gaps, owner routing, coverage, source conflicts, stale dependencies and explanation graph.
+14. Bind its exact sourceSnapshotDigest into PolicyDecisionReceipt and ValidationAssessmentReceipt.
+
+If an applicable mandatory requirement is unmapped, unowned, stale or conflicted, the policy outcome cannot be ALLOW_ELIGIBILITY. If the source authority cannot be proven, return UNKNOWN/BLOCKED.
 
 **Policy evaluation subphase**
 
@@ -260,9 +281,9 @@ Output: BuildAndReleaseEvidenceReceipt.
 2. Mark each node with exact version, digest, validity interval, status and source watermark.
 3. Detect cycles; only explicitly permitted relation types may be cyclic. Supersession, causal dependency and invalidation edges must be acyclic.
 4. For each changed upstream node, traverse all dependent edges.
-5. Apply the invalidation matrix: source change invalidates source-bound diff, manifest, review, verification, approval, build and release evidence; policy/trust changes invalidate dependent authority/signature evaluations; dependency changes invalidate affected verification, SBOM, build and release claims.
+5. Apply the invalidation matrix: source change invalidates source-clause bindings, requirement interpretations, owner mappings, policy rules, source-bound diff, manifest, review, verification, approval, build and release evidence; policy/trust changes invalidate dependent authority/signature evaluations; dependency changes invalidate affected verification, SBOM, build and release claims.
 6. Preserve old records as historical facts; append invalidation/supersession events through canonical AL-083 history.
-7. Re-evaluate only nodes whose exact inputs remain unchanged and whose policy explicitly permits reuse.
+7. Re-evaluate only nodes whose exact inputs remain unchanged and whose policy explicitly permits reuse. Historical decisions retain their original source snapshot and are never silently rewritten.
 8. Require source watermarks and causal closure; incomparable snapshots produce CONFLICT/UNKNOWN.
 9. Prevent time-of-check/time-of-use drift by comparing the frozen context with the final snapshot immediately before emitting the receipt.
 10. If the context moved, mark the run STALE and restart; do not patch the old receipt in place.
@@ -274,7 +295,7 @@ Output: InvalidationClosureReceipt.
 1. Resolve requested transition and its canonical AL-083 gate requirements.
 2. Build the full set of required checks, references, owner receipts, authority grants and human decisions.
 3. Evaluate every prerequisite independently.
-4. Consume the PolicyDecisionReceipt from Phase 7 and independently verify its exact policy/context digest, freshness, mandatory gate vector, precedence trace and exception state; no arithmetic score can override a required gate.
+4. Consume the PolicyDecisionReceipt from Phase 7 and independently verify its exact policy/context/source snapshot digests, NormativeTraceAssessment completeness, freshness, mandatory gate vector, precedence trace and exception state; no arithmetic score can override a required gate.
 5. Determine one of:
    - ELIGIBLE_FOR_OWNER_REVIEW;
    - ELIGIBLE_FOR_HUMAN_DECISION;
@@ -284,7 +305,7 @@ Output: InvalidationClosureReceipt.
    - CONFLICT;
    - STALE.
 6. Eligibility is a statement that the declared prerequisites appear satisfied in the frozen context; it is not permission to execute the transition.
-7. Produce a complete explanation tree: conclusion → gate → check → evidence → source → exact digest.
+7. Produce a complete explanation tree: conclusion → gate → check → evidence → policy rule → normative requirement → source clause → exact digest.
 8. For each blocker, state what is missing, why it is required, which owner controls it, what evidence would resolve it and whether the issue is repairable or requires a new candidate.
 9. Include passed checks as well as blockers; do not hide negative or contradictory evidence.
 10. Embed the PolicyDecisionReceipt in the ValidationAssessmentReceipt; emit the combined receipt to the existing AL-083 ChangeRecord lineage only through its authorized write path. This specification itself does not perform that write.

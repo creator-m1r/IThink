@@ -56,8 +56,11 @@
 10. Политику аудита, объяснения, redaction и retention.
 11. Источники нормативного основания, approvals, effective time, expiry, supersedes и revocation lineage.
 12. Совместимость с версией схемы, валидатора и policy semantics.
+13. Frozen source snapshot и NormativeSourceBinding для каждого нормативного источника.
+14. NormativeRequirementBinding для каждого атомарного обязательства, его owner, applicability, rule/gate/evidence mapping и exception authority.
+15. NormativeTraceAssessment с многомерным coverage vector, source conflicts, unmapped mandatory requirements и drift invalidation.
 
-Policy bundle не может ссылаться на сам себя как на источник полномочий. Циклическая зависимость политик запрещена. Все cross-policy references разрешаются до оценки; отсутствующий, неоднозначный или недоступный policy artifact даёт UNKNOWN/BLOCKED.
+Policy bundle не может ссылаться на сам себя как на источник полномочий. Каждый mandatory rule обязан ссылаться на точные normativeRequirementIds и normativeSourceBindingIds. Правило без нормативной трассы не является mandatory authority; оно может быть только явно advisory, либо оценка блокируется. Циклическая зависимость политик запрещена. Все cross-policy references разрешаются до оценки; отсутствующий, неоднозначный или недоступный policy artifact даёт UNKNOWN/BLOCKED.
 
 ## 4. Область действия и применимость
 
@@ -354,6 +357,19 @@ The final policy outcome is not a boolean. It includes ALLOW_ELIGIBILITY, DENY, 
 - **INV-POL-037:** Policy owner routing follows canonical owner registry, not author identity.
 - **INV-POL-038:** The policy profile cannot override Constitution, AGENTS.md, CL or canonical AL owner authority.
 
+- **INV-POL-039:** Every mandatory policy rule carries exact normative requirement IDs and source binding IDs.
+- **INV-POL-040:** Source path without immutable commit/tree/blob identity and content digest is insufficient.
+- **INV-POL-041:** Source status and authority class are independently verified; file presence does not establish normative activation.
+- **INV-POL-042:** Every source clause anchor resolves to the frozen source snapshot and clause digest.
+- **INV-POL-043:** Applicable mandatory source requirements without a rule or explicit owner-routed human-review obligation block transition eligibility.
+- **INV-POL-044:** A policy interpretation cannot silently widen, narrow or reverse its source requirement.
+- **INV-POL-045:** Policy priority does not create source authority or invent a precedence relationship absent from authoritative sources.
+- **INV-POL-046:** Unresolved conflict between applicable mandatory source requirements remains CONFLICT and requires canonical owner resolution.
+- **INV-POL-047:** AGENTS.md no-simplification exception requires its own direct prior owner authorization; PolicyExceptionBinding alone is insufficient.
+- **INV-POL-048:** CL GitHub Actions permission requires its own direct prior exact-scope owner authorization; generic policy eligibility cannot substitute.
+- **INV-POL-049:** Coverage percentages and weighted scores cannot override an unmapped mandatory requirement, unowned authority or unresolved source conflict.
+- **INV-POL-050:** Source drift invalidates dependent policy decisions and preserves historical source snapshots.
+
 ## 17. Read-only projections
 
 The following projections may be derived from append-only evidence history; none is an independently mutable source of truth:
@@ -395,3 +411,22 @@ The following projections may be derived from append-only evidence history; none
 - No tests, CI, GitHub Actions, build, migration, release, deployment or rollback was run.
 - No policy is activated or approved by this PR.
 - No claim of complete legal compliance, security certification or formal verification is made.
+
+
+## 20. Normative source and requirement traceability
+
+The source authority and requirement lineage is specified by [AL083-SW-TRACE-001](00AR-04_AL-AR04-083_SW_NORMATIVE_SOURCE_AND_REQUIREMENT_TRACEABILITY.md). The canonical chain is source snapshot → clause → requirement → canonical owner → policy rule → transition gate → evidence/check → validation result → human/owner decision → AL-083 ChangeRecord.
+
+The initial source set pins Constitution, AGENTS.md, CL, AL-AR04-083, AL083-SW and this policy profile to immutable repository objects. Source hierarchy is a set of scoped authority relations, not a total rank list; missing precedence edges remain unresolved until source evidence or canonical owner review establishes them. The source set is a documented initial scope, not a claim that every paragraph has already been extracted or independently verified.
+
+Policy bundle requirements:
+- sourceSnapshotCommitSha, sourceSnapshotTreeSha and sourceSnapshotDigest;
+- normativeSourceBindings and normativeRequirementBindings;
+- explicit sourceHierarchy and traceCompletenessPolicy;
+- exact source-defined authority and exception lineage;
+- no silent source promotion, omission, simplification or policy override.
+
+PolicyDecisionReceipt embeds NormativeTraceAssessment. If a mandatory applicable source requirement is unmapped, unowned, stale or conflicted, policy outcome cannot be ALLOW_ELIGIBILITY. If the source hierarchy does not define precedence for a conflict, the result is CONFLICT / OWNER_REVIEW_REQUIRED.
+
+The trace profile does not authorize edits to the Constitution, AGENTS.md, CL or AL-083. Such changes must use their existing owner-governed processes.
+

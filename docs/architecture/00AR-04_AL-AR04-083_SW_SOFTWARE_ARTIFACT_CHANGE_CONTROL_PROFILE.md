@@ -661,3 +661,27 @@ AL083-SW не:
 - ослабляет AL-083, AL-129, AL-130/182, AL-075/575, CL или ITHINK_NO_SIMPLIFICATION.
 
 **Текущая зрелость профиля: L1 / PROPOSED.** Реализация, enforcement, approval API, source/build attestations, SBOM pipeline, release/deployment adapters and rollback execution не заявляются. Требуется прямое рассмотрение владельцем проекта до нормативного принятия.
+
+
+## 18. Normative source and requirement traceability
+
+The software profile's RequirementTraceMap is governed by [AL083-SW-TRACE-001](00AR-04_AL-AR04-083_SW_NORMATIVE_SOURCE_AND_REQUIREMENT_TRACEABILITY.md). The canonical lineage is:
+
+\`frozen normative source snapshot → exact source clause → stable requirement ID → canonical owner → PolicyRule → transition gate → evidence/check → validation result → human/owner decision → parent AL-083 ChangeRecord\`.
+
+For every software change, the package must preserve:
+- exact Constitution, AGENTS.md, CL, AL-083 owner and applicable AL083-SW source revisions;
+- repository identity, commit/tree/path/blob SHA and source content digest;
+- source status and authority class as separate attributes;
+- clause-level source locators and original text digests;
+- stable requirement IDs and versions, original source anchors, semantic-preservation notes and canonical owner;
+- exact policy rule, transition gate, evidence/check and validation scenario references;
+- applicability and scope evidence, non-waivable/waivable status and source-defined exception authority;
+- source conflict, unmapped requirement, owner gap, stale source and excluded coverage reasons.
+
+The software profile does not create a new registry or independently decide source authority. Its RequirementTraceMap remains a child artifact within the existing AL-083 ChangeRecord and is represented by the typed NormativeSourceBinding / NormativeRequirementBinding / NormativeTraceAssessment contracts.
+
+A requirement that is applicable and mandatory but has no verified owner, policy/gate mapping or explicit owner-routed human-review obligation blocks transition eligibility. A requirement cannot be marked NOT_APPLICABLE merely because its source is difficult to parse or machine-express. Source conflicts without explicit source-defined precedence are routed as CONFLICT / OWNER_REVIEW_REQUIRED.
+
+The trace profile does not amend Constitution, AGENTS.md, CL or AL-083. Source changes remain subject to each source's existing owner-governed process. The profile remains L1 / PROPOSED until reviewed and authorized.
+
