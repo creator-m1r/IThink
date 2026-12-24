@@ -19,6 +19,7 @@ use IThink\AgiPhp\Memory\KnowledgeDependencyRepositoryInventoryProvider;
 use IThink\AgiPhp\Brain\Thalamus\ProcedureRegistry;
 use IThink\AgiPhp\Memory\GoalStackInventoryProvider;
 use IThink\AgiPhp\Memory\ProcedureRegistryInventoryProvider;
+use IThink\AgiPhp\GoalStack;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
 use InvalidArgumentException;
 
@@ -40,7 +41,7 @@ final class UnifiedMemoryGateway
         private readonly ?MemoryRepository $memory,
         private readonly ?KnowledgeDependencyRepository $knowledgeDependencies = null,
         private readonly ?ProcedureRegistry $procedureRegistry = null,
-        private readonly ?\\IThink\\AgiPhp\\GoalStack $goalStack = null
+        private readonly ?GoalStack $goalStack = null
     )
     {
     }
