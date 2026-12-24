@@ -96,6 +96,7 @@ array_pop($missing);
 $missingReport = (new CrossDomainSnapshotProtocol($missing))->capture('op-663-f', 77);
 al663Check($missingReport['status'] === 'SNAPSHOT_PROTOCOL_INCOMPLETE', 'missing domain prevents capture');
 al663Check(count(array_filter($missing, static fn($p) => $p->reads > 0)) === 0, 'partial participant set is never read');
+al663Check($missingReport['all_fences_released'] === true, 'all acquired fences are released after a missing-domain preflight');
 
 $invalidInputRejected = false;
 try { (new CrossDomainSnapshotProtocol($participants))->capture(' padded ', 77); }
