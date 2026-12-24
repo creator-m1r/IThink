@@ -2745,19 +2745,9 @@
             "sourceHierarchy": {
               "type": "array",
               "items": {
-                "enum": [
-                  "CONSTITUTIONAL",
-                  "REPOSITORY_ROOT_GOVERNANCE",
-                  "REPOSITORY_NORMATIVE_RULE",
-                  "CANONICAL_AL_OWNER",
-                  "SPECIALIZED_OWNER_PROFILE",
-                  "POLICY_PROJECTION",
-                  "CHANGE_SPECIFIC",
-                  "ADVISORY"
-                ]
+                "$ref": "#/$defs/SourceAuthorityRelation"
               },
-              "minItems": 1,
-              "uniqueItems": true
+              "minItems": 1
             },
             "traceCompletenessPolicy": {
               "enum": [
@@ -3757,6 +3747,75 @@
           "items": {
             "type": "string"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "SourceAuthorityRelation": {
+      "type": "object",
+      "required": [
+        "relationId",
+        "relationType",
+        "higherOrRelatedSourceBindingIds",
+        "lowerOrRelatedSourceBindingIds",
+        "sourceEvidenceRefs",
+        "scope",
+        "resolutionState"
+      ],
+      "properties": {
+        "relationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relationType": {
+          "enum": [
+            "PRECEDENCE_OVER",
+            "SUBORDINATE_TO",
+            "SAME_AUTHORITY_DOMAIN",
+            "DOMAIN_SPECIFIC",
+            "NO_PRECEDENCE_DECLARED",
+            "CONFLICTING_DECLARATIONS"
+          ]
+        },
+        "higherOrRelatedSourceBindingIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "lowerOrRelatedSourceBindingIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sourceEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "minItems": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownerReviewRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "resolutionState": {
+          "enum": [
+            "SOURCE_DEFINED",
+            "OWNER_CONFIRMED",
+            "UNRESOLVED",
+            "CONFLICT"
+          ]
         }
       },
       "additionalProperties": false
