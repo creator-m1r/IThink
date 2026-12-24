@@ -126,4 +126,4 @@ $stableHash = $advisor->assess($history, 'system:al645');
 al645Check($stableHash['source_history_report_sha256'] === UnifiedCanonical::sha256($history), 'assessment binds to deterministic source-history evidence hash');
 al645Check($stableHash['owner_confirmation_required'] === true, 'owner confirmation remains mandatory');
 
-echo "AL-645 Working State recovery candidate assessment: PASS (25 assertions)\n";
+echo "AL-645 Working State recovery candidate assessment: PASS (29 assertions)\n";
