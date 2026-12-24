@@ -33,9 +33,9 @@ function al662Fixture(bool $withIntervals = false, bool $disjoint = false): arra
         ];
         if ($withIntervals) {
             if ($disjoint) {
-                $base = 100 + ($i * 20);
-                $receipt['observation_started_at_utc'] = sprintf('2026-01-01T00:%02d:00Z', $base);
-                $receipt['observation_completed_at_utc'] = sprintf('2026-01-01T00:%02d:10Z', $base);
+                $base = strtotime('2026-01-01T00:00:00Z') + ((100 + ($i * 20)) * 60);
+                $receipt['observation_started_at_utc'] = gmdate('Y-m-d\\TH:i:s\\Z', $base);
+                $receipt['observation_completed_at_utc'] = gmdate('Y-m-d\\TH:i:s\\Z', $base + 10);
             } else {
                 $receipt['observation_started_at_utc'] = '2026-01-01T00:00:00.000000Z';
                 $receipt['observation_completed_at_utc'] = '2026-01-01T00:10:00.000000Z';
