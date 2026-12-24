@@ -142,4 +142,4 @@ $empty = $checkpoint; $empty['procedure_results'] = [];
 unset($empty['state_sha256']); $empty['state_sha256'] = UnifiedCanonical::sha256($empty);
 al647Check($builder->build($empty, 4, $receipts)['coverage_complete'] === true, 'empty collections do not create phantom unresolved records');
 
-echo "AL-647 Working State dependency inventory builder: PASS (26 assertions)\n";
+echo "AL-647 Working State dependency inventory builder: PASS (27 assertions)\n";
