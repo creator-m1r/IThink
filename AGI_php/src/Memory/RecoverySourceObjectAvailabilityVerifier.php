@@ -120,7 +120,11 @@ final class RecoverySourceObjectAvailabilityVerifier
                 }
                 $readStatus = $read['status'];
                 if ($readStatus !== 'AVAILABLE') {
-                    $allowed = ['NOT_FOUND', 'ACCESS_DENIED', 'TRANSIENT_ERROR', 'SOURCE_UNAVAILABLE'];
+                    $allowed = [
+                        'NOT_FOUND', 'ACCESS_DENIED', 'TRANSIENT_ERROR', 'SOURCE_UNAVAILABLE',
+                        'SOURCE_IDENTITY_OR_REVISION_MISMATCH', 'CONTENT_DIGEST_MISMATCH',
+                        'SOURCE_DEPENDENCY_METADATA_MISSING', 'SOURCE_PAYLOAD_BYTES_INVALID',
+                    ];
                     $results[$id] = [
                         'node_id' => $id,
                         'status' => in_array($readStatus, $allowed, true) ? $readStatus : 'READER_STATUS_UNRECOGNIZED',
