@@ -9,6 +9,7 @@ use IThink\AgiPhp\Brain\Brainstem\UnifiedWorkingState;
 use IThink\AgiPhp\Brain\Brainstem\WorkingStateCheckpointHistoryVerifier;
 use IThink\AgiPhp\Brain\Brainstem\WorkingStateRecoveryPlanAdvisor;
 use IThink\AgiPhp\Brain\Brainstem\WorkingStateRecoveryImpactAnalyzer;
+use IThink\AgiPhp\Brain\Brainstem\WorkingStateDependencyInventoryBuilder;
 
 use IThink\AgiPhp\Memory\MemoryRepository;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
@@ -645,6 +646,67 @@ final class UnifiedMemoryGateway
      * @param array<string,mixed> $policy Recovery candidate policy.
      * @return array<string,mixed>
      */
+    /**
+     * Build a checkpoint-bound dependency inventory from Working State metadata
+     * and independently enumerated subsystem receipts. Read-only.
+     *
+     * @param list<array<string,mixed>> $domainReceipts
+     * @return array<string,mixed>
+     */
+    public function buildWorkingStateDependencyInventory(
+        string $systemId,
+        array $domainReceipts,
+        int $maxVersions = 10000,
+        array $policy = []
+    ): array {
+        $assessment = $this->assessWorkingStateRecoveryCandidates($systemId, $maxVersions, $policy);
+        if (!in_array($assessment['status'] ?? null, ['CANDIDATES_READY_FOR_OWNER_REVIEW', 'OWNER_REVIEW_REQUIRED'], true)) {
+            return [
+                'format' => WorkingStateDependencyInventoryBuilder::FORMAT,
+                'system_id' => $systemId,
+                'coverage_complete' => false,
+                'findings' => [['code' => 'RECOVERY_CANDIDATE_ASSESSMENT_NOT_ACCEPTABLE', 'severity' => 'BLOCKING']],
+                'mutation_performed' => false,
+            ];
+        }
+        $current = $assessment['current_checkpoint'] ?? null;
+        if (!is_array($current) || !is_int($current['revision_no'] ?? null)) {
+            return [
+                'format' => WorkingStateDependencyInventoryBuilder::FORMAT,
+                'system_id' => $systemId,
+                'coverage_complete' => false,
+                'findings' => [['code' => 'CURRENT_CHECKPOINT_UNAVAILABLE', 'severity' => 'BLOCKING']],
+                'mutation_performed' => false,
+            ];
+        }
+        $checkpoint = $this->loadWorkingStateCheckpoint($systemId);
+        if (!is_array($checkpoint)) {
+            return [
+                'format' => WorkingStateDependencyInventoryBuilder::FORMAT,
+                'system_id' => $systemId,
+                'coverage_complete' => false,
+                'current_checkpoint_revision_no' => $current['revision_no'],
+                'findings' => [['code' => 'WORKING_STATE_CHECKPOINT_UNAVAILABLE', 'severity' => 'BLOCKING']],
+                'mutation_performed' => false,
+            ];
+        }
+        if (($checkpoint['state_sha256'] ?? null) !== ($current['state_sha256'] ?? null)) {
+            return [
+                'format' => WorkingStateDependencyInventoryBuilder::FORMAT,
+                'system_id' => $systemId,
+                'coverage_complete' => false,
+                'current_checkpoint_revision_no' => $current['revision_no'],
+                'findings' => [['code' => 'WORKING_STATE_CHECKPOINT_CHANGED_DURING_INVENTORY', 'severity' => 'BLOCKING']],
+                'mutation_performed' => false,
+            ];
+        }
+        return (new WorkingStateDependencyInventoryBuilder())->build(
+            $checkpoint,
+            $current['revision_no'],
+            $domainReceipts
+        );
+    }
+
     public function assessWorkingStateRecoveryImpact(
         string $systemId,
         int $candidateRevisionNo,
