@@ -542,3 +542,10 @@ External standards, vocabularies and ontologies are not silently incorporated. A
 ---
 
 **Итоговый статус:** L1 / PROPOSED / OWNER_REVIEW_REQUIRED. Документ описывает требуемую архитектуру, а не реализованный алгоритм. Никакая эквивалентность, полнота, нормативная сила или runtime capability не заявляется до соответствующей проверки и решения владельца.
+
+
+## 19. Reasoning hand-off
+
+Reasoning consumes immutable SemanticRepresentation and CanonicalizationAssessment references. It may not rewrite source text, canonical nodes, role bindings or equivalence receipts. Each reasoning case freezes the exact representation and profile versions consumed.
+
+Reasoning outputs are derived propositions with epistemic class, premise lineage, rule versions, assumptions, proof obligations, counterexamples and scope. A conclusion cannot be rewritten as SOURCE_ASSERTED. Accepted knowledge updates must pass existing owner-controlled consolidation and memory workflows.
