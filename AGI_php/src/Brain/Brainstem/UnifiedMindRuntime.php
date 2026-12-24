@@ -531,6 +531,26 @@ final class UnifiedMindRuntime
             }
             $record['memory_commit_status'] = $commit['status'];
             $record['memory_imported_count'] = $commit['imported_count'];
+            $record['memory_batch_id'] = $batchId;
+            $record['state_version_after'] = $this->workingState->version();
+            if (!$this->workingState->annotateProcedureResult(
+                $procedure->id(),
+                $invocation->stateVersion,
+                $outputHash,
+                [
+                    'memory_batch_id' => $batchId,
+                    'memory_commit_status' => $commit['status'],
+                    'memory_imported_count' => $commit['imported_count'],
+                    'memory_proposals_sha256' => UnifiedCanonical::sha256($result->memoryProposals),
+                ]
+            )) {
+                $this->workingState->addOpenQuestion(
+                    'procedure-result-annotation-' . substr(hash('sha256', $procedure->id() . ':' . $invocation->stateVersion . ':' . $outputHash), 0, 16),
+                    'Admitted procedure result could not be uniquely annotated with its durable memory batch outcome.',
+                    $batchId ?? 'no_memory_batch'
+                );
+                $this->workingState->addLimitation('Procedure result batch reconciliation metadata is missing or ambiguous.');
+            }
             $record['state_version_after'] = $this->workingState->version();
             $procedureReports[] = $record;
         }

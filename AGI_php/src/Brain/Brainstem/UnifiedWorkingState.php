@@ -140,6 +140,70 @@ final class UnifiedWorkingState
         return true;
     }
 
+    /**
+     * Attach durable memory-batch outcome metadata to the already admitted
+     * procedure result. The result is located by its immutable invocation
+     * tuple; ambiguous or missing matches are rejected rather than guessed.
+     *
+     * @param array<string,mixed> $annotations
+     */
+    public function annotateProcedureResult(
+        string $procedureId,
+        int $invocationStateVersion,
+        string $outputSha256,
+        array $annotations
+    ): bool {
+        if (trim($procedureId) === '' || $invocationStateVersion < 0
+            || preg_match('/^[a-f0-9]{64}$/D', $outputSha256) !== 1) {
+            throw new InvalidArgumentException('PROCEDURE_RESULT_ANNOTATION_IDENTITY_INVALID');
+        }
+        $allowed = ['memory_batch_id', 'memory_commit_status', 'memory_imported_count', 'memory_proposals_sha256'];
+        foreach (array_keys($annotations) as $key) {
+            if (!in_array($key, $allowed, true)) {
+                throw new InvalidArgumentException('PROCEDURE_RESULT_ANNOTATION_FIELD_NOT_ALLOWED:' . (string) $key);
+            }
+        }
+        if (isset($annotations['memory_batch_id'])
+            && (!is_string($annotations['memory_batch_id'])
+                || preg_match('/^cognitive-result-batch-[a-f0-9]{40}$/D', $annotations['memory_batch_id']) !== 1)) {
+            throw new InvalidArgumentException('PROCEDURE_RESULT_ANNOTATION_BATCH_ID_INVALID');
+        }
+        if (isset($annotations['memory_commit_status']) && !is_string($annotations['memory_commit_status'])) {
+            throw new InvalidArgumentException('PROCEDURE_RESULT_ANNOTATION_STATUS_INVALID');
+        }
+        if (isset($annotations['memory_imported_count'])
+            && (!is_int($annotations['memory_imported_count']) || $annotations['memory_imported_count'] < 0)) {
+            throw new InvalidArgumentException('PROCEDURE_RESULT_ANNOTATION_COUNT_INVALID');
+        }
+        if (isset($annotations['memory_proposals_sha256'])
+            && (!is_string($annotations['memory_proposals_sha256'])
+                || preg_match('/^[a-f0-9]{64}$/D', $annotations['memory_proposals_sha256']) !== 1)) {
+            throw new InvalidArgumentException('PROCEDURE_RESULT_ANNOTATION_PROPOSAL_HASH_INVALID');
+        }
+
+        $matches = [];
+        foreach ($this->current['procedure_results'] as $index => $record) {
+            if (($record['procedure_id'] ?? null) === $procedureId
+                && ($record['state_version_before'] ?? null) === $invocationStateVersion
+                && ($record['output_sha256'] ?? null) === $outputSha256) {
+                $matches[] = $index;
+            }
+        }
+        if (count($matches) !== 1) {
+            return false;
+        }
+        $index = $matches[0];
+        foreach ($annotations as $key => $value) {
+            if (array_key_exists($key, $this->current['procedure_results'][$index])) {
+                throw new InvalidArgumentException('PROCEDURE_RESULT_ANNOTATION_ALREADY_SET:' . $key);
+            }
+            $this->current['procedure_results'][$index][$key] = $value;
+        }
+        $this->version++;
+        $this->current['procedure_results'][$index]['state_version_after'] = $this->version;
+        return true;
+    }
+
     /** @param array<string,mixed> $candidate */
     public function appendKnowledgeCandidate(array $candidate): void
     {
