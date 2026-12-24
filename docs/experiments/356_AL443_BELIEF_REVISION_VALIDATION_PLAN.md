@@ -118,3 +118,8 @@ Each run records scenario ID, fixture IDs/hashes, cognitive identity, baseline s
 
 ## Verdicts
 PASS, FAIL, BLOCKED, INDETERMINATE, PARTIAL, NOT_APPLICABLE, NOT_STARTED. All scenarios start NOT_STARTED.
+
+
+## Supplementary diagnostic localization and correction assurance scenarios
+
+The 64 cross-owner scenarios DLCA-001…DLCA-064 are maintained in [EXP-443-DLCA](443_AL443_DIAGNOSTIC_LOCALIZATION_VALIDATION_PLAN.md). They test the composition of detection opportunity, first-observed divergence, competing diagnoses, causal/dependency evidence, identifiability, affected-footprint closure and correction/verification boundaries. They supplement T356-001…096; all DLCA scenarios remain NOT_STARTED.
