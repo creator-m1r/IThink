@@ -95,4 +95,4 @@ try { WorkingStateRecoveryEvidenceReconciler::reconcile($checkpoint, $history, $
 catch (InvalidArgumentException) { $badInput = true; }
 al655Check($badInput, 'non-positive revision rejected');
 
-echo "AL-655 Working State recovery evidence reconciler: PASS (16 assertions)\n";
+echo "AL-655 Working State recovery evidence reconciler: PASS (18 assertions)\n";
