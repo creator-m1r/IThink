@@ -126,6 +126,10 @@ Before retention or reuse, check purpose, privacy, licensing, confidentiality, r
 
 Canonical promotion is an explicit governance event. The learner may recommend, but cannot approve itself. The owner/reviewer decision is versioned and auditable. AL-575 authorization remains independent of skill acquisition, confidence, utility or learning success.
 
+## AL508-CSEA interface — evidence for learned composite skills
+
+AL-588 remains the canonical learning lifecycle and promotion authority. For a candidate skill that composes existing skills, AL-588 supplies immutable candidate/approved skill versions, learning lineage, evaluation and governance receipts to AL-508 CSEA. The resulting composite evidence dossier returns to AL-588 as an assessment input; it cannot promote the candidate, change a skill version, update memory or execute the composite task. Component and composite retention, transfer and regression evidence remain separately reported.
+
 ## 11. Forty procedures AL588.01–AL588.40
 
 ### AL588.01 — Learning scope and task-family definition
