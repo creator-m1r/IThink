@@ -6641,6 +6641,12 @@
         "evaluatedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "ownerDispositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OwnerDispositionReceipt"
+          }
         }
       },
       "additionalProperties": false
