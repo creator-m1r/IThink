@@ -83,7 +83,7 @@ AL-150 не создаёт вторую библиотеку операций, g
 
 Отсутствие receipt не заменяется успешным соседним этапом. Структурная валидность документа не доказывает корректность операции; корректность операции не доказывает достаточность набора примитивов; успешный поиск не доказывает полноту; независимая проверка кандидата не даёт разрешения на действие.
 
-## 5. Шестнадцать процедур AL-150
+## 5. Семнадцать процедур AL-150
 
 ### AL150.01 — Pin the synthesis episode and immutable task contract
 
@@ -291,7 +291,7 @@ AL-150 не создаёт вторую библиотеку операций, g
 
 ## 6. Нормативные инварианты
 
-Определено **112 инвариантов в восьми группах**.
+Определено **96 инвариантов в восьми группах**.
 
 - **AL150-INV-001 (scope-and-identity):** Every synthesis episode has an immutable identity and task-contract revision.
 - **AL150-INV-002 (scope-and-identity):** The target predicate is explicit or the episode remains unformalized.
@@ -498,7 +498,7 @@ Refinement обязан сохранить исходную задачу и ис
 
 Companion plan: `docs/experiments/150_AL150_ALGORITHM_SYNTHESIS_LIFECYCLE_VALIDATION_PLAN.md`.
 
-**80 prospective scenarios SLC-001…SLC-080**, all `NOT_STARTED`. Они покрывают восемь групп: scope/identity, primitive evidence, specification/grammar, search/heuristics, verification/counterexamples, refinement/termination, generalization/provenance, governance/closure.
+**64 prospective scenarios SLC-001…SLC-064**, all `NOT_STARTED`. Они покрывают восемь групп: scope/identity, primitive evidence, specification/grammar, search/heuristics, verification/counterexamples, refinement/termination, generalization/provenance, governance/closure.
 
 ## 13. Research basis and limits
 
