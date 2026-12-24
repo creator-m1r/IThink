@@ -334,9 +334,16 @@ Every scenario must pin repository identity, commit SHA, tree SHA, source paths,
 - **Evidence:** source snapshot manifest, clause digests, requirement binding set, owner/delegation receipts, policy decision, trace assessment and independent review.
 - **Status:** NOT_STARTED.
 
+
+### NTRV-053 — Source authority is a partial order, not invented total rank
+- **Action:** submit a sourceHierarchy that linearly ranks sources where the normative documents declare only scoped or partial precedence, or omit a precedence edge.
+- **Expected:** unsupported ordering is rejected; absent precedence remains NO_PRECEDENCE_DECLARED/UNRESOLVED and conflicting mandatory obligations remain CONFLICT.
+- **Evidence:** source clauses, SourceAuthorityRelation records, owner review and trace explanation.
+- **Status:** NOT_STARTED.
+
 ## 4. Acceptance criteria
 
-1. All 52 scenarios have unique IDs and complete reproducible fixture manifests.
+1. All 53 scenarios have unique IDs and complete reproducible fixture manifests.
 2. Source identity, status, authority and content integrity are separately checked.
 3. Every mandatory source clause in the declared scope is represented by stable requirement identity and owner.
 4. Every mandatory policy rule resolves to exact source requirements and source snapshots.
@@ -349,7 +356,7 @@ Every scenario must pin repository identity, commit SHA, tree SHA, source paths,
 
 ## 5. Execution status
 
-- Scenarios: 52 / 52 NOT_STARTED.
+- Scenarios: 53 / 53 NOT_STARTED.
 - Source parser: NOT_IMPLEMENTED.
 - Requirement extractor: NOT_IMPLEMENTED.
 - Semantic preservation checker: NOT_IMPLEMENTED.
