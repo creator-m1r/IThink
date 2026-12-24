@@ -403,6 +403,7 @@ final class UnifiedMindRuntime
                 'state_version_after' => $this->workingState->version(),
             ]);
 
+            $batchId = null;
             if ($result->memoryProposals !== [] && $this->memoryGateway->hasMemory()) {
                 $batchEnvelope = [
                     'format' => 'cognitive-result-batch/1',
@@ -481,6 +482,17 @@ final class UnifiedMindRuntime
                 $commit = $this->memoryGateway->commitProposals($result);
             }
             $memoryCommits[] = ['procedure_id' => $procedure->id(), 'commit' => $commit];
+            if (is_string($batchId)) {
+                $this->workingState->addTrace([
+                    'seq' => count($this->workingState->snapshot()['trace']) + 1,
+                    'type' => 'MEMORY_RESULT_BATCH_JOURNALED',
+                    'cycle' => $cycle,
+                    'procedure_id' => $procedure->id(),
+                    'batch_id' => $batchId,
+                    'journal_status' => $commit['status'],
+                    'state_version' => $this->workingState->version(),
+                ]);
+            }
             if ($commit['proposals_total'] > 0) {
                 if (!$this->memoryGateway->hasMemory()) {
                     $this->workingState->addLimitation('Long-term memory persistence is unavailable; candidate proposals remain in the cycle report only.');

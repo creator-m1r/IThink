@@ -207,8 +207,8 @@ final class UnifiedMemoryGateway
         });
     }
 
-    /** Owner-visible pending enumeration; read-only and never replays. @return list<array<string,mixed>> */
-    public function listPreparedResultBatches(int $limit = 100): array
+    /** Owner-visible journal enumeration; read-only and never replays. @return list<array<string,mixed>> */
+    public function listResultBatchJournals(int $limit = 100): array
     {
         if ($this->memory === null) {
             return [];
@@ -218,27 +218,41 @@ final class UnifiedMemoryGateway
         }
         $versions = $this->memory->listRecordVersionsByType('cognitive_result_batch_journal', self::NAMESPACE, 1000);
         $ids = array_values(array_unique(array_column($versions, 'record_id')));
-        $pending = [];
+        $journals = [];
         foreach ($ids as $id) {
             $record = $this->memory->getRecord((string) $id);
-            if ($record === null || !is_array($record['content'] ?? null)
-                || ($record['content']['journal_status'] ?? null) !== 'PREPARED') {
+            if ($record === null || !is_array($record['content'] ?? null)) {
                 continue;
             }
             $content = $record['content'];
-            if (!is_array($content['envelope'] ?? null)
+            if (($content['format'] ?? null) !== 'cognitive-result-batch-journal/1'
+                || !is_array($content['envelope'] ?? null)
                 || !hash_equals((string) ($content['envelope_sha256'] ?? ''), UnifiedCanonical::sha256($content['envelope']))) {
                 throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_JOURNAL_INTEGRITY_FAILURE');
             }
-            $pending[] = ['batch_id' => (string) $id, 'current_version' => (int) $record['current_version'],
-                'envelope_sha256' => (string) ($record['content']['envelope_sha256'] ?? ''),
-                'envelope' => $record['content']['envelope'] ?? [],
-                'attempt_failures' => $record['content']['attempt_failures'] ?? []];
-            if (count($pending) >= $limit) {
+            $journals[] = [
+                'batch_id' => (string) $id,
+                'journal_status' => (string) ($content['journal_status'] ?? 'UNKNOWN'),
+                'current_version' => (int) $record['current_version'],
+                'envelope_sha256' => (string) $content['envelope_sha256'],
+                'envelope' => $content['envelope'],
+                'attempt_failures' => $content['attempt_failures'] ?? [],
+                'receipt' => $content['receipt'] ?? null,
+            ];
+            if (count($journals) >= $limit) {
                 break;
             }
         }
-        return $pending;
+        return $journals;
+    }
+
+    /** Pending-only projection; this method never replays or commits. @return list<array<string,mixed>> */
+    public function listPreparedResultBatches(int $limit = 100): array
+    {
+        return array_values(array_filter(
+            $this->listResultBatchJournals($limit),
+            static fn (array $journal): bool => $journal['journal_status'] === 'PREPARED'
+        ));
     }
 
     /** @param list<array<string,mixed>> $proposals @return array<string,mixed> */

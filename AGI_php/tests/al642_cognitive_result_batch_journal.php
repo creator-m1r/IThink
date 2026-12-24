@@ -62,6 +62,9 @@ $receipt = $gateway->commitPreparedResultBatch($batchId);
 al642Check($receipt['status'] === 'COMPLETED' && $receipt['imported_count'] === 1, 'candidate and committed receipt are written together');
 al642Check($memory->getRecord('al642-valid-candidate-0001') !== null, 'candidate exists after transaction commit');
 al642Check($gateway->listPreparedResultBatches() === [], 'committed batch disappears from pending enumeration');
+$allJournals = $gateway->listResultBatchJournals();
+al642Check(count($allJournals) === 1 && $allJournals[0]['journal_status'] === 'COMMITTED',
+    'committed receipt remains discoverable for Working State reconciliation');
 al642Check($gateway->commitPreparedResultBatch($batchId)['status'] === 'UNCHANGED', 'repeated commit returns durable receipt without duplicate writes');
 al642Check((int) $pdo->query("SELECT COUNT(*) FROM memory_records WHERE record_id='al642-valid-candidate-0001'")->fetchColumn() === 1, 'idempotent commit creates exactly one candidate');
 
@@ -100,4 +103,4 @@ $pendingAfterFailure = array_values(array_filter($gateway->listPreparedResultBat
 al642Check(count($pendingAfterFailure) === 1 && count($pendingAfterFailure[0]['attempt_failures']) === 1,
     'failed batch remains discoverable with failure history');
 
-echo "AL-642 cognitive result batch journal: PASS (14 assertions)\n";
+echo "AL-642 cognitive result batch journal: PASS (15 assertions)\n";
