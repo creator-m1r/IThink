@@ -102,8 +102,12 @@ final class CognitiveResultBatchReconciler
                 $findings[] = ['code' => 'BATCH_JOURNAL_STATE_UNKNOWN', 'severity' => 'BLOCKING', 'batch_id' => $batchId];
             } else {
                 $receipt = $journal['receipt'] ?? null;
+                $checkpointCommitStatus = $record['memory_commit_status'] ?? null;
+                $receiptStatus = $receipt['status'] ?? null;
+                $statusMatches = $checkpointCommitStatus === $receiptStatus
+                    || ($checkpointCommitStatus === 'UNCHANGED' && $receiptStatus === 'COMPLETED');
                 if (!is_array($receipt)
-                    || ($record['memory_commit_status'] ?? null) !== ($receipt['status'] ?? null)
+                    || !$statusMatches
                     || ($record['memory_imported_count'] ?? null) !== ($receipt['imported_count'] ?? null)) {
                     $findings[] = ['code' => 'COMMITTED_RECEIPT_CHECKPOINT_OUTCOME_MISMATCH', 'severity' => 'BLOCKING', 'batch_id' => $batchId];
                 }

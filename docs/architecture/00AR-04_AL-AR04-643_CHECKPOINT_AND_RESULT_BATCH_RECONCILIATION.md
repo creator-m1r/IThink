@@ -32,7 +32,7 @@ CognitiveResultBatchReconciler::inspect(checkpoint, journals) is a deterministic
 3. Restrict comparisons to the checkpoint's system identity and current cycle. Historical journals from other cycles are not misclassified as missing current-cycle data.
 4. For every checkpoint procedure result with a memory_batch_id, require one current-cycle journal with that ID.
 5. Compare procedure identity, output digest, proposal digest and recomputed output digest.
-6. For COMMITTED journals, compare the durable receipt status and imported count with the checkpoint annotation.
+6. For COMMITTED journals, compare the durable receipt status and imported count with the checkpoint annotation. The idempotent replay status UNCHANGED is compatible with an original durable COMPLETED receipt when imported counts agree.
 7. Surface PREPARED journals and unreferenced current-cycle journals for owner review.
 8. Sort findings deterministically and return a report with explicit non-capabilities.
 
@@ -80,4 +80,4 @@ CONSISTENT means only that the inspected checkpoint and supplied current-cycle j
 
 ## 8. Validation status
 
-The test file contains fifteen assertions and is registered in the standalone PHP runner. Execution status remains NOT_STARTED until run against the repository's PHP runtime and canonical autoloader. GitHub Actions are intentionally not used.
+The test file contains sixteen assertions and is registered in the standalone PHP runner. Execution status remains NOT_STARTED until run against the repository's PHP runtime and canonical autoloader. GitHub Actions are intentionally not used.

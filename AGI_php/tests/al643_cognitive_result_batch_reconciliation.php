@@ -46,6 +46,15 @@ $journal = [
 $reconciler = new CognitiveResultBatchReconciler();
 $consistent = $reconciler->inspect($checkpoint, [$journal]);
 al643Check($consistent['status'] === 'CONSISTENT', 'matching committed receipt and checkpoint annotation reconcile');
+
+$replayedCheckpoint = $checkpoint;
+$replayedCheckpoint['procedure_results'][0]['memory_commit_status'] = 'UNCHANGED';
+$replayedPayload = $replayedCheckpoint;
+unset($replayedPayload['state_sha256']);
+$replayedCheckpoint['state_sha256'] = UnifiedCanonical::sha256($replayedPayload);
+al643Check($reconciler->inspect($replayedCheckpoint, [$journal])['status'] === 'CONSISTENT',
+    'idempotent commit replay status UNCHANGED agrees with original durable COMPLETED receipt');
+
 al643Check($consistent['mutation_performed'] === false && $consistent['replay_performed'] === false
     && $consistent['authorization_granted'] === false, 'inspection has no mutation, replay or authorization capability');
 
@@ -123,4 +132,4 @@ try {
 }
 al643Check($mutationRejected, 'result annotation rejects fields outside its explicit metadata allowlist');
 
-echo "AL-643 cognitive result batch reconciliation: PASS (15 assertions)\n";
+echo "AL-643 cognitive result batch reconciliation: PASS (16 assertions)\n";
