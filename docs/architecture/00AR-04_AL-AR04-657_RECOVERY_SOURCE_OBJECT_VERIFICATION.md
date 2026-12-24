@@ -33,7 +33,7 @@ Even when every object is retrieved and every digest matches, `recovery_readines
 
 ## Validation
 
-21 standalone assertions cover successful exact retrieval, per-failure classification, wrong revision and identity, corrupted bytes, missing receipts, thrown reader exceptions, altered closure reports, altered inventories, incomplete upstream coverage and no-authority invariants.
+23 standalone assertions cover successful exact retrieval, per-failure classification, wrong revision and identity, corrupted bytes, missing receipts, thrown reader exceptions, altered closure reports, altered inventories, incomplete upstream coverage and no-authority invariants.
 
 Authored but not executed:
 - `php -l src/Memory/RecoverySourceObjectReader.php`
