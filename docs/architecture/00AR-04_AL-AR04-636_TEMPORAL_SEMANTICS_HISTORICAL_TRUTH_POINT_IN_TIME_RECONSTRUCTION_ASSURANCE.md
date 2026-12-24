@@ -250,3 +250,10 @@ No runtime integration, database migration, schema change, temporal query engine
 ## 8. Research and standards basis
 
 Research 228 provides bounded research support for interval semantics, provenance chronology, bitemporal history and evidence-based belief revision. Existing Research 188/200 and AL-443/521/600 remain canonical broader references; this stage does not replace them.
+
+
+## 5.1. Temporal knowledge-use boundary assurance addendum
+
+[AL-636-TUB-001](00AR-04_AL-AR04-636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_ASSURANCE.md) extends AL636.05 and AL636.08 with a narrowly scoped, read-only cross-owner assessment of the distinction among world-validity, system-known state, task-context availability, operation-level consumption, output support and decision consumption. It consumes AL-600 reconstruction, AL-614 context envelopes, AL-615 RIB/RIM and IUR, AL-130 trace, AL-144 execution/value lineage, AL-607 span attribution and AL-613 trajectory references. It creates no replacement temporal model, reconstruction engine, context envelope, input-binding manifest, provenance graph, claim registry or decision authority.
+
+The companion EXP-636-TUB plan contains 64 prospective integration scenarios TUB-001…TUB-064, all NOT_STARTED. These supplement, but do not replace, the 32 core EXP-636 scenarios or the independent validation plans of AL-600/614/615/130/144/607/613.

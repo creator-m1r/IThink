@@ -1025,3 +1025,7 @@ README roadmap registration
 
 - [AL-130-COI-001 — Cross-owner cognitive provenance interoperability and reconstruction continuity](docs/architecture/00AR-04_AL-AR04-130_CROSS_OWNER_COGNITIVE_PROVENANCE_INTEROPERABILITY.md) — loss-aware read-only handoffs between trace/replay, computation, span attribution, evidence dependence, formal proof, claim trajectory, revision and decision owners.
 - [EXP-130-COI](docs/experiments/130_AL130_CROSS_OWNER_PROVENANCE_INTEROPERABILITY_VALIDATION_PLAN.md) — 80 prospective cross-owner provenance scenarios COI-001…COI-080, all NOT_STARTED.
+
+
+- [AL-636-TUB-001 — Temporal knowledge-use boundary and historical input-consumption assurance](docs/architecture/00AR-04_AL-AR04-636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_ASSURANCE.md) — read-only integration assurance distinguishing world validity, system-known state, context availability, actual operation consumption, output support and decision use without duplicating AL-600/614/615/130/144/607/613.
+- [EXP-636-TUB](docs/experiments/636_AL636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_VALIDATION_PLAN.md) — 64 prospective cross-owner temporal-use scenarios TUB-001…TUB-064, all NOT_STARTED.
