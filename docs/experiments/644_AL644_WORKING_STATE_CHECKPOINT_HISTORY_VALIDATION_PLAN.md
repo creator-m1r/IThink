@@ -3,6 +3,8 @@
 **Status:** planned; execution not started.  
 **Invariant:** ITHINK_NO_SIMPLIFICATION=TRUE. Keep Memory Core content integrity, Working State payload integrity and predecessor-chain integrity as separate checks.
 
+**Implemented fixture count:** 18 assertions in `tests/al644_working_state_checkpoint_history.php`.
+
 1. Complete three-revision valid chain => VERIFIED_COMPLETE.
 2. Verify exact Memory Core content hash independently of state hash.
 3. Verify canonical state hash independently of Memory Core content hash.

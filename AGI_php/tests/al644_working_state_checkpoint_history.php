@@ -138,4 +138,4 @@ al644Check($noMemoryVerifier['authorization_granted'] === false
     && $noMemoryVerifier['recovery_point_selected'] === false,
     'verification cannot authorize recovery or select a restore point');
 
-echo "AL-644 working-state checkpoint history verification: PASS (15 assertions)\\n";
+echo "AL-644 working-state checkpoint history verification: PASS (18 assertions)\n";

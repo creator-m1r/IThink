@@ -99,4 +99,4 @@ The API does not write, restore, replay, repair, choose a recovery point, or aut
 
 ## 9. Validation state
 
-The standalone test contains fifteen assertions. It is registered in `tests/run.php`. Execution has not been claimed; run PHP lint and the isolated test in a compatible local PHP runtime. Do not use GitHub Actions for intermediate validation.
+The standalone test contains eighteen assertions. It is registered in `tests/run.php`. Execution has not been claimed; run PHP lint and the isolated test in a compatible local PHP runtime. Do not use GitHub Actions for intermediate validation.
