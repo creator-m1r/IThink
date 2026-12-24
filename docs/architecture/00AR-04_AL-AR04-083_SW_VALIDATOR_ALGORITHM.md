@@ -294,6 +294,7 @@ Output: BuildAndReleaseEvidenceReceipt.
 6. Preserve old records as historical facts; append invalidation/supersession events through canonical AL-083 history.
 7. Re-evaluate only nodes whose exact inputs remain unchanged and whose policy explicitly permits reuse. Historical decisions retain their original source snapshot and are never silently rewritten.
 8. Require source watermarks and causal closure; incomparable snapshots produce CONFLICT/UNKNOWN.
+9. A parser, tokenizer, OCR engine, extraction rule set, terminology dictionary or semantic evaluator change invalidates every dependent candidate, ARU, preservation assessment and trace decision unless an owner-approved compatibility proof establishes exact reuse.
 9. Prevent time-of-check/time-of-use drift by comparing the frozen context with the final snapshot immediately before emitting the receipt.
 10. If the context moved, mark the run STALE and restart; do not patch the old receipt in place.
 
