@@ -76,7 +76,7 @@ The initial source inventory is pinned to the PR #417 head snapshot, commit:
 
 \`a322a5c7d277504e9a7bc37e6397f8092ef86480\`.
 
-| Source ID | Canonical path | Source blob SHA | Authority class | Initial status |
+| Source ID | Canonical path | Source blob SHA | Frozen source tree SHA | Authority class | Initial status |
 |---|---|---|---|---|
 | SRC-CONST-001 | \`docs/architecture/00_UNIFIED_MIND_ARCHITECTURE_CONSTITUTION.md\` | \`c720196ff3a0077e88aba8c31c65c64986b87e87\` | CONSTITUTIONAL | normative architecture specification, v1.0 |
 | SRC-AGENTS-001 | \`AGENTS.md\` | \`7edb8cf90a1bb8f62268f3174305d489ab811003\` | REPOSITORY_ROOT_GOVERNANCE | normative root document |
@@ -85,7 +85,7 @@ The initial source inventory is pinned to the PR #417 head snapshot, commit:
 | SRC-SW-001 | \`docs/architecture/00AR-04_AL-AR04-083_SW_SOFTWARE_ARTIFACT_CHANGE_CONTROL_PROFILE.md\` | \`91c0fa1aaba81c710635cb7737b63dba7a6cfd83\` | SPECIALIZED_OWNER_PROFILE | L1 / PROPOSED / OWNER_REVIEW_REQUIRED |
 | SRC-POL-001 | \`docs/architecture/00AR-04_AL-AR04-083_SW_POLICY_MODEL_AND_TRANSITION_GOVERNANCE.md\` | \`a59a230eab9efe0528960322a802d2151cc372dd\` | POLICY_PROJECTION | L1 / PROPOSED / OWNER_REVIEW_REQUIRED |
 
-Blob SHA is the repository's immutable Git object identifier, not a claim that the source has been cryptographically signed or independently authenticated. A later source revision creates a new source snapshot and new bindings; it must not overwrite this historical inventory.
+The frozen source tree SHA is `fdd1b7864af85092692024a6c8d318a06b0be434` for commit `a322a5c7d277504e9a7bc37e6397f8092ef86480`. Blob SHA is the repository's immutable Git object identifier, not a claim that the source has been cryptographically signed or independently authenticated. The canonical source-manifest digest and clause-level content digests have not yet been computed; no PolicyBundleRecord instance has been created. The table is a documentary inventory, not a cryptographically attested bundle. A later source revision creates a new source snapshot and new bindings; it must not overwrite this historical inventory.
 
 The source snapshot itself must include repository identity, commit SHA, tree SHA, path, blob SHA, file mode, source status/version, retrieval time semantics and digest algorithm. A branch name alone is not a source identity.
 
