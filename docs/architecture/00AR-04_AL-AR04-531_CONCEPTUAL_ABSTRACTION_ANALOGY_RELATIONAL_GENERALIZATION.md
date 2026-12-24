@@ -282,3 +282,7 @@ Structure-Mapping Theory рассматривает аналогию как ст
 ## 16. Зрелость и запрет упрощения
 
 AL-531 — L1 спецификация. Реализация, выполнение сценариев и практическая компетентность не заявляются. Все определения, контрпримеры, ограничения, provenance, uncertainty, negative cases и условия применимости должны сохраняться. Объединение документов не является основанием удалять детали.
+
+## AL-151 interface — abstraction transfer versus operational refinement
+
+AL-531 remains the owner of conceptual abstraction, analogy, relational generalization and transfer admissibility. AL-151 consumes exact AL-531 abstraction/transfer receipts but distinguishes structural or cross-domain transfer evidence from the stronger claim that a concrete implementation refines an abstract operation's semantics. Transfer success does not prove implementation equivalence; a refinement proof in one domain does not establish transfer to another.
