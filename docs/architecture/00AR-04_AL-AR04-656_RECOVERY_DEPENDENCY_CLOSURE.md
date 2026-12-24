@@ -32,7 +32,7 @@ Cycles are not automatically declared impossible in every storage model; they ar
 
 ## Validation
 
-Standalone test: 21 assertions cover transitive closure, exclusion of unrelated nodes, deterministic topological order, cycles, exact version binding, missing endpoints and roots, duplicate/contradictory nodes and edges, incomplete upstream coverage and no-authority guarantees.
+Standalone test: 23 assertions cover transitive closure, exclusion of unrelated nodes, deterministic topological order, cycles, exact version binding, missing endpoints and roots, duplicate/contradictory nodes and edges, incomplete upstream coverage and no-authority guarantees.
 
 Commands authored, not executed:
 - `php -l src/Memory/RecoveryDependencyClosureVerifier.php`
