@@ -500,7 +500,7 @@ AL-151 только собирает read-only assurance dossier и exact-versio
 
 Companion: `docs/experiments/151_AL151_ABSTRACT_OPERATION_REFINEMENT_VALIDATION_PLAN.md`.
 
-**64 prospective scenarios AOR-001…AOR-064**, all `NOT_STARTED`, across eight groups: identity/purpose, signature/domain, abstraction correspondence, semantics/effects, formal guarantees, laws/composition, realization/transfer, counterexamples/utility, governance/lineage.
+**72 prospective scenarios AOR-001…AOR-072**, all `NOT_STARTED`, across eight groups: identity/purpose, signature/domain, abstraction correspondence, semantics/effects, formal guarantees, laws/composition, realization/transfer, counterexamples/utility, governance/lineage.
 
 ## 13. Research basis and limits
 
