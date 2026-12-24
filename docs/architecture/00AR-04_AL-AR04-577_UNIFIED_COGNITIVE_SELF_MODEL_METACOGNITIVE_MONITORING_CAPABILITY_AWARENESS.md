@@ -288,6 +288,10 @@ Proposed states: UNIMPLEMENTED, UNASSESSED, EVIDENCE_INSUFFICIENT, DEMONSTRATED_
 - **AL-569:** receives evidence-linked metacognitive concerns and alternative hypotheses.
 - **AL-567:** owns canonical memory consolidation and associated approval workflow.
 
+## AL508-CSEA interface — composite capability evidence
+
+AL-577.30 remains the canonical procedure for capability composition awareness in the unified self-model. When the proposed capability is a composition of multiple skills, AL-577 consumes the AL-508 CSEA dossier with exact component versions, topology, handoff compatibility, unresolved assumptions, end-to-end evaluation and regression evidence. A CSEA assessment is not a self-model write, mastery declaration or authorization. The self-model changes only through the existing AL-577 owner-governed lifecycle.
+
 ## 10. Acceptance criteria
 
 A conforming implementation must demonstrate versioned capability claims; evidence-bounded self-description; explicit unknown/partial/disputed states; task-specific confidence; separate calibration and resolution; uncertainty decomposition; monitoring cue validation; error warning evaluation; knowledge freshness and drift detection; capability dependency checks; traceable strategy selection; abstention and clarification; privacy and access governance; owner-approved self-model revision; and regression evaluation after relevant changes.
