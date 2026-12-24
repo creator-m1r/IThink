@@ -1135,7 +1135,7 @@ These invariants inspect actual consumption and handoffs across canonical planni
 
 ## 22. Reasoning causal attribution closure projections
 
-The supplementary AL631-CRCA-001 profile defines 84 normative invariants across eight groups and 18 read-only projections. These projections are assessment-local compositions of AL-615, AL-144, AL-130, AL-636-TUB, AL-607, AL-613, AL-631 and AL-637 owner records; they do not create new canonical stores.
+The supplementary AL631-CRCA-001 profile defines 108 normative invariants across nine groups and 18 read-only projections. These projections are assessment-local compositions of AL-615, AL-144, AL-130, AL-636-TUB, AL-607, AL-613, AL-631 and AL-637 owner records; they do not create new canonical stores.
 
 - **PROJ-631-CRCA-001: CausalAttributionTargetManifest.**
 - **PROJ-631-CRCA-002: AtomicOutputClauseInventory.**
@@ -1156,4 +1156,4 @@ The supplementary AL631-CRCA-001 profile defines 84 normative invariants across 
 - **PROJ-631-CRCA-017: OwnerGapAndUnresolvedFrontier.**
 - **PROJ-631-CRCA-018: CausalReasoningAttributionClosure.**
 
-The 84 invariants are specified in `docs/architecture/00AR-04_AL-AR04-631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_CLOSURE.md`; the 72 prospective scenarios CRCA-001…CRCA-072 are in `docs/experiments/631_AL631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_VALIDATION_PLAN.md`, all NOT_STARTED.
+The 108 invariants are specified in `docs/architecture/00AR-04_AL-AR04-631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_CLOSURE.md`; the 72 prospective scenarios CRCA-001…CRCA-072 are in `docs/experiments/631_AL631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_VALIDATION_PLAN.md`, all NOT_STARTED.
