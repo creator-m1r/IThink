@@ -141,8 +141,12 @@ final class DependencyInventoryConsistencyAuditor
         if (!is_array($declaredMissing) || !array_is_list($declaredMissing)) {
             $structural[] = ['code' => 'DECLARED_MISSING_DOMAIN_LIST_INVALID'];
         } else {
+            $registeredSet = is_array($registered) && array_is_list($registered)
+                ? array_fill_keys(array_filter($registered, 'is_string'), true)
+                : [];
             foreach (DependencyInventoryProviderCoordinator::REQUIRED_DOMAINS as $domain) {
-                if (in_array($domain, $declaredMissing, true) !== !isset($byDomain[$domain])) {
+                $providerWasNotInstalled = !isset($registeredSet[$domain]);
+                if (in_array($domain, $declaredMissing, true) !== $providerWasNotInstalled) {
                     $structural[] = ['code' => 'DECLARED_MISSING_DOMAIN_SET_MISMATCH', 'domain' => $domain];
                 }
             }

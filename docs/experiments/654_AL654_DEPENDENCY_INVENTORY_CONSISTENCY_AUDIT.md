@@ -13,7 +13,7 @@
 - A structurally coherent inventory is not called recoverable.
 - No restoration, replay, execution or write path is introduced.
 - Deterministic audit digest allows byte-stable comparison of repeated audits.
-- 31 standalone assertions authored.
+- 32 standalone assertions authored.
 - GitHub Actions intentionally not invoked.
 
 Runtime commands not executed:

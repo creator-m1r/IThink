@@ -23,7 +23,7 @@ Given a collection and an independently supplied expected revision number:
 9. Require boolean enumeration and coverage flags. False enumeration or coverage is an explicit incompleteness finding, not silently coerced to true.
 10. Require `mutation_performed=false`; require snapshot consistency metadata.
 11. Surface unresolved records and provider findings as incompleteness. Malformed optional finding collections are structural errors.
-12. Compare returned receipt domains with the coordinator's required six-domain contract and the declared registered/missing sets.
+12. Compare returned receipt domains with the coordinator's required six-domain contract. Distinguish a provider that was not installed (declared in `missing_domains`) from an installed provider that failed to return a receipt; the latter is an operational incompleteness, not a malformed missing-domain declaration.
 13. Reject a coordinator `collection_complete=true` claim whenever independent findings show a missing, partial, unresolved or structurally invalid source.
 14. Emit a deterministic audit digest over the full audit body and the source collection digest.
 
@@ -46,7 +46,7 @@ Therefore `recovery_readiness` is always `NOT_ESTABLISHED_BY_INVENTORY_AUDIT`, `
 
 ## Validation
 
-Standalone test: 31 assertions covering coherent-but-incomplete receipts, missing domain, revision mismatch, digest mismatch, duplicate domains, mutation flags, unresolved records, partial enumeration, unsupported complete claims and invalid input.
+Standalone test: 32 assertions covering coherent-but-incomplete receipts, missing domain, revision mismatch, digest mismatch, duplicate domains, mutation flags, unresolved records, partial enumeration, unsupported complete claims and invalid input.
 
 Commands authored, not executed:
 - `php -l src/Memory/DependencyInventoryConsistencyAuditor.php`

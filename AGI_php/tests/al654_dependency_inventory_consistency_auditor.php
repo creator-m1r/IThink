@@ -62,6 +62,11 @@ $missingAudit = DependencyInventoryConsistencyAuditor::audit($missing, 77);
 al654Check($missingAudit['structurally_valid'] === true, 'missing domain is incompleteness, not malformed evidence');
 al654Check($missingAudit['status'] === 'CONSISTENT_BUT_INCOMPLETE', 'missing required domain blocks completeness');
 al654Check(count(array_filter($missingAudit['incompleteness_findings'], static fn($f) => ($f['code'] ?? '') === 'REQUIRED_DOMAIN_RECEIPT_MISSING')) === 1, 'missing domain reported explicitly');
+$registeredWithoutReceipt = $makeCollection($domains);
+array_pop($registeredWithoutReceipt['receipts']);
+$registeredWithoutReceiptAudit = DependencyInventoryConsistencyAuditor::audit($registeredWithoutReceipt, 77);
+al654Check($registeredWithoutReceiptAudit['structurally_valid'] === true, 'registered provider without a receipt is an operational incompleteness, not a malformed missing-domain declaration');
+al654Check(in_array('REGISTERED_PROVIDER_DID_NOT_RETURN_RECEIPT', array_column($registeredWithoutReceiptAudit['incompleteness_findings'], 'code'), true), 'registered provider execution failure is reported separately from not-installed provider');
 $revisionMismatch = $makeCollection($domains);
 $revisionMismatch['receipts'][0]['source_revision_no'] = 76;
 $revisionAudit = DependencyInventoryConsistencyAuditor::audit($revisionMismatch, 77);
@@ -109,4 +114,4 @@ $invalidRevision = false;
 try { DependencyInventoryConsistencyAuditor::audit($full, 0); } catch (InvalidArgumentException) { $invalidRevision = true; }
 al654Check($invalidRevision, 'non-positive expected revision rejected');
 
-echo "AL-654 Dependency inventory consistency auditor: PASS (31 assertions)\n";
+echo "AL-654 Dependency inventory consistency auditor: PASS (32 assertions)\n";
