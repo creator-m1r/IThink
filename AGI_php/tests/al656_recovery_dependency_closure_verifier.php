@@ -78,4 +78,4 @@ $badRoots = false;
 try { RecoveryDependencyClosureVerifier::verify($inventory, ['']); } catch (InvalidArgumentException) { $badRoots = true; }
 al656Check($badRoots, 'blank root identifier is rejected');
 
-echo "AL-656 Recovery dependency closure verifier: PASS (21 assertions)\n";
+echo "AL-656 Recovery dependency closure verifier: PASS (23 assertions)\n";
