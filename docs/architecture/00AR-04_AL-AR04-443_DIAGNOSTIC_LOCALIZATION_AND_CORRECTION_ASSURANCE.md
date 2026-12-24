@@ -265,7 +265,7 @@ No missing owner field may be reconstructed from narrative text or a current mut
 
 ## 7. Normative invariants
 
-This profile defines **96 normative invariants across eight groups**.
+This profile defines **108 normative invariants across nine groups**.
 
 - **DLCA-INV-001 (target-and-scope):** Every diagnostic case pins exact failed expectation, observed symptom, operation, context, branch, environment and source revisions.
 - **DLCA-INV-002 (target-and-scope):** Task identity never substitutes for the exact failed transition or operation identity.
