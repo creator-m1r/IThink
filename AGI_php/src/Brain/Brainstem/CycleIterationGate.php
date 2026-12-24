@@ -14,6 +14,13 @@ use InvalidArgumentException;
  */
 final class CycleIterationGate
 {
+    private const ACTIVE_STATES = [
+        'CREATED', 'INTAKE', 'QUALIFICATION', 'ATTENTION', 'CONTEXT_READY',
+        'INTERPRETATION', 'KNOWLEDGE_RETRIEVAL', 'HYPOTHESIS_FORMATION',
+        'REASONING', 'VERIFICATION', 'DECISION_GATE', 'ACTION_OR_RESPONSE',
+        'OUTCOME_RECONCILIATION', 'LEARNING_REVIEW', 'RESEARCH_REQUIRED',
+        'INTERRUPTED', 'SUSPENDED', 'DEGRADED', 'PARTIAL',
+    ];
     /**
      * @param array<string,mixed> $cycle
      * @param array<string,mixed> $signals
@@ -52,6 +59,10 @@ final class CycleIterationGate
         }
         if ($cycle['lifecycle_state'] === 'BLOCKED') {
             return $finish('BLOCKED', 'CYCLE_BLOCKED_BY_CANONICAL_OWNER', $iteration);
+        }
+        if (!in_array($cycle['lifecycle_state'], self::ACTIVE_STATES, true) &&
+            $cycle['lifecycle_state'] !== 'WAITING_FOR_INPUT') {
+            return $finish('INVALID_INPUT', 'CYCLE_LIFECYCLE_STATE_UNSUPPORTED', $iteration);
         }
         if (($signals['completion_criteria_satisfied'] ?? false) === true) {
             return $finish('CLOSE_COMPLETE', 'COMPLETION_CRITERIA_SATISFIED', $iteration);

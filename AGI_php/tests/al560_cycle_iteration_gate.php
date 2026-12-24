@@ -92,4 +92,8 @@ $blocked = $cycle;
 $blocked['lifecycle_state'] = 'BLOCKED';
 al560IterationCheck($gate->decide($blocked, $signals, $estimate)['status'] === 'BLOCKED', 'canonical owner block is preserved');
 
-echo "AL560.30 iteration gate: PASS (16 assertions)\n";
+$unknownLifecycle = $cycle;
+$unknownLifecycle['lifecycle_state'] = 'UNREGISTERED_STATE';
+al560IterationCheck($gate->decide($unknownLifecycle, $signals, $estimate)['status'] === 'INVALID_INPUT', 'unknown lifecycle state is not treated as active');
+
+echo "AL560.30 iteration gate: PASS (17 assertions)\n";

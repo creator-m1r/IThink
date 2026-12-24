@@ -48,6 +48,17 @@ struct IterationDecision {
     bool may_perform_external_effects{};
 };
 
+bool known_active_state(const std::string& state) {
+    static const std::vector<std::string> active{
+        "CREATED", "INTAKE", "QUALIFICATION", "ATTENTION", "CONTEXT_READY",
+        "INTERPRETATION", "KNOWLEDGE_RETRIEVAL", "HYPOTHESIS_FORMATION",
+        "REASONING", "VERIFICATION", "DECISION_GATE", "ACTION_OR_RESPONSE",
+        "OUTCOME_RECONCILIATION", "LEARNING_REVIEW", "RESEARCH_REQUIRED",
+        "INTERRUPTED", "SUSPENDED", "DEGRADED", "PARTIAL"
+    };
+    return std::find(active.begin(), active.end(), state) != active.end();
+}
+
 bool blank(const std::string& value) {
     return value.empty() || std::all_of(value.begin(), value.end(), [](unsigned char ch) {
         return std::isspace(ch) != 0;
@@ -82,6 +93,10 @@ IterationDecision decide_iteration(const Cycle& cycle,
     }
     if (cycle.lifecycle_state == "WAITING_FOR_INPUT") {
         return finish(IterationStatus::Wait, "CYCLE_WAITING_FOR_REQUIRED_INPUT", cycle.iteration);
+    }
+    if (!known_active_state(cycle.lifecycle_state)) {
+        return finish(IterationStatus::InvalidInput,
+                      "CYCLE_LIFECYCLE_STATE_UNSUPPORTED", cycle.iteration);
     }
     if (cycle.iteration >= cycle.maximum_iterations) {
         return finish(IterationStatus::IterationLimitReached, "MAXIMUM_ITERATIONS_REACHED", cycle.iteration);

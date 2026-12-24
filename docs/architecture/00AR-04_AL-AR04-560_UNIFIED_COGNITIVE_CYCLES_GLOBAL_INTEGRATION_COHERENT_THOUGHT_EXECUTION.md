@@ -221,7 +221,7 @@ AL-045 remains the canonical metareasoning strategy/compute allocation owner. AL
 
 ### 16.2 Ordered decision procedure
 
-1. Validate non-empty cycle identity and lifecycle state; validate integer iteration bounds, requiring 1 ≤ iteration ≤ maximum_iterations.
+1. Validate non-empty cycle identity and lifecycle state; validate integer iteration bounds, requiring 1 ≤ iteration ≤ maximum_iterations. Accept only the explicit active lifecycle states enumerated in the implementation plus WAITING_FOR_INPUT, BLOCKED and terminal states; an unknown state returns INVALID_INPUT rather than being treated as active.
 2. Reject malformed non-null event identities rather than treating whitespace or malformed values as new evidence.
 3. If the cycle is COMPLETE, FAILED or CANCELLED, return CYCLE_TERMINAL; do not reopen it.
 4. If a canonical owner has marked the cycle BLOCKED, preserve BLOCKED and route the cause to that owner.

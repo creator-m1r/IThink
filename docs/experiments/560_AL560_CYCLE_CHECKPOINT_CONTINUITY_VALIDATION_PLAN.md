@@ -78,3 +78,5 @@ For each executed scenario record: scenario ID, source revision, language/runtim
 | EXP560-032 | Iteration exceeds maximum bound | INVALID_INPUT | NOT_STARTED |
 | EXP560-033 | Canonical owner has blocked the cycle | BLOCKED | NOT_STARTED |
 | EXP560-034 | Any result is inspected for dispatch or external side effects | Both permissions remain false | NOT_STARTED |
+
+| EXP560-035 | Unregistered lifecycle state | INVALID_INPUT | NOT_STARTED |
