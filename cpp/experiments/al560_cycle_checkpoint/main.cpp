@@ -105,7 +105,14 @@ ResumeAssessment assess_resume(const Checkpoint& checkpoint,
         !all_non_empty(checkpoint.pending_operation_ids) ||
         !all_non_empty(checkpoint.provenance_refs) ||
         std::any_of(checkpoint.policy_versions.begin(), checkpoint.policy_versions.end(),
-            [](const auto& entry) { return entry.first.empty() || entry.second.empty(); }) ||
+            [](const auto& entry) {
+                const auto blank = [](const std::string& value) {
+                    return value.empty() || std::all_of(value.begin(), value.end(), [](unsigned char ch) {
+                        return std::isspace(ch) != 0;
+                    });
+                };
+                return blank(entry.first) || blank(entry.second);
+            }) ||
         !is_hex_digest(checkpoint.payload_digest) ||
         !is_hex_digest(checkpoint.checkpoint_digest) ||
         (!checkpoint.previous_checkpoint_digest.empty() &&
