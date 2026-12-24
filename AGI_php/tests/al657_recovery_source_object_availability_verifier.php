@@ -42,7 +42,7 @@ function al657Closure(array $inventory, array $ids): array
 function al657Available(array $node, string $bytes): array
 {
     return ['status' => 'AVAILABLE', 'object_id' => $node['id'],
-        'revision_no' => $node['created_revision_no'], 'payload_bytes' => $bytes,
+        'provenance_revision_no' => $node['created_revision_no'], 'payload_bytes' => $bytes,
         'read_receipt' => 'fixture-read:' . $node['id']];
 }
 $a = al657Node('A', 'alpha'); $b = al657Node('B', 'beta');
@@ -64,7 +64,7 @@ al657Check($dr['counts']['access_denied'] === 1, 'access denial remains distinct
 $transient = new AL657FixtureReader(['A' => ['status' => 'TRANSIENT_ERROR'], 'B' => al657Available($b, 'beta')]);
 $tr = RecoverySourceObjectAvailabilityVerifier::verify($inventory, $closure, $transient);
 al657Check($tr['counts']['transient_or_source_unavailable'] === 1, 'transient read failure remains distinct');
-$wrongRevision = al657Available($a, 'alpha'); $wrongRevision['revision_no'] = 2;
+$wrongRevision = al657Available($a, 'alpha'); $wrongRevision['provenance_revision_no'] = 2;
 $revisionReader = new AL657FixtureReader(['A' => $wrongRevision, 'B' => al657Available($b, 'beta')]);
 $rr = RecoverySourceObjectAvailabilityVerifier::verify($inventory, $closure, $revisionReader);
 al657Check($rr['counts']['identity_or_revision_mismatch'] === 1, 'newer revision is not substituted for exact revision');
