@@ -59,6 +59,7 @@ final class CrossDomainSnapshotProtocol
         foreach ($missing as $domain) $findings[] = ['code' => 'SNAPSHOT_PARTICIPANT_NOT_CONFIGURED', 'domain' => $domain];
 
         $prepared = [];
+        $acquiredTokens = [];
         $receipts = [];
         $verification = [];
         $released = [];
@@ -72,6 +73,7 @@ final class CrossDomainSnapshotProtocol
                         $findings[] = ['code' => 'SNAPSHOT_PREPARE_DESCRIPTOR_INVALID', 'domain' => $domain];
                         continue;
                     }
+                    $acquiredTokens[$domain] = ['participant' => $byDomain[$domain], 'token' => $descriptor['token']];
                     $guarantee = $descriptor['snapshot_guarantee'] ?? null;
                     if (!is_string($guarantee) || !in_array($guarantee, self::GUARANTEES, true)) {
                         $findings[] = ['code' => 'SNAPSHOT_GUARANTEE_INVALID', 'domain' => $domain];
@@ -104,7 +106,7 @@ final class CrossDomainSnapshotProtocol
                 foreach (DependencyInventoryProviderCoordinator::REQUIRED_DOMAINS as $domain) {
                     try {
                         $receipt = $prepared[$domain]['participant']->readSnapshot($prepared[$domain]['token'], $limit);
-                        if (!self::validReceipt($receipt, $domain, $checkpointRevisionNo)) {
+                        if (!self::validReceipt($receipt, $domain, $checkpointRevisionNo, $prepared[$domain]['guarantee'], $prepared[$domain]['global_snapshot_id'])) {
                             $findings[] = ['code' => 'SNAPSHOT_READ_RECEIPT_INVALID', 'domain' => $domain];
                             continue;
                         }
@@ -121,7 +123,9 @@ final class CrossDomainSnapshotProtocol
                             $check = $prepared[$domain]['participant']->verifySnapshot($prepared[$domain]['token']);
                             $valid = is_array($check)
                                 && ($check['unchanged'] ?? null) === true
-                                && ($check['source_revision_no'] ?? null) === $checkpointRevisionNo;
+                                && ($check['source_revision_no'] ?? null) === $checkpointRevisionNo
+                                && ($prepared[$domain]['guarantee'] !== 'GLOBAL_ATOMIC_SNAPSHOT'
+                                    || ($check['global_snapshot_id'] ?? null) === $prepared[$domain]['global_snapshot_id']);
                             if (!$valid) {
                                 $findings[] = ['code' => 'SNAPSHOT_FENCE_CHANGED_OR_UNVERIFIED', 'domain' => $domain];
                             }
@@ -139,9 +143,9 @@ final class CrossDomainSnapshotProtocol
             }
         } finally {
             // Release every acquired fence even if a later participant failed.
-            foreach (array_reverse(array_keys($prepared)) as $domain) {
+            foreach (array_reverse(array_keys($acquiredTokens)) as $domain) {
                 try {
-                    $prepared[$domain]['participant']->releaseSnapshot($prepared[$domain]['token']);
+                    $acquiredTokens[$domain]['participant']->releaseSnapshot($acquiredTokens[$domain]['token']);
                     $released[$domain] = true;
                 } catch (Throwable $error) {
                     $findings[] = ['code' => 'SNAPSHOT_RELEASE_FAILED', 'domain' => $domain, 'error_class' => get_class($error)];
@@ -203,13 +207,16 @@ final class CrossDomainSnapshotProtocol
         return $body;
     }
 
-    private static function validReceipt(mixed $receipt, string $domain, int $revision): bool
+    private static function validReceipt(mixed $receipt, string $domain, int $revision, string $guarantee, mixed $globalSnapshotId): bool
     {
         if (!is_array($receipt) || ($receipt['domain'] ?? null) !== $domain
             || ($receipt['source_revision_no'] ?? null) !== $revision
             || ($receipt['enumeration_complete'] ?? null) !== true
             || ($receipt['coverage_complete'] ?? null) !== true
-            || ($receipt['mutation_performed'] ?? null) !== false) {
+            || ($receipt['mutation_performed'] ?? null) !== false
+            || ($receipt['snapshot_guarantee'] ?? null) !== $guarantee
+            || ($guarantee === 'GLOBAL_ATOMIC_SNAPSHOT'
+                && ($receipt['global_snapshot_id'] ?? null) !== $globalSnapshotId)) {
             return false;
         }
         foreach (['snapshot_id', 'evidence_ref'] as $field) {
