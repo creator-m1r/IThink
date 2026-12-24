@@ -880,3 +880,11 @@
 - **Purpose:** Verify exact equality semantics for older and fabricated future state versions.
 - **Expected:** both older and future versions return `WORKING_STATE_VERSION_MISMATCH`; no greater-than-or-equal admission.
 - **Evidence:** invocation/current version pairs and gate decisions.
+
+
+### EXP-560-125
+
+- **Status:** NOT_STARTED
+- **Purpose:** Return a result with a different goal identity while runtime identity, cycle and state version match.
+- **Expected:** `GOAL_ID_MISMATCH`; no output integration and no memory proposal commit.
+- **Evidence:** invocation goal ID, canonical Working State goal ID, quarantine report and memory readback.
