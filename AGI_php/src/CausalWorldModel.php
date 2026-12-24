@@ -244,4 +244,45 @@ final class CausalWorldModel
         $this->forecastRecords[$id] = $f;
         return $id;
     }
+
+    /**
+     * Deterministic read-only projection of registered world-model records.
+     * Collection insertion order is retained; no temporal or causal order is inferred.
+     *
+     * @return array<string,list<array<string,mixed>>>
+     */
+    public function inventorySnapshot(): array
+    {
+        return [
+            'entities' => self::serializeRecords($this->entities),
+            'state_snapshots' => self::serializeRecords($this->stateSnapshots),
+            'state_variables' => self::serializeRecords($this->stateVariables),
+            'process_models' => self::serializeRecords($this->processModels),
+            'event_records' => self::serializeRecords($this->eventRecords),
+            'causal_relations' => self::serializeRecords($this->causalRelations),
+            'constraints' => self::serializeRecords($this->constraints),
+            'observation_models' => self::serializeRecords($this->observationModels),
+            'counterfactual_scenarios' => self::serializeRecords($this->counterfactualScenarios),
+            'forecast_records' => self::serializeRecords($this->forecastRecords),
+        ];
+    }
+
+    /** @param array<string,object> $records
+     *  @return list<array<string,mixed>>
+     */
+    private static function serializeRecords(array $records): array
+    {
+        $result = [];
+        foreach ($records as $record) {
+            if (!method_exists($record, 'toArray')) {
+                throw new LogicException('CAUSAL_WORLD_MODEL_RECORD_SERIALIZER_MISSING');
+            }
+            $serialized = $record->toArray();
+            if (!is_array($serialized)) {
+                throw new LogicException('CAUSAL_WORLD_MODEL_RECORD_SERIALIZER_INVALID');
+            }
+            $result[] = $serialized;
+        }
+        return $result;
+    }
 }

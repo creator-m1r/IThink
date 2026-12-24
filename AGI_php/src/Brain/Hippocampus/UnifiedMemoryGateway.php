@@ -20,6 +20,9 @@ use IThink\AgiPhp\Brain\Thalamus\ProcedureRegistry;
 use IThink\AgiPhp\Memory\GoalStackInventoryProvider;
 use IThink\AgiPhp\Memory\ProcedureRegistryInventoryProvider;
 use IThink\AgiPhp\GoalStack;
+use IThink\AgiPhp\CausalWorldModel;
+use IThink\AgiPhp\ExecutionTraceRecorder;
+use IThink\AgiPhp\Memory\CausalTraceInventoryProvider;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
 use InvalidArgumentException;
 
@@ -41,7 +44,9 @@ final class UnifiedMemoryGateway
         private readonly ?MemoryRepository $memory,
         private readonly ?KnowledgeDependencyRepository $knowledgeDependencies = null,
         private readonly ?ProcedureRegistry $procedureRegistry = null,
-        private readonly ?GoalStack $goalStack = null
+        private readonly ?GoalStack $goalStack = null,
+        private readonly ?CausalWorldModel $causalWorldModel = null,
+        private readonly array $executionTraces = []
     )
     {
     }
@@ -575,6 +580,9 @@ final class UnifiedMemoryGateway
         }
         if ($this->goalStack !== null) {
             $providers[] = new GoalStackInventoryProvider($this->goalStack);
+        }
+        if ($this->causalWorldModel !== null || $this->executionTraces !== []) {
+            $providers[] = new CausalTraceInventoryProvider($this->causalWorldModel, $this->executionTraces);
         }
         return (new DependencyInventoryProviderCoordinator($providers))->collect($sourceRevisionNo, $limit);
     }
