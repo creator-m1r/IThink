@@ -10,7 +10,7 @@
 - Current upstream builder strips those optional edge bindings; this is explicitly reported as incomplete rather than inferred.
 - Does not fetch payload bytes or independently prove their availability/integrity.
 - Reports no recovery readiness, restore authority, execution authority or replay permission.
-- 21 standalone assertions authored.
+- 23 standalone assertions authored.
 - GitHub Actions intentionally not invoked.
 
 Runtime commands not executed:
