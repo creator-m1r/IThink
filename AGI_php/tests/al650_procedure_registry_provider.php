@@ -59,4 +59,4 @@ $badLimit = false;
 try { $provider->provide(11, 10001); } catch (InvalidArgumentException) { $badLimit = true; }
 al650Check($badLimit, 'limit above hard maximum rejected');
 
-echo "AL-650 Procedure registry provider: PASS (20 assertions)\n";
+echo "AL-650 Procedure registry provider: PASS (19 assertions)\n";

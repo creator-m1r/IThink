@@ -34,7 +34,7 @@ The provider never calls `InternalProcedure::execute()`, never invokes a procedu
 
 ## Validation
 
-The standalone test contains 20 assertions for domain identity, count reconciliation, descriptor identity/version/capabilities, descriptor digest, no fabricated nodes/edges, explicit graph incompleteness, read-only behavior, empty registry semantics, coordinator registration and argument bounds.
+The standalone test contains 19 assertions for domain identity, count reconciliation, descriptor identity/version/capabilities, descriptor digest, no fabricated nodes/edges, explicit graph incompleteness, read-only behavior, empty registry semantics, coordinator registration and argument bounds.
 
 Local commands (not executed):
 - php -l src/Memory/ProcedureRegistryInventoryProvider.php
