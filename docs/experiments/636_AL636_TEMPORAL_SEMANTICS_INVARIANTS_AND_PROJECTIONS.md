@@ -145,4 +145,4 @@ The following 16 projections are defined by AL-636-TUB-001. They are read-only c
 - **PROJ-636-TUB-015: ReplayEligibilityForHistoricalUse.**
 - **PROJ-636-TUB-016: TemporalKnowledgeUseBoundaryAssessment.**
 
-The 84 TUB invariants are specified in `docs/architecture/00AR-04_AL-AR04-636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_ASSURANCE.md`. The 64 scenarios are specified in `docs/experiments/636_AL636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_VALIDATION_PLAN.md`; all remain NOT_STARTED.
+The 72 TUB invariants are specified in `docs/architecture/00AR-04_AL-AR04-636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_ASSURANCE.md`. The 64 scenarios are specified in `docs/experiments/636_AL636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_VALIDATION_PLAN.md`; all remain NOT_STARTED.
