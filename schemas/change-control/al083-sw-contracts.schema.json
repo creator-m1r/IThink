@@ -4149,7 +4149,19 @@
           }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "rawText"
+          ]
+        },
+        {
+          "required": [
+            "sourceTextRef"
+          ]
+        }
+      ]
     },
     "NormativeStructureNode": {
       "type": "object",
