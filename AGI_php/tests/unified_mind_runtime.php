@@ -80,6 +80,40 @@ $registry->register(new CallbackProcedure('test.memory_proposal', '1.0.0', [
     );
 }));
 
+$runtime = null;
+$registry->register(new CallbackProcedure('test.stale_context_result', '1.0.0', [
+    'title' => 'Stale context result fixture',
+    'domain' => 'test',
+], static function (InternalInvocation $invocation) use (&$runtime): InternalResult {
+    if (!$runtime instanceof UnifiedMindRuntime) {
+        throw new RuntimeException('Runtime fixture is not initialized.');
+    }
+    // Deterministically simulate a concurrent canonical state mutation while
+    // this procedure executes from its immutable invocation snapshot.
+    $runtime->workingState()->addOpenQuestion(
+        'fixture-concurrent-mutation',
+        'Concurrent mutation during procedure execution',
+        'AL-320 adversarial fixture'
+    );
+    return new InternalResult(
+        status: InternalResult::STATUS_COMPLETED,
+        summary: 'Stale-context fixture returned a candidate.',
+        output: ['candidate' => 'must-not-be-integrated'],
+        memoryProposals: [[
+            'record_id' => 'stale-result-candidate-0001',
+            'record_type' => 'fixture_candidate',
+            'logical_key' => 'stale-result-candidate',
+            'title' => 'Stale result candidate',
+            'status' => 'candidate',
+            'review_required' => true,
+            'content' => ['value' => 'must-not-be-imported'],
+        ]],
+        evidenceRefs: ['evidence:stale-fixture'],
+        limitations: ['Adversarial stale result fixture.'],
+        verificationStatus: 'NOT_VERIFIED'
+    );
+}));
+
 $runtime = new UnifiedMindRuntime([
     'system_id' => 'unified-test-system',
     'memoryRepository' => $memory,
@@ -195,6 +229,7 @@ $cycleOne = $runtime->runCycle([
         ['procedure_id' => 'knowledge.candidate_package_validate', 'input' => ['package' => $package]],
         ['procedure_id' => 'test.failing_procedure', 'input' => []],
         ['procedure_id' => 'missing.capability', 'input' => []],
+        ['procedure_id' => 'test.stale_context_result', 'input' => []],
     ],
 ]);
 
@@ -204,7 +239,7 @@ unifiedCheck($cycleOne['identity']['system_id'] === 'unified-test-system', 'Iden
 unifiedCheck($cycleOne['automatic_fact_promotion'] === false && $cycleOne['external_action_authorized'] === false, 'Runtime must not promote facts or authorize external action.');
 unifiedCheck($cycleOne['decision']['action'] === 'NO_EXTERNAL_ACTION', 'Cycle decision must stay non-executing.');
 unifiedCheck($cycleOne['attention']['active_ids'] === ['item-1', 'item-2'], 'Workspace attention must be bounded and deterministic.');
-unifiedCheck(count($cycleOne['procedures']) === 9, 'All requested procedures must be reported explicitly.');
+unifiedCheck(count($cycleOne['procedures']) === 10, 'All requested procedures must be reported explicitly.');
 
 $byId = [];
 foreach ($cycleOne['procedures'] as $procedureReport) {
@@ -221,6 +256,11 @@ unifiedCheck($byId['knowledge.sql_snapshot_stage']['memory_imported_count'] === 
 unifiedCheck($byId['knowledge.candidate_package_validate']['memory_imported_count'] === 1, 'Candidate package must stage one candidate proposal.');
 unifiedCheck($byId['test.failing_procedure']['status'] === 'FAILED', 'Procedure failure must be explicit and isolated.');
 unifiedCheck($byId['missing.capability']['status'] === 'NOT_REGISTERED', 'Missing capability must be recorded as a gap.');
+unifiedCheck($byId['test.stale_context_result']['status'] === 'STALE_CONTEXT_REJECTED', 'Stale procedure result must be quarantined.');
+unifiedCheck($byId['test.stale_context_result']['memory_commit_status'] === 'NOT_ATTEMPTED', 'Quarantined proposals must not be committed.');
+unifiedCheck($byId['test.stale_context_result']['memory_imported_count'] === 0, 'Quarantined proposals must not enter shared memory.');
+unifiedCheck(strlen($byId['test.stale_context_result']['quarantined_output_sha256']) === 64, 'Quarantined output digest must be retained.');
+unifiedCheck($byId['test.stale_context_result']['admission']['reason_code'] === 'WORKING_STATE_VERSION_MISMATCH', 'Stale result must report exact admission mismatch.');
 
 unifiedCheck($cycleOne['memory_commit_totals']['imported_count'] === 3, 'Three candidate records must commit through one memory gateway.');
 unifiedCheck($cycleOne['memory_commit_totals']['conflicted_count'] === 0, 'No conflicts expected on first cycle.');
@@ -231,7 +271,7 @@ unifiedCheck($cycleOne['working_state']['state_version'] > 0 && strlen($cycleOne
 unifiedCheck(count($cycleOne['open_questions']) >= 2, 'Failure and missing capability gaps must produce open questions.');
 unifiedCheck(count($cycleOne['limitations']) >= 2, 'Explicit procedure limitations must be preserved.');
 $traceTypes = array_column($cycleOne['trace'], 'type');
-foreach (['WORKSPACE_SELECTED', 'PROCEDURE_EXECUTED', 'PROCEDURE_FAILED', 'PROCEDURE_NOT_AVAILABLE', 'MEMORY_PROPOSALS_PROCESSED', 'CONFIDENCE_ASSESSED'] as $traceType) {
+foreach (['WORKSPACE_SELECTED', 'PROCEDURE_EXECUTED', 'PROCEDURE_FAILED', 'PROCEDURE_NOT_AVAILABLE', 'PROCEDURE_RESULT_QUARANTINED', 'MEMORY_PROPOSALS_PROCESSED', 'CONFIDENCE_ASSESSED'] as $traceType) {
     unifiedCheck(in_array($traceType, $traceTypes, true), 'Trace must contain event: ' . $traceType);
 }
 
