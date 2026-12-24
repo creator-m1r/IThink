@@ -674,3 +674,8 @@ AL-126 должен иметь детерминированный базовый
 ## 19. История изменений
 
 - **1.0 / 2026-12-15:** первичная подробная спецификация AL-AR04-126; определены 14 алгоритмов, 42 инварианта, 28 проектных сценариев, модель SearchNode/SearchEdge/SearchState, доказуемое и эвристическое отсечение, memoization, resource budgets, anytime-поиск, checkpoint и контроль полноты.
+
+
+## AL-150 interface — search completeness and lifecycle handoff
+
+AL-126 remains the canonical owner of search-space construction, proof-sound pruning, memoization, resource-bounded search and completeness reporting. AL-150 consumes its exact branch-disposition ledger and checks that proof-pruned, heuristically deferred, resource-unexpanded and interrupted branches remain distinct through downstream candidate and governance handoffs. AL-150 cannot change pruning decisions or turn an incomplete search into a complete one.
