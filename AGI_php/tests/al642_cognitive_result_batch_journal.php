@@ -98,9 +98,11 @@ al642Check($commitFailed, 'invalid later proposal aborts prepared batch commit')
 al642Check($memory->getRecord('al642-rollback-candidate-0001') === null, 'earlier candidate write rolls back');
 $failure = $gateway->recordResultBatchFailure($failedBatchId, InvalidArgumentException::class, 'Expected title validation failure.');
 al642Check($failure['status'] === 'PREPARED_WITH_FAILURE', 'failed attempt is recorded without changing the envelope');
-$pendingAfterFailure = array_values(array_filter($gateway->listPreparedResultBatches(),
+$pendingAfterFailure = array_values(array_filter($gateway->listPreparedResultBatches(1),
     static fn (array $item): bool => $item['batch_id'] === $failedBatchId));
 al642Check(count($pendingAfterFailure) === 1 && count($pendingAfterFailure[0]['attempt_failures']) === 1,
     'failed batch remains discoverable with failure history');
+$allAfterFailure = $gateway->listResultBatchJournals();
+al642Check(count($allAfterFailure) === 2, 'journal enumeration exposes both committed and pending receipts');
 
-echo "AL-642 cognitive result batch journal: PASS (15 assertions)\n";
+echo "AL-642 cognitive result batch journal: PASS (16 assertions)\n";
