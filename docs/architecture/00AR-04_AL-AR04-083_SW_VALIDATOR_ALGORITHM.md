@@ -158,7 +158,7 @@ Output: SourceAndArtifactBindingReceipt.
 
 ### Phase 4 — Requirement and architecture impact closure
 
-1. Resolve the canonical requirement and invariant references.
+1. Resolve the canonical requirement, invariant and NTR normative trace references.
 2. Map each requirement to artifact paths, review criteria, checks and intended release artifacts.
 3. Map each changed artifact back to one or more requirements or an explicit rationale.
 4. Identify direct, transitive and potential architecture dependencies.
@@ -168,8 +168,9 @@ Output: SourceAndArtifactBindingReceipt.
 8. Treat an absent owner response as UNKNOWN/BLOCKED, not as confirmation of no impact.
 9. Reject self-issued owner receipts where the issuer lacks authority for the affected domain.
 10. Do not merge conflicting domain assessments; create CONFLICT requiring the canonical owner to resolve.
+11. Preserve the source snapshot, clause identity, normalized requirement, owner and policy/gate mapping as distinct links; a requirement summary is not a source binding.
 
-Output: ImpactClosureReceipt.
+Output: ImpactClosureReceipt with RequirementTraceMap and exact normative source lineage.
 
 ### Phase 5 — Authorship, identity, and contribution provenance
 
@@ -206,6 +207,25 @@ For each required check:
 Output: VerificationAssessmentReceipt.
 
 ### Phase 7 — Policy evaluation, human decision and authority binding
+
+**Normative source traceability subphase**
+
+1. Resolve the exact source snapshot by repository identity, commit SHA, tree SHA and snapshot digest; branch names and mutable URLs are not sufficient.
+2. Resolve every NormativeSourceBinding to exact source path, blob SHA, content digest, source status, authority class and canonical owner.
+3. Verify that source status is supported by source metadata and authorized history; file existence, heading text or recency does not establish normative activation.
+4. Resolve every source clause anchor and compare its clause digest with the frozen source snapshot.
+5. Resolve every NormativeRequirementBinding; verify requirement ID/version, original source anchor, original text digest, semantic-preservation note, owner, scope, applicability and mapping status.
+6. Verify that every mandatory PolicyRule carries normativeRequirementIds and normativeSourceBindingIds and that all references resolve.
+7. For each applicable mandatory source requirement, verify a mapped rule or explicit owner-routed human-review obligation; unmapped mandatory requirements block eligibility.
+8. Compare rule effect, scope, required checks, exception/waiver semantics and authority against the source requirement; reject silent weakening, narrowing or widening.
+9. Resolve source-defined precedence and owner delegation. Do not invent precedence where sources are silent; unresolved mandatory conflicts remain CONFLICT.
+10. Verify that AGENTS no-simplification exceptions and CL Actions authorizations are backed by their own exact prior owner decisions; PolicyExceptionBinding alone is insufficient.
+11. Calculate the multidimensional coverage vector with denominators, exclusions, method and uncertainty; no scalar score can conceal a mandatory gap.
+12. Compare source snapshots with prior assessments; mark dependent decisions STALE when a source, clause, authority, requirement or precedence changes.
+13. Produce NormativeTraceAssessment with clause-level gaps, owner routing, coverage, source conflicts, stale dependencies and explanation graph.
+14. Bind its exact sourceSnapshotDigest into PolicyDecisionReceipt and ValidationAssessmentReceipt.
+
+If an applicable mandatory requirement is unmapped, unowned, stale or conflicted, the policy outcome cannot be ALLOW_ELIGIBILITY. If the source authority cannot be proven, return UNKNOWN/BLOCKED.
 
 **Policy evaluation subphase**
 
