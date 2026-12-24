@@ -48,6 +48,6 @@ No source domain is read by this auditor. No data is mutated. It does not select
 
 ## Validation
 
-Twenty-one standalone assertions cover revision alignment without a common snapshot, absent times, overlapping and disjoint intervals, invalid calendar timestamps, partial intervals, upstream report fingerprint tampering, collection binding mismatch, and authority boundaries.
+Twenty standalone assertions cover revision alignment without a common snapshot, absent times, overlapping and disjoint intervals, invalid calendar timestamps, partial intervals, upstream report fingerprint tampering, collection binding mismatch, and authority boundaries.
 
 PHP lint/runtime tests and GitHub Actions have not been executed.
