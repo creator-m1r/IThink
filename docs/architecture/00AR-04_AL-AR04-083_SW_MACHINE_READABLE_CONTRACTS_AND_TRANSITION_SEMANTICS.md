@@ -375,6 +375,8 @@ P4 change-specific;
 P5 advisory.
 Низший класс не может отменять высший. Конфликт mandatory правил одного класса даёт CONFLICT. Специфичность scope не повышает authority.
 
+Поле sourceHierarchy является набором явных SourceAuthorityRelation (PRECEDENCE_OVER, SUBORDINATE_TO, SAME_AUTHORITY_DOMAIN, DOMAIN_SPECIFIC, NO_PRECEDENCE_DECLARED, CONFLICTING_DECLARATIONS), а не отсортированным списком классов. Каждая relation ссылается на доказательства исходного источника, область действия и состояние разрешения. Отсутствие ребра не означает автоматически ни равенство, ни подчинение; неразрешённый конфликт даёт CONFLICT.
+
 PolicyBundleRecord lifecycle: DRAFT → OWNER_REVIEW → HUMAN_AUTHORIZED → SCHEDULED → ACTIVE → SUPERSEDED/REVOKED/EXPIRED/WITHDRAWN. Lifecycle является проекцией авторизованной append-only истории, а не произвольно редактируемым полем.
 
 ### 4.16. PolicyExceptionBinding
