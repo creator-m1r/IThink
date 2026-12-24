@@ -1,0 +1,92 @@
+<?php
+declare(strict_types=1);
+
+require_once dirname(__DIR__) . '/src/autoload.php';
+
+use IThink\AgiPhp\Brain\Brainstem\CognitiveResultBatchReconciler;
+use IThink\AgiPhp\Brain\Brainstem\UnifiedCanonical;
+use IThink\AgiPhp\Brain\Brainstem\UnifiedWorkingState;
+
+function al643Check(bool $condition, string $message): void
+{
+    if (!$condition) {
+        throw new RuntimeException('AL-643: ' . $message);
+    }
+}
+
+$state = new UnifiedWorkingState('system:al643');
+$state->startCycle(4, ['goal' => 'reconcile', 'goal_id' => 'goal:al643'], [], ['input' => 'fixture']);
+$invocationVersion = $state->version();
+$output = ['answer' => 'candidate'];
+$proposals = [['record_id' => 'al643-candidate-0001']];
+$outputHash = UnifiedCanonical::sha256($output);
+$proposalHash = UnifiedCanonical::sha256($proposals);
+$state->appendProcedureResult([
+    'procedure_id' => 'fixture.reconcile', 'state_version_before' => $invocationVersion,
+    'output' => $output, 'output_sha256' => $outputHash,
+    'memory_proposals' => $proposals, 'memory_proposals_sha256' => $proposalHash,
+]);
+$batchId = 'cognitive-result-batch-' . str_repeat('a', 40);
+al643Check($state->annotateProcedureResult('fixture.reconcile', $invocationVersion, $outputHash, [
+    'memory_batch_id' => $batchId, 'memory_commit_status' => 'COMPLETED',
+    'memory_imported_count' => 1, 'memory_proposals_sha256' => $proposalHash,
+]), 'exact invocation tuple annotates one admitted result');
+$checkpoint = $state->snapshot();
+$envelope = [
+    'format' => 'cognitive-result-batch/1', 'runtime_id' => 'system:al643', 'cycle' => 4,
+    'goal_id' => 'goal:al643', 'procedure_id' => 'fixture.reconcile',
+    'output_sha256' => $outputHash,
+    'result' => ['output' => $output, 'memory_proposals' => $proposals],
+];
+$journal = [
+    'batch_id' => $batchId, 'journal_status' => 'COMMITTED', 'current_version' => 2,
+    'envelope' => $envelope, 'envelope_sha256' => UnifiedCanonical::sha256($envelope),
+    'receipt' => ['status' => 'COMPLETED', 'imported_count' => 1],
+];
+$reconciler = new CognitiveResultBatchReconciler();
+$consistent = $reconciler->inspect($checkpoint, [$journal]);
+al643Check($consistent['status'] === 'CONSISTENT', 'matching committed receipt and checkpoint annotation reconcile');
+al643Check($consistent['mutation_performed'] === false && $consistent['replay_performed'] === false
+    && $consistent['authorization_granted'] === false, 'inspection has no mutation, replay or authorization capability');
+
+$prepared = $journal;
+$prepared['journal_status'] = 'PREPARED';
+$prepared['receipt'] = null;
+al643Check($reconciler->inspect($checkpoint, [$prepared])['status'] === 'OWNER_REVIEW_REQUIRED',
+    'prepared batch is surfaced for owner review without replay');
+
+$unreferenced = $journal;
+$unreferenced['batch_id'] = 'cognitive-result-batch-' . str_repeat('b', 40);
+al643Check($reconciler->inspect($checkpoint, [$unreferenced])['status'] === 'OWNER_REVIEW_REQUIRED',
+    'current-cycle journal without checkpoint reference is reported');
+
+$mismatch = $journal;
+$mismatch['envelope']['output_sha256'] = str_repeat('0', 64);
+$mismatch['envelope_sha256'] = UnifiedCanonical::sha256($mismatch['envelope']);
+al643Check($reconciler->inspect($checkpoint, [$mismatch])['status'] === 'BLOCKING_DISCREPANCY',
+    'matching journal digest cannot conceal output identity mismatch');
+
+$historic = $journal;
+$historic['envelope']['cycle'] = 3;
+$historic['envelope_sha256'] = UnifiedCanonical::sha256($historic['envelope']);
+al643Check($reconciler->inspect($checkpoint, [$historic])['status'] === 'BLOCKING_DISCREPANCY',
+    'checkpoint reference to a journal outside its cycle is reported missing');
+
+$corruptCheckpoint = $checkpoint;
+$corruptCheckpoint['state_version']++;
+al643Check($reconciler->inspect($corruptCheckpoint, [$journal])['status'] === 'INVALID_CHECKPOINT',
+    'checkpoint hash mismatch blocks reconciliation');
+
+$duplicate = $reconciler->inspect($checkpoint, [$journal, $journal]);
+al643Check($duplicate['status'] === 'BLOCKING_DISCREPANCY',
+    'duplicate batch identity is a blocking journal ambiguity');
+
+$mutationRejected = false;
+try {
+    $state->annotateProcedureResult('fixture.reconcile', $invocationVersion, $outputHash, ['arbitrary' => 'mutation']);
+} catch (InvalidArgumentException) {
+    $mutationRejected = true;
+}
+al643Check($mutationRejected, 'result annotation rejects fields outside its explicit metadata allowlist');
+
+echo "AL-643 cognitive result batch reconciliation: PASS (8 assertions)\n";
