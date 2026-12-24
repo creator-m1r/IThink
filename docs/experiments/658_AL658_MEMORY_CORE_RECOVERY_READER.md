@@ -7,6 +7,6 @@ AL-658 implements the first concrete AL-657 source adapter for `long_term_memory
 
 The full-record hash and dependency-payload hash are separate checks. A historical immutable revision is requested by its explicit version even when a newer revision exists. The adapter does not silently substitute the current version.
 
-The test fixture uses the repository's actual SQLite schema and creates two immutable revisions. 11 assertions are authored. PHP lint/tests and GitHub Actions were not run.
+The test fixture uses the repository's actual SQLite schema and creates two immutable revisions. 12 assertions are authored. PHP lint/tests and GitHub Actions were not run.
 
 This adapter covers only `long_term_memory`; no availability claim is made for the other five domains.
