@@ -452,6 +452,15 @@ SemanticPreservationAssessment сравнивает оригинал и прои
 
 RequirementExtractionAssessment фиксирует frozen source snapshot, parserSemanticsVersion, source bindings, source segments, structure nodes, parse alternatives, requirement candidates, atomic units, preservation assessments, coverageVector, unresolvedGaps, completenessOutcome и время. Это immutable assessment внутри существующей AL-083 evidence lineage; он не создаёт второй Change Registry и не является командой консолидации в AL-074.
 
+
+### 4.26. SemanticRoleBinding
+
+SemanticRoleBinding связывает участника пропозиции с семантической ролью, entity reference и точными sourceSegmentIds. resolutionState различает EXPLICIT, COREFERENCE_RESOLVED, ELLIPTICAL_INFERENCE, AMBIGUOUS и UNRESOLVED; provenanceKind отделяет SOURCE_EXPLICIT от SOURCE_IMPLICIT, OWNER_INTERPRETATION, MODEL_INFERENCE и UNKNOWN. Восстановленная по контексту роль не маскируется под явно записанную.
+
+### 4.27. DiscourseRelation
+
+DiscourseRelation фиксирует причинные, целевые, условные, контрастные, уступительные, последовательные, временные, речевые, эпистемические, определительные, кореферентные и групповые связи. Она сохраняет source spans, target refs, speaker, epistemic status, provenance kind и resolution state. Цитируемое мнение, гипотеза, пример или вывод модели не превращается автоматически в утверждение автора или нормативное требование.
+
 ## 5. Канонизация, digest и подпись
 
 ### 5.1. Разделение четырёх операций
@@ -538,6 +547,7 @@ JSON Schema проверяет форму и локальные ограниче
 - Every source block is represented by SourceTextSegment/NormativeStructureNode or an explicit unsupported/unclassified gap.
 - Every extracted segment preserves exact source locator, raw digest, extraction method/version and completeness state.
 - Every requirement candidate preserves modality, subject, predicate, target, condition, scope, logical operators, quantifiers, negation, numeric/temporal constraints, exceptions and context when present.
+- Entity/coreference roles, ellipsis, speaker attribution, epistemic status and inferred-versus-explicit provenance remain separately typed.
 - Every AtomicRequirementUnit retains parent identity, source spans, logical context and dependency edges; decomposition cannot weaken parent semantics.
 - Every requirement binding links a SemanticPreservationAssessment and RequirementExtractionAssessment.
 - Mandatory semantic omissions, distortions, invented obligations or unresolved critical dimensions prevent trace completeness.
@@ -723,6 +733,8 @@ Invalidation не удаляет исходное свидетельство. О
 - **INV-DATA-052:** semantic preservation is dimension-wise; scalar scores cannot override mandatory gaps.
 - **INV-DATA-053:** extraction assessment is immutable and bound to source/parser semantics versions.
 - **INV-DATA-054:** extraction alone cannot activate policy or consolidate knowledge.
+- **INV-DATA-055:** explicit, coreferential and inferred semantic roles are distinguishable.
+- **INV-DATA-056:** reported speech, examples, beliefs and model inferences cannot be silently promoted to source-asserted normative propositions.
 
 ## 12. Read-only projections
 
@@ -818,3 +830,7 @@ Invalidation не удаляет исходное свидетельство. О
 [AL083-SW-REQ-INTERPRETATION-001](00AR-04_AL-AR04-083_SW_REQUIREMENT_INTERPRETATION_AND_SEMANTIC_PRESERVATION.md) defines exact source segmentation, structural/context closure, normative candidate parsing, deontic/logical semantics, atomic decomposition, semantic-preservation assessment and omission detection. It is subordinate to AL083-SW-TRACE-001 and AL-083; it does not replace AL-624 safety ACO, AL-050 consolidation or AL-074 memory lifecycle.
 
 The schema adds six reusable nested definitions: SourceTextSegment, NormativeStructureNode, RequirementParseAlternative, AtomicRequirementUnit, SemanticPreservationAssessment and RequirementExtractionAssessment. The root record count remains 16; these definitions are not new root records or registries.
+
+## 21. Discourse semantics and semantic completeness
+
+The requirement interpretation profile additionally preserves semantic-role bindings, coreference, ellipsis, speaker attribution, epistemic status and causal/temporal discourse relations. It uses the D-643m semantic completeness research note as a design input for reversibility, canonical invariance and question-answer coverage; this research note does not become normative authority and does not replace deontic requirement review.
