@@ -343,6 +343,14 @@ This specification is based on the open PR #272 branch `al-ar04-507-outcome-attr
 
 No new runtime, SQL schema, self-model, skill registry, learner, confidence estimator, calibration engine, scheduler, agent identity, reward system or automatic model update is introduced. No external actions, physical operations, medical/engineering authorization, human or animal experiments, CI or GitHub Actions are claimed. No evidence of actual intelligence, consciousness, human-equivalent understanding or generalized competence is inferred from this specification.
 
+
+
+## AL508-CSEA-001 — Compositional Skill Evidence Assurance
+
+The supplementary [AL508-CSEA-001 profile](00AR-04_AL-AR04-508_COMPOSITIONAL_SKILL_EVIDENCE_ASSURANCE.md) defines a read-only evidence contract for determining whether exact, individually assessed skill versions compose into a demonstrated composite capability. It covers typed topology, producer-guarantee/consumer-assumption handoffs, precondition/postcondition and invariant continuity, resource/time/context compatibility, side effects and permissions, failure propagation, concurrency, end-to-end evaluation, retention, transfer and regression.
+
+This is not a second skill graph, competence registry, composition engine, contract algebra or scheduler. AL-577.30 remains canonical for self-model capability composition awareness; AL-588 retains the learning lifecycle and governed promotion; AL-630 retains formal cross-owner contract composition semantics; AL-570/575/586/641 retain executive, permission/action and recovery authority. The companion [EXP-508-CSEA](../experiments/508_AL508_COMPOSITIONAL_SKILL_EVIDENCE_VALIDATION_PLAN.md) defines 81 prospective scenarios CSEA-001…CSEA-081, all NOT_STARTED.
+
 **End of AL-AR04-508.**
 
 
