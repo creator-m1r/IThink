@@ -417,7 +417,7 @@ The following projections may be derived from append-only evidence history; none
 
 The source authority and requirement lineage is specified by [AL083-SW-TRACE-001](00AR-04_AL-AR04-083_SW_NORMATIVE_SOURCE_AND_REQUIREMENT_TRACEABILITY.md). The canonical chain is source snapshot → clause → requirement → canonical owner → policy rule → transition gate → evidence/check → validation result → human/owner decision → AL-083 ChangeRecord.
 
-The initial source set pins Constitution, AGENTS.md, CL, AL-AR04-083, AL083-SW and this policy profile to immutable repository objects. The source set is a documented initial scope, not a claim that every paragraph has already been extracted or independently verified.
+The initial source set pins Constitution, AGENTS.md, CL, AL-AR04-083, AL083-SW and this policy profile to immutable repository objects. Source hierarchy is a set of scoped authority relations, not a total rank list; missing precedence edges remain unresolved until source evidence or canonical owner review establishes them. The source set is a documented initial scope, not a claim that every paragraph has already been extracted or independently verified.
 
 Policy bundle requirements:
 - sourceSnapshotCommitSha, sourceSnapshotTreeSha and sourceSnapshotDigest;
