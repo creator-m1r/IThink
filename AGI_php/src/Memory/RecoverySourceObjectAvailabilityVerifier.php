@@ -130,11 +130,11 @@ final class RecoverySourceObjectAvailabilityVerifier
                     continue;
                 }
                 if (($read['object_id'] ?? null) !== $id
-                    || ($read['revision_no'] ?? null) !== $node['created_revision_no']) {
+                    || ($read['provenance_revision_no'] ?? null) !== $node['created_revision_no']) {
                     $results[$id] = [
                         'node_id' => $id,
                         'status' => 'SOURCE_IDENTITY_OR_REVISION_MISMATCH',
-                        'availability' => 'WRONG_OBJECT_OR_REVISION',
+                        'availability' => 'WRONG_OBJECT_IDENTITY_OR_PROVENANCE_REVISION',
                         'integrity' => 'NOT_CHECKED',
                     ];
                     continue;
@@ -155,7 +155,7 @@ final class RecoverySourceObjectAvailabilityVerifier
                     'node_id' => $id,
                     'status' => !$integrityMatches ? 'CONTENT_DIGEST_MISMATCH'
                         : (!$receiptValid ? 'READ_RECEIPT_MISSING' : 'AVAILABLE_AND_HASH_MATCHED'),
-                    'availability' => 'EXACT_OBJECT_REVISION_RETRIEVED',
+                    'availability' => 'EXACT_OBJECT_IDENTITY_RETRIEVED',
                     'integrity' => $integrityMatches ? 'SHA256_MATCH' : 'SHA256_MISMATCH',
                     'actual_content_sha256' => $actualDigest,
                     'read_receipt_present' => $receiptValid,
