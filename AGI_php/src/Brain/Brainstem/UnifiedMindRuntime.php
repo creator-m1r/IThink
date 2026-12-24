@@ -429,10 +429,10 @@ final class UnifiedMindRuntime
                     $this->memoryGateway->prepareResultBatch($batchId, $batchEnvelope);
                     try {
                         $commit = $this->memoryGateway->commitPreparedResultBatch($batchId);
-                    } catch (\\Throwable $error) {
+                    } catch (\Throwable $error) {
                         try {
                             $this->memoryGateway->recordResultBatchFailure($batchId, $error::class, $error->getMessage());
-                        } catch (\\Throwable) {
+                        } catch (\Throwable) {
                             // Prepared envelope remains the recovery source.
                         }
                         $commit = [
@@ -458,7 +458,7 @@ final class UnifiedMindRuntime
                             'state_version' => $this->workingState->version(),
                         ]);
                     }
-                } catch (\\Throwable $error) {
+                } catch (\Throwable $error) {
                     $commit = [
                         'status' => 'JOURNAL_PREPARATION_FAILED', 'batch_id' => $batchId,
                         'proposals_total' => count($result->memoryProposals), 'imported_count' => 0,
