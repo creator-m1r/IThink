@@ -58,7 +58,7 @@ The gateway is a composition boundary, not a claim that six live adapters alread
 
 ## 7. Validation
 
-The standalone test contains 25 assertions for complete composition, edge direction, checkpoint binding, read-only invariants, missing/duplicate receipts, partial coverage, stale revision, enumeration mismatch, missing local metadata, checkpoint and record hash mismatch, dangling references, missing provenance, duplicate IDs, invalid domains, malformed node metadata, unsupported format and invalid revision.
+The standalone test contains 26 assertions for complete composition, edge direction, checkpoint binding, read-only invariants, missing/duplicate receipts, partial coverage, stale revision, enumeration mismatch, missing local metadata, checkpoint and record hash mismatch, dangling references, missing provenance, duplicate IDs, invalid domains, malformed node metadata, unsupported format and invalid revision.
 
 Local commands (not executed):
 - php -l src/Brain/Brainstem/WorkingStateDependencyInventoryBuilder.php
