@@ -513,3 +513,8 @@ These sources motivate the separation of generator/verifier, exact synthesis bou
 L1 documentary assurance only. No algorithm synthesis runtime, grammar interpreter, search engine, heuristic learner, solver, verifier, counterexample generator, checkpoint manager, candidate registry, learning engine, benchmark, SQL schema or deployed algorithm is implemented by this profile. No algorithm correctness, AGI capability or autonomous self-improvement is claimed.
 
 All 80 scenarios remain `NOT_STARTED`. No tests, CI, GitHub Actions, builds, database writes, migrations, runtime execution, simulations, interventions, owner API mutations, candidate promotion, memory/self-model writes, permissions, deployments or consequential actions are authorized by AL-150.
+
+
+## AL-151 interface — abstract-operation semantic refinement
+
+AL-150 remains the cross-stage owner of algorithm synthesis lifecycle continuity. AL-151 supplies a specialized semantic/refinement dossier for abstraction-derived operators: exact invariant source, signature, alpha/gamma correspondence, abstract transformer obligations, semantic laws, concrete realization receipts, transfer envelope and counterexamples. AL-150 consumes this dossier as one stage in synthesis lifecycle closure; AL-151 does not replace AL-150's end-to-end owner coordination.
