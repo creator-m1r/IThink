@@ -1005,3 +1005,7 @@ README roadmap registration
 
 - [AL083-SW-REASONING-ADMISSION-001 — допуск доказательств рассуждения и передача решений каноническим владельцам](docs/architecture/00AR-04_AL-AR04-083_SW_REASONING_EVIDENCE_ADMISSION_AND_OWNER_HANDOFF.md) — package-scoped handoff from semantic reasoning to canonical proof, claim, evidence, contradiction, revision, safety, memory and decision owners. No duplicate truth-maintenance, proof, dependency, evidence or memory subsystem is created.
 - [EXP-083-SW-REASONING-ADMISSION](docs/experiments/083_SW_REASONING_ADMISSION_VALIDATION_PLAN.md) — 80 prospective scenarios RA-001…RA-080, all NOT_STARTED; no tests or CI were run.
+
+
+- [AL083-SW-OWNER-INTERFACE-COMPATIBILITY-001 — проверка совместимости интерфейсов канонических владельцев знаний](docs/architecture/00AR-04_AL-AR04-083_SW_OWNER_INTERFACE_COMPATIBILITY.md) — directional compatibility of owner contracts, fields, semantics, provenance, scope, lifecycle, uncertainty, authority and transformations.
+- [EXP-083-SW-OWNER-INTERFACE-COMPATIBILITY](docs/experiments/083_SW_OWNER_INTERFACE_COMPATIBILITY_VALIDATION_PLAN.md) — 100 prospective scenarios OIC-001…OIC-100, all NOT_STARTED; no tests or CI were run.

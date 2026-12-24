@@ -512,3 +512,24 @@ The validator must verify that:
 COMPLETE_FOR_OWNER_HANDOFF means only that the required package-scoped handoffs are documented. It does not establish truth, approve the change, grant merge/release/migration/deployment permission, write memory, promote knowledge or authorize action. The result is linked to the existing ValidationAssessmentReceipt and AL-083 ChangeRecord; no new ledger or transition authority is created.
 
 The validator does not execute AL-186.54–.56 truth maintenance, AL-600 dependency coordination, AL-097 belief revision, AL-435 claim mutation or any receiving-owner workflow. Unresolved interfaces remain integration blockers. No runtime owner adapter is implemented.
+
+
+## 18. Canonical owner interface compatibility
+
+The validator consumes AL083-SW-OWNER-INTERFACE-COMPATIBILITY-001 as a package-scoped, read-only assessment. It requires exact producer/consumer owner identities, contract IDs/versions/revisions/digests, schema dialects, operations, direction, scope, field mappings, semantic owner evidence, provenance, time/unit bases, transformation dossiers, privacy/license restrictions and owner dispositions.
+
+The validator must:
+- distinguish structural schema validity from semantic compatibility and owner approval;
+- verify all mandatory interface surfaces and field mappings;
+- reject ambiguous mappings and implicit coercions;
+- preserve epistemic class, polarity, modality, actor, qualifiers, provenance and scope;
+- evaluate producer→consumer and consumer→producer directions independently;
+- preserve UNKNOWN, PARTIAL, NOT_RUN, BLOCKED, CONFLICT, STALE, timeout and abstention semantics;
+- require exact owner approval for semantic mappings, exceptions and transformations;
+- reject untrusted, expired, revoked or scope-mismatched authority;
+- ensure privacy, licensing, retention and safety obligations are not weakened;
+- invalidate dependent assessments on material contract/semantic/policy drift.
+
+COMPATIBLE_FOR_DECLARED_DIRECTION is limited to the exact contract revisions, operation, direction and scope assessed. It is not a global contract health verdict, merge approval, migration authorization, runtime permission, memory write or knowledge promotion. Results link to existing ValidationAssessmentReceipt and ChangeRecord lineage.
+
+The validator does not create a contract registry, semantic-equivalence authority, schema migration engine, dependency index or runtime adapter. Unresolved owner interfaces remain UNKNOWN/BLOCKED. No owner contract is modified.
