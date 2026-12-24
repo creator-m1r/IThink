@@ -390,9 +390,16 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED
 - **Evidence:** schema fixture, receipt digests and validator result.
 - **Status:** NOT_STARTED.
 
+
+### POL-062 — Source authority partial-order integrity
+- **Action:** provide an unsupported total ordering in PolicyBundleRecord.sourceHierarchy or omit a required source-evidence edge.
+- **Expected:** unsupported relation is rejected; missing precedence remains unresolved and mandatory conflict is not guessed away.
+- **Evidence:** SourceAuthorityRelation set, source clause references, conflict assessment and owner review.
+- **Status:** NOT_STARTED.
+
 ## 4. Acceptance criteria
 
-1. All 61 scenarios have unique IDs and independently reviewable evidence.
+1. All 62 scenarios have unique IDs and independently reviewable evidence.
 2. Policy bundle identity, lifecycle and exact digest are validated before rule evaluation.
 3. Condition AST, scope, rule references and transition matrix are semantically closed.
 4. Precedence and conflict handling are deterministic and never hide mandatory blockers.
@@ -405,7 +412,7 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED
 
 ## 5. Execution status
 
-- Scenarios: 61 / 61 NOT_STARTED.
+- Scenarios: 62 / 62 NOT_STARTED.
 - Policy engine selected: NO.
 - Policy evaluator implemented: NO.
 - Fixtures: NOT_CREATED.
