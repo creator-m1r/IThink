@@ -41,5 +41,5 @@ int main() {
     auto future=invocation; future.state_version=4;
     if(assess(future,current).reason!="WORKING_STATE_VERSION_MISMATCH") throw std::runtime_error("future state version admitted");
     if(current.state_version!=3 || current.cycle!=1) throw std::runtime_error("read-only gate mutated state");
-    std::cout<<"AL-320 result admission gate: PASS (7 assertions)\n";
+    std::cout<<"AL-320 result admission gate: PASS (8 assertions)\n";
 }
