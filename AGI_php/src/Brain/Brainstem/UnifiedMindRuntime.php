@@ -276,6 +276,53 @@ final class UnifiedMindRuntime
                 continue;
             }
 
+            $admission = (new CycleResultAdmissionGate())->assess($invocation, $this->workingState);
+            if ($admission['status'] !== 'ADMIT') {
+                $quarantinedOutputHash = UnifiedCanonical::sha256($result->output);
+                $record = [
+                    'procedure_id' => $procedure->id(),
+                    'version_requested' => $requestedVersion,
+                    'version_executed' => $procedure->version(),
+                    'status' => 'STALE_CONTEXT_REJECTED',
+                    'summary' => 'Procedure result was quarantined because its invocation context no longer matches the canonical Working State.',
+                    'output' => [],
+                    'quarantined_output_sha256' => $quarantinedOutputHash,
+                    'evidence_refs' => $result->evidenceRefs,
+                    'limitations' => array_values(array_unique(array_merge($result->limitations, [
+                        'Quarantined result is not integrated; its output digest and admission mismatch are retained for owner review.'
+                    ]))),
+                    'verification_status' => $result->verificationStatus,
+                    'warnings' => $result->warnings,
+                    'admission' => $admission,
+                    'state_version_before' => $stateVersionBefore,
+                    'memory_proposals_count' => count($result->memoryProposals),
+                    'memory_commit_status' => 'NOT_ATTEMPTED',
+                    'memory_imported_count' => 0,
+                ];
+                $this->workingState->appendProcedureResult($record);
+                $this->workingState->addOpenQuestion(
+                    'stale-procedure-result-' . $cycle . '-' . $index,
+                    'Procedure result requires reconciliation because its invocation context became stale: ' . $procedure->id(),
+                    $admission['reason_code']
+                );
+                $this->workingState->addLimitation('Stale procedure result quarantined: ' . $procedure->id() . ' (' . $admission['reason_code'] . ')');
+                $this->workingState->addTrace([
+                    'seq' => count($this->workingState->snapshot()['trace']) + 1,
+                    'type' => 'PROCEDURE_RESULT_QUARANTINED',
+                    'cycle' => $cycle,
+                    'procedure_id' => $procedure->id(),
+                    'version' => $procedure->version(),
+                    'reason_code' => $admission['reason_code'],
+                    'invocation_state_version' => $admission['invocation_state_version'],
+                    'current_state_version' => $admission['current_state_version'],
+                    'quarantined_output_sha256' => $quarantinedOutputHash,
+                    'memory_proposals_not_committed' => count($result->memoryProposals),
+                ]);
+                $record['state_version_after'] = $this->workingState->version();
+                $procedureReports[] = $record;
+                continue;
+            }
+
             $outputHash = UnifiedCanonical::sha256($result->output);
             $record = [
                 'procedure_id' => $procedure->id(),
