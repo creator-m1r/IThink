@@ -1033,3 +1033,7 @@ README roadmap registration
 
 - [AL631-CRCA-001 — Cognitive reasoning causal attribution and clause-level contribution closure](docs/architecture/00AR-04_AL-AR04-631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_CLOSURE.md) — cross-owner read-only closure from exact output clause and AL-615 actual input use through AL-144 computation causal slice, counterfactual limits and historical cutoff; no duplicate causal engine.
 - [EXP-631-CRCA](docs/experiments/631_AL631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_VALIDATION_PLAN.md) — 72 prospective causal-attribution composition scenarios CRCA-001…CRCA-072, all NOT_STARTED.
+
+
+- [AL443-DLCA-001 — Diagnostic localization and correction assurance](docs/architecture/00AR-04_AL-AR04-443_DIAGNOSTIC_LOCALIZATION_AND_CORRECTION_ASSURANCE.md) — 12 procedures, 108 invariants across nine groups, 18 read-only projections; evidence-bounded localization from detection and first observed divergence through competing diagnoses, causal identifiability, impact closure and governed correction handoff. No duplicate detector, diagnosis engine, revision operator or recovery controller.
+- [EXP-443-DLCA](docs/experiments/443_AL443_DIAGNOSTIC_LOCALIZATION_VALIDATION_PLAN.md) — 64 prospective scenarios DLCA-001…DLCA-064, all NOT_STARTED.
