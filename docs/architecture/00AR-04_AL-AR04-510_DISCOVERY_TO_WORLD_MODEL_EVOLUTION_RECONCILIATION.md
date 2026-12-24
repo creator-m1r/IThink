@@ -337,3 +337,8 @@ AL-510 remains owner of cross-representation semantic change coordination. AL-51
 ## AL-513 interface contract — cross-representation identity and invariance
 
 AL-510 remains owner of cross-representation semantic change coordination, owner routing and reconciliation dossier. AL-513 emits typed deltas for changed mappings, revisions, property correspondence, component configuration or invalidated equivalence scope. AL-510 coordinates canonical updates; AL-513 cannot write World Model, ontology, entity or representation records.
+
+
+## AL-152 interface — bounded law-claim change proposal
+
+AL-510 remains the canonical owner of reconciling discoveries into the shared World Model. AL-152 supplies only a read-only, multidimensional law-claim dossier and exact dependency/invalidation references. A theorem proof, empirical support, physical interpretation or transfer result cannot directly mutate the World Model. AL-510 evaluates any proposed change under its own consistency, revision and owner-governance contract.
