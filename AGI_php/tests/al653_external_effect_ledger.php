@@ -15,7 +15,7 @@ function al653Check(bool $condition, string $message): void
 }
 
 $pdo = new PDO('sqlite::memory:');
-$schema = file_get_contents(dirname(__DIR__) . '/schema.sql');
+$schema = file_get_contents(dirname(__DIR__, 2) . '/database/schema/001_memory_core.sql');
 if (!is_string($schema)) throw new RuntimeException('AL-653: schema unavailable');
 $pdo->exec($schema);
 $memory = new MemoryRepository($pdo);

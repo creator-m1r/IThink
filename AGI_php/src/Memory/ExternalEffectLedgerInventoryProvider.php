@@ -26,15 +26,12 @@ final class ExternalEffectLedgerInventoryProvider implements DependencyInventory
         $findings = [];
         foreach ($selected as $record) {
             $content = $record['content'];
-            foreach ([
-                'dispatch_status' => &$dispatch,
-                'observed_outcome_status' => &$outcomes,
-                'verification_status' => &$verification,
-            ] as $field => &$counter) {
-                $status = (string) ($content[$field] ?? 'UNSPECIFIED');
-                $counter[$status] = ($counter[$status] ?? 0) + 1;
-            }
-            unset($counter);
+            $dispatchStatus = (string) ($content['dispatch_status'] ?? 'UNSPECIFIED');
+            $outcomeStatus = (string) ($content['observed_outcome_status'] ?? 'UNSPECIFIED');
+            $verificationStatus = (string) ($content['verification_status'] ?? 'UNSPECIFIED');
+            $dispatch[$dispatchStatus] = ($dispatch[$dispatchStatus] ?? 0) + 1;
+            $outcomes[$outcomeStatus] = ($outcomes[$outcomeStatus] ?? 0) + 1;
+            $verification[$verificationStatus] = ($verification[$verificationStatus] ?? 0) + 1;
             if (($record['version_no'] ?? 0) !== 1 || ($record['current_version'] ?? 0) !== 1) {
                 $findings[] = ['code' => 'EXTERNAL_EFFECT_RECORD_NOT_IMMUTABLE_VERSION_ONE', 'record_id' => $record['record_id']];
             }
@@ -57,7 +54,7 @@ final class ExternalEffectLedgerInventoryProvider implements DependencyInventory
             'enumeration_complete' => !$truncated,
             'evidence_ref' => 'external-effect-ledger-manifest-sha256:' . $digest,
             'enumerated_record_count' => count($selected),
-            'available_record_count' => count($records),
+            'metadata_rows_loaded_count' => count($records),
             'dispatch_status_counts' => $dispatch,
             'outcome_status_counts' => $outcomes,
             'verification_status_counts' => $verification,
