@@ -86,6 +86,16 @@ $committed = $gateway->commitProposals(new InternalResult(
             'status' => 'candidate',
             'review_required' => true,
             'content' => ['value' => 'first', 'execution_status' => 'NOT_EXECUTABLE'],
+            'source' => [
+                'source_id' => 'al641-success-source-0001',
+                'source_type' => 'test_fixture',
+                'title' => 'AL-641 successful batch source',
+            ],
+            'evidence' => [
+                'evidence_type' => 'test_fixture_evidence',
+                'excerpt' => 'Successful batch provenance fixture.',
+                'locator' => 'fixture:al641:success',
+            ],
         ],
         $secondValidProposal,
     ]
@@ -94,5 +104,9 @@ al641Check($committed['status'] === 'COMPLETED', 'valid batch completes');
 al641Check($committed['imported_count'] === 2, 'both candidates commit in one batch');
 al641Check($memory->getRecord('al641-atomic-first-0002') !== null, 'first candidate is readable after commit');
 al641Check($memory->getRecord('al641-atomic-second-0002') !== null, 'second candidate is readable after commit');
+
+al641Check($memory->hasSource('al641-success-source-0001'), 'successful batch commits its source descriptor');
+$successEvidenceCount = (int) $pdo->query("SELECT COUNT(*) FROM memory_evidence WHERE record_id='al641-atomic-first-0002'")->fetchColumn();
+al641Check($successEvidenceCount === 1, 'successful batch commits evidence with its candidate');
 
 echo "AL-641 atomic memory proposal batch: PASS (10 assertions)\n";
