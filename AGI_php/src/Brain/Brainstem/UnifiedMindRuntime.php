@@ -279,6 +279,16 @@ final class UnifiedMindRuntime
             $admission = (new CycleResultAdmissionGate())->assess($invocation, $this->workingState);
             if ($admission['status'] !== 'ADMIT') {
                 $quarantinedOutputHash = UnifiedCanonical::sha256($result->output);
+                $quarantinedResult = [
+                    'summary' => $result->summary,
+                    'output' => $result->output,
+                    'memory_proposals' => $result->memoryProposals,
+                    'evidence_refs' => $result->evidenceRefs,
+                    'limitations' => $result->limitations,
+                    'verification_status' => $result->verificationStatus,
+                    'warnings' => $result->warnings,
+                ];
+                $quarantinedResultHash = UnifiedCanonical::sha256($quarantinedResult);
                 $record = [
                     'runtime_id' => $invocation->runtimeId,
                     'invocation_cycle' => $invocation->cycle,
@@ -290,6 +300,8 @@ final class UnifiedMindRuntime
                     'summary' => 'Procedure result was quarantined because its invocation context no longer matches the canonical Working State.',
                     'output' => [],
                     'quarantined_output_sha256' => $quarantinedOutputHash,
+                    'quarantined_result' => $quarantinedResult,
+                    'quarantined_result_sha256' => $quarantinedResultHash,
                     'evidence_refs' => $result->evidenceRefs,
                     'limitations' => array_values(array_unique(array_merge($result->limitations, [
                         'Quarantined result is not integrated; its output digest and admission mismatch are retained for owner review.'
@@ -322,6 +334,7 @@ final class UnifiedMindRuntime
                     'invocation_state_version' => $admission['invocation_state_version'],
                     'current_state_version' => $admission['current_state_version'],
                     'quarantined_output_sha256' => $quarantinedOutputHash,
+                    'quarantined_result_sha256' => $quarantinedResultHash,
                     'memory_proposals_not_committed' => count($result->memoryProposals),
                 ]);
                 $record['state_version_after'] = $this->workingState->version();
