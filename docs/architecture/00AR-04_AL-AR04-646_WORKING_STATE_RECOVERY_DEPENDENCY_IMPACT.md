@@ -78,7 +78,7 @@ The inventory completeness flag is a trust assertion by its producer, not a cryp
 
 ## 8. Validation
 
-The standalone test contains 21 assertions for valid transitive closure, candidate binding, source report hashes, identity and baseline mismatch, incomplete coverage, dangling endpoints, cycles, self-edges, duplicate nodes, temporal ordering, malformed hashes, missing provenance, future nodes, empty impact and invalid candidate revisions.
+The standalone test contains 26 assertions for valid transitive closure, candidate binding, source report hashes, identity and baseline mismatch, incomplete coverage, dangling endpoints, cycles, self-edges, duplicate nodes, temporal ordering, malformed hashes, missing provenance, future nodes, empty impact and invalid candidate revisions.
 
 Local commands (not executed):
 - php -l src/Brain/Brainstem/WorkingStateRecoveryImpactAnalyzer.php

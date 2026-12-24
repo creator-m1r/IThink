@@ -168,4 +168,4 @@ try {
 }
 al646Check($invalidCandidate, 'non-positive candidate revision is rejected');
 
-echo "AL-646 Working State recovery dependency impact: PASS (21 assertions)\n";
+echo "AL-646 Working State recovery dependency impact: PASS (26 assertions)\n";
