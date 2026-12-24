@@ -309,6 +309,14 @@ No phase silently mutates canonical stores outside its owner contract.
 
 **AL443.36 — Close, suspend or escalate a revision episode.** Close only after required owner decisions, commits, dependency notifications and audit obligations are complete. Suspend with checkpoint if evidence or resources are missing. Escalate unresolved authority, semantic or scientific questions. Verify terminal status and remaining revision debt.
 
+
+
+## 9A. Diagnostic localization and correction assurance
+
+The supplementary [AL443-DLCA-001 profile](00AR-04_AL-AR04-443_DIAGNOSTIC_LOCALIZATION_AND_CORRECTION_ASSURANCE.md) defines a read-only cross-owner evidence contract for fault localization. It composes AL-435 error taxonomy/first divergence, AL-443 conflict diagnosis, AL-640 detection coverage, AL-144 causal/dependency evidence, AL-130 trace, AL-615 operation-use receipts, AL-600 impact closure, AL631-CRCA clause-level attribution and AL-641 recovery boundaries.
+
+The profile distinguishes anomaly, symptom, error, fault candidate, first observed divergence, supported causal factor, confirmed root cause and verified correction. It preserves competing diagnoses and explicit identifiability limits. It creates no detector, diagnosis engine, repair engine, revision operator, dependency graph or recovery controller. The companion [EXP-443-DLCA](../experiments/443_AL443_DIAGNOSTIC_LOCALIZATION_VALIDATION_PLAN.md) defines 64 prospective scenarios DLCA-001…DLCA-064, all NOT_STARTED.
+
 ## 10. State model and canonical data contracts
 
 These are interface contracts, not a mandate to create duplicate databases. Reuse canonical proposition, source, rule, World Model, memory and governance stores.
