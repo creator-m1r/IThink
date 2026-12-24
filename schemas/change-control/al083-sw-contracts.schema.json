@@ -5779,6 +5779,523 @@
         }
       },
       "additionalProperties": false
+    },
+    "ReasoningCase": {
+      "type": "object",
+      "required": [
+        "reasoningCaseId",
+        "inputRepresentationRefs",
+        "reasoningScope",
+        "policyProfileRef",
+        "assumptionLedger",
+        "unknowns",
+        "status"
+      ],
+      "properties": {
+        "reasoningCaseId": {
+          "type": "string"
+        },
+        "question": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "inputRepresentationRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "reasoningScope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "policyProfileRef": {
+          "type": "string"
+        },
+        "assumptionLedger": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReasoningAssumption"
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "excludedPremises": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "inferenceStepRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proofObligationRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "counterexampleRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conclusionRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "IN_PROGRESS",
+            "CONCLUDED",
+            "PARTIALLY_CONCLUDED",
+            "BLOCKED",
+            "RETRACTED",
+            "STALE"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReasoningAssumption": {
+      "type": "object",
+      "required": [
+        "assumptionId",
+        "statement",
+        "origin",
+        "status"
+      ],
+      "properties": {
+        "assumptionId": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "origin": {
+          "enum": [
+            "EXPLICIT_USER",
+            "EXPLICIT_SOURCE",
+            "OWNER_APPROVED",
+            "DOMAIN_DEFAULT",
+            "MODEL_PROPOSED",
+            "TEMPORARY_HYPOTHESIS"
+          ]
+        },
+        "scopeRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validityConditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ownerRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ACCEPTED_FOR_CASE",
+            "PENDING_APPROVAL",
+            "REJECTED",
+            "REVOKED",
+            "EXPIRED",
+            "UNKNOWN"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "InferenceStep": {
+      "type": "object",
+      "required": [
+        "inferenceStepId",
+        "reasoningCaseRef",
+        "stepKind",
+        "premiseRefs",
+        "conclusionRefs",
+        "ruleRef",
+        "ruleVersion",
+        "scope",
+        "validity",
+        "provenance"
+      ],
+      "properties": {
+        "inferenceStepId": {
+          "type": "string"
+        },
+        "reasoningCaseRef": {
+          "type": "string"
+        },
+        "stepKind": {
+          "enum": [
+            "DEDUCTION",
+            "INDUCTION",
+            "ABDUCTION",
+            "ANALOGY",
+            "CONSTRAINT_PROPAGATION",
+            "CAUSAL_HYPOTHESIS",
+            "TEMPORAL_INFERENCE",
+            "CLASSIFICATION",
+            "CONTRADICTION_DETECTION",
+            "COUNTEREXAMPLE_SEARCH",
+            "RETRIEVAL",
+            "HUMAN_DECISION",
+            "OTHER"
+          ]
+        },
+        "premiseRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conclusionRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "ruleRef": {
+          "type": "string"
+        },
+        "ruleVersion": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "validity": {
+          "enum": [
+            "VALID_IN_SCOPE",
+            "CONDITIONALLY_VALID",
+            "HEURISTIC",
+            "EXPLORATORY",
+            "INVALID",
+            "UNRESOLVED",
+            "NOT_EVALUATED"
+          ]
+        },
+        "assumptionRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dischargedObligationRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "counterexampleRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "uncertainty": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ProofObligation": {
+      "type": "object",
+      "required": [
+        "proofObligationId",
+        "claimRef",
+        "obligationKind",
+        "scope",
+        "status",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "proofObligationId": {
+          "type": "string"
+        },
+        "claimRef": {
+          "type": "string"
+        },
+        "obligationKind": {
+          "enum": [
+            "PREMISE_SUPPORT",
+            "RULE_APPLICABILITY",
+            "SCOPE_PRESERVATION",
+            "CONDITION_SATISFACTION",
+            "NECESSITY",
+            "SUFFICIENCY",
+            "CAUSAL_SUPPORT",
+            "TEMPORAL_ORDER",
+            "QUANTIFIER_COVERAGE",
+            "NEGATION_PRESERVATION",
+            "MEASUREMENT_VALIDITY",
+            "CONTRADICTION_RESOLUTION",
+            "COMPLETENESS",
+            "SOURCE_TRACEABILITY",
+            "OWNER_APPROVAL",
+            "OTHER"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "status": {
+          "enum": [
+            "DISCHARGED",
+            "PARTIALLY_DISCHARGED",
+            "OPEN",
+            "FAILED",
+            "BLOCKED",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "missingEvidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "reviewerRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Counterexample": {
+      "type": "object",
+      "required": [
+        "counterexampleId",
+        "targetClaimRef",
+        "constructionMethod",
+        "scenario",
+        "result",
+        "scope",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "counterexampleId": {
+          "type": "string"
+        },
+        "targetClaimRef": {
+          "type": "string"
+        },
+        "constructionMethod": {
+          "enum": [
+            "MODEL_CHECKING",
+            "BOUNDARY_ENUMERATION",
+            "CONSTRAINT_SOLVING",
+            "DOMAIN_CASE_ANALYSIS",
+            "ADVERSARIAL_CONSTRUCTION",
+            "HUMAN_SUPPLIED",
+            "OTHER"
+          ]
+        },
+        "scenario": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "result": {
+          "enum": [
+            "REFUTES_CLAIM_IN_SCOPE",
+            "REVEALS_MISSING_CONDITION",
+            "REVEALS_SCOPE_ERROR",
+            "REVEALS_CONTRADICTION",
+            "INCONCLUSIVE",
+            "INVALID_CONSTRUCTION"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "reproducibility": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "SemanticReasoningAssessment": {
+      "type": "object",
+      "required": [
+        "assessmentId",
+        "reasoningCaseRef",
+        "methodProfileRef",
+        "inputSnapshotDigest",
+        "outcome",
+        "inferenceStepRefs",
+        "proofObligationRefs",
+        "unknowns",
+        "evaluatedAt"
+      ],
+      "properties": {
+        "assessmentId": {
+          "type": "string"
+        },
+        "reasoningCaseRef": {
+          "type": "string"
+        },
+        "methodProfileRef": {
+          "type": "string"
+        },
+        "methodProfileVersion": {
+          "type": "string"
+        },
+        "inputSnapshotDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "inferenceStepRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proofObligationRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "counterexampleRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "conclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "outcome": {
+          "enum": [
+            "PROVED_IN_SCOPE",
+            "SUPPORTED_NOT_PROVED",
+            "PLAUSIBLE_HYPOTHESIS",
+            "REFUTED_IN_SCOPE",
+            "CONTRADICTORY_INPUT",
+            "INSUFFICIENT_INFORMATION",
+            "BLOCKED",
+            "PARTIALLY_RESOLVED",
+            "UNKNOWN",
+            "STALE",
+            "NOT_RUN"
+          ]
+        },
+        "reviewerRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
