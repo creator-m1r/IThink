@@ -139,7 +139,7 @@ final class UnifiedMindRuntime
         }
         UnifiedCanonical::encode($input);
 
-        $this->workingState->startCycle($cycle, $goalRecord->toArray(), [
+        $this->workingState->startCycle($cycle, $goalRecord->toArray() + ['goal_id' => $goalId], [
             'texts' => $goalStack->texts(),
             'log' => $goalStack->log(),
             'option_id' => $goalStack->optionId(),
@@ -280,6 +280,9 @@ final class UnifiedMindRuntime
             if ($admission['status'] !== 'ADMIT') {
                 $quarantinedOutputHash = UnifiedCanonical::sha256($result->output);
                 $record = [
+                    'runtime_id' => $invocation->runtimeId,
+                    'invocation_cycle' => $invocation->cycle,
+                    'goal_id' => $invocation->goalId,
                     'procedure_id' => $procedure->id(),
                     'version_requested' => $requestedVersion,
                     'version_executed' => $procedure->version(),
@@ -310,6 +313,9 @@ final class UnifiedMindRuntime
                     'seq' => count($this->workingState->snapshot()['trace']) + 1,
                     'type' => 'PROCEDURE_RESULT_QUARANTINED',
                     'cycle' => $cycle,
+                    'invocation_cycle' => $invocation->cycle,
+                    'runtime_id' => $invocation->runtimeId,
+                    'goal_id' => $invocation->goalId,
                     'procedure_id' => $procedure->id(),
                     'version' => $procedure->version(),
                     'reason_code' => $admission['reason_code'],
