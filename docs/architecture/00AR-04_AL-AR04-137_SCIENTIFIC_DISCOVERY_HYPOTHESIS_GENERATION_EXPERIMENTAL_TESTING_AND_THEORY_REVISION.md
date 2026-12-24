@@ -781,3 +781,8 @@ AL-137 не дублирует AL-123/124/135/136: он связывает их 
 ---
 
 **Итог:** AL-AR04-137 задаёт проектную основу научного цикла IThink. Его результатом является не «ответ, который система считает истинным», а проверяемая цепочка от вопроса и исходных данных до гипотез, различающих тестов, свидетельств, ограничений и управляемого решения о включении знания.
+
+
+## AL-152 interface — law claim and evidence correspondence
+
+AL-137 remains the canonical owner of scientific hypothesis generation, symbolic equation discovery, experimental consequences, preregistration, falsification, replication and theory revision. AL-152 consumes exact candidate and protocol references to verify the distinction between a fitted empirical relation, a formal theorem, a mechanistic claim and a bounded physical-law proposal. It checks that search multiplicity, discovery/confirmation separation, model alternatives, observables and falsifying conditions are represented before downstream certification; it does not run experiments or discover equations itself.
