@@ -80,4 +80,4 @@ CONSISTENT means only that the inspected checkpoint and supplied current-cycle j
 
 ## 8. Validation status
 
-The test file contains eight assertions and is registered in the standalone PHP runner. Execution status remains NOT_STARTED until run against the repository's PHP runtime and canonical autoloader. GitHub Actions are intentionally not used.
+The test file contains fifteen assertions and is registered in the standalone PHP runner. Execution status remains NOT_STARTED until run against the repository's PHP runtime and canonical autoloader. GitHub Actions are intentionally not used.

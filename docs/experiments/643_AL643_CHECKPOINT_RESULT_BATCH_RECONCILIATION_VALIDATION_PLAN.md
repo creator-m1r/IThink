@@ -19,6 +19,11 @@
 14. Repeated annotation of already populated field => rejected.
 15. Confirm inspection leaves checkpoint and journal inputs unchanged.
 16. Confirm no SQL, replay, promotion, procedure execution or external effects occur.
+17. Alter proposal digest and recompute checkpoint hash; expect a semantic identity discrepancy.
+18. Alter receipt imported count; expect receipt/checkpoint outcome discrepancy.
+19. Supply no journals for a checkpoint batch reference; expect a blocking missing-journal finding.
+20. Re-annotate an already annotated result; expect an overwrite rejection.
+21. Snapshot serialized inputs before/after inspection; expect byte-identical caller-owned values.
 
 Run locally only when a compatible PHP + SQLite environment is available:
 - php -l src/Brain/Brainstem/UnifiedWorkingState.php

@@ -81,6 +81,40 @@ $duplicate = $reconciler->inspect($checkpoint, [$journal, $journal]);
 al643Check($duplicate['status'] === 'BLOCKING_DISCREPANCY',
     'duplicate batch identity is a blocking journal ambiguity');
 
+$missing = $reconciler->inspect($checkpoint, []);
+al643Check($missing['status'] === 'BLOCKING_DISCREPANCY', 'checkpoint reference without journal is blocking');
+
+$proposalMismatch = $checkpoint;
+$proposalMismatch['procedure_results'][0]['memory_proposals_sha256'] = str_repeat('f', 64);
+$proposalPayload = $proposalMismatch;
+unset($proposalPayload['state_sha256']);
+$proposalMismatch['state_sha256'] = UnifiedCanonical::sha256($proposalPayload);
+al643Check($reconciler->inspect($proposalMismatch, [$journal])['status'] === 'BLOCKING_DISCREPANCY',
+    'proposal digest mismatch is detected independently of checkpoint integrity');
+
+$receiptMismatch = $journal;
+$receiptMismatch['receipt']['imported_count'] = 2;
+al643Check($reconciler->inspect($checkpoint, [$receiptMismatch])['status'] === 'BLOCKING_DISCREPANCY',
+    'durable receipt and checkpoint imported count must agree');
+
+$checkpointBeforeInspect = serialize($checkpoint);
+$journalBeforeInspect = serialize($journal);
+$reconciler->inspect($checkpoint, [$journal]);
+al643Check(serialize($checkpoint) === $checkpointBeforeInspect && serialize($journal) === $journalBeforeInspect,
+    'read-only inspection leaves caller-owned checkpoint and journal values unchanged');
+
+$repeatAnnotationRejected = false;
+try {
+    $state->annotateProcedureResult('fixture.reconcile', $invocationVersion, $outputHash, [
+        'memory_commit_status' => 'COMPLETED',
+    ]);
+} catch (InvalidArgumentException) {
+    $repeatAnnotationRejected = true;
+}
+al643Check($repeatAnnotationRejected, 'repeated annotation cannot overwrite an existing outcome');
+
+
+
 $mutationRejected = false;
 try {
     $state->annotateProcedureResult('fixture.reconcile', $invocationVersion, $outputHash, ['arbitrary' => 'mutation']);
@@ -89,4 +123,4 @@ try {
 }
 al643Check($mutationRejected, 'result annotation rejects fields outside its explicit metadata allowlist');
 
-echo "AL-643 cognitive result batch reconciliation: PASS (8 assertions)\n";
+echo "AL-643 cognitive result batch reconciliation: PASS (15 assertions)\n";
