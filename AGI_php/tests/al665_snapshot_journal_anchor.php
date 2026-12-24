@@ -69,4 +69,4 @@ try { SnapshotJournalAnchor::create($events, 'op-665', 92, '2026-02-31T13:01:00Z
 catch (InvalidArgumentException) { $badClockRejected = true; }
 al665Check($badClockRejected, 'impossible anchoring date rejected');
 
-echo "AL-665 snapshot journal anchor: PASS (17 assertions)\n";
+echo "AL-665 snapshot journal anchor: PASS (18 assertions)\n";
