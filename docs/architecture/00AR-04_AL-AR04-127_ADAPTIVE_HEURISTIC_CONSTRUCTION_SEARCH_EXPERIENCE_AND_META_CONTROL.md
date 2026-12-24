@@ -754,3 +754,8 @@ HeuristicModel не получает права изменять простра�
 **Статус спецификации:** L1 — архитектурная спецификация.  
 **Не заявляется:** реализация, экспериментальная эффективность, доказанная универсальность, прохождение CI или независимая валидация.  
 **Обязательное продолжение:** реализация допускается только после отдельного проектирования, тестирования и governance-проверки.
+
+
+## AL-150 interface — heuristic influence and synthesis evidence
+
+AL-127 remains the canonical owner of search-heuristic construction, experience and meta-control. AL-150 requires exact heuristic revision, training/evaluation provenance, calibration, distribution and guarantee class to be attached to every search episode affected by that heuristic. Learned ranking or prediction cannot become a proof-pruning authority through lifecycle handoff. Heuristic learning and governance remain AL-127 responsibilities.
