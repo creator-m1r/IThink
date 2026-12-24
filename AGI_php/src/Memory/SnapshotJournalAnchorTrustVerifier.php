@@ -56,7 +56,7 @@ final class SnapshotJournalAnchorTrustVerifier
             $signature = base64_decode($signatureB64, true);
             if (is_string($publicKey) && strlen($publicKey) === SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES
                 && is_string($signature) && strlen($signature) === SODIUM_CRYPTO_SIGN_BYTES) {
-                $message = self::DOMAIN_SEPARATOR . self::ALGORITHM . "\0" . $keyId . "\0" . $anchorHash;
+                $message = self::signingMessage($keyId, $anchorHash, $sequence, $previousHash);
                 $signatureValid = sodium_crypto_sign_verify_detached($signature, $message, $publicKey);
             }
         }
@@ -118,11 +118,12 @@ final class SnapshotJournalAnchorTrustVerifier
      * Build the exact domain-separated message that a signing adapter must sign.
      * This helper never creates or stores a private key.
      */
-    public static function signingMessage(string $keyId, string $anchorSha256): string
+    public static function signingMessage(string $keyId, string $anchorSha256, int $sequenceNo, string $previousAnchorSha256): string
     {
-        if (trim($keyId) === '' || preg_match('/\A[a-f0-9]{64}\z/', $anchorSha256) !== 1) {
+        if (trim($keyId) === '' || preg_match('/\A[a-f0-9]{64}\z/', $anchorSha256) !== 1
+            || $sequenceNo < 1 || preg_match('/\A[a-f0-9]{64}\z/', $previousAnchorSha256) !== 1) {
             throw new \InvalidArgumentException('SNAPSHOT_ANCHOR_SIGNING_INPUT_INVALID');
         }
-        return self::DOMAIN_SEPARATOR . self::ALGORITHM . "\0" . $keyId . "\0" . $anchorSha256;
+        return self::DOMAIN_SEPARATOR . self::ALGORITHM . "\0" . $keyId . "\0" . $sequenceNo . "\0" . $previousAnchorSha256 . "\0" . $anchorSha256;
     }
 }
