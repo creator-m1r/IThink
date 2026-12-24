@@ -28,7 +28,7 @@ The reconciler does not re-query the six source stores, prove cross-store atomic
 
 ## Validation
 
-Standalone test: 16 assertions covering canonical checkpoint hash, revision and source-checkpoint binding, six-domain cardinality, history/system identity, AL-654 structural status, incomplete evidence, deterministic digest and no-authority guarantees.
+Standalone test: 18 assertions covering canonical checkpoint hash, revision and source-checkpoint binding, six-domain cardinality, history/system identity, AL-654 structural status, incomplete evidence, deterministic digest and no-authority guarantees.
 
 Commands authored, not executed:
 - `php -l src/Memory/WorkingStateRecoveryEvidenceReconciler.php`
