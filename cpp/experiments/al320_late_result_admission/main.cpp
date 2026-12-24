@@ -26,7 +26,8 @@ int main() {
     const Invocation invocation{"system:al320",1,"fixture.procedure","1.0.0","goal:al320",3};
     const CurrentState current{"system:al320",1,"goal:al320",3};
     const auto admitted=assess(invocation,current);
-    if(admitted.status!=Status::Admit || admitted.reason!="INVOCATION_CONTEXT_CURRENT" || admitted.invocation_runtime_id!=admitted.current_runtime_id || admitted.invocation_goal_id!=admitted.current_goal_id) throw std::runtime_error("current context admission failed");
+    if(admitted.status!=Status::Admit || admitted.reason!="INVOCATION_CONTEXT_CURRENT") throw std::runtime_error("current context admission failed");
+    if(admitted.invocation_runtime_id!=admitted.current_runtime_id || admitted.invocation_goal_id!=admitted.current_goal_id) throw std::runtime_error("admission identity evidence was not retained");
     auto stale=current; stale.state_version=4;
     const auto staleDecision=assess(invocation,stale);
     if(staleDecision.status!=Status::Quarantine || staleDecision.reason!="WORKING_STATE_VERSION_MISMATCH" || staleDecision.invocation_version!=3 || staleDecision.current_version!=4) throw std::runtime_error("stale version quarantine failed");
