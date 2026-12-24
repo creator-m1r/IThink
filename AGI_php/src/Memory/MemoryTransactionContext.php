@@ -26,10 +26,44 @@ final class MemoryTransactionContext
         return $this->memory->getRecord($recordId, $version);
     }
 
+    /** Read the current record revision inside the caller's transaction. */
+    public function getCurrentRecord(string $recordId): ?array
+    {
+        if (trim($recordId) === '') {
+            throw new RuntimeException('MEMORY_TRANSACTION_CURRENT_READ_IDENTITY_INVALID');
+        }
+        return $this->memory->getRecord($recordId);
+    }
+
+    public function hasSource(string $sourceId): bool
+    {
+        if (trim($sourceId) === '') {
+            throw new RuntimeException('MEMORY_TRANSACTION_SOURCE_ID_INVALID');
+        }
+        return $this->memory->hasSource($sourceId);
+    }
+
     /** Store a new record inside the caller's outer transaction. */
     public function storeRecord(array $record): array
     {
         return $this->memory->storeRecord($record);
+    }
+
+    /** Store source provenance inside the caller's outer transaction. */
+    public function addSource(array $source): void
+    {
+        $this->memory->addSource($source);
+    }
+
+    public function linkSource(string $recordId, string $sourceId, string $role = 'origin'): void
+    {
+        $this->memory->linkSource($recordId, $sourceId, $role);
+    }
+
+    /** Store evidence inside the caller's outer transaction. */
+    public function addEvidence(array $evidence): void
+    {
+        $this->memory->addEvidence($evidence);
     }
 
     /**

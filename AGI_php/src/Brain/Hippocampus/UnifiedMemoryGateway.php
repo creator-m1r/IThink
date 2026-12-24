@@ -8,6 +8,7 @@ use IThink\AgiPhp\Brain\Brainstem\UnifiedCanonical;
 use IThink\AgiPhp\Brain\Brainstem\UnifiedWorkingState;
 
 use IThink\AgiPhp\Memory\MemoryRepository;
+use IThink\AgiPhp\Memory\MemoryTransactionContext;
 use InvalidArgumentException;
 
 /**
@@ -66,29 +67,45 @@ final class UnifiedMemoryGateway
             return $summary;
         }
 
-        foreach ($result->memoryProposals as $index => $proposal) {
-            $item = $this->commitProposal($proposal, $actor);
-            $item['index'] = $index;
-            $summary['items'][] = $item;
-            if ($item['status'] === 'IMPORTED_AS_CANDIDATE') {
-                $summary['imported_count']++;
-            } elseif ($item['status'] === 'UNCHANGED') {
-                $summary['unchanged_count']++;
-            } elseif ($item['status'] === 'CONFLICTED') {
-                $summary['conflicted_count']++;
-            } else {
-                $summary['not_persisted_count']++;
+        // One InternalResult is one proposal batch. Nested repository writes
+        // use savepoints under this root transaction; any thrown validation or
+        // persistence error rolls back every earlier proposal in this batch.
+        return $this->memory->transaction(function (MemoryTransactionContext $transaction) use ($result, $actor): array {
+            $summary = [
+                'status' => 'NO_PROPOSALS',
+                'proposals_total' => count($result->memoryProposals),
+                'imported_count' => 0,
+                'unchanged_count' => 0,
+                'conflicted_count' => 0,
+                'not_persisted_count' => 0,
+                'items' => [],
+            ];
+
+            foreach ($result->memoryProposals as $index => $proposal) {
+                $item = $this->commitProposal($proposal, $actor, $transaction);
+                $item['index'] = $index;
+                $summary['items'][] = $item;
+                if ($item['status'] === 'IMPORTED_AS_CANDIDATE') {
+                    $summary['imported_count']++;
+                } elseif ($item['status'] === 'UNCHANGED') {
+                    $summary['unchanged_count']++;
+                } elseif ($item['status'] === 'CONFLICTED') {
+                    $summary['conflicted_count']++;
+                } else {
+                    $summary['not_persisted_count']++;
+                }
             }
-        }
-        $summary['status'] = $summary['conflicted_count'] > 0 ? 'COMPLETED_WITH_CONFLICTS' : 'COMPLETED';
-        return $summary;
+
+            $summary['status'] = $summary['conflicted_count'] > 0 ? 'COMPLETED_WITH_CONFLICTS' : 'COMPLETED';
+            return $summary;
+        });
     }
 
     /**
      * @param array<string,mixed> $proposal
      * @return array<string,mixed>
      */
-    private function commitProposal(array $proposal, string $actor): array
+    private function commitProposal(array $proposal, string $actor, MemoryTransactionContext $transaction): array
     {
         foreach (['record_type', 'logical_key', 'title', 'content'] as $field) {
             if (!array_key_exists($field, $proposal)) {
@@ -129,7 +146,7 @@ final class UnifiedMemoryGateway
         }
 
         $content = $proposal['content'];
-        $existing = $this->memory->getRecord($recordId);
+        $existing = $transaction->getCurrentRecord($recordId);
         if ($existing !== null) {
             $expectedHash = hash('sha256', MemoryRepository::encodeCanonical($content));
             if (($existing['content_hash'] ?? null) === $expectedHash) {
@@ -165,9 +182,9 @@ final class UnifiedMemoryGateway
             $sourceId = isset($source['source_id']) && is_string($source['source_id']) && trim($source['source_id']) !== ''
                 ? $source['source_id']
                 : 'source-' . substr(UnifiedCanonical::sha256($source), 0, 40);
-            if (!$this->memory->hasSource($sourceId)) {
+            if (!$transaction->hasSource($sourceId)) {
                 $source['source_id'] = $sourceId;
-                $this->memory->addSource($source);
+                $transaction->addSource($source);
             }
         }
 
@@ -204,12 +221,12 @@ final class UnifiedMemoryGateway
             'change_reason' => 'unified_runtime_candidate_proposal',
             'content' => $content,
         ];
-        $this->memory->storeRecord($record);
+        $transaction->storeRecord($record);
         if ($sourceId !== null) {
-            $this->memory->linkSource($recordId, $sourceId, 'origin');
+            $transaction->linkSource($recordId, $sourceId, 'origin');
         }
         if ($evidence !== null && $sourceId !== null) {
-            $this->memory->addEvidence([
+            $transaction->addEvidence([
                 'evidence_id' => $evidence['evidence_id'],
                 'record_id' => $recordId,
                 'source_id' => $sourceId,
