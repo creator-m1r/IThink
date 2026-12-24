@@ -485,3 +485,12 @@ Structural identity, formal equivalence, domain equivalence, pragmatic similarit
 Changes to parser semantics, canonicalization profile, serializer, ontology, unit registry, role mapping, source context or equivalence scope invalidate dependent assessments. Historical receipts remain bound to the exact versions they consumed. The validator reports these states through the existing ValidationAssessmentReceipt and AL-083 ChangeRecord lineage; it creates no new ledger or transition authority.
 
 RFC 8785 is not treated as adopted until an exact AL-083 owner decision binds its scope and contract version. No runtime canonicalizer, semantic solver, graph canonical labeling algorithm or round-trip evaluator is implemented by this specification.
+
+
+## 16. Semantic reasoning receipt validation
+
+Treat SemanticReasoningAssessment only as a derived, version-bound evidence receipt. Verify frozen ReasoningCase/input digest; exact semantic and canonicalization references; premise/assumption ledgers and epistemic classes; rule-pack version and preconditions for each InferenceStep; graph lineage and scope; typed ProofObligation statuses with matching evidence; counterexample bounds/completeness/limitations; unknowns, contradictions, excluded premises and abstentions; resource and determinism manifest; owner-routing and independent-review receipts where required.
+
+PROVED_IN_SCOPE is acceptable only if all mandatory obligations are DISCHARGED, every rule is valid in scope, no blocking contradiction or required unknown remains, and the complete derivation graph resolves. SUPPORTED_NOT_PROVED, PLAUSIBLE_HYPOTHESIS, PARTIALLY_RESOLVED, UNKNOWN, NOT_RUN, BLOCKED, STALE and REFUTED_IN_SCOPE must never be coerced into proof.
+
+Citations, model confidence, consensus, tests or failure to find a counterexample cannot independently discharge an obligation. Revoked or stale premise/rule/ontology/unit/role/owner receipts invalidate dependent conclusions. Report through existing AL083 assessment and ChangeRecord lineage; create no new authority or ledger.
