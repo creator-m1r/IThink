@@ -293,6 +293,8 @@ final class UnifiedMindRuntime
                 'warnings' => $result->warnings,
                 'state_version_before' => $stateVersionBefore,
                 'memory_proposals_count' => count($result->memoryProposals),
+                'memory_proposals' => $result->memoryProposals,
+                'memory_proposals_sha256' => UnifiedCanonical::sha256($result->memoryProposals),
             ];
 
             // Revalidate at the actual WorkingState write boundary. The
@@ -401,7 +403,82 @@ final class UnifiedMindRuntime
                 'state_version_after' => $this->workingState->version(),
             ]);
 
-            $commit = $this->memoryGateway->commitProposals($result);
+            if ($result->memoryProposals !== [] && $this->memoryGateway->hasMemory()) {
+                $batchEnvelope = [
+                    'format' => 'cognitive-result-batch/1',
+                    'runtime_id' => $invocation->runtimeId,
+                    'cycle' => $invocation->cycle,
+                    'goal_id' => $invocation->goalId,
+                    'procedure_id' => $procedure->id(),
+                    'procedure_version' => $procedure->version(),
+                    'invocation_state_version' => $invocation->stateVersion,
+                    'output_sha256' => $outputHash,
+                    'result' => $result->toArray(),
+                ];
+                $batchId = 'cognitive-result-batch-' . substr(hash('sha256', UnifiedCanonical::encode([
+                    'runtime_id' => $invocation->runtimeId,
+                    'cycle' => $invocation->cycle,
+                    'goal_id' => $invocation->goalId,
+                    'procedure_id' => $procedure->id(),
+                    'procedure_version' => $procedure->version(),
+                    'invocation_state_version' => $invocation->stateVersion,
+                    'output_sha256' => $outputHash,
+                    'memory_proposals_sha256' => UnifiedCanonical::sha256($result->memoryProposals),
+                ])), 0, 40);
+                try {
+                    $this->memoryGateway->prepareResultBatch($batchId, $batchEnvelope);
+                    try {
+                        $commit = $this->memoryGateway->commitPreparedResultBatch($batchId);
+                    } catch (\\Throwable $error) {
+                        try {
+                            $this->memoryGateway->recordResultBatchFailure($batchId, $error::class, $error->getMessage());
+                        } catch (\\Throwable) {
+                            // Prepared envelope remains the recovery source.
+                        }
+                        $commit = [
+                            'status' => 'PENDING_RECOVERY', 'batch_id' => $batchId,
+                            'proposals_total' => count($result->memoryProposals), 'imported_count' => 0,
+                            'unchanged_count' => 0, 'conflicted_count' => 0,
+                            'not_persisted_count' => count($result->memoryProposals),
+                            'items' => array_map(static fn (array $proposal, int $proposalIndex): array => [
+                                'index' => $proposalIndex, 'status' => 'PENDING_RECOVERY',
+                                'record_id' => $proposal['record_id'] ?? null,
+                                'record_type' => $proposal['record_type'] ?? null,
+                                'logical_key' => $proposal['logical_key'] ?? null,
+                            ], $result->memoryProposals, array_keys($result->memoryProposals)),
+                            'error' => ['class' => $error::class, 'message' => $error->getMessage()],
+                        ];
+                        $this->workingState->addOpenQuestion('memory-batch-recovery-' . substr(hash('sha256', $batchId), 0, 16),
+                            'Prepared cognitive result batch requires owner-directed recovery.', $batchId);
+                        $this->workingState->addLimitation('Memory proposal batch remains PREPARED in durable recovery journal: ' . $batchId);
+                        $this->workingState->addTrace([
+                            'seq' => count($this->workingState->snapshot()['trace']) + 1,
+                            'type' => 'MEMORY_RESULT_BATCH_PENDING_RECOVERY', 'cycle' => $cycle,
+                            'procedure_id' => $procedure->id(), 'batch_id' => $batchId,
+                            'state_version' => $this->workingState->version(),
+                        ]);
+                    }
+                } catch (\\Throwable $error) {
+                    $commit = [
+                        'status' => 'JOURNAL_PREPARATION_FAILED', 'batch_id' => $batchId,
+                        'proposals_total' => count($result->memoryProposals), 'imported_count' => 0,
+                        'unchanged_count' => 0, 'conflicted_count' => 0,
+                        'not_persisted_count' => count($result->memoryProposals),
+                        'items' => array_map(static fn (array $proposal, int $proposalIndex): array => [
+                            'index' => $proposalIndex, 'status' => 'NOT_PERSISTED_JOURNAL_UNAVAILABLE',
+                            'record_id' => $proposal['record_id'] ?? null,
+                            'record_type' => $proposal['record_type'] ?? null,
+                            'logical_key' => $proposal['logical_key'] ?? null,
+                        ], $result->memoryProposals, array_keys($result->memoryProposals)),
+                        'error' => ['class' => $error::class, 'message' => $error->getMessage()],
+                    ];
+                    $this->workingState->addOpenQuestion('memory-batch-journal-' . substr(hash('sha256', $batchId), 0, 16),
+                        'Cognitive result batch could not be durably journaled; proposals remain in Working State if checkpointed.', $batchId);
+                    $this->workingState->addLimitation('Durable result-batch journal preparation failed: ' . $batchId);
+                }
+            } else {
+                $commit = $this->memoryGateway->commitProposals($result);
+            }
             $memoryCommits[] = ['procedure_id' => $procedure->id(), 'commit' => $commit];
             if ($commit['proposals_total'] > 0) {
                 if (!$this->memoryGateway->hasMemory()) {

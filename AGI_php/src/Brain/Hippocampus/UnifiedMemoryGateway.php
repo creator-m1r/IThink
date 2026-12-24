@@ -70,35 +70,186 @@ final class UnifiedMemoryGateway
         // One InternalResult is one proposal batch. Nested repository writes
         // use savepoints under this root transaction; any thrown validation or
         // persistence error rolls back every earlier proposal in this batch.
-        return $this->memory->transaction(function (MemoryTransactionContext $transaction) use ($result, $actor): array {
-            $summary = [
-                'status' => 'NO_PROPOSALS',
-                'proposals_total' => count($result->memoryProposals),
-                'imported_count' => 0,
-                'unchanged_count' => 0,
-                'conflicted_count' => 0,
-                'not_persisted_count' => 0,
-                'items' => [],
-            ];
+        return $this->memory->transaction(
+            fn (MemoryTransactionContext $transaction): array => $this->commitProposalList($result->memoryProposals, $actor, $transaction)
+        );
+    }
 
-            foreach ($result->memoryProposals as $index => $proposal) {
-                $item = $this->commitProposal($proposal, $actor, $transaction);
-                $item['index'] = $index;
-                $summary['items'][] = $item;
-                if ($item['status'] === 'IMPORTED_AS_CANDIDATE') {
-                    $summary['imported_count']++;
-                } elseif ($item['status'] === 'UNCHANGED') {
-                    $summary['unchanged_count']++;
-                } elseif ($item['status'] === 'CONFLICTED') {
-                    $summary['conflicted_count']++;
-                } else {
-                    $summary['not_persisted_count']++;
+    /** @param array<string,mixed> $envelope @return array<string,mixed> */
+    public function prepareResultBatch(string $batchId, array $envelope, string $actor = self::ACTOR): array
+    {
+        if ($this->memory === null) {
+            return ['status' => 'NOT_PERSISTED_NO_MEMORY', 'batch_id' => $batchId];
+        }
+        if (preg_match('/^cognitive-result-batch-[a-f0-9]{40}$/D', $batchId) !== 1) {
+            throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_ID_INVALID');
+        }
+        $proposals = $envelope['result']['memory_proposals'] ?? null;
+        if (($envelope['format'] ?? null) !== 'cognitive-result-batch/1'
+            || !is_array($envelope['result'] ?? null)
+            || !is_array($proposals) || !array_is_list($proposals)
+            || !is_string($envelope['runtime_id'] ?? null)
+            || !is_int($envelope['cycle'] ?? null)
+            || !is_string($envelope['goal_id'] ?? null)
+            || !is_string($envelope['procedure_id'] ?? null)) {
+            throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_ENVELOPE_INVALID');
+        }
+        $envelopeHash = UnifiedCanonical::sha256($envelope);
+        return $this->memory->transaction(function (MemoryTransactionContext $transaction) use ($batchId, $envelope, $envelopeHash, $actor): array {
+            $existing = $transaction->getCurrentRecord($batchId);
+            if ($existing !== null) {
+                if (($existing['record_type'] ?? null) !== 'cognitive_result_batch_journal'
+                    || !is_array($existing['content'] ?? null)
+                    || !hash_equals((string) ($existing['content']['envelope_sha256'] ?? ''), $envelopeHash)) {
+                    throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_ID_COLLISION');
                 }
+                return ['status' => ($existing['content']['journal_status'] ?? null) === 'COMMITTED' ? 'COMMITTED' : 'UNCHANGED',
+                    'batch_id' => $batchId, 'version_no' => (int) $existing['current_version'], 'envelope_sha256' => $envelopeHash];
             }
-
-            $summary['status'] = $summary['conflicted_count'] > 0 ? 'COMPLETED_WITH_CONFLICTS' : 'COMPLETED';
-            return $summary;
+            $transaction->storeRecord([
+                'record_id' => $batchId, 'namespace' => self::NAMESPACE,
+                'namespace_description' => self::NAMESPACE_DESCRIPTION,
+                'record_type' => 'cognitive_result_batch_journal', 'logical_key' => $batchId,
+                'title' => 'Cognitive result batch recovery journal', 'status' => 'journal',
+                'created_by' => $actor, 'change_reason' => 'cognitive_result_batch_prepared',
+                'content' => [
+                    'format' => 'cognitive-result-batch-journal/1', 'batch_id' => $batchId,
+                    'journal_status' => 'PREPARED', 'envelope' => $envelope,
+                    'envelope_sha256' => $envelopeHash, 'prepared_at' => gmdate('Y-m-d\\TH:i:s\\Z'),
+                    'attempt_failures' => [], 'receipt' => null,
+                ],
+            ]);
+            return ['status' => 'PREPARED', 'batch_id' => $batchId, 'envelope_sha256' => $envelopeHash];
         });
+    }
+
+    /** @return array<string,mixed> */
+    public function commitPreparedResultBatch(string $batchId, string $actor = self::ACTOR): array
+    {
+        if ($this->memory === null) {
+            return ['status' => 'NOT_PERSISTED_NO_MEMORY', 'batch_id' => $batchId];
+        }
+        return $this->memory->transaction(function (MemoryTransactionContext $transaction) use ($batchId, $actor): array {
+            $journal = $transaction->getCurrentRecord($batchId);
+            if ($journal === null || ($journal['record_type'] ?? null) !== 'cognitive_result_batch_journal'
+                || !is_array($journal['content'] ?? null)) {
+                throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_NOT_FOUND');
+            }
+            $content = $journal['content'];
+            if (($content['format'] ?? null) !== 'cognitive-result-batch-journal/1'
+                || ($content['batch_id'] ?? null) !== $batchId
+                || !is_array($content['envelope'] ?? null)
+                || !hash_equals((string) ($content['envelope_sha256'] ?? ''), UnifiedCanonical::sha256($content['envelope']))) {
+                throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_JOURNAL_INTEGRITY_FAILURE');
+            }
+            if (($content['journal_status'] ?? null) === 'COMMITTED') {
+                if (!is_array($content['receipt'] ?? null)) {
+                    throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_RECEIPT_MISSING');
+                }
+                return $content['receipt'] + ['status' => 'UNCHANGED', 'batch_id' => $batchId];
+            }
+            if (($content['journal_status'] ?? null) !== 'PREPARED') {
+                throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_STATE_NOT_COMMITTABLE');
+            }
+            $data = $content['envelope']['result'];
+            $result = new InternalResult(
+                status: (string) ($data['status'] ?? ''), summary: (string) ($data['summary'] ?? ''),
+                output: is_array($data['output'] ?? null) ? $data['output'] : [],
+                memoryProposals: is_array($data['memory_proposals'] ?? null) ? $data['memory_proposals'] : [],
+                evidenceRefs: is_array($data['evidence_refs'] ?? null) ? $data['evidence_refs'] : [],
+                limitations: is_array($data['limitations'] ?? null) ? $data['limitations'] : [],
+                verificationStatus: (string) ($data['verification_status'] ?? 'NOT_VERIFIED'),
+                warnings: is_array($data['warnings'] ?? null) ? $data['warnings'] : []
+            );
+            $receipt = $this->commitProposalList($result->memoryProposals, $actor, $transaction);
+            $receipt['batch_id'] = $batchId;
+            $receipt['envelope_sha256'] = $content['envelope_sha256'];
+            $content['journal_status'] = 'COMMITTED';
+            $content['committed_at'] = gmdate('Y-m-d\\TH:i:s\\Z');
+            $content['receipt'] = $receipt;
+            $transaction->compareAndSwapRecord($batchId, (int) $journal['current_version'], $content,
+                'cognitive_result_batch_committed', $actor, 'journal');
+            return $receipt;
+        });
+    }
+
+    /** @return array<string,mixed> */
+    public function recordResultBatchFailure(string $batchId, string $errorClass, string $errorMessage, string $actor = self::ACTOR): array
+    {
+        if ($this->memory === null) {
+            return ['status' => 'NOT_RECORDED_NO_MEMORY'];
+        }
+        return $this->memory->transaction(function (MemoryTransactionContext $transaction) use ($batchId, $errorClass, $errorMessage, $actor): array {
+            $journal = $transaction->getCurrentRecord($batchId);
+            if ($journal === null || ($journal['record_type'] ?? null) !== 'cognitive_result_batch_journal'
+                || !is_array($journal['content'] ?? null)) {
+                throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_NOT_FOUND');
+            }
+            $content = $journal['content'];
+            if (($content['journal_status'] ?? null) !== 'PREPARED') {
+                return ['status' => (string) ($content['journal_status'] ?? 'UNKNOWN'), 'batch_id' => $batchId];
+            }
+            $failures = is_array($content['attempt_failures'] ?? null) ? $content['attempt_failures'] : [];
+            $failures[] = ['occurred_at' => gmdate('Y-m-d\\TH:i:s\\Z'),
+                'error_class' => substr($errorClass, 0, 240), 'error_message' => substr($errorMessage, 0, 2000)];
+            $content['attempt_failures'] = array_slice($failures, -20);
+            $transaction->compareAndSwapRecord($batchId, (int) $journal['current_version'], $content,
+                'cognitive_result_batch_attempt_failed', $actor, 'journal');
+            return ['status' => 'PREPARED_WITH_FAILURE', 'batch_id' => $batchId, 'failure_count' => count($content['attempt_failures'])];
+        });
+    }
+
+    /** Owner-visible pending enumeration; read-only and never replays. @return list<array<string,mixed>> */
+    public function listPreparedResultBatches(int $limit = 100): array
+    {
+        if ($this->memory === null) {
+            return [];
+        }
+        if ($limit < 1 || $limit > 500) {
+            throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_LIST_LIMIT_INVALID');
+        }
+        $versions = $this->memory->listRecordVersionsByType('cognitive_result_batch_journal', self::NAMESPACE, 1000);
+        $ids = array_values(array_unique(array_column($versions, 'record_id')));
+        $pending = [];
+        foreach ($ids as $id) {
+            $record = $this->memory->getRecord((string) $id);
+            if ($record === null || !is_array($record['content'] ?? null)
+                || ($record['content']['journal_status'] ?? null) !== 'PREPARED') {
+                continue;
+            }
+            $pending[] = ['batch_id' => (string) $id, 'current_version' => (int) $record['current_version'],
+                'envelope_sha256' => (string) ($record['content']['envelope_sha256'] ?? ''),
+                'envelope' => $record['content']['envelope'] ?? [],
+                'attempt_failures' => $record['content']['attempt_failures'] ?? []];
+            if (count($pending) >= $limit) {
+                break;
+            }
+        }
+        return $pending;
+    }
+
+    /** @param list<array<string,mixed>> $proposals @return array<string,mixed> */
+    private function commitProposalList(array $proposals, string $actor, MemoryTransactionContext $transaction): array
+    {
+        $summary = ['status' => 'NO_PROPOSALS', 'proposals_total' => count($proposals),
+            'imported_count' => 0, 'unchanged_count' => 0, 'conflicted_count' => 0,
+            'not_persisted_count' => 0, 'items' => []];
+        foreach ($proposals as $index => $proposal) {
+            $item = $this->commitProposal($proposal, $actor, $transaction);
+            $item['index'] = $index;
+            $summary['items'][] = $item;
+            if ($item['status'] === 'IMPORTED_AS_CANDIDATE') {
+                $summary['imported_count']++;
+            } elseif ($item['status'] === 'UNCHANGED') {
+                $summary['unchanged_count']++;
+            } elseif ($item['status'] === 'CONFLICTED') {
+                $summary['conflicted_count']++;
+            } else {
+                $summary['not_persisted_count']++;
+            }
+        }
+        $summary['status'] = $summary['conflicted_count'] > 0 ? 'COMPLETED_WITH_CONFLICTS' : 'COMPLETED';
+        return $summary;
     }
 
     /**
