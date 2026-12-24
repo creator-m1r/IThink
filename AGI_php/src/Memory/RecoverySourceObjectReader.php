@@ -14,7 +14,7 @@ interface RecoverySourceObjectReader
 {
     /**
      * @param array<string,mixed> $node Exact dependency inventory node descriptor
-     * @return array{status:string,object_id?:string,revision_no?:int,payload_bytes?:string,read_receipt?:string}
+     * @return array{status:string,object_id?:string,provenance_revision_no?:int,payload_bytes?:string,read_receipt?:string}
      */
     public function readExact(array $node): array;
 }
