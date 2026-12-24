@@ -31,6 +31,7 @@ require_once __DIR__ . '/al652_causal_trace_inventory_provider.php';
 require_once __DIR__ . '/al653_external_effect_ledger.php';
 require_once __DIR__ . '/al654_dependency_inventory_consistency_auditor.php';
 require_once __DIR__ . '/al655_working_state_recovery_evidence_reconciler.php';
+require_once __DIR__ . '/al656_recovery_dependency_closure_verifier.php';
 require_once __DIR__ . '/al178_memory_consolidator.php';
 require_once __DIR__ . '/al179_concept_graph_builder.php';
 require_once __DIR__ . '/al180_analogy_evaluator.php';
