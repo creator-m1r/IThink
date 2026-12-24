@@ -6,7 +6,7 @@
 **Date:** 2026-12-23  
 **Status:** VALIDATION_PLAN / NOT_EXECUTED  
 **Maturity:** L1 documentary plan  
-**Scenario count:** 90, REQX-001…REQX-090  
+**Scenario count:** 100, REQX-001…REQX-100  
 **Rule:** ITHINK_NO_SIMPLIFICATION = TRUE  
 **CI boundary:** CL remains active; no GitHub Actions/CI without separate explicit prior owner authorization.
 
@@ -650,9 +650,79 @@ Every fixture must pin repository identity, commit/tree/path/blob/content digest
 - **Evidence:** frozen source manifest, segment locators/digests, parser/version receipt, structure graph, candidate/ARU graph, semantic dimension results, coverage vector, explanation and owner/reviewer references.
 - **Status:** NOT_STARTED.
 
+### REQX-091 — Coreference preserves entity identity and antecedent span
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-092 — Elliptical subject is marked as inferred not explicit
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-093 — Quoted first-person pronoun resolves to quoted speaker
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-094 — Reported belief is not promoted to author-asserted fact
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-095 — Example and advisory text are not normative obligation
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-096 — Cause and purpose relations preserve distinct semantics
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-097 — Temporal order and duration remain separate relations
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-098 — Equivalent paraphrase yields equivalent canonical semantics
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-099 — Semantic representation can reconstruct source proposition
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
+### REQX-100 — Closed semantic question set returns explicit unknown when unresolved
+- **Setup:** construct a frozen linguistic fixture with exact source spans, discourse context, speaker/entity graph and independently authored expected interpretation.
+- **Action:** evaluate semantic role, attribution, epistemic, causal/temporal or reversibility property against the exact source representation.
+- **Expected:** explicit source meaning and derived inference remain distinct; ambiguous coreference or attribution stays UNKNOWN/REVIEW_REQUIRED; no inferred role or reported opinion becomes an explicit normative assertion.
+- **Evidence:** source spans, semantic role bindings, discourse relations, parse alternatives, canonical representation, reconstruction/query result and independent reviewer reference.
+- **Status:** NOT_STARTED.
+
 ## 4. Acceptance criteria
 
-1. All 90 scenarios have unique IDs, reproducible fixtures and independent expected outputs.
+1. All 100 scenarios have unique IDs, reproducible fixtures and independent expected outputs.
 2. Every source block is represented by a segment or explicit unsupported/unclassified gap.
 3. Every semantic field maps to exact source spans or is marked derived metadata.
 4. Logical operators, quantifiers, negations, modalities, values, units, temporal semantics, exceptions and context are preserved.
@@ -665,7 +735,7 @@ Every fixture must pin repository identity, commit/tree/path/blob/content digest
 
 ## 5. Execution status
 
-- Scenarios: 90 / 90 NOT_STARTED.
+- Scenarios: 100 / 100 NOT_STARTED.
 - Structural parser implementation for this profile: NOT_IMPLEMENTED.
 - Normative candidate classifier: NOT_IMPLEMENTED.
 - Semantic parser: NOT_IMPLEMENTED.
