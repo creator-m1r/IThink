@@ -26,6 +26,8 @@
 21. Empty post-checkpoint impact has an explicit status.
 22. Non-positive candidate revision is rejected.
 23. Selection, restoration, mutation and authorization remain false.
+24. Oversized inventories are rejected before graph traversal.
+25. Blocked impact results label nodes UNASSESSED, never retained.
 
 Local commands (not executed):
 - php -l src/Brain/Brainstem/WorkingStateRecoveryImpactAnalyzer.php

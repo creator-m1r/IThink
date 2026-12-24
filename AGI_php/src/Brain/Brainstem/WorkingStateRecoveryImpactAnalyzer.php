@@ -13,6 +13,8 @@ namespace IThink\AgiPhp\Brain\Brainstem;
  */
 final class WorkingStateRecoveryImpactAnalyzer
 {
+    private const MAX_NODES = 100000;
+    private const MAX_EDGES = 500000;
     /**
      * @param array<string,mixed> $candidateAssessment Output of WorkingStateRecoveryPlanAdvisor.
      * @param array<string,mixed> $inventory Read-only dependency inventory.
@@ -71,6 +73,11 @@ final class WorkingStateRecoveryImpactAnalyzer
         $edgesInput = $inventory['edges'] ?? null;
         if (!is_array($nodesInput) || !is_array($edgesInput)) {
             $findings[] = ['code' => 'DEPENDENCY_INVENTORY_GRAPH_INVALID', 'severity' => 'BLOCKING'];
+            $nodesInput = [];
+            $edgesInput = [];
+        }
+        if (count($nodesInput) > self::MAX_NODES || count($edgesInput) > self::MAX_EDGES) {
+            $findings[] = ['code' => 'DEPENDENCY_INVENTORY_SIZE_LIMIT_EXCEEDED', 'severity' => 'BLOCKING'];
             $nodesInput = [];
             $edgesInput = [];
         }
@@ -141,14 +148,14 @@ final class WorkingStateRecoveryImpactAnalyzer
         }
         sort($queue, SORT_STRING);
         $topologicalCount = 0;
-        while ($queue !== []) {
-            $nodeId = array_shift($queue);
+        $queueIndex = 0;
+        while ($queueIndex < count($queue)) {
+            $nodeId = $queue[$queueIndex++];
             $topologicalCount++;
             foreach ($adjacency[$nodeId] ?? [] as $dependentId) {
                 $indegree[$dependentId]--;
                 if ($indegree[$dependentId] === 0) {
                     $queue[] = $dependentId;
-                    sort($queue, SORT_STRING);
                 }
             }
         }
@@ -168,8 +175,9 @@ final class WorkingStateRecoveryImpactAnalyzer
                 }
             }
             sort($queue, SORT_STRING);
-            while ($queue !== []) {
-                $sourceId = array_shift($queue);
+            $queueIndex = 0;
+            while ($queueIndex < count($queue)) {
+                $sourceId = $queue[$queueIndex++];
                 foreach ($adjacency[$sourceId] ?? [] as $dependentId) {
                     if (!isset($affected[$dependentId])) {
                         $affected[$dependentId] = true;
@@ -200,7 +208,7 @@ final class WorkingStateRecoveryImpactAnalyzer
                 'kind' => $nodes[$nodeId]['kind'],
                 'created_revision_no' => $nodes[$nodeId]['created_revision_no'],
                 'content_sha256' => $nodes[$nodeId]['content_sha256'],
-                'impact' => 'RETAIN_CANDIDATE',
+                'impact' => $blocking > 0 ? 'UNASSESSED' : 'RETAIN_CANDIDATE',
             ];
         }
 

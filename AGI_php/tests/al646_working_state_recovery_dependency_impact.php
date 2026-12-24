@@ -90,6 +90,7 @@ al646Check($result['memory_mutation_performed'] === false && $result['authorizat
 
 $missingCandidate = $analyzer->analyze($assessment, $inventory, 2);
 al646Check($missingCandidate['status'] === 'IMPACT_ASSESSMENT_BLOCKED', 'candidate absent from assessment blocks analysis');
+al646Check($missingCandidate['retained_nodes'][0]['impact'] === 'UNASSESSED', 'blocked analysis never labels nodes as retained candidates');
 al646Check(in_array('RECOVERY_CANDIDATE_NOT_PRESENT_IN_ASSESSMENT', array_column($missingCandidate['findings'], 'code'), true), 'missing candidate reason is explicit');
 
 $unavailableAssessment = $assessment;
@@ -168,4 +169,4 @@ try {
 }
 al646Check($invalidCandidate, 'non-positive candidate revision is rejected');
 
-echo "AL-646 Working State recovery dependency impact: PASS (26 assertions)\n";
+echo "AL-646 Working State recovery dependency impact: PASS (27 assertions)\n";
