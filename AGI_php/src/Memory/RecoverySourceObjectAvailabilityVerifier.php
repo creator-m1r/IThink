@@ -124,6 +124,7 @@ final class RecoverySourceObjectAvailabilityVerifier
                         'NOT_FOUND', 'ACCESS_DENIED', 'TRANSIENT_ERROR', 'SOURCE_UNAVAILABLE',
                         'SOURCE_IDENTITY_OR_REVISION_MISMATCH', 'CONTENT_DIGEST_MISMATCH',
                         'SOURCE_DEPENDENCY_METADATA_MISSING', 'SOURCE_PAYLOAD_BYTES_INVALID',
+                        'SOURCE_DOMAIN_ADAPTER_NOT_CONFIGURED', 'SOURCE_OBJECT_IDENTIFIER_INVALID',
                     ];
                     $results[$id] = [
                         'node_id' => $id,
