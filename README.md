@@ -980,11 +980,11 @@ README roadmap registration
 - [EXP-083-SW-POLICY](docs/experiments/083_SW_POLICY_MODEL_VALIDATION_PLAN.md) — 61 scenarios POL-001…POL-061, all NOT_STARTED; no policy engine/evaluator selected or executed.
 - [Research 238](docs/sources/238_POLICY_AS_CODE_DECISION_SEPARATION_AND_AUTHORITY_GOVERNANCE.md) — OPA decision/enforcement separation and decision logging, plus NIST AC-5 separation of duties and AC-6 least privilege; research only, no OPA/Rego adoption.
 
-- [Policy model contracts](docs/architecture/00AR-04_AL-AR04-083_SW_MACHINE_READABLE_CONTRACTS_AND_TRANSITION_SEMANTICS.md) — 43 reusable schema definitions; ValidationAssessmentReceipt now requires a nested PolicyDecisionReceipt bound to exact policy and context digests.
+- [Policy model contracts](docs/architecture/00AR-04_AL-AR04-083_SW_MACHINE_READABLE_CONTRACTS_AND_TRANSITION_SEMANTICS.md) — 44 reusable schema definitions; ValidationAssessmentReceipt now requires a nested PolicyDecisionReceipt bound to exact policy and context digests.
 - [AL083-SW-POLICY-001](docs/architecture/00AR-04_AL-AR04-083_SW_POLICY_MODEL_AND_TRANSITION_GOVERNANCE.md) — 50 policy invariants, 14 read-only projections, six fixed precedence classes P0–P5, transition rules, conflict semantics, non-waivable constraints and bounded exception lifecycle.
 
 
 - [AL083-SW-TRACE-001 — нормативная трассировка источников и требований](docs/architecture/00AR-04_AL-AR04-083_SW_NORMATIVE_SOURCE_AND_REQUIREMENT_TRACEABILITY.md) — Constitution → AGENTS.md → CL → AL-083 → AL083-SW → PolicyBundleRecord; immutable source snapshot, clause-level NTR IDs, owner mapping, source precedence, exception authority, multidimensional coverage and drift invalidation. 30 trace invariants, 17 read-only projections.
 - [EXP-083-SW-TRACE](docs/experiments/083_SW_NORMATIVE_TRACEABILITY_VALIDATION_PLAN.md) — 52 scenarios NTRV-001…NTRV-052, all NOT_STARTED.
 - Policy validation extension: 61 scenarios POL-001…POL-061, all NOT_STARTED; includes mandatory source lineage, unmapped requirements, AGENTS/CL non-waivability and source drift invalidation.
-- The policy schema remains at 16 root record types; five new reusable definitions add exact source, requirement and trace-assessment contracts. PolicyDecisionReceipt now requires NormativeTraceAssessment.
+- The policy schema remains at 16 root record types; six new reusable definitions add exact source, requirement and trace-assessment contracts. PolicyDecisionReceipt now requires NormativeTraceAssessment.
