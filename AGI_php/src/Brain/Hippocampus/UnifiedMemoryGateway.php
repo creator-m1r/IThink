@@ -23,6 +23,8 @@ use IThink\AgiPhp\GoalStack;
 use IThink\AgiPhp\CausalWorldModel;
 use IThink\AgiPhp\ExecutionTraceRecorder;
 use IThink\AgiPhp\Memory\CausalTraceInventoryProvider;
+use IThink\AgiPhp\Memory\ExternalEffectLedger;
+use IThink\AgiPhp\Memory\ExternalEffectLedgerInventoryProvider;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
 use InvalidArgumentException;
 
@@ -46,7 +48,8 @@ final class UnifiedMemoryGateway
         private readonly ?ProcedureRegistry $procedureRegistry = null,
         private readonly ?GoalStack $goalStack = null,
         private readonly ?CausalWorldModel $causalWorldModel = null,
-        private readonly array $executionTraces = []
+        private readonly array $executionTraces = [],
+        private readonly ?ExternalEffectLedger $externalEffectLedger = null
     )
     {
     }
@@ -583,6 +586,9 @@ final class UnifiedMemoryGateway
         }
         if ($this->causalWorldModel !== null || $this->executionTraces !== []) {
             $providers[] = new CausalTraceInventoryProvider($this->causalWorldModel, $this->executionTraces);
+        }
+        if ($this->externalEffectLedger !== null) {
+            $providers[] = new ExternalEffectLedgerInventoryProvider($this->externalEffectLedger);
         }
         return (new DependencyInventoryProviderCoordinator($providers))->collect($sourceRevisionNo, $limit);
     }
