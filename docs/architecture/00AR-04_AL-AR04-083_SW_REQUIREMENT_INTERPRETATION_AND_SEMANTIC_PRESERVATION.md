@@ -213,6 +213,27 @@ A table cell can inherit meaning from:
 
 The parser must build a typed table-context graph. A cell extracted without its governing row/column headers is incomplete and cannot be treated as an independent requirement.
 
+
+### 5.4. Дискурсивные роли, кореференция и источник утверждения
+
+Нормативное положение может включать местоимения, пропущенные субъекты, приложения, однородные члены, прямую/косвенную речь, условные конструкции, причинные и временные связи, мнения, гипотезы и цитируемые примеры. Для таких фрагментов дополнительно сохраняются:
+- entity identity и все упоминания, которые указывают на одну сущность;
+- semantic role каждого участника (agent, patient, recipient, instrument, beneficiary, holder, speaker, target и другие применимые роли);
+- coreference relation, antecedent span, число/род/падежные признаки, способ разрешения и неоднозначность;
+- ellipsis и восстановленный компонент с явной пометкой INFERRED, а не SOURCE_EXPLICIT;
+- источник высказывания: автор документа, цитируемый субъект, пример, комментарий, гипотеза, мнение или внешняя ссылка;
+- epistemic/deontic modality: факт, belief, claim, wish, hypothetical, conditional, reported speech, obligation, permission, prohibition;
+- causal, purpose, contrast, concession, sequence, temporal order and duration relations;
+- distinction between source-stated proposition, owner-approved interpretation and model-derived inference.
+
+Нельзя превратить мнение цитируемого лица, пример, гипотезу или вывод парсера в нормативное обязательство автора документа. Прямая речь сохраняет говорящего; местоимение первого лица в цитате относится к говорящему, а не автоматически к владельцу документа. Неявно восстановленные роли сохраняют происхождение и неопределённость.
+
+### 5.5. Проверка смысловой полноты как набор независимых диагностик
+
+Для производного смыслового представления полезны три проверки: (1) восстановимость исходного смысла из представления, (2) инвариантность канонического представления при семантически эквивалентном перефразировании при сохранении различий при изменении ролей, отрицания или логики, (3) ответы на заранее определённые вопросы о сущностях, ролях, действии, объекте, адресате, инструменте, месте, времени, причине, цели и статусе да/нет/неизвестно.
+
+Эти проверки заимствуют исследовательский подход смыслового слоя D-643m, но не являются достаточным условием нормативной приёмки. Нормативное требование дополнительно требует деонтической силы, authority/status, applicability, exact source lineage, exceptions, logical scope, owner review and semantic preservation. Если исходный смысл нельзя восстановить, результат не может быть COMPLETE. Если две эквивалентные формулировки дают разные канонические семантические структуры, обнаружена нестабильность представления. Если перестановка ролей, отрицания или квантора не меняет структуру, обнаружена потеря различающего смысла.
+
 ## 6. Atomic decomposition
 
 ### 6.1. Definition
@@ -289,7 +310,9 @@ For each source requirement, compare at least:
 15. evidence and verification obligations;
 16. failure/recovery consequences;
 17. uncertainty and ambiguity;
-18. all child ARU coverage and dependency relations.
+18. all child ARU coverage and dependency relations;
+19. entity/coreference resolution, semantic roles, speech attribution and inferred-versus-explicit provenance;
+20. causal, purpose, contrast, concession and temporal relations where they alter interpretation.
 
 Each dimension receives a typed state: PRESERVED, PARTIALLY_PRESERVED, OMITTED, DISTORTED, INVENTED, UNRESOLVED, NOT_PRESENT, NOT_APPLICABLE_WITH_REASON. Each result references exact source spans and target fields.
 
@@ -742,6 +765,7 @@ The profile remains L1 / PROPOSED / OWNER_REVIEW_REQUIRED until reviewed by AL-0
 - Existing repository component: AGI_php/src/Memory/DocumentSectionExtractor.php — exact Markdown section extraction only; semantic interpretation explicitly NOT_PERFORMED.
 - Existing repository component: AGI_php/src/Brain/Hippocampus/SourceSnapshotScanner.php — passive source inventory and SHA-256/Git blob integrity checks.
 - Existing method note: skills/engineering_documentation_verification/standards/summaries/22_REQUIREMENT_DECOMPOSITION.txt — atomic requirement decomposition, source context, verification methods and review.
+- Existing semantic completeness research note: AGI_php/knowledge/source_snapshot/source/ai-engineer/43-SEMANTIC-COMPLETENESS.md (D-643m) — reversibility, canonical invariance, semantic roles, coreference, modality, negation, quantifiers, causal/temporal relations and question-answer coverage; treated as research/design input, not a normative source or runtime implementation.
 - AL-624: docs/architecture/00AR-04_AL-AR04-624_REQUIREMENT_TO_RUNTIME_SAFETY_EVIDENCE_CLOSURE.md — safety-specific Atomic Closure Obligations and requirement-to-runtime evidence closure.
 - AL-034: continual learning and model update governance.
 - AL-050: evidence-grounded knowledge consolidation and memory provenance.
