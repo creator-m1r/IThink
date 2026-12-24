@@ -448,3 +448,10 @@ AL-513 remains owner of scoped cross-representation identity, property correspon
 ## AL-530 interface — cross-representation identity and invariance
 
 AL-513 remains owner of cross-representation identity, correspondence, invariant profiles and loss assurance for concrete artifacts/referents. AL-530 supplies composition-level semantic obligations and novel-combination tests; it must consume AL-513 receipts rather than create a competing correspondence ledger. Shared topic or structural similarity is not identity.
+
+
+## AL-148 interface contract — canonicalization evidence versus correspondence assurance
+
+AL-513 remains owner of cross-representation correspondence dossiers, referent/representation identity distinctions, invariant/loss profiles and scoped correspondence decisions. Existing AL-148 supplies typed normal-form artifacts, transformation contracts, deterministic rewrite traces, source lineage and declared semantic-equivalence claims. AL-513 consumes those artifacts as evidence; it independently qualifies whether the requested correspondence or equivalence claim is supported for the declared properties, context, time, scale and intended use.
+
+AL-148 canonicalization does not replace AL-513 assurance. Byte equality, canonical digest equality, deterministic replay, alpha-equivalence or structural equivalence cannot be promoted automatically to referent identity or stronger semantic equivalence. AL-513 may return PARTIAL, UNRESOLVED or CONFLICT even when each representation is individually well-formed and deterministically serialized. AL-513 does not rerun or take ownership of the AL-148 canonicalizer.

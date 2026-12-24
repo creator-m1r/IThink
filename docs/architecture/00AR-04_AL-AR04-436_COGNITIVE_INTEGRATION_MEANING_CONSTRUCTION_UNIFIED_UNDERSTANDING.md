@@ -294,3 +294,12 @@ AL-436 remains the sole owner of unified understanding and its operational evalu
 ## AL-530 interface — compositional contracts for integrated understanding
 
 AL-436 remains owner of integrating entities, events, relations, context and evidence into coherent situation-level understanding. AL-530 supplies typed composition constraints, scope preservation and cross-form receipts; it does not create a second understanding engine or replace AL-436's integration episode and coherence assessment.
+
+
+## AL-148 interface contract — deterministic semantic normal form
+
+AL-436 remains the owner of task-conditioned meaning integration, IntegrationEpisode, MeaningUnitBinding, TypedRelationCandidate, SemanticComposition, IntegratedSituationModel, coherence assessment and operational understanding tests. Existing AL-148 remains the owner of the unified semantic IR, typed transformation contracts and deterministic canonicalization. AL148-SEM-NF-001 supplies version-pinned semantic normal-form candidates, rewrite traces, scoped equivalence claims, difference vectors, reconstruction levels and loss profiles.
+
+AL-436 consumes these records as canonicalization evidence; it does not create another normal-form registry, assign canonical concept/entity IDs, select universal representations or decide cross-representation referent identity. It composes owner-qualified semantic structures for the current task and preserves unresolved alternatives. Task-specific projections remain derived views, not replacements for the canonical semantic record or source.
+
+AL-414 continues to own contextual natural-language interpretation; AL-055 owns canonical concept/entity/relation identity; AL-209 owns representation selection/switching; AL-513 owns cross-representation correspondence and invariance assurance. A normal-form digest or deterministic replay result does not by itself prove understanding, truth, referent identity or semantic equivalence.

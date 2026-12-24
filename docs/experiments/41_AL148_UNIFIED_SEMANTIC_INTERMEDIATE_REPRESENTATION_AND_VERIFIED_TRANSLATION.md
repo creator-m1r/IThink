@@ -5,7 +5,7 @@
 **Версия:** 1.0  
 **Дата:** 2026-12-15  
 **Связи:** AL-131–AL-147, особенно AL-132 (абстракция), AL-133 (индукция), AL-136 (модель мира), AL-137 (пространство и время), AL-138 (наблюдатель), AL-140 (память), AL-144 (доказательства), AL-146 (закономерности), AL-147 (композиция).  
-**Зрелость:** L1. 260 процедурных шагов, 74 инварианта, 50 запланированных экспериментов, 78 предлагаемых runtime-компонентов. Эксперименты не выполнены; реализация компонентов не заявляется.
+**Зрелость:** L1. 320 процедурных шагов, 104 инварианта, 50 запланированных экспериментов, 78 предлагаемых runtime-компонентов. Эксперименты не выполнены; реализация компонентов не заявляется.
 
 ## 1. Назначение
 
@@ -468,6 +468,83 @@ AL-148 запрещает схлопывать состояния:
 259. Версионировать обновлённые представления.
 260. Не выполнять автоматическую модификацию доверенной базы знаний.
 
+
+### 27. Детерминированная семантическая нормальная форма и канонизация
+
+**Владелец:** существующий AL-148. Подробный контракт: [AL148-SEM-NF-001](../architecture/00AR-04_AL-AR04-148_SEMANTIC_NORMAL_FORM_AND_CANONICALIZATION_PROFILE.md). Процедуры не создают новую семантическую онтологию, entity registry или независимый AL-stage.
+
+#### 27.1. Контракт нормальной формы
+261. Определить semantic object kind и точную задачу нормализации.
+262. Зафиксировать semantic profile, schema, context snapshot, ontology/vocabulary revisions и rewrite rule set.
+263. Разделить source expression, interpretation candidate, semantic structure, canonical record и normal-form artifact.
+264. Определить, какие поля принадлежат общему envelope, а какие остаются специализированным typed payload.
+265. Сохранить entity/concept/relation identity только через canonical owner references.
+266. Сохранить representation identity отдельно от referent identity.
+267. Зафиксировать provenance, source spans, owner receipts и transform lineage.
+268. Сохранить alternatives, ambiguity, assumptions, unknowns и unsupported constructs.
+269. Определить required reconstruction level R1/R2/R3.
+270. Отклонить нормализацию без определённого profile/context/equivalence scope.
+
+#### 27.2. Типизированная семантическая структура
+271. Построить typed nodes и relations без flattening специализированной семантики.
+272. Сохранить predicate, arguments, roles, polarity, operator AST и variable bindings.
+273. Сохранить quantifier order, binding and scope.
+274. Сохранить modality, deontic force, attribution and epistemic status.
+275. Сохранить tense, aspect, event time, reference time and temporal validity.
+276. Сохранить condition, exception, presupposition, pragmatic force and discourse relation.
+277. Сохранить units, dimensions, numeric exactness, intervals and uncertainty.
+278. Сохранить direction, arity, argument positions and relation vocabulary version.
+279. Разделить causal, temporal, spatial, functional and part-whole relations.
+280. Проверить domain/range, type, cardinality, arity and semantic-profile constraints.
+
+#### 27.3. Детерминированные rewrite rules
+281. Определить immutable rule ID/version, source/target types and semantic profiles.
+282. Зафиксировать pattern, replacement, preconditions, side conditions and preserved properties.
+283. Определить forbidden changes, inverse rule and explicit information loss.
+284. Определить deterministic priority/partial order without invented precedence.
+285. Проверить capture-avoiding alpha-renaming and free-variable preservation.
+286. Применять commutative/associative rewrites только при declared formal semantics.
+287. Не сортировать ordered arguments, event sequences, causal chains or effectful operations.
+288. Сохранять critical pairs and competing branches when confluence is unproved.
+289. Обнаруживать cycles, repeated states, budget exhaustion and nondeterministic dependencies.
+290. Сохранять before/after node mapping and rule execution trace for every rewrite.
+
+#### 27.4. Canonical serialization and equality
+291. Определить encoding, Unicode, field order, map order, number/string/time/binary encoding.
+292. Разделить raw source, source span, interpretation, semantic payload, canonical bytes and receipt digests.
+293. Включать profile/schema/context/rewrite/serializer versions in canonical digest dependencies.
+294. Не трактовать digest as entity ID, referent identity, semantic equivalence, authority or truth.
+295. Разделить byte, syntax, typed structural, alpha, profile-scoped semantic and observation-scoped equivalence.
+296. Определить observation model and exact property/condition set for every E5 claim.
+297. Не смешивать task adequacy with semantic equivalence.
+298. Сформировать per-dimension difference vector and explicit counterexample route.
+299. Сохранить incomparable/unknown equivalence dimensions rather than scalar collapse.
+300. Проверить deterministic replay against frozen inputs and pinned environment.
+
+#### 27.5. Reconstruction, preservation and owner assurance
+301. Разделить exact source reconstruction R1, source-aligned structural reconstruction R2 and proposition reconstruction R3.
+302. Не заявлять exact wording recovery from a normal form without retained source bytes/reference.
+303. Проверить reconstruction of roles, polarity, operators, scope, context, attribution, time, units and uncertainty.
+304. Получить canonical concept/entity/relation receipts from AL-055.
+305. Получить interpretation/context candidate and alternatives from AL-414.
+306. Получить integration composition and understanding contract from AL-436.
+307. Получить representation suitability/switching receipt from AL-209.
+308. Получить cross-representation correspondence/equivalence receipt from AL-513.
+309. Preserve owner disagreement as CONFLICT/REVIEW_REQUIRED; no local canonicalizer override.
+310. Keep normal-form candidate non-canonical until all required owner decisions are present.
+
+#### 27.6. Invalidation, governance and publication
+311. Invalidate dependent forms when source, interpretation, ontology, context, schema or rewrite version changes.
+312. Preserve prior immutable normal-form revisions and all source/intermediate artifacts.
+313. Mark dependent derived views STALE and route revalidation to their canonical owners.
+314. Publish read-only references; persist only through authorized owner-controlled interfaces.
+315. Keep source, semantic payload, serialization and owner receipt digests distinct.
+316. Report COMPLETE/PARTIAL/AMBIGUOUS/NON_CONFLUENT/NON_DETERMINISTIC/CONFLICT/BLOCKED/UNKNOWN.
+317. Prevent candidate extraction or deterministic output from auto-promoting ontology/memory/World Model state.
+318. Prevent canonicalization from granting execution or external-action authority.
+319. Preserve one Cognitive Identity, shared Working State and unified cognitive cycle.
+320. Record maturity, validation status and all NOT_STARTED obligations without claiming implementation.
+
 ## 10. Инварианты
 
 1. Сущность и её представление имеют разные идентификаторы.
@@ -544,6 +621,37 @@ AL-148 запрещает схлопывать состояния:
 72. Спецификация не означает готовую реализацию.
 73. Предлагаемые эксперименты не считаются выполненными.
 74. Универсальное IR само по себе не доказывает AGI или сознание.
+
+75. Canonical normal form is pinned to semantic profile, schema, context, rewrite set and serializer versions.
+76. Specialized semantic payloads are not flattened into a universal untyped representation.
+77. Canonical entity/concept/relation references are issued only by their existing owners.
+78. Representation identity, referent identity and semantic equivalence remain distinct.
+79. Semantic normalization preserves the complete typed operator and variable-binding structure.
+80. Rewrite rules are immutable, typed, preconditioned and side-condition checked.
+81. Commutativity and associativity are applied only under declared formal semantics.
+82. Non-confluent rewrite paths preserve alternatives; deterministic tie-breaks do not prove confluence.
+83. Rewrite cycles and bounded-resource exhaustion are explicit failure states.
+84. Deterministic serialization is repeatable only for frozen inputs and pinned dependencies.
+85. Source, interpretation, semantic payload, serialization and receipt digests are distinct.
+86. Digest equality is not entity identity, semantic equivalence, authority or truth.
+87. Equality claims name exact equivalence level and scope.
+88. Observational equivalence names an observation model and covered observations.
+89. Task adequacy is not semantic equivalence.
+90. Exact source reconstruction requires retained original source bytes or immutable source reference.
+91. Proposition reconstruction does not claim recovery of original wording.
+92. Quantifier, negation, modality, attribution, time, units and epistemic distinctions survive canonicalization.
+93. Canonicalization does not convert UNKNOWN, MISSING, NOT_OBSERVED or PARTIAL into stronger states.
+94. Context/profile/ontology/rewrite drift invalidates dependent normal forms.
+95. Owner disagreement remains explicit and cannot be resolved by local confidence.
+96. AL-055 retains canonical concept/entity/ontology authority.
+97. AL-414 retains natural-language contextual interpretation authority.
+98. AL-436 retains integrated meaning and understanding-test authority.
+99. AL-209 retains representation selection and switching authority.
+100. AL-513 retains cross-representation correspondence and invariance assurance.
+101. AL-148 retains semantic IR, transformation and canonicalization authority.
+102. Normal-form publication is read-only until canonical-owner admission.
+103. Canonicalization does not authorize execution or external actions.
+104. This extension creates no new AL owner, semantic registry, ontology, memory or World Model.
 
 ## 11. Предлагаемые runtime-компоненты
 
@@ -737,6 +845,8 @@ AL-148 не утверждает, что:
 - универсальное IR является доказательством сознания или AGI.
 
 **Уровень L1:** спецификация. 260 процедурных шагов, 74 инварианта, 50 запланированных экспериментов, 78 проектных компонентов.
+
+AL-148 canonicalization extension: [AL148-SEM-NF-001](../architecture/00AR-04_AL-AR04-148_SEMANTIC_NORMAL_FORM_AND_CANONICALIZATION_PROFILE.md), 15 ordered phases, 150 procedure steps, 70 invariants and 18 read-only projections. [EXP-148-SNF](EXP-148-SEMANTIC-NORMAL-FORM-VALIDATION.md) defines 80 scenarios SNF-001…SNF-080, all NOT_STARTED. Это subordinate profile; owner review and runtime validation remain NOT_STARTED.
 
 Переход к L2 требует вертикального среза: canonical entity → typed graph → mathematical/logical representation → transform contract → independent validation → provenance-preserving round trip → CPU/RAM profile.
 
