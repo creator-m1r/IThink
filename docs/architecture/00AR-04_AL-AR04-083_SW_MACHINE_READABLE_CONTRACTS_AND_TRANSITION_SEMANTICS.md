@@ -358,7 +358,7 @@ PolicyBundleRecord является версионируемым policy artifact
 - effectiveAt;
 - nonWaivableRuleIds.
 
-Каждый PolicyRule содержит ruleId/version, domain, scope, priorityClass, effect, declarative condition tree, required evidence/checks/owner domains, unknownBehavior, canonical owner reference, normative source references, rationale, waivable flag, mandatory flag и временные границы.
+Каждый PolicyRule содержит ruleId/version, domain, scope, priorityClass, effect, declarative condition tree, required evidence/checks/owner domains, unknownBehavior, canonical owner reference, нормативные requirement IDs и source binding IDs, rationale, waivable flag, mandatory flag и временные границы.
 
 TransitionRule фиксирует fromStates, requestedTransition, targetState, actor classes, required rule IDs, evidence kinds, owner domains, human decision scope, mandatory checks, prohibited predecessor states, freshness, unknown behavior, rollback/compensation requirements и non-waivable flag.
 
@@ -398,6 +398,28 @@ PolicyExceptionBinding представляет отдельное ограни�
 Семантическая проверка подтверждает, что rule действительно waivable, исключение не касается non-waivable P0/P1/P2 constraint, approver имеет полномочия, decision привязан к точным policy/rule/candidate/operation digests, compensating controls доказаны, срок и число использований не превышены, exception не отозван и не потреблён.
 
 PolicyExceptionBinding не может выдавать полномочия самому инициатору, ИИ или evaluator, менять Конституцию/identity boundary, обходить обязательное человеческое решение, скрывать evidence либо удалять audit history. Снятие блокировки текстовым комментарием не является исключением.
+
+### 4.17. NormativeSourceBinding
+
+NormativeSourceBinding закрепляет точный источник требования: repository identity, commit/tree, path, Git blob SHA, content digest, digest algorithm, source version/status, authority class, owner domain и source clause anchors. Source clause хранит locator, digest исходного фрагмента, heading path и список requirement IDs.
+
+Source status и authority class — разные измерения. Наличие файла не доказывает нормативную активность; PROPOSED/DRAFT/RESEARCH/EXAMPLE не становятся NORMATIVE_ACTIVE по желанию автора policy. Git blob SHA идентифицирует объект репозитория, но не является доказательством подписи или авторизации.
+
+### 4.18. NormativeRequirementBinding
+
+NormativeRequirementBinding связывает стабильный NTR requirement ID и его версию с точным source binding и source anchor. Запись содержит тип требования, authority class, нормативный уровень либо UNRESOLVED, digest исходного текста, интерпретацию, пояснение сохранения семантики, owner domain/evidence, applicability scope, policy rule IDs, transition rule IDs, required evidence/check IDs, mapping status, waivability/non-waivability, exception authority и validation scenario IDs.
+
+Интерпретация не заменяет исходный текст. Любое расширение, сужение, перенос, разделение, объединение или изменение смысла должно иметь собственную трассу и owner review.
+
+### 4.19. NormativeTraceAssessment
+
+NormativeTraceAssessment — read-only результат сопоставления frozen source snapshot, clauses, requirements, owners, policy rules, transition gates и evidence. Он включает source snapshot digest/commit/tree, exact source bindings, per-requirement results, multidimensional coverage vector, unmapped mandatory requirements, source conflicts, stale dependencies, owner routing и explanation graph.
+
+Coverage vector содержит отдельные измерения source inventory, clause extraction, requirement identity, owner, policy rule, transition gate, evidence/check, exception authority, validation scenario и enforcement observability. Denominators, exclusions и причины исключений обязательны. Один процент покрытия не может скрывать незакрытое обязательное требование.
+
+Completeness outcomes: COMPLETE_FOR_DECLARED_SCOPE, PARTIAL_WITH_EXPLICIT_GAPS, BLOCKED_BY_UNMAPPED_MANDATORY, CONFLICTED_BY_SOURCE_AUTHORITY, UNKNOWN_SOURCE_INVENTORY, STALE_SOURCE_SNAPSHOT, NOT_ASSESSED.
+
+PolicyDecisionReceipt обязан включать NormativeTraceAssessment и sourceSnapshotDigest. Любое применимое mandatory requirement без точной трассы, владельца или допустимого owner-routed human-review obligation блокирует eligibility.
 
 ## 5. Канонизация, digest и подпись
 
@@ -475,6 +497,22 @@ JSON Schema проверяет форму и локальные ограниче
 - \`PolicyExceptionBinding\` is checked against exact bundle/rule/package/candidate/transition/scope digests, approver authority, expiry, usage limit, compensating controls, revocation and consumption state.
 - Exception grants do not mutate the source policy or erase the original blocking rule.
 - A policy decision of ALLOW_ELIGIBILITY is not a transition execution receipt and cannot replace a separate HumanDecisionBinding or executor-side checks.
+
+
+### 6.2. Normative source and requirement closure
+
+- Every source binding resolves to exact repository identity, commit/tree, path, blob SHA and content digest; branch-only references are rejected.
+- Source status and authority class are independently evidenced. File existence does not imply normative activation.
+- Every source clause anchor resolves to the bound source snapshot and clause digest.
+- Every normative requirement ID is unique within its source/version and retains its source anchor and original text digest.
+- Every mandatory PolicyRule names one or more exact normative requirement IDs and source binding IDs.
+- Every applicable mandatory requirement maps to a rule or an explicit owner-routed human-review obligation; unmapped mandatory requirements block eligibility.
+- A policy interpretation cannot widen, narrow or reverse the source obligation without a separately authorized source change.
+- Authority hierarchy is derived from source-defined precedence. Missing precedence between conflicting mandatory sources yields CONFLICT.
+- AGENTS.md no-simplification exception and CL Actions authorization cannot be created by PolicyExceptionBinding alone.
+- Trace coverage is a vector with denominators and exclusions; percentages cannot override mandatory gaps.
+- Source drift invalidates dependent policy decisions, approvals and eligibility receipts.
+- Historical decisions retain the exact source snapshot and requirement versions they consumed.
 
 ## 7. Семантика состояний и переходов
 
@@ -722,4 +760,10 @@ Invalidation не удаляет исходное свидетельство. О
 ## 18. Policy governance profile
 
 Полная нормативная модель областей действия, приоритетов, конфликтов, исключений, lifecycle, deterministic evaluation и policy decision evidence определена в [AL083-SW-POLICY-001](00AR-04_AL-AR04-083_SW_POLICY_MODEL_AND_TRANSITION_GOVERNANCE.md). Это подчинённый профиль AL-083, не отдельный владелец. Машинно-читаемые контракты добавляют PolicyBundleRecord и PolicyExceptionBinding как 15-й и 16-й root record types.
+
+
+
+## 19. Normative source traceability profile
+
+[AL083-SW-TRACE-001](00AR-04_AL-AR04-083_SW_NORMATIVE_SOURCE_AND_REQUIREMENT_TRACEABILITY.md) defines the source-to-clause-to-requirement-to-owner-to-rule-to-gate-to-evidence chain. It is a subordinate AL-083 profile, not a new owner or registry. The schema adds reusable definitions NormativeSourceBinding, NormativeRequirementBinding, RequirementTraceResult, TraceCoverageDimension and NormativeTraceAssessment; root record count remains 16.
 
