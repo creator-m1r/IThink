@@ -863,3 +863,12 @@ Admission completeness is not proof of truth, owner approval, merge eligibility 
 The schema adds five reusable nested definitions: InterfaceContractBinding, InterfaceSurfaceBinding, FieldCompatibilityMapping, CompatibilityFinding and CompatibilityAssessment. Existing SoftwareChangePackage may carry pinned owner contract bindings and package-local assessments; existing ValidationAssessmentReceipt may carry the same read-only assessment. Root record count remains 16. No global contract registry, new owner, authority or root record is created.
 
 Compatibility is directional and bound to exact producer/consumer revisions, operations and scope. Structural schema validity is not semantic compatibility. Semantic equivalence, proof, provenance, safety closure, memory governance and authority remain with their canonical owners. AL083 cannot modify owner contracts, activate transformations, perform migrations or authorize transitions.
+
+
+## 25. Transformation chain integrity and admission
+
+[AL083-SW-TRANSFORMATION-CHAIN-ASSURANCE-001](00AR-04_AL-AR04-083_SW_TRANSFORMATION_CHAIN_ASSURANCE.md) defines package-scoped admission of end-to-end transformation chains. It verifies exact hop/receipt identity, directed topology, intermediate boundary continuity, owner mapping, implementation pinning, chain-wide invariant coverage, typed loss composition, AL-601 uncertainty lineage, scope/epistemic/time/unit continuity, branch/merge closure, reconstruction level, replay class and owner dispositions.
+
+The schema adds five reusable nested definitions: TransformationChainBinding, TransformationHopBinding, ChainInvariantCoverage, ChainLossRecord and TransformationChainAssessment. Existing SoftwareChangePackage may reference chain bindings; existing ValidationAssessmentReceipt may carry read-only chain assessments. Root record count remains 16. No new root record, transform registry, transformation engine or owner authority is created.
+
+Canonical owners retain their algorithms and receipts: AL-148 semantic IR/canonicalization; AL-530 compositional transformation contracts; AL-513 cross-representation correspondence/invariance; AL-601 uncertainty preservation; AL-209 representation selection; AL-055 canonical concepts/entities; AL-436 integrated meaning. AL083 only checks package-specific chain closure and references owner-native evidence. Chain admission is not proof of truth, global semantic equivalence, runtime permission, merge/deployment approval, memory write or action authorization.
