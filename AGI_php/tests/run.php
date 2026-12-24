@@ -33,6 +33,7 @@ require_once __DIR__ . '/al654_dependency_inventory_consistency_auditor.php';
 require_once __DIR__ . '/al655_working_state_recovery_evidence_reconciler.php';
 require_once __DIR__ . '/al656_recovery_dependency_closure_verifier.php';
 require_once __DIR__ . '/al657_recovery_source_object_availability_verifier.php';
+require_once __DIR__ . '/al658_memory_core_recovery_reader.php';
 require_once __DIR__ . '/al178_memory_consolidator.php';
 require_once __DIR__ . '/al179_concept_graph_builder.php';
 require_once __DIR__ . '/al180_analogy_evaluator.php';
