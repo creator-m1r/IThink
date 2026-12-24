@@ -947,3 +947,14 @@ e=(id,type,inputs,outputs,agent,algorithm,version,parents,parameters,status)
 **Статус:** L1 — подробная архитектурная спецификация.  
 **Не заявляется:** реализация, прохождение CI, измеренная производительность, формальная верификация всего runtime или независимая валидация.  
 **Обязательное правило:** история исполнения не переписывается, объяснение не подменяет фактическую трассу, а воспроизводимость всегда указывается на конкретном уровне.
+
+
+## 11.1. Cross-owner provenance interoperability and reconstruction continuity
+
+[AL-130-COI-001](00AR-04_AL-AR04-130_CROSS_OWNER_COGNITIVE_PROVENANCE_INTEROPERABILITY.md) defines the read-only, loss-aware handoff contract between AL-130 trace/replay artifacts and canonical owners AL-050/182/183, AL-144, AL-607, AL-610, AL-599, AL-435/097, AL-613, AL-600, AL-072 and AL-624. It does not create a second provenance graph, causal graph, evidence graph, claim registry, event ledger, proof store or replay engine.
+
+The profile separates five reconstruction layers: source/artifact provenance; observed computational execution; evidence support and dependence; epistemic claim/revision history; and decision/authority history. Causal influence remains a separately assessed relation. A source being present does not prove it was acquired or used; a value read does not prove it affected a decision; evidence support does not prove formal validity; decision selection does not prove authorization or execution.
+
+AL-130 remains the canonical owner of CognitiveTrace, TraceEvent, ExecutionManifest, TraceCompletenessReport, ReplayPlan/Result, ProvenanceBundle and trace-based explanation. AL-144 owns computation dependency and causal execution analysis; AL-607 owns span-level attribution; AL-610 owns evidence-dependence interoperability; AL-599 owns formal evidence admission; AL-613 owns read-only claim trajectory; AL-600 owns revision coordination; AL-072 owns decision accountability. Every handoff pins exact owner record, revision, schema, digest, scope and receipt. Unavailable or unmapped owner evidence remains explicit UNKNOWN/PARTIAL.
+
+The companion validation plan defines 80 prospective cross-owner scenarios COI-001…COI-080, all NOT_STARTED. These do not replace AL-130's 50 core scenarios or the independent owner validation plans.
