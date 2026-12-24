@@ -569,3 +569,8 @@ AL-215 не устанавливает окончательный перечен
 10. Сформировать Physical Parameter Dossier и провести независимую проверку всех переходов.
 
 **Главный принцип AL-215:** физический мир нельзя получить простым перебором чисел. Сначала необходимо знать, в какой теории определены параметры, что означает их изменение, какие связи и ограничения действуют, какие решения устойчивы и какие наблюдения способны отличить одну модель от другой. IThink исследует не «все возможные вселенные» как установленный объект, а явно заданные пространства математических моделей и последовательно выясняет, какие их области имеют физический смысл и эмпирическую поддержку.
+
+
+## AL-152 interface — physical-law claim correspondence assurance
+
+AL-215 remains the canonical owner of physical theory records, quantities, dimensions, parameter spaces, symmetries, conservation claims, admissible regimes and PhysicalClaim lifecycle. AL-152 does not create another physical-law ontology or conservation detector. It consumes exact AL-215 records and checks closure between formal statement, transformation action, dynamic conservation obligation, dimensional/measurement correspondence, empirical support and falsification scope. Dimensional validity, mathematical admissibility and empirical support remain separate statuses.
