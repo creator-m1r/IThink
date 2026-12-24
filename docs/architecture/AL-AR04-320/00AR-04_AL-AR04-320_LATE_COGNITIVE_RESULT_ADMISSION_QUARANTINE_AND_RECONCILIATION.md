@@ -52,7 +52,8 @@ When status is ADMIT, existing result integration continues unchanged and candid
 
 When status is QUARANTINE:
 - raw output is not inserted into the integrated output field;
-- output is represented by deterministic SHA-256 digest;
+- the complete returned summary, output, memory proposals, evidence references, limitations, verification status and warnings are retained under the explicitly non-canonical `quarantined_result` field;
+- output and complete quarantined-result package each receive deterministic SHA-256 digests;
 - source evidence references, limitations, warnings, procedure identity/version, proposal count, original invocation version, observed current version and reason code are retained;
 - runtime appends typed `STALE_CONTEXT_REJECTED` procedure report and `PROCEDURE_RESULT_QUARANTINED` trace event;
 - uniquely identified open question is created for owner reconciliation;
@@ -78,7 +79,7 @@ A quarantined result may later be reconsidered only by the canonical owner under
 
 ## 7. Data and audit requirements
 
-Each admission decision records runtime identity and cycle from invocation; procedure ID and exact version; goal ID; invocation state version; current cycle and state version observed at admission; status and stable reason code; output digest for quarantined result; evidence references and declared limitations; memory proposal count and explicit commit status; trace event identity and canonical Working State version after quarantine bookkeeping.
+Each admission decision records runtime identity and cycle from invocation; procedure ID and exact version; goal ID; invocation state version; current cycle and state version observed at admission; status and stable reason code; output and complete quarantined-result digests; the complete quarantined payload; evidence references and declared limitations; memory proposal count and explicit commit status; trace event identity and canonical Working State version after quarantine bookkeeping.
 
 The result digest is an integrity locator for the quarantined output representation; it does not prove truth, authenticity, safety or source reliability.
 
