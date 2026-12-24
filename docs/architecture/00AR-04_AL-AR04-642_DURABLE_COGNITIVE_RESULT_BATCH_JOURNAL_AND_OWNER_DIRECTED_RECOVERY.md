@@ -41,7 +41,7 @@ Allowed transition: PREPARED to COMMITTED. No COMMITTED to PREPARED transition, 
 
 ## 5. Owner-directed recovery
 
-listPreparedResultBatches is read-only and returns pending envelope identity, digest, exact envelope and bounded attempt history. It never replays or commits.
+listResultBatchJournals is read-only and returns both PREPARED and COMMITTED journal entries, envelope identity/digest, exact envelope, bounded attempt history and committed receipt. listPreparedResultBatches is the pending-only projection. Neither method replays or commits.
 
 commitPreparedResultBatch(batch_id) is explicit. A supervisor/owner may inspect the original result, evidence, limitations and failure history before invoking it. Repeated invocation after COMMITTED returns the durable receipt as UNCHANGED and does not duplicate candidates.
 
@@ -54,7 +54,7 @@ No constructor hook, cycle-start hook, background worker or automatic retry call
 - Failure-history update fails: PREPARED envelope remains discoverable; the attempt may lack its explanatory failure revision.
 - Crash after prepare and before commit: PREPARED envelope is discoverable.
 - Crash during commit: SQLite commits both candidate batch and COMMITTED receipt or rolls both back.
-- Crash after commit before Working State checkpoint: receipt remains durable; checkpoint may lag and requires later owner reconciliation.
+- Crash after commit before Working State checkpoint: receipt remains durable and enumerable through listResultBatchJournals; checkpoint may lag and requires later owner reconciliation.
 - No transaction spans in-memory Working State and SQLite. No distributed transaction or cross-process runtime lock is claimed.
 - Pending enumeration scans a bounded record-version window; it is not an unbounded archival export.
 
@@ -81,7 +81,8 @@ No constructor hook, cycle-start hook, background worker or automatic retry call
 - UnifiedMemoryGateway::commitPreparedResultBatch: atomic candidate and receipt commit.
 - MemoryTransactionContext::compareAndSwapRecord: journal revision CAS.
 - UnifiedMemoryGateway::recordResultBatchFailure: bounded attempt history.
-- UnifiedMemoryGateway::listPreparedResultBatches: pending discovery without replay.
+- UnifiedMemoryGateway::listResultBatchJournals / listPreparedResultBatches: committed and pending discovery without replay.
+- Runtime MEMORY_RESULT_BATCH_JOURNALED trace: checkpoint-visible batch identity and outcome.
 - UnifiedMindRuntime::runCycle: exception containment and checkpoint path.
 - AL-641 commitProposalList: existing candidate writer.
 

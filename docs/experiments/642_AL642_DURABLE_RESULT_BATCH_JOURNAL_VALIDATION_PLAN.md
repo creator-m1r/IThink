@@ -26,7 +26,10 @@ First proposal is valid; a later proposal is invalid. Expect no earlier candidat
 Record the failed attempt. Verify envelope digest and payload remain unchanged while a new journal revision retains error class, message and time.
 
 ## EXP-642-008 — Explicit recovery only
-List pending batches and verify no candidate write or journal status transition occurs. Only an explicit commit call may perform the operation.
+List pending batches and all journal entries; verify no candidate write or journal status transition occurs. Only an explicit commit call may perform the operation.
+
+## EXP-642-014 — Committed receipt discovery
+Commit a batch, omit Working State checkpoint persistence, then enumerate journal records. Expect the COMMITTED receipt and exact envelope to remain discoverable for owner reconciliation.
 
 ## EXP-642-009 — Crash after prepare
 Use two gateway instances over one persistent SQLite file. Prepare in instance A, destroy it, list from instance B and verify PREPARED survives.
