@@ -139,7 +139,7 @@ final class UnifiedMindRuntime
         }
         UnifiedCanonical::encode($input);
 
-        $this->workingState->startCycle($cycle, $goalRecord->toArray() + ['goal_id' => $goalId], [
+        $this->workingState->startCycle($cycle, array_merge($goalRecord->toArray(), ['goal_id' => $goalId]), [
             'texts' => $goalStack->texts(),
             'log' => $goalStack->log(),
             'option_id' => $goalStack->optionId(),
@@ -293,6 +293,7 @@ final class UnifiedMindRuntime
                     'runtime_id' => $invocation->runtimeId,
                     'invocation_cycle' => $invocation->cycle,
                     'goal_id' => $invocation->goalId,
+                    'current_goal_id' => $admission['current_goal_id'],
                     'procedure_id' => $procedure->id(),
                     'version_requested' => $requestedVersion,
                     'version_executed' => $procedure->version(),
