@@ -618,6 +618,23 @@ final class UnifiedMemoryGateway
      *
      * @return array<string,mixed>|null
      */
+    /**
+     * Assess rollback candidates from the exact immutable history evidence.
+     * This method is advisory only and never restores or selects a checkpoint.
+     *
+     * @param array<string,mixed> $policy
+     * @return array<string,mixed>
+     */
+    public function assessWorkingStateRecoveryCandidates(
+        string $systemId,
+        int $maxVersions = 10000,
+        array $policy = []
+    ): array {
+        $history = $this->inspectWorkingStateCheckpointHistory($systemId, $maxVersions);
+        return (new \\IThink\\AgiPhp\\Brain\\Brainstem\\WorkingStateRecoveryPlanAdvisor())
+            ->assess($history, $systemId, $policy);
+    }
+
     public function loadWorkingStateCheckpoint(string $systemId): ?array
     {
         if ($this->memory === null) {
