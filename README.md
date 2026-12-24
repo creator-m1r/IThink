@@ -988,3 +988,8 @@ README roadmap registration
 - [EXP-083-SW-TRACE](docs/experiments/083_SW_NORMATIVE_TRACEABILITY_VALIDATION_PLAN.md) — 53 scenarios NTRV-001…NTRV-053, all NOT_STARTED.
 - Policy validation extension: 62 scenarios POL-001…POL-062, all NOT_STARTED; includes mandatory source lineage, unmapped requirements, AGENTS/CL non-waivability and source drift invalidation.
 - The policy schema remains at 16 root record types; six new reusable definitions add exact source, requirement and trace-assessment contracts. PolicyDecisionReceipt now requires NormativeTraceAssessment.
+
+
+- [AL083-SW-REQ-INTERPRETATION-001 — извлечение нормативных требований и сохранение смысла](docs/architecture/00AR-04_AL-AR04-083_SW_REQUIREMENT_INTERPRETATION_AND_SEMANTIC_PRESERVATION.md) — 13 ordered phases, 50 invariants, 18 read-only projections; exact source segmentation, context closure, modality/logical scope, atomic requirement decomposition, dimension-wise semantic preservation, omission detection and owner routing. No runtime extractor claimed.
+- [EXP-083-SW-REQX](docs/experiments/083_SW_REQUIREMENT_INTERPRETATION_VALIDATION_PLAN.md) — 90 scenarios REQX-001…REQX-090, all NOT_STARTED.
+- [AL083-SW machine-readable contracts](schemas/change-control/al083-sw-contracts.schema.json) — 16 root record types, 50 reusable definitions; six new nested definitions for SourceTextSegment, NormativeStructureNode, RequirementParseAlternative, AtomicRequirementUnit, SemanticPreservationAssessment and RequirementExtractionAssessment.
