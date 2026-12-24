@@ -695,3 +695,8 @@
 6. Все проверки воспроизводимы из frozen fixtures и не требуют CI/GitHub Actions.
 
 **Никакое исполнение или успешность не заявлены.**
+
+
+## Supplementary EXP-508-CSEA — Compositional Skill Evidence Assurance
+
+The [CSEA validation plan](508_AL508_COMPOSITIONAL_SKILL_EVIDENCE_VALIDATION_PLAN.md) adds 81 prospective scenarios CSEA-001…CSEA-081. It checks composite competence rather than isolated skill competence: topology, handoffs, contract assumptions/guarantees, end-to-end invariant continuity, resource/time/context constraints, side effects, failure containment, concurrency, composite-specific evaluation, retention, transfer and regression. All CSEA scenarios remain NOT_STARTED; T422-001…096 remain unchanged.
