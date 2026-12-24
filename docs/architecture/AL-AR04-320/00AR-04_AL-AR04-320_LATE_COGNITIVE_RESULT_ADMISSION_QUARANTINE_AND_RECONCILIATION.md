@@ -29,7 +29,7 @@ The admission comparison uses immutable invocation tuple:
 against the current canonical state tuple:
 `(system_id, cycle, state_version)`
 
-Procedure identity and version are fixed by the registered procedure and immutable invocation. The gate compares runtime identity, cycle identity and state version. The invocation snapshot cannot be rewritten or supplied a fabricated newer version.
+Procedure identity and version are fixed by the registered procedure and immutable invocation. The gate compares runtime identity, cycle identity, goal identity and state version. The current goal identity is read from the canonical Working State goal record; missing or different goal identity is quarantined with GOAL_ID_MISMATCH. The invocation snapshot cannot be rewritten or supplied a fabricated newer version.
 
 State version is monotonic within a cycle. Any canonical mutation, including a question, conflict, limitation, trace event, memory reference or procedure result, changes the version. Comparison is exact equality, not greater-than-or-equal: both an older invocation and a fabricated future invocation are rejected.
 
@@ -87,17 +87,18 @@ The result digest is an integrity locator for the quarantined output representat
 - **AL320-I03:** admission is evaluated after return and before integration.
 - **AL320-I04:** identity mismatch is quarantined.
 - **AL320-I05:** cycle mismatch is quarantined.
-- **AL320-I06:** state-version comparison requires exact equality.
-- **AL320-I07:** older and future state versions are both rejected.
-- **AL320-I08:** the gate is read-only.
-- **AL320-I09:** quarantine preserves reason and both versions.
-- **AL320-I10:** quarantined output is not integrated as canonical output.
-- **AL320-I11:** quarantined memory proposals are never submitted to the memory gateway.
-- **AL320-I12:** quarantine is not automatic retry or automatic merge.
-- **AL320-I13:** owner reconciliation is separate and controlled by its canonical procedure.
-- **AL320-I14:** an admission result does not replace AL-073 step 16 verification.
-- **AL320-I15:** ADMIT does not authorize external effects or promote facts.
-- **AL320-I16:** failure to persist quarantine bookkeeping cannot silently fall through to normal integration.
+- **AL320-I06:** goal identity must match the canonical goal for the current cycle.
+- **AL320-I07:** state-version comparison requires exact equality.
+- **AL320-I08:** older and future state versions are both rejected.
+- **AL320-I09:** the gate is read-only.
+- **AL320-I10:** quarantine preserves reason and both versions.
+- **AL320-I11:** quarantined output is not integrated as canonical output.
+- **AL320-I12:** quarantined memory proposals are never submitted to the memory gateway.
+- **AL320-I13:** quarantine is not automatic retry or automatic merge.
+- **AL320-I14:** owner reconciliation is separate and controlled by its canonical procedure.
+- **AL320-I15:** an admission result does not replace AL-073 step 16 verification.
+- **AL320-I16:** ADMIT does not authorize external effects or promote facts.
+- **AL320-I17:** failure to persist quarantine bookkeeping cannot silently fall through to normal integration.
 
 ## 9. Explicit non-goals
 
