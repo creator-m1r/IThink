@@ -485,7 +485,7 @@ final class UnifiedMindRuntime
             if (is_string($batchId)) {
                 $this->workingState->addTrace([
                     'seq' => count($this->workingState->snapshot()['trace']) + 1,
-                    'type' => 'MEMORY_RESULT_BATCH_JOURNALED',
+                    'type' => 'MEMORY_RESULT_BATCH_OUTCOME_RECORDED',
                     'cycle' => $cycle,
                     'procedure_id' => $procedure->id(),
                     'batch_id' => $batchId,

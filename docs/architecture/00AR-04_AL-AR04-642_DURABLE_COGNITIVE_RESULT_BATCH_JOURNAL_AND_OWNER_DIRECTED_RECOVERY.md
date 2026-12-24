@@ -82,7 +82,7 @@ No constructor hook, cycle-start hook, background worker or automatic retry call
 - MemoryTransactionContext::compareAndSwapRecord: journal revision CAS.
 - UnifiedMemoryGateway::recordResultBatchFailure: bounded attempt history.
 - UnifiedMemoryGateway::listResultBatchJournals / listPreparedResultBatches: committed and pending discovery without replay.
-- Runtime MEMORY_RESULT_BATCH_JOURNALED trace: checkpoint-visible batch identity and outcome.
+- Runtime MEMORY_RESULT_BATCH_OUTCOME_RECORDED trace: checkpoint-visible batch identity and outcome, including preparation failure.
 - UnifiedMindRuntime::runCycle: exception containment and checkpoint path.
 - AL-641 commitProposalList: existing candidate writer.
 
