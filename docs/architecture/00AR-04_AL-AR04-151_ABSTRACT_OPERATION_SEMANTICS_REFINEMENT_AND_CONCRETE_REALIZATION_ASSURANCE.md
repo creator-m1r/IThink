@@ -103,7 +103,7 @@ alpha(f(c))=F(alpha(c))
 
 Эти свойства не сводятся к одной линейной шкале. Sound but imprecise abstraction может быть приемлема для анализа и неприемлема для точного исполнения. Точное совпадение на конечном наборе примеров не доказывает soundness вне набора.
 
-## 5. Пятнадцать процедур AL-151
+## 5. Шестнадцать процедур AL-151
 
 ### AL151.01 — Register the abstraction-derived operation request
 
@@ -299,7 +299,7 @@ alpha(f(c))=F(alpha(c))
 
 ## 6. Нормативные инварианты
 
-Определено **80 инвариантов в восьми группах**.
+Определено **90 инвариантов в девяти группах**.
 
 - **AL151-INV-001 (identity-and-purpose):** Every abstract operator request has a unique episode and immutable source revisions.
 - **AL151-INV-002 (identity-and-purpose):** The intended consumer and task are explicit.
@@ -500,7 +500,7 @@ AL-151 только собирает read-only assurance dossier и exact-versio
 
 Companion: `docs/experiments/151_AL151_ABSTRACT_OPERATION_REFINEMENT_VALIDATION_PLAN.md`.
 
-**72 prospective scenarios AOR-001…AOR-072**, all `NOT_STARTED`, across eight groups: identity/purpose, signature/domain, abstraction correspondence, semantics/effects, formal guarantees, laws/composition, realization/transfer, counterexamples/utility, governance/lineage.
+**72 prospective scenarios AOR-001…AOR-072**, all `NOT_STARTED`, across nine groups: identity/purpose, signature/domain, abstraction correspondence, semantics/effects, formal guarantees, laws/composition, realization/transfer, counterexamples/utility, governance/lineage.
 
 ## 13. Research basis and limits
 
@@ -515,4 +515,4 @@ These sources motivate refactoring, higher-order abstraction, abstract transform
 
 L1 documentary assurance only. No abstract interpreter, operator registry, semantic evaluator, alpha/gamma mapper, theorem prover, compiler, runtime library, benchmark, SQL schema or execution engine is implemented by this profile. No abstract operation is thereby approved or universally valid.
 
-All 64 scenarios remain `NOT_STARTED`. No tests, CI, GitHub Actions, builds, database writes, migrations, runtime execution, simulation, intervention, operator admission, skill promotion, memory/World Model mutation, permission change, deployment or consequential action was performed or authorized.
+All 72 scenarios remain `NOT_STARTED`. No tests, CI, GitHub Actions, builds, database writes, migrations, runtime execution, simulation, intervention, operator admission, skill promotion, memory/World Model mutation, permission change, deployment or consequential action was performed or authorized.
