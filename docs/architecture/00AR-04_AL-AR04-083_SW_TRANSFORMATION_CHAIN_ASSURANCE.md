@@ -591,3 +591,10 @@ Reconstruction: R1 exact source bytes; R2 source-aligned structure; R3 semantic 
 Status: L1 / PROPOSED / OWNER_REVIEW_REQUIRED. До реализации AL083 owner и все затронутые canonical owners должны утвердить receipt refs, topology semantics, invariant/loss mapping authority, chain scope, replay class, independent challenge, privacy/retention, drift/invalidation, schema dialect, validator integration and execution boundary.
 
 No upstream PR is merged, no owner decision is inferred, and no policy is activated.
+
+
+## 19. Shared cognitive state dependency
+
+When a transformation chain is part of a candidate change to shared Working State, branch-local state, owner snapshot, causal publication or recovery semantics, the chain assessment is only one evidence input. It does not establish concurrency correctness, cross-owner snapshot coherence, atomic publication, causal visibility or recovery admissibility.
+
+The package must additionally bind the relevant canonical receipts under AL083-SW-COGNITIVE-STATE-CHANGE-IMPACT-001: AL-129 for branch isolation/merge; AL-614 for cross-owner context consistency; AL-627/629 for publication and causal visibility; AL-628 for snapshot guarantees; AL-617 for recovery; and AL-632 for unified identity/continuity. A semantic transformation chain that is internally closed can still be invalid in a concurrent or stale shared-state context. The two assessments remain separate and exact-scope bound.

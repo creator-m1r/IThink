@@ -1055,6 +1055,12 @@
               "items": {
                 "$ref": "#/$defs/TransformationChainBinding"
               }
+            },
+            "cognitiveStateChangeImpactBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CognitiveStateChangeImpactBinding"
+              }
             }
           }
         }
@@ -1999,6 +2005,12 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/TransformationChainAssessment"
+              }
+            },
+            "cognitiveStateChangeAssessments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CognitiveStateChangeAssessment"
               }
             }
           }
@@ -7558,6 +7570,318 @@
           "items": {
             "type": "string"
           }
+        },
+        "supersedesAssessmentRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CognitiveStateChangeImpactBinding": {
+      "type": "object",
+      "required": [
+        "impactId",
+        "changePackageDigest",
+        "candidateRevision",
+        "impactAreas",
+        "ownerBindings",
+        "status"
+      ],
+      "properties": {
+        "impactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changePackageDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "baseRevision": {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        "candidateRevision": {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        "diffDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "impactAreas": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "WORKING_STATE_SCHEMA",
+              "STATE_IDENTITY",
+              "BRANCH_ISOLATION",
+              "READ_WRITE_DEPENDENCIES",
+              "MERGE_SEMANTICS",
+              "SNAPSHOT_GUARANTEE",
+              "CAUSAL_VISIBILITY",
+              "CROSS_OWNER_PUBLICATION",
+              "RECOVERY_RESUME",
+              "COGNITIVE_IDENTITY_LINEAGE",
+              "PARTIAL_RESULT_HANDOFF",
+              "SAFETY_AUTHORITY",
+              "PRIVACY_RETENTION",
+              "NO_STATE_IMPACT_WITH_RATIONALE"
+            ]
+          }
+        },
+        "ownerBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StateOwnerEvidenceBinding"
+          }
+        },
+        "noImpactRationale": {
+          "type": "string"
+        },
+        "affectedConsumerRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "status": {
+          "enum": [
+            "DECLARED",
+            "PINNED",
+            "INCOMPLETE",
+            "STALE",
+            "BLOCKED"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "StateOwnerEvidenceBinding": {
+      "type": "object",
+      "required": [
+        "ownerId",
+        "contractRef",
+        "contractRevision",
+        "affectedConcern",
+        "requiredReceiptTypes",
+        "status"
+      ],
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contractRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "contractRevision": {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        "contractDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "affectedConcern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operationScope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "requiredReceiptTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "receiptRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "dispositionRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "MISSING",
+            "STALE",
+            "REVOKED",
+            "CONFLICT",
+            "NOT_APPLICABLE_WITH_REASON",
+            "UNKNOWN"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "StateInvariantCoverage": {
+      "type": "object",
+      "required": [
+        "invariantId",
+        "ownerId",
+        "candidateScope",
+        "status",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "invariantId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidateScope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "baselineRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "candidateRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "status": {
+          "enum": [
+            "PRESERVED",
+            "CHANGED_WITH_APPROVAL",
+            "VIOLATED",
+            "UNKNOWN",
+            "NOT_APPLICABLE_WITH_REASON",
+            "NOT_RUN"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "ownerDispositionRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CognitiveStateChangeAssessment": {
+      "type": "object",
+      "required": [
+        "assessmentId",
+        "impactBinding",
+        "candidateDigest",
+        "outcome",
+        "ownerEvidenceBindings",
+        "invariantCoverage",
+        "evaluatedAt"
+      ],
+      "properties": {
+        "assessmentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impactBinding": {
+          "$ref": "#/$defs/CognitiveStateChangeImpactBinding"
+        },
+        "candidateDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "ownerEvidenceBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StateOwnerEvidenceBinding"
+          }
+        },
+        "invariantCoverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StateInvariantCoverage"
+          }
+        },
+        "concurrencyFindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "snapshotCoherenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "causalPublicationRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "recoveryEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "crossScaleAssuranceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "blockingFindings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outcome": {
+          "enum": [
+            "COGNITIVE_STATE_CHANGE_CLOSED",
+            "COGNITIVE_STATE_CHANGE_CLOSED_WITH_CONDITIONS",
+            "COGNITIVE_STATE_CHANGE_INCOMPLETE",
+            "COGNITIVE_STATE_CHANGE_INCOMPATIBLE",
+            "COGNITIVE_STATE_CHANGE_BLOCKED",
+            "COGNITIVE_STATE_CHANGE_UNKNOWN",
+            "COGNITIVE_STATE_CHANGE_STALE",
+            "COGNITIVE_STATE_CHANGE_NOT_RUN"
+          ]
         },
         "supersedesAssessmentRef": {
           "$ref": "#/$defs/EvidenceRef"

@@ -542,3 +542,12 @@ The validator consumes AL083-SW-TRANSFORMATION-CHAIN-ASSURANCE-001 as a package-
 Local hop success is not end-to-end chain success. Forward/reverse replay using the same faulty mapping is not independent proof. Deterministic replay is not correctness. Missing mandatory receipts, boundaries, invariant coverage, loss acknowledgements or owner dispositions block positive chain closure.
 
 The outcome links to existing ValidationAssessmentReceipt and ChangeRecord. It does not execute transformations, calculate uncertainty, resolve semantic conflicts, activate adapters, authorize migrations, write memory, promote knowledge, approve merge/deployment or authorize actions. Canonical owner algorithms and records remain unchanged.
+
+
+## 20. Cognitive state change impact closure
+
+When a candidate modifies shared Working State representation/semantics, branch isolation, read/write dependencies, merge, owner snapshots, causal visibility, cross-owner publication, recovery/resume, identity/task lineage or partial-result consumer semantics, the validator requires AL083-SW-COGNITIVE-STATE-CHANGE-IMPACT-001.
+
+The validator must resolve canonical owners and exact contract revisions, bind candidate-specific evidence and verify that the evidence addresses the candidate commit/tree and declared operation scope. It consumes AL-129 branch/merge receipts; AL-614 context coherence; AL-617 recovery admissibility; AL-627 publication; AL-628 snapshot guarantee conformance; AL-629 causal visibility; AL-630 contract composition; AL-632 unified continuity; and applicable AL-559/560/616/624/067/521/435/600/624/575/586 evidence.
+
+No owner algorithm is reimplemented. Missing owner evidence remains UNKNOWN/BLOCKED; no-impact requires explicit impact rationale; contract existence is not candidate runtime conformance; snapshot coherence is not global serializability; a successful merge is not semantic truth; and recovery admissibility is not resume authorization. The assessment is attached to existing ValidationAssessmentReceipt and cannot authorize merge, build, release, migration, deployment, memory promotion or action.
