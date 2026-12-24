@@ -980,7 +980,7 @@ README roadmap registration
 - [EXP-083-SW-POLICY](docs/experiments/083_SW_POLICY_MODEL_VALIDATION_PLAN.md) — 62 scenarios POL-001…POL-062, all NOT_STARTED; no policy engine/evaluator selected or executed.
 - [Research 238](docs/sources/238_POLICY_AS_CODE_DECISION_SEPARATION_AND_AUTHORITY_GOVERNANCE.md) — OPA decision/enforcement separation and decision logging, plus NIST AC-5 separation of duties and AC-6 least privilege; research only, no OPA/Rego adoption.
 
-- [Policy model contracts](docs/architecture/00AR-04_AL-AR04-083_SW_MACHINE_READABLE_CONTRACTS_AND_TRANSITION_SEMANTICS.md) — 44 reusable schema definitions; ValidationAssessmentReceipt now requires a nested PolicyDecisionReceipt bound to exact policy, context and normative source snapshot digests.
+- [Policy model contracts](docs/architecture/00AR-04_AL-AR04-083_SW_MACHINE_READABLE_CONTRACTS_AND_TRANSITION_SEMANTICS.md) — 50 reusable schema definitions; ValidationAssessmentReceipt now requires a nested PolicyDecisionReceipt bound to exact policy, context and normative source snapshot digests.
 - [AL083-SW-POLICY-001](docs/architecture/00AR-04_AL-AR04-083_SW_POLICY_MODEL_AND_TRANSITION_GOVERNANCE.md) — 50 policy invariants, 14 read-only projections, six fixed precedence classes P0–P5, transition rules, conflict semantics, non-waivable constraints and bounded exception lifecycle.
 
 
