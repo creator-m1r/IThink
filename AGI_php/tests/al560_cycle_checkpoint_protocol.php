@@ -87,4 +87,12 @@ $malformed = $checkpoint;
 $malformed['payload_digest'] = 'not-a-digest';
 al560Check($protocol->assessResume($malformed, $request)['status'] === 'INVALID_CHECKPOINT', 'malformed digest is rejected');
 
+$badReferences = $checkpoint;
+$badReferences['provenance_refs'] = [''];
+al560Check($protocol->assessResume($badReferences, $request)['status'] === 'INVALID_CHECKPOINT', 'empty provenance reference is rejected');
+
+$badPolicy = $checkpoint;
+$badPolicy['policy_versions'] = ['decision-policy' => ''];
+al560Check($protocol->assessResume($badPolicy, $request)['status'] === 'INVALID_CHECKPOINT', 'empty policy version is rejected');
+
 echo "AL560 cycle checkpoint protocol: PASS (12 assertions)\n";

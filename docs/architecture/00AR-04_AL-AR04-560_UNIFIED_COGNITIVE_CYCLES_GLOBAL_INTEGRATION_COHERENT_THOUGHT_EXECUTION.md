@@ -184,7 +184,8 @@ C++ and PHP share the same admission statuses, ordered hard gates, reason-code s
 
 - **AL560-CP-I01:** checkpoint identity, cycle, stage and lifecycle fields are non-empty.
 - **AL560-CP-I02:** state version and checkpoint sequence are positive and typed.
-- **AL560-CP-I03:** provenance references are non-empty; missing provenance is not inferred.
+- **AL560-CP-I03:** provenance references are non-empty strings; missing or blank provenance is not inferred.
+- **AL560-CP-I03a:** policy-version maps contain non-empty key/value pairs; pending operation references are non-empty strings.
 - **AL560-CP-I04:** digest syntax is checked independently from digest verification.
 - **AL560-CP-I05:** exact verifier digest equality is mandatory.
 - **AL560-CP-I06:** Cognitive Identity cannot change during restoration.

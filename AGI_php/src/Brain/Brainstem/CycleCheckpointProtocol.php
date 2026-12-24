@@ -82,6 +82,12 @@ final class CycleCheckpointProtocol
             $checkpoint['provenance_refs'] === []) {
             return $reject('INVALID_CHECKPOINT', 'CHECKPOINT_COLLECTION_INVALID');
         }
+        if ($checkpoint['policy_versions'] === [] ||
+            !self::allNonEmptyStrings($checkpoint['policy_versions'], false) ||
+            !self::allNonEmptyStrings($checkpoint['pending_operation_ids'], true) ||
+            !self::allNonEmptyStrings($checkpoint['provenance_refs'], true)) {
+            return $reject('INVALID_CHECKPOINT', 'CHECKPOINT_REFERENCE_COLLECTION_INVALID');
+        }
         foreach (['payload_digest', 'checkpoint_digest'] as $field) {
             if (!is_string($checkpoint[$field]) || !preg_match('/\A[a-f0-9]{64}\z/D', $checkpoint[$field])) {
                 return $reject('INVALID_CHECKPOINT', 'CHECKPOINT_DIGEST_INVALID:' . $field);
@@ -129,6 +135,23 @@ final class CycleCheckpointProtocol
             'may_replay_pending_operations' => false,
             'may_perform_external_effects' => false,
         ];
+    }
+
+    /**
+     * @param array<mixed> $values
+     */
+    private static function allNonEmptyStrings(array $values, bool $list): bool
+    {
+        if ($list && !array_is_list($values)) {
+            return false;
+        }
+        foreach ($values as $key => $value) {
+            if ((!$list && (!is_string($key) || trim($key) === '')) ||
+                !is_string($value) || trim($value) === '') {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static function canonicalize(mixed $value): mixed

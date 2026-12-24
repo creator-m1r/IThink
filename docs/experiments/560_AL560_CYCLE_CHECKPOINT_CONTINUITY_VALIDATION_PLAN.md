@@ -80,3 +80,7 @@ For each executed scenario record: scenario ID, source revision, language/runtim
 | EXP560-034 | Any result is inspected for dispatch or external side effects | Both permissions remain false | NOT_STARTED |
 
 | EXP560-035 | Unregistered lifecycle state | INVALID_INPUT | NOT_STARTED |
+
+| EXP560-050 | Empty provenance reference in checkpoint | INVALID_CHECKPOINT | NOT_STARTED |
+| EXP560-051 | Empty policy version value | INVALID_CHECKPOINT | NOT_STARTED |
+| EXP560-052 | Empty pending-operation identifier | INVALID_CHECKPOINT | NOT_STARTED |

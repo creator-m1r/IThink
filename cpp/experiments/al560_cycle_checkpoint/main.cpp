@@ -63,6 +63,14 @@ struct ResumeAssessment {
     bool may_perform_external_effects{};
 };
 
+bool all_non_empty(const std::vector<std::string>& values) {
+    return std::all_of(values.begin(), values.end(), [](const std::string& value) {
+        return !value.empty() && std::any_of(value.begin(), value.end(), [](unsigned char ch) {
+            return std::isspace(ch) == 0;
+        });
+    });
+}
+
 bool is_hex_digest(const std::string& value) {
     return value.size() == 64 &&
         std::all_of(value.begin(), value.end(), [](unsigned char ch) {
@@ -93,7 +101,11 @@ ResumeAssessment assess_resume(const Checkpoint& checkpoint,
     if (checkpoint.system_identity.empty() || checkpoint.cycle_id.empty() ||
         checkpoint.checkpoint_id.empty() || checkpoint.stage.empty() ||
         checkpoint.state_version == 0 || checkpoint.sequence == 0 ||
-        checkpoint.provenance_refs.empty() ||
+        checkpoint.provenance_refs.empty() || checkpoint.policy_versions.empty() ||
+        !all_non_empty(checkpoint.pending_operation_ids) ||
+        !all_non_empty(checkpoint.provenance_refs) ||
+        std::any_of(checkpoint.policy_versions.begin(), checkpoint.policy_versions.end(),
+            [](const auto& entry) { return entry.first.empty() || entry.second.empty(); }) ||
         !is_hex_digest(checkpoint.payload_digest) ||
         !is_hex_digest(checkpoint.checkpoint_digest) ||
         (!checkpoint.previous_checkpoint_digest.empty() &&
