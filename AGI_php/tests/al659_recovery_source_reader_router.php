@@ -5,6 +5,8 @@ require_once dirname(__DIR__) . '/src/autoload.php';
 
 use IThink\AgiPhp\Memory\RecoverySourceObjectReader;
 use IThink\AgiPhp\Memory\RecoverySourceObjectReaderRouter;
+use IThink\AgiPhp\Memory\RecoveryDependencyClosureVerifier;
+use IThink\AgiPhp\Memory\RecoverySourceObjectAvailabilityVerifier;
 
 final class AL659FixtureReader implements RecoverySourceObjectReader
 {
