@@ -272,3 +272,6 @@
 | outcome_prediction_error_view | Ожидаемые и фактические исходы. |
 | learning_canonical_handoff_view | Предложения обучения и приёмка владельцами. |
 | cycle_health_closure_audit_view | Статусы, checkpoints, ресурсы, ошибки и закрытие. |
+
+
+**INV-560-251** A returned procedure result is admitted only when runtime identity, cycle and Working State version exactly match its immutable invocation snapshot; stale results are quarantined and cannot commit memory proposals. [AL-AR04-320]
