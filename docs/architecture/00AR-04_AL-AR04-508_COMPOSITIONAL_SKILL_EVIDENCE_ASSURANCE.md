@@ -254,7 +254,7 @@ The composite contract must identify:
 
 ## 6. Normative invariants
 
-This profile defines **108 normative invariants across nine groups**.
+This profile defines **120 normative invariants across ten groups**.
 
 - **CSEA-INV-001 (identity-and-scope):** Every composition assessment pins immutable component skill versions and one exact composite task contract.
 - **CSEA-INV-002 (identity-and-scope):** A component skill name or mutable alias cannot identify a competence version.
