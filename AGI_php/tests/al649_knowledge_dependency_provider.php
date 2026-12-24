@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/src/autoload.php';
 
-use IThink\\AgiPhp\\Memory\\DependencyInventoryProviderCoordinator;
-use IThink\\AgiPhp\\Memory\\KnowledgeDependencyRepository;
-use IThink\\AgiPhp\\Memory\\KnowledgeDependencyRepositoryInventoryProvider;
+use IThink\AgiPhp\Memory\DependencyInventoryProviderCoordinator;
+use IThink\AgiPhp\Memory\KnowledgeDependencyRepository;
+use IThink\AgiPhp\Memory\KnowledgeDependencyRepositoryInventoryProvider;
 use PDO;
 
 function al649Check(bool $condition, string $message): void
@@ -70,4 +70,4 @@ $badLimit = false;
 try { $provider->provide(7, 10001); } catch (InvalidArgumentException) { $badLimit = true; }
 al649Check($badLimit, 'limit above hard maximum rejected');
 
-echo "AL-649 Knowledge dependency provider: PASS (24 assertions)\\n";
+echo "AL-649 Knowledge dependency provider: PASS (24 assertions)\n";

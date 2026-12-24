@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace IThink\\AgiPhp\\Memory;
+namespace IThink\AgiPhp\Memory;
 
 use InvalidArgumentException;
 
