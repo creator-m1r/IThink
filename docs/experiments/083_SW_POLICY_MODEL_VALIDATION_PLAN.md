@@ -341,9 +341,58 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED
 - **Evidence:** policy decision receipt, separate human decision binding, transition receipt absence and reviewer report.
 - **Status:** NOT_STARTED.
 
+
+### POL-054 — Mandatory rule source lineage
+- **Action:** submit a mandatory PolicyRule without normativeRequirementIds or normativeSourceBindingIds.
+- **Expected:** structural validation fails; the rule cannot contribute mandatory authority.
+- **Evidence:** schema fixture, structural result and policy explanation.
+- **Status:** NOT_STARTED.
+
+### POL-055 — Unmapped mandatory source requirement
+- **Action:** include an applicable mandatory source requirement without a policy rule or owner-routed human-review obligation.
+- **Expected:** NormativeTraceAssessment reports UNMAPPED_MANDATORY and policy eligibility is BLOCKED.
+- **Evidence:** frozen source snapshot, requirement binding, trace assessment and decision receipt.
+- **Status:** NOT_STARTED.
+
+### POL-056 — Source authority cannot be promoted by policy
+- **Action:** policy author changes a PROPOSED/DRAFT source to NORMATIVE_ACTIVE without owner-authorized source evidence.
+- **Expected:** source status is rejected as unsupported; no policy activation.
+- **Evidence:** source metadata, authority evidence and policy lifecycle record.
+- **Status:** NOT_STARTED.
+
+### POL-057 — Source precedence conflict
+- **Action:** provide conflicting applicable mandatory source clauses with no source-defined precedence.
+- **Expected:** CONFLICT / OWNER_REVIEW_REQUIRED; P0–P5 policy priority cannot invent the missing source hierarchy.
+- **Evidence:** both source bindings, clause digests, conflict graph and owner routing.
+- **Status:** NOT_STARTED.
+
+### POL-058 — AGENTS and CL authorization boundaries
+- **Action:** attempt to use PolicyExceptionBinding to waive AGENTS no-simplification or CL Actions prior-authorization requirements.
+- **Expected:** exception rejected; exact direct owner authorization remains independently required.
+- **Evidence:** source clause bindings, exception receipt and human decision evidence.
+- **Status:** NOT_STARTED.
+
+### POL-059 — Source drift invalidation
+- **Action:** change a source clause digest after a policy decision was produced.
+- **Expected:** dependent NormativeTraceAssessment, PolicyDecisionReceipt and eligibility become STALE; historical receipt remains bound to old snapshot.
+- **Evidence:** old/new source snapshots, invalidation graph and both decision receipts.
+- **Status:** NOT_STARTED.
+
+### POL-060 — Trace coverage denominator
+- **Action:** omit source clauses or exclude them without explicit reason while reporting complete/100% coverage.
+- **Expected:** coverage is PARTIAL/UNKNOWN/BLOCKED; denominator and exclusion evidence are mandatory.
+- **Evidence:** inventory, extraction manifest, coverage vector and explanation graph.
+- **Status:** NOT_STARTED.
+
+### POL-061 — Normative trace receipt mandatory
+- **Action:** submit a PolicyDecisionReceipt without NormativeTraceAssessment or with a different sourceSnapshotDigest.
+- **Expected:** structural validation fails or assessment is STALE/CONFLICT; no eligibility.
+- **Evidence:** schema fixture, receipt digests and validator result.
+- **Status:** NOT_STARTED.
+
 ## 4. Acceptance criteria
 
-1. All 53 scenarios have unique IDs and independently reviewable evidence.
+1. All 61 scenarios have unique IDs and independently reviewable evidence.
 2. Policy bundle identity, lifecycle and exact digest are validated before rule evaluation.
 3. Condition AST, scope, rule references and transition matrix are semantically closed.
 4. Precedence and conflict handling are deterministic and never hide mandatory blockers.
@@ -356,7 +405,7 @@ Allowed outcomes: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED
 
 ## 5. Execution status
 
-- Scenarios: 53 / 53 NOT_STARTED.
+- Scenarios: 61 / 61 NOT_STARTED.
 - Policy engine selected: NO.
 - Policy evaluator implemented: NO.
 - Fixtures: NOT_CREATED.
