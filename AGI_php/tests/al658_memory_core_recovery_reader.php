@@ -93,4 +93,4 @@ $verified = RecoverySourceObjectAvailabilityVerifier::verify($inventory, $closur
 al658Check($verified['counts']['available_and_hash_matched'] === 1, 'AL-657 verifier accepts concrete Memory Core reader evidence');
 al658Check($verified['restore_authorized'] === false && $verified['automatic_replay'] === 'FORBIDDEN', 'concrete adapter does not grant recovery authority');
 
-echo "AL-658 Memory Core recovery reader: PASS (12 assertions)\n";
+echo "AL-658 Memory Core recovery reader: PASS (11 assertions)\n";
