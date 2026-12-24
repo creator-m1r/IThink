@@ -44,7 +44,7 @@ al659Check($unsupported['status'] === 'SOURCE_DOMAIN_ADAPTER_NOT_CONFIGURED', 'u
 al659Check(($unsupported['route_resolution'] ?? null) === 'NO_PREFIX_MATCH', 'unsupported route refusal is explainable');
 $invalid = $router->readExact(['id' => '  ']);
 al659Check($invalid['status'] === 'SOURCE_OBJECT_IDENTIFIER_INVALID', 'blank or padded object identifier is rejected');
-al659Check($router->configuredPrefixes() === ['memory-record:special:', 'memory-record:', 'knowledge-object:'], 'configured routes expose deterministic specificity order');
+al659Check($router->configuredPrefixes() === ['memory-record:special:', 'knowledge-object:', 'memory-record:'], 'configured routes expose deterministic specificity order');
 $thrown = false;
 try {
     new RecoverySourceObjectReaderRouter([]);
