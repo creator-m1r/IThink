@@ -102,4 +102,4 @@ al640Check(
     'negative expected version is rejected'
 );
 
-echo "AL-640 result admission gate and write-boundary CAS: PASS (19 assertions)\\n";
+echo "AL-640 result admission gate and write-boundary CAS: PASS (19 assertions)\n";
