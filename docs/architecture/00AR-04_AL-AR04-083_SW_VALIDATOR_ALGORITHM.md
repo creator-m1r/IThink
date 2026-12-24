@@ -223,8 +223,9 @@ Output: VerificationAssessmentReceipt.
 5. Resolve every NormativeRequirementBinding; verify requirement ID/version, original source anchor, original text digest, exact source segments/structure nodes, parent-child ARUs, logical dependencies, semantic-preservation assessment, extraction assessment, owner, scope, applicability and mapping status.
 6. Verify source-to-target and target-to-source coverage; every meaningful source span is classified or an explicit gap, and every interpreted field has source-span lineage or derived-metadata status.
 7. Verify deontic modality, subject, predicate, target, conditions, scope, logical operators, quantifiers, negation, numeric/unit/range, temporal constraints, exceptions, definitions and cross-references dimension by dimension.
-8. Reject OMITTED, DISTORTED or INVENTED mandatory semantics; preserve UNRESOLVED ambiguity and alternative parses as REVIEW_REQUIRED/CONFLICT.
-9. Verify parent/child ARU coverage and dependency graph; no child can silently replace its parent or make a mandatory sibling optional.
+8. Verify semantic-role bindings, coreference/ellipsis resolution, speaker attribution, epistemic status and explicit-versus-inferred provenance. A reported belief, example, quoted instruction or model inference cannot silently become an author-asserted normative requirement.
+9. Reject OMITTED, DISTORTED or INVENTED mandatory semantics; preserve UNRESOLVED ambiguity and alternative parses as REVIEW_REQUIRED/CONFLICT.
+10. Verify parent/child ARU coverage and dependency graph; no child can silently replace its parent or make a mandatory sibling optional.
 10. Verify that every mandatory PolicyRule carries normativeRequirementIds and normativeSourceBindingIds and that all references resolve.
 11. For each applicable mandatory source requirement, verify a mapped rule or explicit owner-routed human-review obligation; unmapped mandatory requirements block eligibility.
 12. Compare rule effect, scope, required checks, exception/waiver semantics and authority against the source requirement; reject silent weakening, narrowing or widening.
@@ -405,6 +406,8 @@ The receipt is an assessment, not an approval, commit, merge, build, release, de
 - **INV-VAL-039:** parent-child ARU coverage and dependencies are verified before trace eligibility.
 - **INV-VAL-040:** parser/semantic-evaluator version drift invalidates dependent assessments.
 - **INV-VAL-041:** extraction candidates remain unapproved until canonical owner review.
+- **INV-VAL-042:** semantic-role, coreference and speech-attribution uncertainty cannot be silently resolved by model confidence.
+- **INV-VAL-043:** source-explicit, owner-interpreted and model-inferred propositions remain distinct.
 
 ## 11. Read-only projections
 
