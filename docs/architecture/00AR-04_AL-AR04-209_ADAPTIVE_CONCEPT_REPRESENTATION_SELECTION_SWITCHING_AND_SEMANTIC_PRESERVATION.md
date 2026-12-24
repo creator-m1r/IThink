@@ -603,3 +603,10 @@ AL-209 owns representation selection, switching and semantic preservation. AL-51
 ## AL-530 interface — representation selection versus composition assurance
 
 AL-209 remains owner of representation portfolio, suitability, selection and switching. AL-530 does not select a universal format or repeat the representation manager. It validates whether a selected representation and its composition rules satisfy the task's semantic contract, and returns loss/uncertainty receipts to AL-209.
+
+
+## AL-148 interface contract — canonical semantic normal forms
+
+AL-209 remains owner of the Representation Portfolio, task-conditioned suitability, representation selection, switching and RepresentationSelectionRecord. Existing AL-148 owns semantic IR schemas, transformation contracts and deterministic normal-form canonicalization. AL-209 consumes version-pinned AL-148 normal-form references, transformation receipts, preservation obligations, loss profiles and scoped equivalence assessments when evaluating candidate representations.
+
+AL-209 MUST NOT treat the normal form as a universally optimal runtime representation, rewrite canonical semantic meaning to reduce cost, or infer semantic equivalence from compactness, task success or similarity. A task projection may be selected when it satisfies the TaskContract, but it remains a derived view with a drill-down/lineage route. If a switch loses task-critical meaning, the switch is rejected or marked lossy under the exact AL-148/AL-513 contracts.
