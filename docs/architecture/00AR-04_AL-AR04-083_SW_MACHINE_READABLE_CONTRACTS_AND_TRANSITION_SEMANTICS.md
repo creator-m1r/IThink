@@ -331,7 +331,7 @@ ValidationAssessmentReceipt фиксирует результат конкрет
 - explanation nodes, связывающие conclusion → gate → check → evidence → source;
 - limitations, unresolved questions и superseded assessment reference.
 
-PolicyDecisionReceipt обязателен для каждой ValidationAssessmentReceipt, использующей policyRef. Он связывает конкретный policy bundle и frozen policy context digest с evaluator version, applicable rule IDs, typed per-rule results, precedence trace, exception references, mandatory gates, final policy outcome и transition eligibility. ALLOW_ELIGIBILITY не является человеческим approval или разрешением выполнить действие.
+PolicyDecisionReceipt обязателен для каждой ValidationAssessmentReceipt, использующей policyRef. Он связывает конкретный policy bundle и frozen policy context digest с evaluator version, applicable rule IDs, typed per-rule results, precedence trace, exception references, mandatory gates, final policy outcome и transition eligibility. Вложенный NormativeTraceAssessment обязателен и должен иметь тот же sourceSnapshotDigest, что и PolicyBundleRecord; он содержит source bindings, requirement results, coverage vector, unmapped mandatory requirements, source conflicts и stale dependencies. ALLOW_ELIGIBILITY не является человеческим approval или разрешением выполнить действие.
 
 Каждый CheckResult сохраняет typed outcome: PASS, FAIL, PARTIAL, BLOCKED, UNKNOWN, NOT_RUN, STALE, REVOKED, CONFLICT или NOT_APPLICABLE_WITH_REASON. Summary не скрывает вектор результатов и не превращает отсутствие доказательств в PASS.
 
@@ -356,7 +356,11 @@ PolicyBundleRecord является версионируемым policy artifact
 - precedencePolicy;
 - evaluationLimits;
 - effectiveAt;
-- nonWaivableRuleIds.
+- nonWaivableRuleIds;
+- sourceSnapshotCommitSha, sourceSnapshotTreeSha and sourceSnapshotDigest;
+- normativeSourceBindings and normativeRequirementBindings;
+- sourceHierarchy as evidence-backed partial-order SourceAuthorityRelation records;
+- traceCompletenessPolicy and source authority conflict references.
 
 Каждый PolicyRule содержит ruleId/version, domain, scope, priorityClass, effect, declarative condition tree, required evidence/checks/owner domains, unknownBehavior, canonical owner reference, нормативные requirement IDs и source binding IDs, rationale, waivable flag, mandatory flag и временные границы.
 
