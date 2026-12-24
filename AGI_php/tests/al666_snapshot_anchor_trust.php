@@ -53,6 +53,14 @@ al666Check($first['key_ownership_identity_verified'] === false, 'keyring trust d
 $unknown = SnapshotJournalAnchorTrustVerifier::verify($signed, [], null);
 al666Check(in_array('SIGNING_KEY_NOT_IN_TRUSTED_KEYRING', $unknown['findings'], true), 'unknown key rejected');
 
+$malformed = $signed;
+unset($malformed['anchor_sequence_no']);
+$malformedReport = SnapshotJournalAnchorTrustVerifier::verify($malformed, $keyring, null);
+al666Check(in_array('SIGNED_ANCHOR_FIELDS_INVALID', $malformedReport['findings'], true), 'missing sequence rejected without runtime failure');
+
+$malformedKeyring = SnapshotJournalAnchorTrustVerifier::verify($signed, [$keyId => 123], null);
+al666Check(in_array('SIGNATURE_INVALID', $malformedKeyring['findings'], true), 'non-string key material rejected safely');
+
 $tampered = $signed;
 $tampered['terminal_event_sha256'] = str_repeat('c', 64);
 $tamperReport = SnapshotJournalAnchorTrustVerifier::verify($tampered, $keyring, null);
@@ -105,4 +113,4 @@ $badKey = $signed;
 $badKey['signing_key_id'] = 'unregistered-key';
 al666Check(in_array('SIGNING_KEY_NOT_IN_TRUSTED_KEYRING', SnapshotJournalAnchorTrustVerifier::verify($badKey, $keyring, null)['findings'], true), 'key identifier rotation requires explicit enrollment');
 
-echo "AL-666 snapshot anchor trust: PASS (14 assertions)\n";
+echo "AL-666 snapshot anchor trust: PASS (16 assertions)\n";
