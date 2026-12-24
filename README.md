@@ -997,3 +997,7 @@ README roadmap registration
 
 - [AL083-SW-SEMANTIC-CANONICALIZATION-001 — детерминированное семантическое представление, канонизация и реконструкция](docs/architecture/00AR-04_AL-AR04-083_SW_SEMANTIC_CANONICALIZATION_AND_RECONSTRUCTION.md) — подчинённый профиль AL083-SW-REQ-INTERPRETATION: typed semantic frames/roles, logical and modal scope, safe versioned normalization, scoped equivalence, deterministic serialization, exact/formal/human-readable reconstruction and round-trip preservation. 60 invariants and 28 read-only projections; documentary specification only, no runtime canonicalizer.
 - [EXP-083-SW-CAN](docs/experiments/083_SW_SEMANTIC_CANONICALIZATION_VALIDATION_PLAN.md) — 120 scenarios CAN-001…CAN-120, all NOT_STARTED; no canonicalizer, equivalence solver, graph canonical labeling or round-trip evaluator was executed.
+
+
+- [AL083-SW-SEMANTIC-REASONING-001 — проверяемое рассуждение над семантическими представлениями](docs/architecture/00AR-04_AL-AR04-083_SW_SEMANTIC_REASONING_AND_PROOF_CHAINS.md) — deduction/induction/abduction/analogy, necessity/sufficiency, causal and temporal analysis, proof obligations, counterexamples, falsification, abstention and immutable lineage. Specification only; no reasoning runtime is claimed.
+- [EXP-083-SW-RSN](docs/experiments/083_SW_SEMANTIC_REASONING_VALIDATION_PLAN.md) — 150 prospective scenarios RSN-001…RSN-150, all NOT_STARTED; no tests or CI were run.
