@@ -49,8 +49,11 @@ final class SnapshotJournalAnchorTrustVerifier
             $findings[] = 'SIGNING_KEY_NOT_IN_TRUSTED_KEYRING';
         }
         $signatureValid = false;
-        if ($keyTrusted && is_string($signatureB64) && is_string($anchorHash)
+        if ($keyTrusted && is_string($trustedPublicKeys[$keyId])
+            && is_string($signatureB64) && is_string($anchorHash)
             && preg_match('/\A[a-f0-9]{64}\z/', $anchorHash) === 1
+            && is_int($sequence) && $sequence > 0
+            && is_string($previousHash) && preg_match('/\A[a-f0-9]{64}\z/', $previousHash) === 1
             && function_exists('sodium_crypto_sign_verify_detached')) {
             $publicKey = base64_decode($trustedPublicKeys[$keyId], true);
             $signature = base64_decode($signatureB64, true);
