@@ -241,7 +241,7 @@ final class KnowledgeDependencyRepository
                 $this->pdo->commit();
             }
             return $receipt;
-        } catch (\\Throwable $error) {
+        } catch (\Throwable $error) {
             if ($ownsTransaction && $this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
