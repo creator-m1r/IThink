@@ -2,7 +2,7 @@
 
 Companion to [AL-AR04-443](../architecture/00AR-04_AL-AR04-443_BELIEF_REVISION_CONTRADICTION_RESOLUTION_KNOWLEDGE_STATE_COHERENCE.md). Documentary constraints; not evidence of runtime enforcement.
 
-## 159 invariants (63 existing + 96 DLCA)
+## 171 invariants (63 existing + 108 DLCA)
 
 1. Revision belongs to the single shared Cognitive Identity.
 2. Every revision event has immutable identity and provenance.
