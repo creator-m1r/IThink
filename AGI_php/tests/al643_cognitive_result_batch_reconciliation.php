@@ -104,6 +104,17 @@ al643Check($noMemoryReport['status'] === 'OWNER_REVIEW_REQUIRED'
     && $noMemoryReport['findings'][0]['code'] === 'PROPOSALS_NOT_JOURNALED_NO_MEMORY',
     'non-empty proposals without a memory repository remain visible as an explicit review finding');
 
+$quarantinedCheckpoint = $checkpoint;
+$quarantinedCheckpoint['procedure_results'][0]['memory_batch_id'] = null;
+$quarantinedCheckpoint['procedure_results'][0]['status'] = 'STALE_CONTEXT_REJECTED';
+$quarantinedCheckpoint['procedure_results'][0]['memory_commit_status'] = 'NOT_ATTEMPTED';
+$quarantinedPayload = $quarantinedCheckpoint;
+unset($quarantinedPayload['state_sha256']);
+$quarantinedCheckpoint['state_sha256'] = UnifiedCanonical::sha256($quarantinedPayload);
+al643Check($reconciler->inspect($quarantinedCheckpoint, [])['status'] === 'CONSISTENT',
+    'intentionally quarantined proposals are not misclassified as missing journal writes');
+
+
 
 $proposalMismatch = $checkpoint;
 $proposalMismatch['procedure_results'][0]['memory_proposals_sha256'] = str_repeat('f', 64);
@@ -144,4 +155,4 @@ try {
 }
 al643Check($mutationRejected, 'result annotation rejects fields outside its explicit metadata allowlist');
 
-echo "AL-643 cognitive result batch reconciliation: PASS (17 assertions)\n";
+echo "AL-643 cognitive result batch reconciliation: PASS (18 assertions)\n";

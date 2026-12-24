@@ -71,7 +71,9 @@ final class CognitiveResultBatchReconciler
             }
             $batchId = $record['memory_batch_id'] ?? null;
             if ($batchId === null) {
-                if (($record['memory_proposals_count'] ?? 0) > 0) {
+                if (($record['memory_proposals_count'] ?? 0) > 0
+                    && !(($record['status'] ?? null) === 'STALE_CONTEXT_REJECTED'
+                        && ($record['memory_commit_status'] ?? null) === 'NOT_ATTEMPTED')) {
                     $unpersistedStatus = $record['memory_commit_status'] ?? null;
                     $findings[] = [
                         'code' => $unpersistedStatus === 'NOT_PERSISTED_NO_MEMORY'
