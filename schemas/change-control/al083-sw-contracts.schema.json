@@ -1049,6 +1049,12 @@
               "items": {
                 "$ref": "#/$defs/CompatibilityAssessment"
               }
+            },
+            "transformationChainBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TransformationChainBinding"
+              }
             }
           }
         }
@@ -1987,6 +1993,12 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/CompatibilityAssessment"
+              }
+            },
+            "transformationChainAssessments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TransformationChainAssessment"
               }
             }
           }
@@ -7069,6 +7081,483 @@
             "STALE",
             "NOT_RUN"
           ]
+        },
+        "supersedesAssessmentRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransformationChainBinding": {
+      "type": "object",
+      "required": [
+        "chainId",
+        "chainRevision",
+        "packageDigest",
+        "intendedUse",
+        "sourceRepresentationRef",
+        "terminalRepresentationRefs",
+        "topologyDigest",
+        "hopRefs",
+        "scope",
+        "status"
+      ],
+      "properties": {
+        "chainId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chainRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "packageDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "intendedUse": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRepresentationRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "terminalRepresentationRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "topologyDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "hopRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "ownerReceiptRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "supersedesChainRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "status": {
+          "enum": [
+            "DECLARED",
+            "PINNED",
+            "INCOMPLETE",
+            "STALE",
+            "BLOCKED",
+            "SUPERSEDED"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransformationHopBinding": {
+      "type": "object",
+      "required": [
+        "hopId",
+        "ordinal",
+        "ownerId",
+        "receiptRef",
+        "sourceRepresentationRef",
+        "targetRepresentationRef",
+        "ruleId",
+        "ruleVersion",
+        "inputDigest",
+        "outputDigest",
+        "status"
+      ],
+      "properties": {
+        "hopId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receiptRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "sourceRepresentationRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "targetRepresentationRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ruleVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementationDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "configurationDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "inputDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "outputDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "predecessorHopRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "successorHopRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "status": {
+          "enum": [
+            "DECLARED",
+            "EXECUTED_WITH_RECEIPT",
+            "PARTIAL",
+            "FAILED",
+            "UNKNOWN",
+            "STALE",
+            "BLOCKED"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ChainInvariantCoverage": {
+      "type": "object",
+      "required": [
+        "invariantId",
+        "ownerId",
+        "sourcePropertyRef",
+        "targetPropertyRefs",
+        "coverageStatus",
+        "hopRefs",
+        "rationale"
+      ],
+      "properties": {
+        "invariantId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePropertyRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "targetPropertyRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "coverageStatus": {
+          "enum": [
+            "PRESERVED",
+            "TRANSFORMED_WITH_OWNER_APPROVAL",
+            "CONDITIONAL",
+            "LOST",
+            "UNSUPPORTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE_WITH_REASON"
+          ]
+        },
+        "hopRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "ownerDispositionRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ChainLossRecord": {
+      "type": "object",
+      "required": [
+        "lossId",
+        "hopRefs",
+        "dimension",
+        "lossKind",
+        "recoverability",
+        "scope",
+        "affectedProperties",
+        "status"
+      ],
+      "properties": {
+        "lossId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hopRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "dimension": {
+          "enum": [
+            "STRUCTURE",
+            "SEMANTICS",
+            "EPISTEMIC",
+            "ATTRIBUTION",
+            "PROVENANCE",
+            "SCOPE",
+            "TEMPORAL",
+            "SPATIAL",
+            "QUANTITY",
+            "UNCERTAINTY",
+            "MODALITY",
+            "RESOLUTION",
+            "PRIVACY_REDACTION",
+            "OTHER"
+          ]
+        },
+        "lossKind": {
+          "enum": [
+            "OMISSION",
+            "AGGREGATION",
+            "QUANTIZATION",
+            "APPROXIMATION",
+            "PROJECTION",
+            "MODALITY_CONVERSION",
+            "SCOPE_REDUCTION",
+            "ATTRIBUTION_LOSS",
+            "TEMPORAL_RESOLUTION",
+            "SPATIAL_RESOLUTION",
+            "UNCERTAINTY_COMPONENT",
+            "PROVENANCE_LINEAGE",
+            "OTHER"
+          ]
+        },
+        "recoverability": {
+          "enum": [
+            "REVERSIBLE_WITH_RETAINED_SOURCE",
+            "REVERSIBLE_WITH_OWNER_RECEIPT",
+            "PARTIALLY_RECOVERABLE",
+            "IRREVERSIBLE",
+            "UNKNOWN"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "affectedProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "downstreamDependencyRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "ownerAcknowledgementRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "errorBound": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "status": {
+          "enum": [
+            "DECLARED",
+            "ACKNOWLEDGED",
+            "UNACKNOWLEDGED",
+            "UNKNOWN",
+            "DISPUTED",
+            "STALE"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "TransformationChainAssessment": {
+      "type": "object",
+      "required": [
+        "assessmentId",
+        "chainBinding",
+        "chainDigest",
+        "outcome",
+        "hopBindings",
+        "boundaryFindings",
+        "invariantCoverage",
+        "lossRecords",
+        "evaluatedAt"
+      ],
+      "properties": {
+        "assessmentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chainBinding": {
+          "$ref": "#/$defs/TransformationChainBinding"
+        },
+        "chainDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "hopBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TransformationHopBinding"
+          }
+        },
+        "boundaryFindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "invariantCoverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChainInvariantCoverage"
+          }
+        },
+        "lossRecords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChainLossRecord"
+          }
+        },
+        "uncertaintyLineageRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "ownerDispositionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "branchMergeFindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "reconstructionLevel": {
+          "enum": [
+            "R1_EXACT_SOURCE",
+            "R2_SOURCE_ALIGNED_STRUCTURE",
+            "R3_SEMANTIC_RECONSTRUCTION",
+            "NONE",
+            "UNKNOWN"
+          ]
+        },
+        "replayClass": {
+          "enum": [
+            "BYTE_IDENTICAL",
+            "STRUCTURALLY_IDENTICAL",
+            "SEMANTICALLY_EQUIVALENT_WITHIN_SCOPE",
+            "REPEATABLE_BUT_NOT_IDENTICAL",
+            "NON_REPLAYABLE",
+            "UNKNOWN"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "CHAIN_CLOSED_FOR_DECLARED_SCOPE",
+            "CHAIN_CLOSED_WITH_CONDITIONS",
+            "CHAIN_INCOMPLETE",
+            "CHAIN_INCOMPATIBLE",
+            "CHAIN_BLOCKED",
+            "CHAIN_UNKNOWN",
+            "CHAIN_STALE",
+            "CHAIN_NOT_RUN"
+          ]
+        },
+        "blockingFindings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "supersedesAssessmentRef": {
           "$ref": "#/$defs/EvidenceRef"
