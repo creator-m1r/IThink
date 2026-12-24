@@ -632,8 +632,34 @@ final class UnifiedMemoryGateway
         array $policy = []
     ): array {
         $history = $this->inspectWorkingStateCheckpointHistory($systemId, $maxVersions);
-        return (new WorkingStateRecoveryPlanAdvisor()
+        return (new WorkingStateRecoveryPlanAdvisor())
             ->assess($history, $systemId, $policy);
+    }
+
+    /**
+     * Assess the dependency impact of one explicitly named recovery candidate.
+     * The candidate is evaluated hypothetically; this method never restores it.
+     *
+     * @param array<string,mixed> $dependencyInventory Trusted, read-only dependency inventory.
+     * @param array<string,mixed> $policy Recovery candidate policy.
+     * @return array<string,mixed>
+     */
+    public function assessWorkingStateRecoveryImpact(
+        string $systemId,
+        int $candidateRevisionNo,
+        array $dependencyInventory,
+        int $maxVersions = 10000,
+        array $policy = []
+    ): array {
+        if ($candidateRevisionNo < 1) {
+            throw new InvalidArgumentException('WORKING_STATE_RECOVERY_CANDIDATE_REVISION_INVALID');
+        }
+        $assessment = $this->assessWorkingStateRecoveryCandidates($systemId, $maxVersions, $policy);
+        return (new WorkingStateRecoveryImpactAnalyzer())->analyze(
+            $assessment,
+            $dependencyInventory,
+            $candidateRevisionNo
+        );
     }
 
     public function loadWorkingStateCheckpoint(string $systemId): ?array
