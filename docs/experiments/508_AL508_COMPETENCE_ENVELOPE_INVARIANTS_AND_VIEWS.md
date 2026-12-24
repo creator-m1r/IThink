@@ -309,7 +309,7 @@ Revision history, owner receipts, expiry, reopen triggers and unresolved obligat
 
 ## AL508-CSEA-001 — Compositional Skill Evidence Assurance
 
-Adds **108 normative invariants across nine groups** and **18 read-only projections**. These projections are assessment-local views over canonical AL-508 competence dossiers, AL-588 skill versions, AL-630 formal contract evidence, AL-423 directional interface findings and other owner-native records; they do not create a second skill registry or composition engine.
+Adds **120 normative invariants across ten groups** and **18 read-only projections**. These projections are assessment-local views over canonical AL-508 competence dossiers, AL-588 skill versions, AL-630 formal contract evidence, AL-423 directional interface findings and other owner-native records; they do not create a second skill registry or composition engine.
 
 - **CSEA-V01: CompositionAssessmentScope.**
 - **CSEA-V02: PinnedComponentSkillContractInventory.**
