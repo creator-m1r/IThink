@@ -846,7 +846,7 @@ AL-148 не утверждает, что:
 
 **Уровень L1:** спецификация. 260 процедурных шагов, 74 инварианта, 50 запланированных экспериментов, 78 проектных компонентов.
 
-AL-148 canonicalization extension: [AL148-SEM-NF-001](../architecture/00AR-04_AL-AR04-148_SEMANTIC_NORMAL_FORM_AND_CANONICALIZATION_PROFILE.md), 15 ordered phases, 150 procedure steps, 70 invariants and 18 read-only projections. Это subordinate profile; owner review and runtime validation remain NOT_STARTED.
+AL-148 canonicalization extension: [AL148-SEM-NF-001](../architecture/00AR-04_AL-AR04-148_SEMANTIC_NORMAL_FORM_AND_CANONICALIZATION_PROFILE.md), 15 ordered phases, 150 procedure steps, 70 invariants and 18 read-only projections. [EXP-148-SNF](EXP-148-SEMANTIC-NORMAL-FORM-VALIDATION.md) defines 80 scenarios SNF-001…SNF-080, all NOT_STARTED. Это subordinate profile; owner review and runtime validation remain NOT_STARTED.
 
 Переход к L2 требует вертикального среза: canonical entity → typed graph → mathematical/logical representation → transform contract → independent validation → provenance-preserving round trip → CPU/RAM profile.
 
