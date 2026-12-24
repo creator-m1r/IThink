@@ -13,7 +13,7 @@ $state->startCycle(1, ['goal' => 'test', 'goal_id' => 'goal:al320'], [], ['input
 $invocation = new InternalInvocation('system:al320', 1, 'fixture.procedure', '1.0.0', 'goal:al320', $state->version(), ['value' => 1]);
 $admitted = $gate->assess($invocation, $state);
 al320Check($admitted['status'] === 'ADMIT', 'current identity, cycle and state version are admitted');
-al320Check($admitted['reason_code'] === 'INVOCATION_CONTEXT_CURRENT', 'admission reason is explicit');
+al320Check($admitted['reason_code'] === 'INVOCATION_CONTEXT_CURRENT', 'admission reason is explicit');\nal320Check($admitted['invocation_goal_id'] === 'goal:al320' && $admitted['current_goal_id'] === 'goal:al320', 'both goal identities are retained');
 $state->addOpenQuestion('question:concurrent', 'Concurrent state mutation', 'adversarial fixture');
 $stale = $gate->assess($invocation, $state);
 al320Check($stale['status'] === 'QUARANTINE', 'changed state version quarantines result');
@@ -33,4 +33,4 @@ $stateAgain->startCycle(1, ['goal' => 'test', 'goal_id' => 'goal:al320'], [], ['
 $future = new InternalInvocation('system:al320', 1, 'fixture.procedure', '1.0.0', 'goal:al320', $stateAgain->version() + 1, []);
 al320Check($gate->assess($future, $stateAgain)['reason_code'] === 'WORKING_STATE_VERSION_MISMATCH', 'future version is not admitted');
 al320Check($stateAgain->version() === 1, 'gate is read-only');
-echo "AL-320 result admission gate: PASS (10 assertions)\n";
+echo "AL-320 result admission gate: PASS (11 assertions)\n";
