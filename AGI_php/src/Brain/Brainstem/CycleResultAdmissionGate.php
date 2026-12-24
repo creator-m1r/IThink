@@ -18,6 +18,7 @@ final class CycleResultAdmissionGate
         ];
         if ($invocation->runtimeId !== $state->systemId()) return $decision('QUARANTINE', 'RUNTIME_IDENTITY_MISMATCH');
         if ($invocation->cycle !== $state->cycle()) return $decision('QUARANTINE', 'CYCLE_VERSION_MISMATCH');
+        if ($invocation->goalId !== $state->goalId()) return $decision('QUARANTINE', 'GOAL_ID_MISMATCH');
         if ($invocation->stateVersion !== $state->version()) return $decision('QUARANTINE', 'WORKING_STATE_VERSION_MISMATCH');
         return $decision('ADMIT', 'INVOCATION_CONTEXT_CURRENT');
     }
