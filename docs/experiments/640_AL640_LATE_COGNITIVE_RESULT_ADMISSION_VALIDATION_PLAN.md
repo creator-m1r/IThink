@@ -129,3 +129,18 @@ All scenarios remain NOT_STARTED until executed. A passing isolated gate test do
 | PHP decision gate | PHP 8.4.24; isolated harness with compatible minimal InternalInvocation and UnifiedWorkingState fixtures | PASS, 11 assertions | Not the repository's real SQLite-backed runtime or complete test suite. |
 
 **Still NOT_STARTED:** `php AGI_php/tests/al640_cycle_result_admission_gate.php`, `php AGI_php/tests/unified_mind_runtime.php`, `php AGI_php/tests/run.php`, and the complete CMake/CTest project build. No GitHub Actions were run.
+
+
+### EXP-640-012 — Mutation between read-only admission and canonical append
+
+- **Status:** NOT_STARTED
+- **Setup:** obtain `ADMIT` from the read-only gate at state version N; mutate the canonical Working State to version N+1 before calling `appendProcedureResultIfVersion(record, N)`.
+- **Expected:** compare-and-append returns false; no integrated procedure result is appended; state version remains N+1; runtime re-assesses the invocation and routes the returned result to quarantine.
+- **Failure:** stale result is appended, the failed append increments the state version, or the runtime proceeds to memory proposal commit after a failed append.
+
+### EXP-640-013 — Exact-version write success
+
+- **Status:** NOT_STARTED
+- **Setup:** call compare-and-append with expected version equal to the current canonical version.
+- **Expected:** exactly one procedure result is appended and the state version increments exactly once.
+- **Failure:** duplicate append, missing append, or more than one version increment.

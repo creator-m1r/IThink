@@ -56,4 +56,50 @@ $future = new InternalInvocation('system:al640', 1, 'fixture.procedure', '1.0.0'
 al640Check($gate->assess($future, $stateAgain)['reason_code'] === 'WORKING_STATE_VERSION_MISMATCH', 'future version is not admitted');
 al640Check($stateAgain->version() === 1, 'admission gate is read-only');
 
-echo "AL-640 result admission gate: PASS (11 assertions)\n";
+
+$casState = new UnifiedWorkingState('system:al640-cas');
+$casState->startCycle(1, ['goal' => 'cas', 'goal_id' => 'goal:cas'], [], []);
+$casExpectedVersion = $casState->version();
+$casRecord = ['procedure_id' => 'fixture.cas', 'status' => 'COMPLETED', 'output' => ['ok' => true]];
+$casBeforeCount = count($casState->snapshot()['procedure_results']);
+al640Check(
+    $casState->appendProcedureResultIfVersion($casRecord, $casExpectedVersion),
+    'exact-version compare-and-append accepts a current invocation'
+);
+al640Check(
+    count($casState->snapshot()['procedure_results']) === $casBeforeCount + 1,
+    'successful compare-and-append writes exactly one result'
+);
+al640Check(
+    $casState->version() === $casExpectedVersion + 1,
+    'successful compare-and-append increments the state version exactly once'
+);
+
+$staleCasState = new UnifiedWorkingState('system:al640-cas-stale');
+$staleCasState->startCycle(1, ['goal' => 'cas', 'goal_id' => 'goal:cas'], [], []);
+$staleCasExpectedVersion = $staleCasState->version();
+$staleCasState->addOpenQuestion('question:cas-race', 'Mutation after admission read', 'adversarial fixture');
+$staleCasVersionBeforeAttempt = $staleCasState->version();
+$staleCasCountBeforeAttempt = count($staleCasState->snapshot()['procedure_results']);
+al640Check(
+    !$staleCasState->appendProcedureResultIfVersion($casRecord, $staleCasExpectedVersion),
+    'mutation between admission read and append rejects the compare-and-append'
+);
+al640Check(
+    count($staleCasState->snapshot()['procedure_results']) === $staleCasCountBeforeAttempt,
+    'rejected compare-and-append leaves canonical procedure results unchanged'
+);
+al640Check(
+    $staleCasState->version() === $staleCasVersionBeforeAttempt,
+    'rejected compare-and-append does not increment the state version'
+);
+al640Check(
+    !$staleCasState->appendProcedureResultIfVersion($casRecord, $staleCasVersionBeforeAttempt + 1),
+    'future expected version is rejected'
+);
+al640Check(
+    !$staleCasState->appendProcedureResultIfVersion($casRecord, -1),
+    'negative expected version is rejected'
+);
+
+echo "AL-640 result admission gate and write-boundary CAS: PASS (19 assertions)\\n";

@@ -48,7 +48,7 @@ State version is monotonic within a cycle. Any canonical mutation, including a q
 
 ## 5. Runtime integration and quarantine branch
 
-The unified runtime calls the gate after procedure execution and before appending output as an integrated result or submitting memory proposals to the shared memory gateway.
+The unified runtime calls the read-only gate after procedure execution, then performs an exact-version compare-and-append on the canonical Working State. The comparison and append occur inside one WorkingState owner method: if the version changed after the read-only admission decision, the append fails without mutation and the result follows quarantine. Only after the compare-and-append succeeds may the runtime continue to trace/result bookkeeping and submit memory proposals to the shared memory gateway. This is an in-process owner-level write boundary, not a cross-process lock or a distributed transaction.
 
 When status is ADMIT:
 - existing result integration continues unchanged;
@@ -109,12 +109,16 @@ The result digest is an integrity locator for the quarantined result representat
 - **AL640-I16:** an admission result does not replace AL-073 step 16 verification.
 - **AL640-I17:** ADMIT does not authorize external effects or promote facts.
 - **AL640-I18:** failure to persist quarantine bookkeeping cannot silently fall through to normal integration.
+- **AL640-I19:** the canonical procedure-result append requires exact equality with the invocation state version at the write boundary.
+- **AL640-I20:** a failed compare-and-append performs no result write and no version increment.
+- **AL640-I21:** the compare-and-append does not claim cross-process atomicity or atomicity with the separate persistent-memory gateway.
 
 ## 9. Implementation mapping
 
 | Requirement | PHP implementation | C++ conformance implementation |
 |---|---|---|
 | Read-only identity/cycle/goal/version comparison | CycleResultAdmissionGate | al640::assess |
+| Exact-version result write boundary | UnifiedWorkingState::appendProcedureResultIfVersion | caller must perform equivalent owner-level CAS |
 | Invocation tuple | InternalInvocation | Invocation |
 | Canonical current state tuple | UnifiedWorkingState | CurrentState |
 | Quarantine and trace integration | UnifiedMindRuntime | caller-owned decision result |
@@ -128,4 +132,4 @@ AL-640 does not establish factual correctness; replace AL-073 step 16 or AL-013 
 
 ## 11. Validation status
 
-The PHP gate test and adversarial UnifiedMindRuntime integration fixture are committed. The C++20 standalone conformance executable is registered with CTest. **Observed isolated gate evidence (2026-12-24):** the exact C++ source passed a local GNU C++20 compile with `-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror` and completed 9 assertions; the PHP gate and test fixture passed `php -l`, and an isolated PHP 8.4.24 harness using compatible minimal invocation/state fixtures completed 11 assertions. These checks validate gate syntax and decision semantics only. They do **not** establish that the repository's full `UnifiedMindRuntime` integration test, SQLite-backed suite, or complete PHP suite passes. Those remain NOT_STARTED pending execution against the full repository. GitHub Actions remain disabled by project policy; no CI workflow was triggered for this change.
+The PHP gate test and adversarial UnifiedMindRuntime integration fixture are committed. The C++20 standalone conformance executable is registered with CTest. **Observed isolated gate evidence (2026-12-24):** the exact C++ source passed a local GNU C++20 compile with `-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror` and completed 9 assertions; the PHP gate and test fixture passed `php -l`, and an isolated PHP 8.4.24 harness using compatible minimal invocation/state fixtures completed 11 assertions. These checks validate gate syntax and decision semantics only. They do **not** establish that the repository's full `UnifiedMindRuntime` integration test, SQLite-backed suite, or complete PHP suite passes. Those remain NOT_STARTED pending execution against the full repository. The exact-version compare-and-append regression assertions were added after the earlier gate-only validation and have not yet been executed. GitHub Actions remain disabled by project policy; no CI workflow was triggered for this change.

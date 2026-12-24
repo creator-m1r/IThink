@@ -276,7 +276,40 @@ final class UnifiedMindRuntime
                 continue;
             }
 
-            $admission = (new CycleResultAdmissionGate())->assess($invocation, $this->workingState);
+            $admissionGate = new CycleResultAdmissionGate();
+            $admission = $admissionGate->assess($invocation, $this->workingState);
+            $outputHash = UnifiedCanonical::sha256($result->output);
+            $record = [
+                'procedure_id' => $procedure->id(),
+                'version_requested' => $requestedVersion,
+                'version_executed' => $procedure->version(),
+                'status' => $result->status,
+                'summary' => $result->summary,
+                'output' => $result->output,
+                'output_sha256' => $outputHash,
+                'evidence_refs' => $result->evidenceRefs,
+                'limitations' => $result->limitations,
+                'verification_status' => $result->verificationStatus,
+                'warnings' => $result->warnings,
+                'state_version_before' => $stateVersionBefore,
+                'memory_proposals_count' => count($result->memoryProposals),
+            ];
+
+            // Revalidate at the actual WorkingState write boundary. The
+            // compare-and-append method performs the version check and append
+            // as one owner operation, so a mutation after the read-only gate
+            // cannot slip a stale result into canonical procedure_results.
+            if ($admission['status'] === 'ADMIT'
+                && !$this->workingState->appendProcedureResultIfVersion($record, $invocation->stateVersion)) {
+                $admission = $admissionGate->assess($invocation, $this->workingState);
+                if ($admission['status'] === 'ADMIT') {
+                    // A failed exact-version append must never be treated as
+                    // admission, even if a future gate implementation changes.
+                    $admission['status'] = 'QUARANTINE';
+                    $admission['reason_code'] = 'WORKING_STATE_VERSION_MISMATCH';
+                }
+            }
+
             if ($admission['status'] !== 'ADMIT') {
                 $quarantinedOutputHash = UnifiedCanonical::sha256($result->output);
                 $quarantinedResult = [
@@ -343,23 +376,8 @@ final class UnifiedMindRuntime
                 continue;
             }
 
-            $outputHash = UnifiedCanonical::sha256($result->output);
-            $record = [
-                'procedure_id' => $procedure->id(),
-                'version_requested' => $requestedVersion,
-                'version_executed' => $procedure->version(),
-                'status' => $result->status,
-                'summary' => $result->summary,
-                'output' => $result->output,
-                'output_sha256' => $outputHash,
-                'evidence_refs' => $result->evidenceRefs,
-                'limitations' => $result->limitations,
-                'verification_status' => $result->verificationStatus,
-                'warnings' => $result->warnings,
-                'state_version_before' => $stateVersionBefore,
-                'memory_proposals_count' => count($result->memoryProposals),
-            ];
-            $this->workingState->appendProcedureResult($record);
+            // The result was already appended by the exact-version
+            // compare-and-append operation above. Do not write it a second time.
             foreach ($result->limitations as $limitation) {
                 $this->workingState->addLimitation($limitation);
             }

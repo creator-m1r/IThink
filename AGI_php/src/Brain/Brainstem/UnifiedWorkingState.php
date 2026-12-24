@@ -120,6 +120,26 @@ final class UnifiedWorkingState
         $this->version++;
     }
 
+    /**
+     * Append an integrated procedure result only if the canonical state still
+     * has the exact version that was admitted for this invocation.
+     *
+     * The comparison and append are one mutation boundary inside this
+     * WorkingState owner. A mismatch performs no write and no version change.
+     *
+     * @param array<string,mixed> $record
+     */
+    public function appendProcedureResultIfVersion(array $record, int $expectedVersion): bool
+    {
+        if ($expectedVersion < 0 || $this->version !== $expectedVersion) {
+            return false;
+        }
+
+        $this->current['procedure_results'][] = $record;
+        $this->version++;
+        return true;
+    }
+
     /** @param array<string,mixed> $candidate */
     public function appendKnowledgeCandidate(array $candidate): void
     {
