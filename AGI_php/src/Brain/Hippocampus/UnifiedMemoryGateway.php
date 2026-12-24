@@ -8,6 +8,7 @@ use IThink\AgiPhp\Brain\Brainstem\UnifiedCanonical;
 use IThink\AgiPhp\Brain\Brainstem\UnifiedWorkingState;
 use IThink\AgiPhp\Brain\Brainstem\WorkingStateCheckpointHistoryVerifier;
 use IThink\AgiPhp\Brain\Brainstem\WorkingStateRecoveryPlanAdvisor;
+use IThink\AgiPhp\Brain\Brainstem\WorkingStateRecoveryImpactAnalyzer;
 
 use IThink\AgiPhp\Memory\MemoryRepository;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
