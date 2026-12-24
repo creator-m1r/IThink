@@ -146,7 +146,10 @@ final class UnifiedMemoryGateway
                 if (!is_array($content['receipt'] ?? null)) {
                     throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_RECEIPT_MISSING');
                 }
-                return $content['receipt'] + ['status' => 'UNCHANGED', 'batch_id' => $batchId];
+                $receipt = $content['receipt'];
+                $receipt['status'] = 'UNCHANGED';
+                $receipt['batch_id'] = $batchId;
+                return $receipt;
             }
             if (($content['journal_status'] ?? null) !== 'PREPARED') {
                 throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_STATE_NOT_COMMITTABLE');
@@ -186,6 +189,11 @@ final class UnifiedMemoryGateway
                 throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_NOT_FOUND');
             }
             $content = $journal['content'];
+            if (($content['format'] ?? null) !== 'cognitive-result-batch-journal/1'
+                || !is_array($content['envelope'] ?? null)
+                || !hash_equals((string) ($content['envelope_sha256'] ?? ''), UnifiedCanonical::sha256($content['envelope']))) {
+                throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_JOURNAL_INTEGRITY_FAILURE');
+            }
             if (($content['journal_status'] ?? null) !== 'PREPARED') {
                 return ['status' => (string) ($content['journal_status'] ?? 'UNKNOWN'), 'batch_id' => $batchId];
             }
@@ -216,6 +224,11 @@ final class UnifiedMemoryGateway
             if ($record === null || !is_array($record['content'] ?? null)
                 || ($record['content']['journal_status'] ?? null) !== 'PREPARED') {
                 continue;
+            }
+            $content = $record['content'];
+            if (!is_array($content['envelope'] ?? null)
+                || !hash_equals((string) ($content['envelope_sha256'] ?? ''), UnifiedCanonical::sha256($content['envelope']))) {
+                throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_JOURNAL_INTEGRITY_FAILURE');
             }
             $pending[] = ['batch_id' => (string) $id, 'current_version' => (int) $record['current_version'],
                 'envelope_sha256' => (string) ($record['content']['envelope_sha256'] ?? ''),

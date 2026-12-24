@@ -427,6 +427,7 @@ final class UnifiedMindRuntime
                 ])), 0, 40);
                 try {
                     $this->memoryGateway->prepareResultBatch($batchId, $batchEnvelope);
+                    $record['memory_batch_id'] = $batchId;
                     try {
                         $commit = $this->memoryGateway->commitPreparedResultBatch($batchId);
                     } catch (\Throwable $error) {
