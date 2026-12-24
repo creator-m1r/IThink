@@ -40,6 +40,7 @@ IThink — не утверждение, что мозг работает как 
 - [Единый мозг: интеграция возможностей и capability runtime](docs/brain/Brainstem/UNIFIED_BRAIN_CAPABILITY_RUNTIME.md) — новая параллельная версия: одна Cognitive Identity, один Working State, одна память `unified_memory`, единый реестр внутренних процедур; [EXP-111](docs/brain/Brainstem/EXP-111_UNIFIED_MIND_CAPABILITY_RUNTIME_VALIDATION.md) — локальный отчёт проверки.
 
 - **AL-AR04-655 — Checkpoint-Bound Recovery Evidence Reconciliation:** [спецификация](docs/architecture/00AR-04_AL-AR04-655_CHECKPOINT_BOUND_RECOVERY_EVIDENCE.md), [PHP-компонент](AGI_php/src/Memory/WorkingStateRecoveryEvidenceReconciler.php), [EXP-655](docs/experiments/655_AL655_CHECKPOINT_BOUND_RECOVERY_EVIDENCE.md) — связывает точный хеш Working State checkpoint, отчёт проверки истории, шестидоменный inventory и аудит AL-654; разделяет структурные дефекты и неполноту свидетельств, не выбирает точку восстановления и не разрешает restore/replay.
+- **AL-AR04-656 — Recovery Dependency Closure Verification:** [спецификация](docs/architecture/00AR-04_AL-AR04-656_RECOVERY_DEPENDENCY_CLOSURE.md), [PHP-компонент](AGI_php/src/Memory/RecoveryDependencyClosureVerifier.php), [EXP-656](docs/experiments/656_AL656_RECOVERY_DEPENDENCY_CLOSURE.md) — вычисляет транзитивное замыкание от явных корней, выявляет циклы, противоречия и отсутствующие привязки версий; не доказывает доступность байтов и не разрешает восстановление.
 
 ## Единый разум IThink
 
