@@ -928,6 +928,6 @@ The profile does not claim:
 - that runtime implementation or validation has occurred;
 - that IThink has achieved AGI, consciousness or human-equivalent understanding.
 
-**Relationship to AL-148:** This profile extends the existing AL-148 semantic IR and verified translation dossier. It does not create a new AL stage. The existing 260-step procedure and 74 invariants remain intact; this profile supplies a detailed subordinate canonicalization contract for owner integration and subsequent AL-148 extension.
+**Relationship to AL-148:** This profile extends the existing AL-148 semantic IR and verified translation dossier. It does not create a new AL stage. The existing AL-148 procedure is extended from 260 to 320 steps and from 74 to 104 invariants by a subordinate section in the parent dossier. This profile supplies the detailed 150-step canonicalization contract, 70 invariants and 18 read-only projections; it does not replace or truncate the existing procedures.
 
 **Relationship to the unified digital brain:** Canonicalization is one deterministic capability inside the shared cognitive architecture. It does not become a second mind, memory, ontology, semantic authority or autonomous executive process.
