@@ -1242,3 +1242,8 @@ IThink должен поддерживать уровни:
 **Гипотеза — не теорема. Пример — не доказательство. План — не proof. Принятие proof kernel — не подтверждение эмпирической модели. Непоиск — не опровержение. Таймаут — не undecidability. Отсутствие найденного противоречия — не доказательство непротиворечивости.**
 
 Только такое разделение позволяет строить накапливаемую, проверяемую и исправляемую математическую память единого алгоритмического разума.
+
+
+## AL-152 interface — formal theorem versus empirical law claim
+
+AL-138 remains the canonical owner of mathematical conjecture generation, formal theory construction, invariant discovery, proof obligations, proof-kernel verification and theorem promotion. AL-152 does not duplicate theorem discovery or proof construction. It consumes exact AL-138 claim/theory/proof receipts and checks that a formal theorem is not silently conflated with empirical adequacy, physical interpretation, measurement correspondence or cross-domain validity. Proof acceptance establishes derivability only relative to the pinned formal theory and assumptions; empirical premises and theory-to-observable correspondence remain separate owner-assessed obligations.

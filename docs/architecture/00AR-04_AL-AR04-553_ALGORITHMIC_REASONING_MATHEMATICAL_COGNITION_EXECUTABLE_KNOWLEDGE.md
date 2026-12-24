@@ -160,3 +160,8 @@ L1 documentary specification only. Не заявляются работающи�
 
 ## 14. Нормативное правило
 ITHINK_NO_SIMPLIFICATION = TRUE. Запрещено смешивать спецификацию и реализацию, тест и доказательство, симуляцию и наблюдение внешнего мира, timeout и невозможность решения, отсутствие контрпримера и доказанную корректность, локальный и глобальный оптимум, unknown и false, генерацию и авторизацию исполнения.
+
+
+## AL-152 interface — mathematical law claim to executable knowledge boundary
+
+AL-553 remains the canonical owner of typed algorithmic reasoning, mathematical correctness, executable knowledge and algorithm verification. AL-152 consumes exact typed statement, proof and observable-mapping references when a scientific law is used as an algorithmic constraint. A law's empirical status, formal status, units, regime and uncertainty must remain attached to any derived executable contract. AL-152 does not convert an unverified law candidate into an executable rule or runtime primitive.

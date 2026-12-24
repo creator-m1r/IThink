@@ -300,3 +300,8 @@ Construct alternative explanations, detect unsupported assumptions and identify 
 ## 12. Implementation boundary
 
 L1 documentary specification only. No executable research planner, search orchestration engine, active experiment optimizer, statistical runtime, causal discovery engine, laboratory controller, dataset ingestion service, SQL migration, benchmark execution or runtime test is claimed. All 120 validation scenarios remain NOT_STARTED. No GitHub Actions workflow is added.
+
+
+## AL-152 interface — law-claim correspondence and bounded scientific conclusion
+
+AL-589 remains the canonical owner of the unified cognitive scientific inquiry lifecycle. AL-152 provides a specialized read-only assurance dossier when an inquiry yields a candidate mathematical/physical law: typed statement, formal theory and proof status, invariance/conservation obligations, observable correspondence, empirical support, falsification, replication and transfer envelope. AL-589 retains research orchestration, experiment choice and knowledge lifecycle authority; AL-152 creates no second inquiry engine or law registry.

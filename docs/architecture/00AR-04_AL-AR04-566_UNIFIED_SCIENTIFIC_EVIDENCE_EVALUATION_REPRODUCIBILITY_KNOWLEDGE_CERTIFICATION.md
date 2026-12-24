@@ -307,3 +307,8 @@ AL-566 считается спецификационно полным, когд�
 ## 16. Граница реализации
 
 L1 documentary specification only. Документы не заявляют работающий движок оценки, автоматический GRADE, meta-analysis engine, проверку репликации, исполнение внешнего кода, SQL migrations или проведённые аудиты. Сценарии остаются NOT_STARTED до реализации и фактического исполнения. Никаких CI workflows не добавлять.
+
+
+## AL-152 interface — formal/empirical law claim status separation
+
+AL-566 remains the canonical owner of evidence appraisal, source/study independence, replication, synthesis and scientific knowledge certification. AL-152 consumes exact AL-566 assessment receipts and checks their correspondence to the exact law claim, scope, model, observable mapping and preregistered analysis. Repeated analyses of one dataset cannot be treated as independent replication. AL-152 does not issue evidence certificates or collapse formal proof and empirical support into one score.

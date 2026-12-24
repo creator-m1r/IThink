@@ -801,3 +801,8 @@ AL-AR04-133 добавляет к единому разуму IThink форма�
 ## AL-151 interface — abstraction-derived operator semantics
 
 AL-133 remains the canonical owner of abstraction and invariant discovery, including AL-133-18 candidate reusable algorithmic abstractions. AL-151 consumes those exact candidates and assesses the additional semantic obligations required before an abstraction can define a reusable abstract operation: typed signature, concrete/abstract correspondence, abstract transformer soundness, explicit semantic laws and concrete realization refinement. AL-151 does not discover invariants, select abstraction granularity or promote the abstraction. A candidate lacking semantic and refinement evidence remains an abstraction candidate, not an executable primitive.
+
+
+## AL-152 interface — invariant candidate versus law claim
+
+AL-133 remains the canonical owner of abstraction, invariant candidate discovery, transformation stability and multilevel generalization. AL-152 consumes exact invariant candidates and checks the stronger obligations required when a candidate is described as a mathematical theorem, conservation law or physical law: transformation semantics, domain/scope, formal derivation, dynamics, measurement correspondence and empirical support. An invariant candidate is not automatically a law, and a law claim does not inherit universal transfer from structural similarity.
