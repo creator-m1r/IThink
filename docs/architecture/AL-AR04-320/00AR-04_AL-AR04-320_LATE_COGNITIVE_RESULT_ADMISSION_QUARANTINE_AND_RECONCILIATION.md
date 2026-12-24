@@ -79,7 +79,7 @@ A quarantined result may later be reconsidered only by the canonical owner under
 
 ## 7. Data and audit requirements
 
-Each admission decision records runtime identity and cycle from invocation; procedure ID and exact version; goal ID; invocation state version; current cycle and state version observed at admission; status and stable reason code; output and complete quarantined-result digests; the complete quarantined payload; evidence references and declared limitations; memory proposal count and explicit commit status; trace event identity and canonical Working State version after quarantine bookkeeping.
+Each admission decision records invocation and current runtime identity; invocation and current cycle; invocation and current goal identity; procedure ID and exact version; invocation state version; current state version observed at admission; status and stable reason code; output and complete quarantined-result digests; the complete quarantined payload; evidence references and declared limitations; memory proposal count and explicit commit status; trace event identity and canonical Working State version after quarantine bookkeeping.
 
 The result digest is an integrity locator for the quarantined output representation; it does not prove truth, authenticity, safety or source reliability.
 
