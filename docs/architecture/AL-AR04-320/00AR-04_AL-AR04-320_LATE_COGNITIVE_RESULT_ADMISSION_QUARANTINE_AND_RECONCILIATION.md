@@ -106,6 +106,12 @@ The result digest is an integrity locator for the quarantined output representat
 
 AL-320 does not establish factual correctness; replace AL-073 step 16 or AL-013 integrated knowledge verification; implement SQLite optimistic transactions; implement cross-process locking, event ordering or distributed consensus; merge divergent Working States; retry stale procedures; execute, compensate or authorize external effects; promote accepted knowledge; or declare asynchronous execution implemented merely because late-result admission is guarded.
 
-## 10. Validation status
+## 10. Validation status and observed local evidence
 
-PHP gate tests and adversarial UnifiedMindRuntime integration fixture are designed for local execution. The C++20 standalone conformance executable is registered with CTest. Actual PASS status must be recorded only after commands are run in a suitable local environment. GitHub Actions remain prohibited without explicit owner permission.
+**C++20 conformance:** PASS in a local isolated CMake project. Commands executed: `cmake -S . -B build`, `cmake --build build --parallel 2`, `ctest --test-dir build --output-on-failure`. Result: 1/1 CTest passed; the executable completed 8 assertions. Compiler flags included `-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror` in the direct compile check.
+
+**PHP gate conformance:** PASS in a local isolated PHP 8.4 harness; 10 assertions exercised current admission, identity mismatch, goal mismatch, cycle mismatch, stale version, future version, retained version pair and read-only behavior. PHP syntax checks passed for the gate and harness. The isolated harness used compatible minimal invocation/state fixtures; it is not evidence that the full repository integration test or full AGI_php suite passed.
+
+**Not yet executed:** the exact repository test `php AGI_php/tests/al320_cycle_result_admission_gate.php`, the adversarial end-to-end fixture `php AGI_php/tests/unified_mind_runtime.php`, and the complete `php AGI_php/tests/run.php` suite. The runtime integration fixture is committed and separately executable; it must not be reported as passed until run against the full repository and SQLite schema.
+
+EXP-560-121…125 remain NOT_STARTED until their complete end-to-end evidence requirements are met. GitHub Actions were not run and remain prohibited without explicit owner permission.
