@@ -1,0 +1,41 @@
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <utility>
+namespace ithink::al320 {
+enum class Status { Admit, Quarantine };
+struct Invocation { std::string runtime_id; std::size_t cycle{}; std::string procedure_id; std::string procedure_version; std::string goal_id; std::size_t state_version{}; };
+struct CurrentState { std::string runtime_id; std::size_t cycle{}; std::size_t state_version{}; };
+struct Decision { Status status{Status::Quarantine}; std::string reason; std::size_t invocation_version{}; std::size_t current_version{}; std::size_t invocation_cycle{}; std::size_t current_cycle{}; };
+Decision assess(const Invocation& invocation, const CurrentState& current) {
+    const auto result = [&invocation, &current](Status status, std::string reason) {
+        return Decision{status, std::move(reason), invocation.state_version, current.state_version, invocation.cycle, current.cycle};
+    };
+    if (invocation.runtime_id.empty() || invocation.procedure_id.empty() || invocation.procedure_version.empty() || invocation.goal_id.empty() || invocation.cycle == 0 || current.runtime_id.empty() || current.cycle == 0)
+        return result(Status::Quarantine, "INVALID_ADMISSION_CONTEXT");
+    if (invocation.runtime_id != current.runtime_id) return result(Status::Quarantine, "RUNTIME_IDENTITY_MISMATCH");
+    if (invocation.cycle != current.cycle) return result(Status::Quarantine, "CYCLE_VERSION_MISMATCH");
+    if (invocation.state_version != current.state_version) return result(Status::Quarantine, "WORKING_STATE_VERSION_MISMATCH");
+    return result(Status::Admit, "INVOCATION_CONTEXT_CURRENT");
+}
+}
+int main() {
+    using namespace ithink::al320;
+    const Invocation invocation{"system:al320",1,"fixture.procedure","1.0.0","goal:al320",3};
+    const CurrentState current{"system:al320",1,3};
+    const auto admitted=assess(invocation,current);
+    if(admitted.status!=Status::Admit || admitted.reason!="INVOCATION_CONTEXT_CURRENT") throw std::runtime_error("current context admission failed");
+    auto stale=current; stale.state_version=4;
+    const auto staleDecision=assess(invocation,stale);
+    if(staleDecision.status!=Status::Quarantine || staleDecision.reason!="WORKING_STATE_VERSION_MISMATCH" || staleDecision.invocation_version!=3 || staleDecision.current_version!=4) throw std::runtime_error("stale version quarantine failed");
+    auto staleCycle=current; staleCycle.cycle=2;
+    if(assess(invocation,staleCycle).reason!="CYCLE_VERSION_MISMATCH") throw std::runtime_error("cycle mismatch failed");
+    auto wrongIdentity=current; wrongIdentity.runtime_id="system:other";
+    if(assess(invocation,wrongIdentity).reason!="RUNTIME_IDENTITY_MISMATCH") throw std::runtime_error("identity mismatch failed");
+    auto invalid=invocation; invalid.procedure_id.clear();
+    if(assess(invalid,current).reason!="INVALID_ADMISSION_CONTEXT") throw std::runtime_error("invalid context admitted");
+    auto future=invocation; future.state_version=4;
+    if(assess(future,current).reason!="WORKING_STATE_VERSION_MISMATCH") throw std::runtime_error("future state version admitted");
+    if(current.state_version!=3 || current.cycle!=1) throw std::runtime_error("read-only gate mutated state");
+    std::cout<<"AL-320 result admission gate: PASS (7 assertions)\n";
+}
