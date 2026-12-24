@@ -34,7 +34,7 @@ final class AL663FakeSnapshotParticipant implements CrossDomainSnapshotParticipa
         $digest = hash('sha256', $this->name . ':' . $token);
         return ['domain' => $this->name, 'source_revision_no' => 77,
             'snapshot_id' => $this->name . ':' . $digest, 'evidence_ref' => $this->name . ':' . $digest,
-            'receipt_sha256' => $digest, 'enumeration_complete' => true, 'coverage_complete' => true,
+            'receipt_sha256' => $digest, 'snapshot_guarantee' => $this->guarantee, 'global_snapshot_id' => $this->guarantee === 'GLOBAL_ATOMIC_SNAPSHOT' ? $this->globalId : null, 'enumeration_complete' => true, 'coverage_complete' => true,
             'mutation_performed' => false];
     }
     public function verifySnapshot(mixed $token): array
