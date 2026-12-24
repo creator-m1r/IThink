@@ -2203,7 +2203,9 @@
         "ownerRef",
         "rationale",
         "waivable",
-        "mandatory"
+        "mandatory",
+        "normativeRequirementIds",
+        "normativeSourceBindingIds"
       ],
       "properties": {
         "ruleId": {
@@ -2312,6 +2314,24 @@
         },
         "revocationRef": {
           "$ref": "#/$defs/EvidenceRef"
+        },
+        "normativeRequirementIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^NTR-[A-Z0-9-]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "normativeSourceBindingIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       },
       "additionalProperties": false
@@ -2551,7 +2571,14 @@
             "nonWaivableRuleIds",
             "ownerReviewRefs",
             "approvalDecisionRefs",
-            "policyDependencyRefs"
+            "policyDependencyRefs",
+            "sourceSnapshotCommitSha",
+            "sourceSnapshotTreeSha",
+            "sourceSnapshotDigest",
+            "normativeSourceBindings",
+            "normativeRequirementBindings",
+            "sourceHierarchy",
+            "traceCompletenessPolicy"
           ],
           "properties": {
             "recordKind": {
@@ -2689,6 +2716,65 @@
               "items": {
                 "$ref": "#/$defs/PolicyBundleRef"
               }
+            },
+            "sourceSnapshotCommitSha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40,64}$"
+            },
+            "sourceSnapshotTreeSha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40,64}$"
+            },
+            "sourceSnapshotDigest": {
+              "$ref": "#/$defs/Digest"
+            },
+            "normativeSourceBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NormativeSourceBinding"
+              },
+              "minItems": 1
+            },
+            "normativeRequirementBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NormativeRequirementBinding"
+              },
+              "minItems": 1
+            },
+            "sourceHierarchy": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "CONSTITUTIONAL",
+                  "REPOSITORY_ROOT_GOVERNANCE",
+                  "REPOSITORY_NORMATIVE_RULE",
+                  "CANONICAL_AL_OWNER",
+                  "SPECIALIZED_OWNER_PROFILE",
+                  "POLICY_PROJECTION",
+                  "CHANGE_SPECIFIC",
+                  "ADVISORY"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "traceCompletenessPolicy": {
+              "enum": [
+                "BLOCK_ON_UNMAPPED_MANDATORY",
+                "ALLOW_PARTIAL_ONLY_WITH_OWNER_REVIEW",
+                "ADVISORY_GAPS_NON_BLOCKING"
+              ]
+            },
+            "sourceAuthorityConflictRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/EvidenceRef"
+              }
+            },
+            "sourceSnapshotMethod": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }
@@ -2980,7 +3066,9 @@
         "mandatoryGates",
         "finalOutcome",
         "transitionEligibility",
-        "explanationNodes"
+        "explanationNodes",
+        "normativeTraceAssessment",
+        "sourceSnapshotDigest"
       ],
       "properties": {
         "policyBundleRef": {
@@ -3078,6 +3166,597 @@
         },
         "supersedesPolicyDecisionDigest": {
           "$ref": "#/$defs/Digest"
+        },
+        "normativeTraceAssessment": {
+          "$ref": "#/$defs/NormativeTraceAssessment"
+        },
+        "sourceSnapshotDigest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "additionalProperties": false
+    },
+    "NormativeSourceClause": {
+      "type": "object",
+      "required": [
+        "anchorId",
+        "sourceLocator",
+        "clauseDigest",
+        "requirementIds"
+      ],
+      "properties": {
+        "anchorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceLocator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clauseDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "requirementIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^NTR-[A-Z0-9-]+$"
+          },
+          "uniqueItems": true
+        },
+        "headingPath": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "lineStart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lineEnd": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "NormativeSourceBinding": {
+      "type": "object",
+      "required": [
+        "sourceBindingId",
+        "sourceClass",
+        "repositoryIdentityRef",
+        "sourcePath",
+        "sourceCommitSha",
+        "sourceTreeSha",
+        "sourceBlobSha",
+        "sourceContentDigest",
+        "digestAlgorithm",
+        "sourceVersion",
+        "sourceStatus",
+        "authorityClass",
+        "ownerDomain",
+        "sourceClauses",
+        "bindingState"
+      ],
+      "properties": {
+        "sourceBindingId": {
+          "type": "string",
+          "pattern": "^SRC-[A-Z0-9-]{3,100}$"
+        },
+        "sourceClass": {
+          "enum": [
+            "CONSTITUTIONAL",
+            "REPOSITORY_ROOT_GOVERNANCE",
+            "REPOSITORY_NORMATIVE_RULE",
+            "CANONICAL_AL_OWNER",
+            "SPECIALIZED_OWNER_PROFILE",
+            "POLICY_PROJECTION",
+            "CHANGE_SPECIFIC",
+            "ADVISORY"
+          ]
+        },
+        "repositoryIdentityRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceCommitSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "sourceTreeSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "sourceBlobSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "sourceContentDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "digestAlgorithm": {
+          "enum": [
+            "SHA-256",
+            "SHA-384",
+            "SHA-512",
+            "GIT_BLOB_SHA1",
+            "GIT_BLOB_SHA256"
+          ]
+        },
+        "sourceVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceStatus": {
+          "enum": [
+            "NORMATIVE_ACTIVE",
+            "NORMATIVE",
+            "PROPOSED",
+            "DRAFT",
+            "RESEARCH",
+            "EXAMPLE",
+            "ARCHIVED",
+            "REVOKED",
+            "UNKNOWN"
+          ]
+        },
+        "authorityClass": {
+          "enum": [
+            "CONSTITUTIONAL",
+            "REPOSITORY_ROOT_GOVERNANCE",
+            "REPOSITORY_NORMATIVE_RULE",
+            "CANONICAL_AL_OWNER",
+            "SPECIALIZED_OWNER_PROFILE",
+            "POLICY_PROJECTION",
+            "CHANGE_SPECIFIC",
+            "ADVISORY"
+          ]
+        },
+        "authorityEvidenceRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "ownerDomain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceClauses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NormativeSourceClause"
+          },
+          "minItems": 1
+        },
+        "supersedesSourceBindingId": {
+          "type": "string"
+        },
+        "supersedesSourceBindingRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "bindingState": {
+          "enum": [
+            "RESOLVED",
+            "UNVERIFIED",
+            "STALE",
+            "CONFLICT",
+            "REVOKED",
+            "UNKNOWN"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "NormativeRequirementBinding": {
+      "type": "object",
+      "required": [
+        "requirementId",
+        "requirementVersion",
+        "sourceBindingId",
+        "sourceAnchorId",
+        "requirementType",
+        "authorityClass",
+        "normativeLevel",
+        "interpretation",
+        "ownerDomain",
+        "applicabilityScope",
+        "mappingStatus",
+        "waivable",
+        "nonWaivable"
+      ],
+      "properties": {
+        "requirementId": {
+          "type": "string",
+          "pattern": "^NTR-[A-Z0-9-]+$"
+        },
+        "requirementVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceBindingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceAnchorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirementType": {
+          "enum": [
+            "ARCHITECTURAL_INVARIANT",
+            "PROCESS_OBLIGATION",
+            "PROHIBITION",
+            "AUTHORITY_REQUIREMENT",
+            "EVIDENCE_REQUIREMENT",
+            "TRANSITION_GATE",
+            "RECOVERY_OBLIGATION",
+            "INFORMATION_PRESERVATION",
+            "ADVISORY"
+          ]
+        },
+        "authorityClass": {
+          "enum": [
+            "CONSTITUTIONAL",
+            "REPOSITORY_ROOT_GOVERNANCE",
+            "REPOSITORY_NORMATIVE_RULE",
+            "CANONICAL_AL_OWNER",
+            "SPECIALIZED_OWNER_PROFILE",
+            "POLICY_PROJECTION",
+            "CHANGE_SPECIFIC",
+            "ADVISORY"
+          ]
+        },
+        "normativeLevel": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "UNRESOLVED"
+          ]
+        },
+        "originalRequirementRef": {
+          "type": "string"
+        },
+        "originalTextDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semanticPreservationNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownerDomain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownerEvidenceRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "applicabilityScope": {
+          "$ref": "#/$defs/PolicyScope"
+        },
+        "policyRuleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "transitionRuleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "requiredEvidenceKinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "requiredCheckIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "mappingStatus": {
+          "enum": [
+            "MAPPED",
+            "PARTIALLY_MAPPED",
+            "UNMAPPED_MANDATORY",
+            "NOT_YET_MACHINE_EXPRESSIBLE",
+            "NOT_APPLICABLE_WITH_REASON",
+            "OWNER_REVIEW_REQUIRED",
+            "CONFLICT",
+            "STALE",
+            "UNKNOWN"
+          ]
+        },
+        "waivable": {
+          "type": "boolean"
+        },
+        "nonWaivable": {
+          "type": "boolean"
+        },
+        "exceptionAuthorityRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "verificationScenarioIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RequirementTraceResult": {
+      "type": "object",
+      "required": [
+        "requirementId",
+        "applicability",
+        "mappingStatus",
+        "result",
+        "blocking",
+        "reasonCodes"
+      ],
+      "properties": {
+        "requirementId": {
+          "type": "string",
+          "pattern": "^NTR-[A-Z0-9-]+$"
+        },
+        "applicability": {
+          "enum": [
+            "APPLIES",
+            "DOES_NOT_APPLY",
+            "UNKNOWN",
+            "CONFLICT"
+          ]
+        },
+        "mappingStatus": {
+          "enum": [
+            "MAPPED",
+            "PARTIALLY_MAPPED",
+            "UNMAPPED_MANDATORY",
+            "NOT_YET_MACHINE_EXPRESSIBLE",
+            "NOT_APPLICABLE_WITH_REASON",
+            "OWNER_REVIEW_REQUIRED",
+            "CONFLICT",
+            "STALE",
+            "UNKNOWN"
+          ]
+        },
+        "result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_RUN",
+            "STALE",
+            "REVOKED",
+            "CONFLICT",
+            "NOT_APPLICABLE_WITH_REASON"
+          ]
+        },
+        "policyRuleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "ownerDomain": {
+          "type": "string"
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "blocking": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TraceCoverageDimension": {
+      "type": "object",
+      "required": [
+        "dimensionId",
+        "numerator",
+        "denominator",
+        "excludedCount",
+        "exclusions",
+        "result"
+      ],
+      "properties": {
+        "dimensionId": {
+          "enum": [
+            "SOURCE_INVENTORY",
+            "CLAUSE_EXTRACTION",
+            "REQUIREMENT_IDENTITY",
+            "CANONICAL_OWNER",
+            "POLICY_RULE",
+            "TRANSITION_GATE",
+            "EVIDENCE_CHECK",
+            "EXCEPTION_AUTHORITY",
+            "VALIDATION_SCENARIO",
+            "ENFORCEMENT_OBSERVABILITY"
+          ]
+        },
+        "numerator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excludedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "result": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_ASSESSED"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "NormativeTraceAssessment": {
+      "type": "object",
+      "required": [
+        "traceSpecRef",
+        "sourceSnapshotDigest",
+        "sourceSnapshotCommitSha",
+        "evaluatedAt",
+        "sourceBindings",
+        "requirementResults",
+        "coverageVector",
+        "completenessOutcome",
+        "unmappedMandatoryRequirementIds",
+        "sourceConflictIds",
+        "staleDependencyRefs",
+        "explanationNodes"
+      ],
+      "properties": {
+        "traceSpecRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "sourceSnapshotDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "sourceSnapshotCommitSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "sourceSnapshotTreeSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NormativeSourceBinding"
+          },
+          "minItems": 1
+        },
+        "requirementResults": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequirementTraceResult"
+          },
+          "minItems": 1
+        },
+        "coverageVector": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TraceCoverageDimension"
+          },
+          "minItems": 10
+        },
+        "completenessOutcome": {
+          "enum": [
+            "COMPLETE_FOR_DECLARED_SCOPE",
+            "PARTIAL_WITH_EXPLICIT_GAPS",
+            "BLOCKED_BY_UNMAPPED_MANDATORY",
+            "CONFLICTED_BY_SOURCE_AUTHORITY",
+            "UNKNOWN_SOURCE_INVENTORY",
+            "STALE_SOURCE_SNAPSHOT",
+            "NOT_ASSESSED"
+          ]
+        },
+        "unmappedMandatoryRequirementIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "sourceConflictIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "staleDependencyRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "ownerReviewRequiredDomains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "explanationNodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExplanationNode"
+          },
+          "minItems": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false
