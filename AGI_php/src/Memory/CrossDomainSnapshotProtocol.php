@@ -167,7 +167,7 @@ final class CrossDomainSnapshotProtocol
             && count($globalIds) === 1
             && is_string($globalIds[0] ?? null)
             && $allVerified;
-        $allReleased = count($released) === count($prepared);
+        $allReleased = count($released) === count($acquiredTokens);
         $status = $findings !== [] ? 'SNAPSHOT_PROTOCOL_INCOMPLETE'
             : ($allGlobalAtomic ? 'GLOBAL_ATOMIC_SNAPSHOT_VERIFIED'
                 : ($allPrepared && $allRead && $allVerified ? 'DOMAIN_FENCES_VERIFIED_GLOBAL_COHERENCE_UNPROVEN'
@@ -177,7 +177,7 @@ final class CrossDomainSnapshotProtocol
         foreach (DependencyInventoryProviderCoordinator::REQUIRED_DOMAINS as $domain) {
             $domainReports[$domain] = [
                 'participant_configured' => isset($byDomain[$domain]),
-                'fence_acquired' => isset($prepared[$domain]),
+                'fence_acquired' => isset($acquiredTokens[$domain]),
                 'snapshot_guarantee' => $prepared[$domain]['guarantee'] ?? null,
                 'receipt_available' => isset($receipts[$domain]),
                 'fence_verified' => $verification[$domain]['unchanged'] ?? false,
