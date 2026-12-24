@@ -406,3 +406,8 @@ AL-529 relies on AL-520 for cumulative evidence, source dependence and replicati
 ## AL-530 interface — evidence synthesis for compositional claims
 
 AL-530 supplies benchmark, held-out composition, counterexample and replication records to AL-520. AL-520 retains cumulative evidence synthesis and source dependence. Multiple paraphrases derived from one source or duplicated test templates do not count as independent evidence.
+
+
+## AL-152 interface — dependence-aware law evidence correspondence
+
+AL-520 remains the canonical owner of cumulative evidence synthesis, study/source dependence, heterogeneity, contradiction and consolidation proposals. AL-152 consumes exact AL-520 source/study/result dependency receipts so multiple equations, papers or analyses derived from one dataset are not counted as independent confirmation. Law-specific formal proof, physical interpretation and scope remain owned elsewhere; AL-152 does not create a second evidence-dependence graph or synthesis engine.
