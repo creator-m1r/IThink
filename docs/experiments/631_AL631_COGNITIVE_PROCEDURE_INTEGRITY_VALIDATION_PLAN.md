@@ -2750,3 +2750,8 @@
 - Treat experience as a learning candidate until canonical evidence, evaluation, owner acceptance, publication and rollback/revalidation obligations are complete.
 - Compare repeated cycles only under a predeclared and defensible comparability protocol; report uncertainty, regression, human intervention and confounders.
 - All 32 scenarios EXP-631-265…296 remain NOT_STARTED until executed under separately authorized validation procedures.
+
+
+## 19. Supplementary reasoning causal attribution closure scenarios
+
+The 72 cross-owner scenarios CRCA-001…CRCA-072 are maintained in [EXP-631-CRCA](631_AL631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_VALIDATION_PLAN.md). They assess the exact composition of output clause, operation-specific actual use, AL-144 dynamic slice and causal-role evidence, historical cutoff and bounded explanation closure. They supplement the existing EXP-631-001…296 scenarios and do not replace AL-144 or AL-637 owner-native validation. All CRCA scenarios remain NOT_STARTED.
