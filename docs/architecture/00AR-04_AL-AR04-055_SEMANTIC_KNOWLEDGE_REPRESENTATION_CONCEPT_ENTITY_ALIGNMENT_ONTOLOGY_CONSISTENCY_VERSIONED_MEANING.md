@@ -559,3 +559,10 @@ AL-055 remains owner of canonical property concepts, semantic types, units/quant
 ## AL-530 interface — compositional semantic contracts
 
 AL-055 remains canonical owner of concept/entity alignment, ontology consistency and versioned meaning. AL-530 references canonical concept/sense IDs and composes typed structures under declared rules; it must not create a second concept registry, merge senses by spelling or overwrite ontology definitions. Mapping receipts point to exact AL-055 revisions.
+
+
+## AL-148 interface contract — semantic normal form references
+
+AL-055 remains the canonical owner of semantic entities, concepts, senses, typed relations, ontology consistency, mappings and versioned meaning. AL-148 semantic normal forms consume exact AL-055 IDs, vocabulary versions and mapping receipts. They may retain candidate-local references and unresolved alternatives, but MUST NOT mint canonical entity/concept IDs, merge identities, redefine preferred meanings or alter ontology state.
+
+A normal-form digest, lexical normalization, embedding similarity, graph isomorphism or matching label is not an AL-055 identity decision. Mapping direction, scope, temporal validity, provenance and ambiguity remain explicit. Any change to canonical ontology/mapping revisions invalidates dependent normal forms and requires owner-routed revalidation.
