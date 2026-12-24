@@ -97,4 +97,4 @@ $badCoverageReport = RecoverySourceDomainCoverageAuditor::audit(
 $inventoryMismatch = RecoveryEvidenceGateEvaluator::evaluate($inventory, $closure, $source, $badCoverageReport);
 al661Check($inventoryMismatch['status'] === 'EVIDENCE_GATE_INPUT_INVALID', 'coverage report bound to changed inventory is rejected');
 
-echo "AL-661 recovery evidence gate: PASS (13 assertions)\n";
+echo "AL-661 recovery evidence gate: PASS (12 assertions)\n";
