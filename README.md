@@ -1021,3 +1021,7 @@ README roadmap registration
 
 - [AL083-SW-COMPOSITION-IMPACT-001 — assurance влияния программных изменений на композицию межсистемных контрактов](docs/architecture/00AR-04_AL-AR04-083_SW_COMPOSITION_IMPACT_ASSURANCE.md) — identifies affected AL-630 composition candidates, pins exact before/after participant revisions, routes invalidation/recomposition and preserves canonical top-level guarantee verdicts without duplicating AL-630.
 - [EXP-083-SW-COMPOSITION-IMPACT](docs/experiments/083_SW_COMPOSITION_IMPACT_VALIDATION_PLAN.md) — 96 prospective change-impact scenarios CCIA-001…CCIA-096, all NOT_STARTED; AL-630's separate 104-scenario plan remains canonical for composition semantics.
+
+
+- [AL-130-COI-001 — Cross-owner cognitive provenance interoperability and reconstruction continuity](docs/architecture/00AR-04_AL-AR04-130_CROSS_OWNER_COGNITIVE_PROVENANCE_INTEROPERABILITY.md) — loss-aware read-only handoffs between trace/replay, computation, span attribution, evidence dependence, formal proof, claim trajectory, revision and decision owners.
+- [EXP-130-COI](docs/experiments/130_AL130_CROSS_OWNER_PROVENANCE_INTEROPERABILITY_VALIDATION_PLAN.md) — 80 prospective cross-owner provenance scenarios COI-001…COI-080, all NOT_STARTED.
