@@ -30,4 +30,4 @@ AL-665 does not restore, replay, or mutate memory. It verifies historical eviden
 
 ## Validation
 
-Seventeen deterministic assertions cover anchor creation, complete journal matching, prefix deletion, tail truncation, event mutation, anchor tampering, revision binding, trust-boundary flags, empty journal rejection, and invalid timestamp rejection. PHP lint/runtime tests have not been executed.
+Eighteen deterministic assertions cover anchor creation, complete journal matching, prefix deletion, tail truncation, event mutation, anchor tampering, revision binding, trust-boundary flags, empty journal rejection, and invalid timestamp rejection. PHP lint/runtime tests have not been executed.
