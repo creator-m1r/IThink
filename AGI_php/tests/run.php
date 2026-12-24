@@ -19,6 +19,7 @@ require_once __DIR__ . '/al640_cycle_result_admission_gate.php';
 require_once __DIR__ . '/al641_atomic_memory_proposal_batch.php';
 require_once __DIR__ . '/al642_cognitive_result_batch_journal.php';
 require_once __DIR__ . '/al643_cognitive_result_batch_reconciliation.php';
+require_once __DIR__ . '/al644_working_state_checkpoint_history.php';
 require_once __DIR__ . '/al178_memory_consolidator.php';
 require_once __DIR__ . '/al179_concept_graph_builder.php';
 require_once __DIR__ . '/al180_analogy_evaluator.php';

@@ -532,6 +532,86 @@ final class UnifiedMemoryGateway
         return ['status' => 'RECORDED', 'episode_id' => $episodeId];
     }
 
+
+    /**
+     * Verify the immutable revision history of the canonical Working State record.
+     *
+     * Reads exact record versions only. A bounded suffix is explicitly reported
+     * as incomplete; this method never restores, repairs or selects a checkpoint.
+     *
+     * @return array<string,mixed>
+     */
+    public function inspectWorkingStateCheckpointHistory(string $systemId, int $maxVersions = 10000): array
+    {
+        if (trim($systemId) === '' || $maxVersions < 1 || $maxVersions > 10000) {
+            throw new InvalidArgumentException('WORKING_STATE_HISTORY_INSPECTION_ARGUMENT_INVALID');
+        }
+        if ($this->memory === null) {
+            return [
+                'format' => 'working-state-checkpoint-history-report/1',
+                'status' => 'MEMORY_UNAVAILABLE',
+                'system_id' => $systemId,
+                'coverage_complete' => false,
+                'verified_revision_count' => 0,
+                'findings' => [['code' => 'MEMORY_UNAVAILABLE', 'severity' => 'REVIEW']],
+                'mutation_performed' => false,
+                'restore_performed' => false,
+                'recovery_point_selected' => false,
+                'authorization_granted' => false,
+            ];
+        }
+
+        $recordId = 'unified-working-state-' . substr(hash('sha256', $systemId), 0, 40);
+        $current = $this->memory->getRecord($recordId);
+        if ($current === null) {
+            return [
+                'format' => 'working-state-checkpoint-history-report/1',
+                'status' => 'CHECKPOINT_HISTORY_NOT_FOUND',
+                'system_id' => $systemId,
+                'record_id' => $recordId,
+                'coverage_complete' => false,
+                'verified_revision_count' => 0,
+                'findings' => [['code' => 'CHECKPOINT_HISTORY_NOT_FOUND', 'severity' => 'REVIEW']],
+                'mutation_performed' => false,
+                'restore_performed' => false,
+                'recovery_point_selected' => false,
+                'authorization_granted' => false,
+            ];
+        }
+
+        $currentVersion = (int) ($current['current_version'] ?? 0);
+        if ($currentVersion < 1) {
+            throw new InvalidArgumentException('WORKING_STATE_HISTORY_CURRENT_VERSION_INVALID');
+        }
+        $firstVersion = max(1, $currentVersion - $maxVersions + 1);
+        $revisions = [];
+        for ($version = $firstVersion; $version <= $currentVersion; $version++) {
+            $record = $this->memory->getRecord($recordId, $version);
+            if ($record === null || !is_array($record['content'] ?? null)) {
+                $revisions[] = [
+                    'version_no' => $version,
+                    'content_hash' => '',
+                    'content' => [],
+                ];
+                continue;
+            }
+            $revisions[] = [
+                'version_no' => $version,
+                'content_hash' => (string) ($record['content_hash'] ?? ''),
+                'content' => $record['content'],
+            ];
+        }
+
+        $coverageComplete = $firstVersion === 1 && count($revisions) === $currentVersion;
+        $report = (new \\IThink\\AgiPhp\\Brain\\Brainstem\\WorkingStateCheckpointHistoryVerifier())
+            ->inspect($revisions, $currentVersion, $coverageComplete);
+        $report['record_id'] = $recordId;
+        $report['coverage_start_version'] = $firstVersion;
+        $report['coverage_end_version'] = $currentVersion;
+        $report['max_versions'] = $maxVersions;
+        return $report;
+    }
+
     /**
      * Restore the latest working-state checkpoint for one identity.
      *
