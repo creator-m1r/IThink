@@ -115,7 +115,7 @@ Each execution records:
 - No implicit retry, merge, external action or knowledge promotion occurs.
 - All evidence is reproducible and tied to the exact source revision.
 
-All scenarios remain NOT_STARTED until executed. A passing isolated gate test does not establish end-to-end runtime conformance.
+All scenarios remain NOT_STARTED until executed. A passing isolated gate test does not establish end-to-end runtime conformance. The SQLite proposal-batch transaction is a separate persistence boundary owned by AL-641; neither AL-640 nor AL-641 claims a distributed transaction spanning WorkingState and SQLite.
 
 
 ## 6. Observed local gate-only validation (2026-12-24)

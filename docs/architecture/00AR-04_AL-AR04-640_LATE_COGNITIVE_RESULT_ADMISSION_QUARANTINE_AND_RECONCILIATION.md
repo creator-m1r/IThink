@@ -128,7 +128,7 @@ The result digest is an integrity locator for the quarantined result representat
 
 ## 10. Explicit non-goals
 
-AL-640 does not establish factual correctness; replace AL-073 step 16 or AL-013 integrated knowledge verification; implement SQLite optimistic transactions; implement cross-process locking, event ordering or distributed consensus; merge divergent Working States; retry stale procedures; execute, compensate or authorize external effects; promote accepted knowledge; or declare asynchronous execution implemented merely because late-result admission is guarded.
+AL-640 does not establish factual correctness; replace AL-073 step 16 or AL-013 integrated knowledge verification; implement SQLite optimistic transactions; implement cross-process locking, event ordering or distributed consensus; make the separate candidate-memory proposal batch atomic (that boundary is specified by AL-641); merge divergent Working States; retry stale procedures; execute, compensate or authorize external effects; promote accepted knowledge; or declare asynchronous execution implemented merely because late-result admission is guarded.
 
 ## 11. Validation status
 
