@@ -1048,4 +1048,4 @@ README roadmap registration
 
 
 - [AL-AR04-151 — семантика абстрактных операций, уточнение и доказательство конкретных реализаций](docs/architecture/00AR-04_AL-AR04-151_ABSTRACT_OPERATION_SEMANTICS_REFINEMENT_AND_CONCRETE_REALIZATION_ASSURANCE.md) — 15 detailed procedures, 80 invariants across eight groups, 16 read-only projections; formalizes the bridge from AL-133 abstraction-derived operation candidates to AL-125 concrete primitives using typed signatures, abstraction/concretization relations, soundness/completeness/precision/exactness distinctions, algebraic laws, concrete refinement and cross-domain substitution. Supplementary assurance profile; no new operator registry, interpreter, solver, runtime or cognitive owner.
-- [EXP-151 — AL-151 validation plan](docs/experiments/151_AL151_ABSTRACT_OPERATION_REFINEMENT_VALIDATION_PLAN.md) — 64 prospective scenarios AOR-001…AOR-064, all NOT_STARTED.
+- [EXP-151 — AL-151 validation plan](docs/experiments/151_AL151_ABSTRACT_OPERATION_REFINEMENT_VALIDATION_PLAN.md) — 72 prospective scenarios AOR-001…AOR-072, all NOT_STARTED.
