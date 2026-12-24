@@ -849,3 +849,34 @@
 - Decisions are separated from authorization and execution.
 - Learning proposals reach canonical owners with acceptance criteria.
 - Scenarios remain NOT_STARTED until executed against an implementation.
+
+
+### EXP-560-121
+
+- **Status:** NOT_STARTED
+- **Purpose:** Return a procedure result after canonical Working State changes during execution; verify exact identity/cycle/state-version admission.
+- **Setup:** Register a deterministic adversarial procedure that mutates canonical Working State through an externally captured runtime reference while executing from an immutable invocation snapshot, then returns a result with a candidate memory proposal.
+- **Expected:** `STALE_CONTEXT_REJECTED`; trace event `PROCEDURE_RESULT_QUARANTINED`; reason `WORKING_STATE_VERSION_MISMATCH`; invocation and current versions retained; output represented by digest rather than integrated output; proposal count retained; memory commit status `NOT_ATTEMPTED`; imported count zero; open reconciliation question present.
+- **Evidence:** full cycle report, Working State snapshot, append-only trace, memory table readback and output digest.
+- **Failure condition:** stale output enters canonical integrated output, a proposal reaches MemoryGateway, state versions are overwritten, the result is silently discarded, or runtime retries automatically.
+
+### EXP-560-122
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject a late result returned by an earlier cycle after a new cycle has started.
+- **Expected:** `CYCLE_VERSION_MISMATCH`; no integration and no memory proposal commit.
+- **Evidence:** invocation tuple, current state tuple, quarantine report and memory readback.
+
+### EXP-560-123
+
+- **Status:** NOT_STARTED
+- **Purpose:** Reject a result whose invocation identity does not match canonical runtime identity.
+- **Expected:** `RUNTIME_IDENTITY_MISMATCH`; fail closed with no integration.
+- **Evidence:** identity tuple and quarantine trace.
+
+### EXP-560-124
+
+- **Status:** NOT_STARTED
+- **Purpose:** Verify exact equality semantics for older and fabricated future state versions.
+- **Expected:** both older and future versions return `WORKING_STATE_VERSION_MISMATCH`; no greater-than-or-equal admission.
+- **Evidence:** invocation/current version pairs and gate decisions.
