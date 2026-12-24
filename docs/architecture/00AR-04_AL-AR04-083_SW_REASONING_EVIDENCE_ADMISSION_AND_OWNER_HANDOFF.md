@@ -627,3 +627,12 @@ Status remains L1 / PROPOSED / OWNER_REVIEW_REQUIRED until the AL-083 owner appr
 10. any later implementation or test scope.
 
 No upstream PR is merged, no owner decision is inferred from this document, and no policy is activated.
+
+
+## 18. Transformation chain evidence binding
+
+Where a software change package relies on a multi-hop semantic transformation, the package binds the exact TransformationChainBinding and the ValidationAssessmentReceipt references the resulting TransformationChainAssessment. The chain assessment consumes, but does not rewrite, native AL-148/AL-530/AL-513/AL-601 receipts.
+
+Package-level chain admission is not an owner-native transformation receipt and cannot replace any hop receipt, AL-530 semantic transformation guarantee, AL-513 correspondence decision, AL-601 uncertainty acknowledgement, AL-148 reconstruction assessment or other domain owner approval. Missing intermediate boundaries and unresolved branches remain explicit blockers.
+
+No new transformation registry, execution engine, semantic truth source, memory or decision authority is introduced.

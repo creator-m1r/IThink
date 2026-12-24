@@ -682,3 +682,10 @@ Status remains L1 / PROPOSED / OWNER_REVIEW_REQUIRED. Before implementation, the
 12. implementation, deployment and operational controls.
 
 No upstream PR is merged, no owner decision is inferred, and no policy is activated.
+
+
+## 19. Transformation-chain admission handoff
+
+AL083-SW-TRANSFORMATION-CHAIN-ASSURANCE-001 is a package-level closure check over existing owner-native receipts. It does not replace AL-148 (typed semantic IR/canonicalization), AL-530 (compositional transformation contracts/receipts), AL-513 (cross-representation correspondence/invariance), AL-601 (uncertainty preservation/handoff), AL-209 (representation selection), AL-055 (canonical meaning) or AL-436 (integrated understanding).
+
+It checks that declared hops and boundaries form a complete, version-pinned, scope-bounded path and that mandatory owner receipts remain continuous from source to terminal output. It does not compute transformations or certify semantic equivalence itself. A local hop receipt cannot substitute for end-to-end chain closure. Missing intermediate artifacts, hidden branches, unacknowledged loss, changed owner receipts or invalidated scope require a new package assessment. Previous assessments remain immutable.
