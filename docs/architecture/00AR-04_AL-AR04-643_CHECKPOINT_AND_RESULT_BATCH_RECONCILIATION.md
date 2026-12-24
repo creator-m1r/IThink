@@ -30,7 +30,7 @@ CognitiveResultBatchReconciler::inspect(checkpoint, journals) is a deterministic
 1. Validate checkpoint format, identity fields, types and canonical state hash.
 2. Validate every journal envelope digest and unique batch identity.
 3. Restrict comparisons to the checkpoint's system identity and current cycle. Historical journals from other cycles are not misclassified as missing current-cycle data.
-4. For every checkpoint procedure result with a memory_batch_id, require one current-cycle journal with that ID.
+4. For every checkpoint procedure result with a memory_batch_id, require one current-cycle journal with that ID. A result with non-empty proposals but no batch ID is separately surfaced as a review finding, including the explicit no-memory case.
 5. Compare procedure identity, output digest, proposal digest and recomputed output digest.
 6. For COMMITTED journals, compare the durable receipt status and imported count with the checkpoint annotation. The idempotent replay status UNCHANGED is compatible with an original durable COMPLETED receipt when imported counts agree.
 7. Surface PREPARED journals and unreferenced current-cycle journals for owner review.
@@ -52,6 +52,8 @@ CognitiveResultBatchReconciler::inspect(checkpoint, journals) is a deterministic
 | PREPARED_BATCH_REQUIRES_OWNER_REVIEW | REVIEW | Durable proposal batch remains uncommitted. |
 | UNREFERENCED_PREPARED_BATCH | REVIEW | Current-cycle prepared batch lacks checkpoint linkage. |
 | UNREFERENCED_CURRENT_CYCLE_BATCH | REVIEW | Current-cycle journal lacks checkpoint linkage. |
+| PROPOSALS_NOT_JOURNALED_NO_MEMORY | REVIEW | Non-empty proposals could not be journaled because no memory repository was available. |
+| PROPOSAL_BATCH_ID_MISSING | REVIEW | Non-empty proposals have no durable batch identity. |
 
 ## 5. Status semantics
 
@@ -80,4 +82,4 @@ CONSISTENT means only that the inspected checkpoint and supplied current-cycle j
 
 ## 8. Validation status
 
-The test file contains sixteen assertions and is registered in the standalone PHP runner. Execution status remains NOT_STARTED until run against the repository's PHP runtime and canonical autoloader. GitHub Actions are intentionally not used.
+The test file contains seventeen assertions and is registered in the standalone PHP runner. Execution status remains NOT_STARTED until run against the repository's PHP runtime and canonical autoloader. GitHub Actions are intentionally not used.

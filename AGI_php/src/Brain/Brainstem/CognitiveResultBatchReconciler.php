@@ -71,6 +71,16 @@ final class CognitiveResultBatchReconciler
             }
             $batchId = $record['memory_batch_id'] ?? null;
             if ($batchId === null) {
+                if (($record['memory_proposals_count'] ?? 0) > 0) {
+                    $unpersistedStatus = $record['memory_commit_status'] ?? null;
+                    $findings[] = [
+                        'code' => $unpersistedStatus === 'NOT_PERSISTED_NO_MEMORY'
+                            ? 'PROPOSALS_NOT_JOURNALED_NO_MEMORY'
+                            : 'PROPOSAL_BATCH_ID_MISSING',
+                        'severity' => 'REVIEW',
+                        'result_index' => $index,
+                    ];
+                }
                 continue;
             }
             if (!is_string($batchId) || !isset($inScope[$batchId])) {

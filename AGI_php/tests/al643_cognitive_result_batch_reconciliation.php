@@ -93,6 +93,18 @@ al643Check($duplicate['status'] === 'BLOCKING_DISCREPANCY',
 $missing = $reconciler->inspect($checkpoint, []);
 al643Check($missing['status'] === 'BLOCKING_DISCREPANCY', 'checkpoint reference without journal is blocking');
 
+$noMemoryCheckpoint = $checkpoint;
+$noMemoryCheckpoint['procedure_results'][0]['memory_batch_id'] = null;
+$noMemoryCheckpoint['procedure_results'][0]['memory_commit_status'] = 'NOT_PERSISTED_NO_MEMORY';
+$noMemoryPayload = $noMemoryCheckpoint;
+unset($noMemoryPayload['state_sha256']);
+$noMemoryCheckpoint['state_sha256'] = UnifiedCanonical::sha256($noMemoryPayload);
+$noMemoryReport = $reconciler->inspect($noMemoryCheckpoint, []);
+al643Check($noMemoryReport['status'] === 'OWNER_REVIEW_REQUIRED'
+    && $noMemoryReport['findings'][0]['code'] === 'PROPOSALS_NOT_JOURNALED_NO_MEMORY',
+    'non-empty proposals without a memory repository remain visible as an explicit review finding');
+
+
 $proposalMismatch = $checkpoint;
 $proposalMismatch['procedure_results'][0]['memory_proposals_sha256'] = str_repeat('f', 64);
 $proposalPayload = $proposalMismatch;
@@ -132,4 +144,4 @@ try {
 }
 al643Check($mutationRejected, 'result annotation rejects fields outside its explicit metadata allowlist');
 
-echo "AL-643 cognitive result batch reconciliation: PASS (16 assertions)\n";
+echo "AL-643 cognitive result batch reconciliation: PASS (17 assertions)\n";
