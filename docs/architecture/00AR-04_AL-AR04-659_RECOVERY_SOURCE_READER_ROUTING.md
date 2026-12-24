@@ -55,6 +55,6 @@ AL-658's `MemoryRepositoryRecoverySourceObjectReader` can be registered for `mem
 
 ## Validation
 
-Eleven standalone assertions cover explicit routing, unchanged descriptor delegation, overlapping-prefix precedence, independent namespaces, unsupported domains, invalid identifiers, deterministic prefix order, empty configuration rejection and invalid target rejection. The test is registered in the common PHP test runner.
+Thirteen standalone assertions cover explicit routing, unchanged descriptor delegation, overlapping-prefix precedence, independent namespaces, unsupported domains, invalid identifiers, deterministic prefix order, empty configuration rejection and invalid target rejection. The test is registered in the common PHP test runner.
 
 PHP lint and runtime execution have not been performed. GitHub Actions are intentionally not invoked.
