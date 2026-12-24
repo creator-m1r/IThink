@@ -92,5 +92,12 @@ $closure = RecoveryDependencyClosureVerifier::verify($inventory, [$inventoryNode
 $verified = RecoverySourceObjectAvailabilityVerifier::verify($inventory, $closure, $reader);
 al658Check($verified['counts']['available_and_hash_matched'] === 1, 'AL-657 verifier accepts concrete Memory Core reader evidence');
 al658Check($verified['restore_authorized'] === false && $verified['automatic_replay'] === 'FORBIDDEN', 'concrete adapter does not grant recovery authority');
+$mismatchedInventoryNode = $inventoryNode;
+$mismatchedInventoryNode['created_revision_no'] = 999;
+$mismatchedInventory = $inventory;
+$mismatchedInventory['nodes'] = [$mismatchedInventoryNode];
+$mismatchedClosure = RecoveryDependencyClosureVerifier::verify($mismatchedInventory, [$mismatchedInventoryNode['id']]);
+$mismatchedVerification = RecoverySourceObjectAvailabilityVerifier::verify($mismatchedInventory, $mismatchedClosure, $reader);
+al658Check($mismatchedVerification['counts']['identity_or_revision_mismatch'] === 1, 'AL-657 preserves the concrete adapter provenance mismatch classification');
 
-echo "AL-658 Memory Core recovery reader: PASS (11 assertions)\n";
+echo "AL-658 Memory Core recovery reader: PASS (12 assertions)\n";
