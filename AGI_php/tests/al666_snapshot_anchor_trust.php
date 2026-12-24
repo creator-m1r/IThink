@@ -40,7 +40,7 @@ $signed = $payload + [
     'previous_anchor_sha256' => SnapshotChangeJournal::GENESIS_HASH,
 ];
 $signed['signature_base64'] = base64_encode(sodium_crypto_sign_detached(
-    SnapshotJournalAnchorTrustVerifier::signingMessage($keyId, $anchorHash), $secret
+    SnapshotJournalAnchorTrustVerifier::signingMessage($keyId, $anchorHash, 1, SnapshotChangeJournal::GENESIS_HASH), $secret
 ));
 $keyring = [$keyId => base64_encode($public)];
 $first = SnapshotJournalAnchorTrustVerifier::verify($signed, $keyring, null);
@@ -72,7 +72,7 @@ $next = $signed;
 $next['anchor_sequence_no'] = 5;
 $next['previous_anchor_sha256'] = $anchorHash;
 $next['signature_base64'] = base64_encode(sodium_crypto_sign_detached(
-    SnapshotJournalAnchorTrustVerifier::signingMessage($keyId, $anchorHash), $secret
+    SnapshotJournalAnchorTrustVerifier::signingMessage($keyId, $anchorHash, 5, $anchorHash), $secret
 ));
 $nextReport = SnapshotJournalAnchorTrustVerifier::verify($next, $keyring, [
     'sequence_no' => 4, 'anchor_sha256' => $anchorHash,
@@ -92,6 +92,14 @@ $wrongSequenceReport = SnapshotJournalAnchorTrustVerifier::verify($wrongSequence
     'sequence_no' => 4, 'anchor_sha256' => $anchorHash,
 ]);
 al666Check(in_array('STALE_REPLAY_OR_CHAIN_FORK', $wrongSequenceReport['findings'], true), 'sequence jump rejected');
+
+$sequenceTamper = $next;
+$sequenceTamper['anchor_sequence_no'] = 6;
+al666Check(in_array('SIGNATURE_INVALID', SnapshotJournalAnchorTrustVerifier::verify($sequenceTamper, $keyring, ['sequence_no' => 4, 'anchor_sha256' => $anchorHash])['findings'], true), 'sequence number is cryptographically bound');
+
+$predecessorTamper = $next;
+$predecessorTamper['previous_anchor_sha256'] = str_repeat('f', 64);
+al666Check(in_array('SIGNATURE_INVALID', SnapshotJournalAnchorTrustVerifier::verify($predecessorTamper, $keyring, ['sequence_no' => 4, 'anchor_sha256' => $anchorHash])['findings'], true), 'predecessor hash is cryptographically bound');
 
 $badKey = $signed;
 $badKey['signing_key_id'] = 'unregistered-key';
