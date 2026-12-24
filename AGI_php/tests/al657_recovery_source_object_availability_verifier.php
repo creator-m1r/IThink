@@ -112,4 +112,4 @@ $duplicateNode = RecoverySourceObjectAvailabilityVerifier::verify($duplicateNode
 al657Check($duplicateNode['status'] === 'SOURCE_VERIFICATION_INPUT_INVALID', 'ambiguous duplicate node IDs block retrieval');
 al657Check($duplicateNodeReader->calls === [], 'ambiguous inventory cannot trigger a source read');
 
-echo "AL-657 Recovery source-object availability verifier: PASS (21 assertions)\n";
+echo "AL-657 Recovery source-object availability verifier: PASS (23 assertions)\n";
