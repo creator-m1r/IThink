@@ -40,6 +40,6 @@ The evaluator never mutates stores, selects a recovery point, authorizes restora
 
 ## Validation
 
-Thirteen standalone assertions cover a complete evidence path, count agreement, durability/authenticity non-claims, report fingerprint tampering, cross-inventory mismatch, missing object refusal, and non-authority semantics. Test registered in the common runner.
+Twelve standalone assertions cover a complete evidence path, count agreement, durability/authenticity non-claims, report fingerprint tampering, cross-inventory mismatch, missing object refusal, and non-authority semantics. Test registered in the common runner.
 
 PHP lint/runtime tests and GitHub Actions have not been executed.
