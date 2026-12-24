@@ -685,3 +685,14 @@ A requirement that is applicable and mandatory but has no verified owner, policy
 
 The trace profile does not amend Constitution, AGENTS.md, CL or AL-083. Source changes remain subject to each source's existing owner-governed process. The profile remains L1 / PROPOSED until reviewed and authorized.
 
+
+## 19. Normative requirement extraction and semantic preservation
+
+The extraction of normative requirements used by RequirementTraceMap follows [AL083-SW-REQ-INTERPRETATION-001](00AR-04_AL-AR04-083_SW_REQUIREMENT_INTERPRETATION_AND_SEMANTIC_PRESERVATION.md). For each source scope, preserve exact source segments, structural nodes, context/definition/table/footnote dependencies, normative modality, subject, predicate, target, applicability, logical operators, quantifiers, negation, numeric and temporal constraints, exceptions and evidence obligations.
+
+Compound requirements retain a parent identity and a lossless parent/child AtomicRequirementUnit graph. SemanticPreservationAssessment is dimension-wise; similarity scores and coverage averages cannot override a missing or distorted mandatory condition. Unsupported blocks, parser truncation, ambiguous semantics, unknown applicability and unresolved references remain explicit gaps.
+
+RequirementTraceMap must not consume a summary-only requirement record. It links exact source segment IDs, structure node IDs, parent/child ARUs, logical dependencies, semantic preservation evidence and the immutable RequirementExtractionAssessment. Structural extraction is not normative interpretation, and normative interpretation is not owner approval.
+
+This profile does not replace AL-624 safety ACO, AL-034 learning governance, AL-050 consolidation, AL-067 semantic conflict arbitration, AL-072 accountability or AL-074 memory transactions. Extraction output remains a candidate within the existing AL-083 ChangeRecord until the relevant canonical owner and required independent reviewer have acted.
+
