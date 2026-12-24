@@ -7,4 +7,4 @@ AL-662 adds an independent temporal audit over the six-domain provider collectio
 
 Optional provider-declared UTC observation intervals are validated and intersected. The algorithm distinguishes missing timestamps, overlapping intervals and disjoint intervals. It explicitly does not equate overlapping intervals with an atomic cross-domain snapshot. Current providers do not supply a common global snapshot token or independently authenticated clock evidence; therefore cross-domain coherence remains unproven.
 
-The fixture contains twenty-one assertions. PHP lint/runtime tests and GitHub Actions were not run.
+The fixture contains twenty assertions. PHP lint/runtime tests and GitHub Actions were not run.
