@@ -551,3 +551,14 @@ When a candidate modifies shared Working State representation/semantics, branch 
 The validator must resolve canonical owners and exact contract revisions, bind candidate-specific evidence and verify that the evidence addresses the candidate commit/tree and declared operation scope. It consumes AL-129 branch/merge receipts; AL-614 context coherence; AL-617 recovery admissibility; AL-627 publication; AL-628 snapshot guarantee conformance; AL-629 causal visibility; AL-630 contract composition; AL-632 unified continuity; and applicable AL-559/560/616/624/067/521/435/600/624/575/586 evidence.
 
 No owner algorithm is reimplemented. Missing owner evidence remains UNKNOWN/BLOCKED; no-impact requires explicit impact rationale; contract existence is not candidate runtime conformance; snapshot coherence is not global serializability; a successful merge is not semantic truth; and recovery admissibility is not resume authorization. The assessment is attached to existing ValidationAssessmentReceipt and cannot authorize merge, build, release, migration, deployment, memory promotion or action.
+
+
+## 21. Cross-owner contract composition change-impact closure
+
+When a software candidate changes a canonical participant contract/interface, typed assumption or guarantee, topology/operator, environment, transformation, failure/resource/time/uncertainty/safety/security/causal/verification premise, proof model/checker, composition validity or consumer admission, the validator requires AL083-SW-COMPOSITION-IMPACT-001.
+
+The validator resolves the exact AL-630 profile and affected CCCA/CPM candidates; maps changed artifacts to canonical participants, assumptions, guarantees, interfaces, operator nodes, ASO/GEO obligations, CPOS/PEB proof evidence, TLGD derivations, validity envelopes and consumer admissions; and consumes AL-630 CDIA/RDR/CCAR/CACB plus owner dispositions. It verifies exact before/after revisions, candidate digest, dependency closure, expiry/revocation and supersession.
+
+AL-630 alone decides whether composition remains valid, whether subproofs may be reused, and whether to recheck, recompose, restrict, defer or reject. AL083 preserves its native verdict and restrictions. A local interface-compatible result, transformation-chain result, state-impact assessment, reasoning receipt, test or schema parse cannot substitute for an AL-630 composition verdict. If AL-630's canonical receipt/interface is unavailable, record UNKNOWN/BLOCKED; do not infer a verdict from prose or duplicate its algorithm.
+
+The profile does not execute solvers/checkers, change owner contracts, update AL-630 records, approve consumers or authorize merge/build/release/migration/deployment/action. The read-only result is attached to existing ValidationAssessmentReceipt and ChangeRecord lineage.
