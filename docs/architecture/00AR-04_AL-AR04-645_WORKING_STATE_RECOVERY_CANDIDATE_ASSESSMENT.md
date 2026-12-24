@@ -74,7 +74,7 @@ Every candidate includes `eligible_for_owner_review`, explicit `rejection_reason
 
 ## 8. Validation
 
-The standalone test contains 25 assertions covering valid ranking, identity mismatch, incomplete history, explicit partial-history review, integrity discrepancy, rollback limits, no prior checkpoint, malformed hashes, revision gaps, state/cycle regressions, invalid policies, deterministic evidence binding and owner confirmation.
+The standalone test contains 29 assertions covering valid ranking, identity mismatch, incomplete history, explicit partial-history review, integrity discrepancy, rollback limits, no prior checkpoint, malformed hashes, revision gaps, state/cycle regressions, invalid policies, deterministic evidence binding and owner confirmation.
 
 Local validation commands (not executed by this change):
 - php -l src/Brain/Brainstem/WorkingStateRecoveryPlanAdvisor.php
