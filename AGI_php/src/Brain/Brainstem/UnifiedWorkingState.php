@@ -71,6 +71,12 @@ final class UnifiedWorkingState
         return $this->cycle;
     }
 
+    public function goalId(): ?string
+    {
+        $goalId = $this->current['goal_record']['goal_id'] ?? null;
+        return is_string($goalId) && trim($goalId) !== '' ? $goalId : null;
+    }
+
     /**
      * Start a new cycle of the same identity. Per-cycle items are reset, while
      * long-term memory remains in the shared memory gateway.
