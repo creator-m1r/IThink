@@ -167,8 +167,11 @@ final class GoalStack
     /** @var list<string> explicit push/pop log (invariant of 18 §6) */
     private array $log = [];
 
+    private readonly GoalRecord $goalRecord;
+
     public function __construct(string $mission, GoalRecord $goal)
     {
+        $this->goalRecord = $goal;
         $this->stack[] = ['level' => 'Mission', 'text' => $mission, 'successCondition' => ''];
         $this->stack[] = ['level' => 'Goal', 'text' => $goal->question, 'successCondition' => $goal->successCriterion];
         $this->log[] = 'INIT Mission+Goal';
@@ -247,5 +250,25 @@ final class GoalStack
     public function log(): array
     {
         return $this->log;
+    }
+
+    /**
+     * Read-only operational snapshot. This is the current in-process stack,
+     * not a durable registry or a historical event store.
+     *
+     * @return array<string,mixed>
+     */
+    public function inventorySnapshot(): array
+    {
+        return [
+            'goal_record' => $this->goalRecord->toArray(),
+            'stack' => $this->stack,
+            'active_top' => $this->top(),
+            'active_option' => $this->option,
+            'transition_log' => $this->log,
+            'stack_depth' => count($this->stack),
+            'transition_count' => count($this->log),
+            'snapshot_scope' => 'CURRENT_IN_PROCESS_GOAL_STACK_ONLY',
+        ];
     }
 }

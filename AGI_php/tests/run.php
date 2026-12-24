@@ -26,6 +26,7 @@ require_once __DIR__ . '/al647_working_state_dependency_inventory_builder.php';
 require_once __DIR__ . '/al648_memory_core_dependency_provider.php';
 require_once __DIR__ . '/al649_knowledge_dependency_provider.php';
 require_once __DIR__ . '/al650_procedure_registry_provider.php';
+require_once __DIR__ . '/al651_goal_stack_inventory_provider.php';
 require_once __DIR__ . '/al178_memory_consolidator.php';
 require_once __DIR__ . '/al179_concept_graph_builder.php';
 require_once __DIR__ . '/al180_analogy_evaluator.php';

@@ -17,6 +17,7 @@ use IThink\AgiPhp\Memory\MemoryRepositoryDependencyInventoryProvider;
 use IThink\AgiPhp\Memory\KnowledgeDependencyRepository;
 use IThink\AgiPhp\Memory\KnowledgeDependencyRepositoryInventoryProvider;
 use IThink\AgiPhp\Brain\Thalamus\ProcedureRegistry;
+use IThink\AgiPhp\Memory\GoalStackInventoryProvider;
 use IThink\AgiPhp\Memory\ProcedureRegistryInventoryProvider;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
 use InvalidArgumentException;
@@ -38,7 +39,8 @@ final class UnifiedMemoryGateway
     public function __construct(
         private readonly ?MemoryRepository $memory,
         private readonly ?KnowledgeDependencyRepository $knowledgeDependencies = null,
-        private readonly ?ProcedureRegistry $procedureRegistry = null
+        private readonly ?ProcedureRegistry $procedureRegistry = null,
+        private readonly ?\\IThink\\AgiPhp\\GoalStack $goalStack = null
     )
     {
     }
@@ -569,6 +571,9 @@ final class UnifiedMemoryGateway
         }
         if ($this->procedureRegistry !== null) {
             $providers[] = new ProcedureRegistryInventoryProvider($this->procedureRegistry);
+        }
+        if ($this->goalStack !== null) {
+            $providers[] = new GoalStackInventoryProvider($this->goalStack);
         }
         return (new DependencyInventoryProviderCoordinator($providers))->collect($sourceRevisionNo, $limit);
     }
