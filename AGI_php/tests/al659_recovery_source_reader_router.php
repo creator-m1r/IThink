@@ -41,6 +41,29 @@ $knowledgeRead = $router->readExact(['id' => 'knowledge-object:entity@3', 'creat
 al659Check($knowledgeRead['payload_bytes'] === 'knowledge', 'independent domain prefix routes independently');
 $unsupported = $router->readExact(['id' => 'procedure:compiler@1']);
 al659Check($unsupported['status'] === 'SOURCE_DOMAIN_ADAPTER_NOT_CONFIGURED', 'unconfigured domain is explicitly refused');
+$unsupportedNode = [
+    'id' => 'procedure:compiler@1',
+    'kind' => 'procedure',
+    'created_revision_no' => 1,
+    'created_state_version' => 1,
+    'created_cycle' => 1,
+    'content_sha256' => hash('sha256', 'procedure-payload'),
+];
+$inventory = [
+    'format' => 'working-state-dependency-inventory/1',
+    'nodes' => [$unsupportedNode],
+    'edges' => [],
+    'coverage_complete' => true,
+    'unresolved_working_state_records' => [],
+    'findings' => [],
+    'mutation_performed' => false,
+    'restore_performed' => false,
+    'authorization_granted' => false,
+];
+$closure = RecoveryDependencyClosureVerifier::verify($inventory, [$unsupportedNode['id']]);
+$verification = RecoverySourceObjectAvailabilityVerifier::verify($inventory, $closure, $router);
+al659Check($verification['objects'][0]['status'] === 'SOURCE_DOMAIN_ADAPTER_NOT_CONFIGURED', 'AL-657 preserves unsupported-domain status through full verification');
+al659Check($verification['counts']['other_unverified'] === 1, 'unsupported domain remains unverified rather than counted as available');
 al659Check(($unsupported['route_resolution'] ?? null) === 'NO_PREFIX_MATCH', 'unsupported route refusal is explainable');
 $invalid = $router->readExact(['id' => '  ']);
 al659Check($invalid['status'] === 'SOURCE_OBJECT_IDENTIFIER_INVALID', 'blank or padded object identifier is rejected');
@@ -60,4 +83,4 @@ try {
 }
 al659Check($thrown, 'non-reader route target is rejected');
 
-echo "AL-659 recovery source reader router: PASS (11 assertions)\n";
+echo "AL-659 recovery source reader router: PASS (13 assertions)\n";
