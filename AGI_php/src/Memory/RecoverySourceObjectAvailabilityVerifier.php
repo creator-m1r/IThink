@@ -197,8 +197,24 @@ final class RecoverySourceObjectAvailabilityVerifier
         if ($counts['identity_or_revision_mismatch'] > 0) $limitations[] = ['code' => 'SOURCE_OBJECT_IDENTITY_OR_REVISION_MISMATCH', 'count' => $counts['identity_or_revision_mismatch']];
         if ($counts['content_digest_mismatch'] > 0) $limitations[] = ['code' => 'SOURCE_OBJECT_CONTENT_INTEGRITY_FAILURE', 'count' => $counts['content_digest_mismatch']];
         if ($counts['other_unverified'] > 0) $limitations[] = ['code' => 'SOURCE_OBJECT_VERIFICATION_INCOMPLETE', 'count' => $counts['other_unverified']];
-        if (($closureReport['status'] ?? null) !== 'CLOSURE_GRAPH_COMPLETE_REVIEW_REQUIRED') {
-            $limitations[] = ['code' => 'UPSTREAM_DEPENDENCY_CLOSURE_NOT_COMPLETE'];
+        // AL-656 necessarily marks source bytes as unverified; AL-657 is the
+        // layer that resolves those two specific limitations. Preserve every
+        // other upstream limitation rather than treating graph shape as enough.
+        foreach (($closureReport['limitations'] ?? []) as $closureLimitation) {
+            if (!is_array($closureLimitation)) {
+                $limitations[] = ['code' => 'UPSTREAM_CLOSURE_LIMITATION_MALFORMED'];
+                continue;
+            }
+            if (in_array($closureLimitation['code'] ?? null, [
+                'SOURCE_OBJECT_AVAILABILITY_NOT_VERIFIED',
+                'SOURCE_OBJECT_CONTENT_NOT_RETRIEVED_OR_REHASHED',
+            ], true)) {
+                continue;
+            }
+            $limitations[] = [
+                'code' => 'UPSTREAM_CLOSURE_LIMITATION',
+                'source_code' => (string) ($closureLimitation['code'] ?? 'UNKNOWN'),
+            ];
         }
         if (($inventory['coverage_complete'] ?? null) !== true) {
             $limitations[] = ['code' => 'UPSTREAM_INVENTORY_COVERAGE_INCOMPLETE'];
