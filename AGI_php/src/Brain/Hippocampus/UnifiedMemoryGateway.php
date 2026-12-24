@@ -632,7 +632,7 @@ final class UnifiedMemoryGateway
         array $policy = []
     ): array {
         $history = $this->inspectWorkingStateCheckpointHistory($systemId, $maxVersions);
-        return (new \\IThink\\AgiPhp\\Brain\\Brainstem\\WorkingStateRecoveryPlanAdvisor())
+        return (new WorkingStateRecoveryPlanAdvisor()
             ->assess($history, $systemId, $policy);
     }
 
