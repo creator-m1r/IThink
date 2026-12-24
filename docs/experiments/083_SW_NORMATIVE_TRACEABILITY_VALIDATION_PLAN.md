@@ -8,7 +8,7 @@
 **Date:** 2026-12-23  
 **Status:** VALIDATION_PLAN / NOT_EXECUTED  
 **Maturity:** L1 documentary plan  
-**Scenarios:** 52, NTRV-001…NTRV-052  
+**Scenarios:** 53, NTRV-001…NTRV-053  
 **Rule:** ITHINK_NO_SIMPLIFICATION = TRUE  
 **CI boundary:** CL remains active; no GitHub Actions/CI without separate explicit prior owner authorization.
 

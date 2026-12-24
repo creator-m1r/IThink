@@ -231,7 +231,7 @@ Completeness statuses:
 - \`STALE_SOURCE_SNAPSHOT\`;
 - \`NOT_ASSESSED\`.
 
-The declared scope includes all mandatory sections of the six source documents in §3, not merely the rows displayed in a report. A row-based table is an initial canonical mapping, not permission to ignore unlisted paragraphs, lists, tables, code blocks, footnotes or linked normative dependencies.
+The declared scope includes all mandatory sections of the six source documents in §3, not merely the rows displayed in a report. A row-based table is an initial canonical mapping, not permission to ignore unlisted paragraphs, lists, tables, code blocks, footnotes or linked normative dependencies. Structural extraction and normative semantic decomposition follow AL083-SW-REQ-INTERPRETATION-001; every source block is represented or retained as an explicit unsupported/unclassified gap.
 
 ## 7. Source change, drift and invalidation
 
@@ -355,12 +355,20 @@ A normative trace assessment must include:
 
 Each projection must be reproducible from the same frozen source snapshot and the same evaluator semantics version. Projections are views, not independent registries or mutable authority stores.
 
-## 13. Maturity and non-claims
+## 13. Normative requirement interpretation and semantic preservation
+
+[AL083-SW-REQ-INTERPRETATION-001](00AR-04_AL-AR04-083_SW_REQUIREMENT_INTERPRETATION_AND_SEMANTIC_PRESERVATION.md) defines the subordinate procedure for exact source segmentation, structural/context closure, normative candidate parsing, deontic and logical semantics, atomic decomposition, semantic preservation and omission detection. This profile retains ownership of source-to-requirement traceability; the interpretation profile does not create a second requirement registry or change normative authority.
+
+Every NormativeRequirementBinding produced by the interpretation process must bind exact sourceSegmentIds, structureNodeIds, parent/child ARU identities, logicalDependencyRefs, SemanticPreservationAssessment and RequirementExtractionAssessment. Missing source blocks, ambiguous semantics, unsupported content, parser truncation or unreviewed normative force remain explicit gaps and cannot be treated as complete coverage.
+
+AL-624 retains its safety-specific Atomic Closure Obligation and requirement-to-runtime safety evidence closure. AL-034/050/067/072/074 retain learning, knowledge consolidation, conflict arbitration, accountability and memory ownership respectively.
+
+## 14. Maturity and non-claims
 
 - This document is a proposed L1 specification.
 - The six source files were read at the pinned PR #417 head snapshot; source bindings are documentary and require independent owner confirmation.
 - The initial matrix is not a claim that every paragraph in every source has already been extracted into machine-readable form.
-- No source parser, requirement extractor, semantic equivalence checker, policy compiler, traceability runtime, signature verifier or enforcement service was implemented.
+- No normative source parser, requirement extraction runtime, semantic preservation evaluator, policy compiler, traceability runtime, signature verifier or enforcement service was implemented.
 - No legal assessment, formal proof, completeness proof, NIST certification or security certification is claimed.
 - No policy was approved, activated or applied.
 - No tests, GitHub Actions, CI, builds, migrations, releases, deployments or rollbacks were run.

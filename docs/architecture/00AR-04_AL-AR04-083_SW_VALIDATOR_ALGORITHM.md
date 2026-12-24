@@ -116,6 +116,7 @@ Output: AdmissionReceipt with immutable normative source snapshot binding.
 8. Record format as annotation or assertion according to the pinned schema vocabulary and validator configuration. If only annotation behavior is active, downstream semantic checks MUST perform the required syntax checks.
 9. Reject unknown properties wherever the schema closes the object. Unknown schema keywords, vocabularies or unsupported dialect features cause BLOCKED/UNKNOWN, not silent ignore.
 10. Preserve the full validation output, instance JSON Pointer, schema location, keyword, and validator implementation/version.
+11. When extraction records are present, validate SourceTextSegment locators, raw digests, structure-node parent/child references, parser semantics version, RequirementParseAlternative identity and completeness-state enums. Structural validity does not evaluate whether the parse is correct.
 
 Structural validity proves only conformance to the pinned structural schema. It does not prove that referenced objects exist, hashes match, identities are authenticated, decisions are authorized or transitions are permitted.
 
@@ -170,8 +171,12 @@ Output: SourceAndArtifactBindingReceipt.
 9. Reject self-issued owner receipts where the issuer lacks authority for the affected domain.
 10. Do not merge conflicting domain assessments; create CONFLICT requiring the canonical owner to resolve.
 11. Preserve the source snapshot, clause identity, normalized requirement, owner and policy/gate mapping as distinct links; a requirement summary is not a source binding.
+12. Resolve RequirementExtractionAssessment and verify source snapshot digest, parserSemanticsVersion, segment inventory, structure graph, unresolved gaps and separate coverage denominators.
+13. Verify every mandatory NormativeRequirementBinding links exact sourceSegmentIds, structureNodeIds, parent/child ARUs, logical dependencies, SemanticPreservationAssessment and extraction assessment reference.
+14. Verify that every ARU retains parent identity, source spans, modality, logicalContextPath, dependencies, conditions and exceptions; orphan units and uncovered mandatory branches remain blockers.
+15. Preserve extraction candidates as candidates until canonical owner review; no validator phase promotes them to accepted requirements.
 
-Output: ImpactClosureReceipt with RequirementTraceMap and exact normative source lineage.
+Output: ImpactClosureReceipt with RequirementTraceMap, RequirementExtractionAssessment references, AtomicRequirementUnit lineage and exact normative source lineage.
 
 ### Phase 5 — Authorship, identity, and contribution provenance
 
@@ -215,16 +220,21 @@ Output: VerificationAssessmentReceipt.
 2. Resolve every NormativeSourceBinding to exact source path, blob SHA, content digest, source status, authority class and canonical owner.
 3. Verify that source status is supported by source metadata and authorized history; file existence, heading text or recency does not establish normative activation.
 4. Resolve every source clause anchor and compare its clause digest with the frozen source snapshot.
-5. Resolve every NormativeRequirementBinding; verify requirement ID/version, original source anchor, original text digest, semantic-preservation note, owner, scope, applicability and mapping status.
-6. Verify that every mandatory PolicyRule carries normativeRequirementIds and normativeSourceBindingIds and that all references resolve.
-7. For each applicable mandatory source requirement, verify a mapped rule or explicit owner-routed human-review obligation; unmapped mandatory requirements block eligibility.
-8. Compare rule effect, scope, required checks, exception/waiver semantics and authority against the source requirement; reject silent weakening, narrowing or widening.
-9. Resolve source-defined precedence and owner delegation. Do not invent precedence where sources are silent; unresolved mandatory conflicts remain CONFLICT.
-10. Verify that AGENTS no-simplification exceptions and CL Actions authorizations are backed by their own exact prior owner decisions; PolicyExceptionBinding alone is insufficient.
-11. Calculate the multidimensional coverage vector with denominators, exclusions, method and uncertainty; no scalar score can conceal a mandatory gap.
-12. Compare source snapshots with prior assessments; mark dependent decisions STALE when a source, clause, authority, requirement or precedence changes.
-13. Produce NormativeTraceAssessment with clause-level gaps, owner routing, coverage, source conflicts, stale dependencies and explanation graph.
-14. Bind its exact sourceSnapshotDigest into PolicyDecisionReceipt and ValidationAssessmentReceipt.
+5. Resolve every NormativeRequirementBinding; verify requirement ID/version, original source anchor, original text digest, exact source segments/structure nodes, parent-child ARUs, logical dependencies, semantic-preservation assessment, extraction assessment, owner, scope, applicability and mapping status.
+6. Verify source-to-target and target-to-source coverage; every meaningful source span is classified or an explicit gap, and every interpreted field has source-span lineage or derived-metadata status.
+7. Verify deontic modality, subject, predicate, target, conditions, scope, logical operators, quantifiers, negation, numeric/unit/range, temporal constraints, exceptions, definitions and cross-references dimension by dimension.
+8. Verify semantic-role bindings, coreference/ellipsis resolution, speaker attribution, epistemic status and explicit-versus-inferred provenance. A reported belief, example, quoted instruction or model inference cannot silently become an author-asserted normative requirement.
+9. Reject OMITTED, DISTORTED or INVENTED mandatory semantics; preserve UNRESOLVED ambiguity and alternative parses as REVIEW_REQUIRED/CONFLICT.
+10. Verify parent/child ARU coverage and dependency graph; no child can silently replace its parent or make a mandatory sibling optional.
+10. Verify that every mandatory PolicyRule carries normativeRequirementIds and normativeSourceBindingIds and that all references resolve.
+11. For each applicable mandatory source requirement, verify a mapped rule or explicit owner-routed human-review obligation; unmapped mandatory requirements block eligibility.
+12. Compare rule effect, scope, required checks, exception/waiver semantics and authority against the source requirement; reject silent weakening, narrowing or widening.
+13. Resolve source-defined precedence and owner delegation. Do not invent precedence where sources are silent; unresolved mandatory conflicts remain CONFLICT.
+14. Verify that AGENTS no-simplification exceptions and CL Actions authorizations are backed by their own exact prior owner decisions; PolicyExceptionBinding alone is insufficient.
+15. Calculate the multidimensional coverage vector with denominators, exclusions, method and uncertainty; no scalar score can conceal a mandatory gap.
+16. Compare source snapshots with prior assessments; mark dependent decisions STALE when a source, clause, parser semantics, extraction rules, authority, requirement or precedence changes.
+17. Produce NormativeTraceAssessment with clause-level gaps, extraction assessment references, semantic preservation findings, owner routing, coverage, source conflicts, stale dependencies and explanation graph.
+18. Bind its exact sourceSnapshotDigest and extraction assessment digests into PolicyDecisionReceipt and ValidationAssessmentReceipt.
 
 If an applicable mandatory requirement is unmapped, unowned, stale or conflicted, the policy outcome cannot be ALLOW_ELIGIBILITY. If the source authority cannot be proven, return UNKNOWN/BLOCKED.
 
@@ -285,6 +295,7 @@ Output: BuildAndReleaseEvidenceReceipt.
 6. Preserve old records as historical facts; append invalidation/supersession events through canonical AL-083 history.
 7. Re-evaluate only nodes whose exact inputs remain unchanged and whose policy explicitly permits reuse. Historical decisions retain their original source snapshot and are never silently rewritten.
 8. Require source watermarks and causal closure; incomparable snapshots produce CONFLICT/UNKNOWN.
+9. A parser, tokenizer, OCR engine, extraction rule set, terminology dictionary or semantic evaluator change invalidates every dependent candidate, ARU, preservation assessment and trace decision unless an owner-approved compatibility proof establishes exact reuse.
 9. Prevent time-of-check/time-of-use drift by comparing the frozen context with the final snapshot immediately before emitting the receipt.
 10. If the context moved, mark the run STALE and restart; do not patch the old receipt in place.
 
@@ -388,6 +399,15 @@ The receipt is an assessment, not an approval, commit, merge, build, release, de
 - **INV-VAL-032:** all execution is bounded and deterministic within the frozen context.
 - **INV-VAL-033:** unknown remains unknown; absence is not evidence of safety.
 - **INV-VAL-034:** one Cognitive Identity and one AL-083 change-governance owner remain canonical.
+- **INV-VAL-035:** extraction schema validity is not semantic preservation.
+- **INV-VAL-036:** every mandatory interpretation is linked to exact source segments and structural context.
+- **INV-VAL-037:** logical operators, quantifiers, negation, modality and exceptions are checked independently.
+- **INV-VAL-038:** semantic preservation is dimension-wise; similarity scores cannot override mandatory gaps.
+- **INV-VAL-039:** parent-child ARU coverage and dependencies are verified before trace eligibility.
+- **INV-VAL-040:** parser/semantic-evaluator version drift invalidates dependent assessments.
+- **INV-VAL-041:** extraction candidates remain unapproved until canonical owner review.
+- **INV-VAL-042:** semantic-role, coreference and speech-attribution uncertainty cannot be silently resolved by model confidence.
+- **INV-VAL-043:** source-explicit, owner-interpreted and model-inferred propositions remain distinct.
 
 ## 11. Read-only projections
 
@@ -440,3 +460,7 @@ Owner decisions required before implementation:
 10. separately authorize any CI/GitHub Actions use.
 
 Until then this document is a design contract only, not a functioning control.
+
+## 14. Normative requirement interpretation profile
+
+[AL083-SW-REQ-INTERPRETATION-001](00AR-04_AL-AR04-083_SW_REQUIREMENT_INTERPRETATION_AND_SEMANTIC_PRESERVATION.md) defines the extraction and semantic-preservation contract. The validator does not become the parser or normative owner. It validates immutable extraction receipts, exact source-span lineage, structural/context closure, parent-child ARU relations, semantic dimension results, omission gaps, parser/evaluator versions and owner-review receipts. Any mandatory semantic loss or unresolved critical interpretation prevents transition eligibility. The profile remains subordinate to AL083-SW-TRACE and AL-083; AL-624 retains safety ACO ownership.

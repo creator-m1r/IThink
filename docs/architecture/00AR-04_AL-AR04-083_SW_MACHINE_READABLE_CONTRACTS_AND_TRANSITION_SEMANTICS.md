@@ -407,25 +407,59 @@ PolicyExceptionBinding не может выдавать полномочия с�
 
 ### 4.17. NormativeSourceBinding
 
-NormativeSourceBinding закрепляет точный источник требования: repository identity, commit/tree, path, Git blob SHA, content digest, digest algorithm, source version/status, authority class, owner domain и source clause anchors. Source clause хранит locator, digest исходного фрагмента, heading path и список requirement IDs.
+NormativeSourceBinding закрепляет точный источник требования: repository identity, commit/tree, path, Git blob SHA, content digest, digest algorithm, source version/status, authority class, owner domain и source clause anchors. Source clause хранит locator, digest исходного фрагмента, heading path, список requirement IDs, sourceSegmentIds, structureNodeIds и classificationCoverage. Каждый source segment сохраняет точные byte/page/cell coordinates, raw digest, extraction method/version, source order, completeness state и исходный контекст. Неразобранные и unclassified блоки остаются в inventory.
 
 Source status и authority class — разные измерения. Наличие файла не доказывает нормативную активность; PROPOSED/DRAFT/RESEARCH/EXAMPLE не становятся NORMATIVE_ACTIVE по желанию автора policy. Git blob SHA идентифицирует объект репозитория, но не является доказательством подписи или авторизации.
 
 ### 4.18. NormativeRequirementBinding
 
-NormativeRequirementBinding связывает стабильный NTR requirement ID и его версию с точным source binding и source anchor. Запись содержит тип требования, authority class, нормативный уровень либо UNRESOLVED, digest исходного текста, интерпретацию, пояснение сохранения семантики, owner domain/evidence, applicability scope, policy rule IDs, transition rule IDs, required evidence/check IDs, mapping status, waivability/non-waivability, exception authority и validation scenario IDs.
+NormativeRequirementBinding связывает стабильный NTR requirement ID и его версию с точным source binding и source anchor. Запись содержит тип требования, authority class, нормативный уровень либо UNRESOLVED, digest исходного текста, точные sourceSegmentIds и structureNodeIds, parent/child ARU identities, parseAlternativeIds, logicalDependencyRefs, deontic modality, semantic interpretation, applicability, owner domain/evidence, semantic preservation assessment, extraction assessment reference, decomposition/interpretation state, policy rule IDs, transition rule IDs, required evidence/check IDs, mapping status, waivability/non-waivability, exception authority и validation scenario IDs.
 
 Интерпретация не заменяет исходный текст. Любое расширение, сужение, перенос, разделение, объединение или изменение смысла должно иметь собственную трассу и owner review.
 
 ### 4.19. NormativeTraceAssessment
 
-NormativeTraceAssessment — read-only результат сопоставления frozen source snapshot, clauses, requirements, owners, policy rules, transition gates и evidence. Он включает source snapshot digest/commit/tree, exact source bindings, per-requirement results, multidimensional coverage vector, unmapped mandatory requirements, source conflicts, stale dependencies, owner routing и explanation graph.
+NormativeTraceAssessment — read-only результат сопоставления frozen source snapshot, clauses, source segments, structure graph, extracted requirement candidates, atomic requirement units, semantic-preservation assessments, owners, policy rules, transition gates и evidence. Он включает source snapshot digest/commit/tree, extraction assessments, exact source bindings, per-requirement results, multidimensional coverage vector, unresolved gaps, unmapped mandatory requirements, source conflicts, stale dependencies, owner routing и explanation graph.
 
 Coverage vector содержит отдельные измерения source inventory, clause extraction, requirement identity, owner, policy rule, transition gate, evidence/check, exception authority, validation scenario и enforcement observability. Denominators, exclusions и причины исключений обязательны. Один процент покрытия не может скрывать незакрытое обязательное требование.
 
 Completeness outcomes: COMPLETE_FOR_DECLARED_SCOPE, PARTIAL_WITH_EXPLICIT_GAPS, BLOCKED_BY_UNMAPPED_MANDATORY, CONFLICTED_BY_SOURCE_AUTHORITY, UNKNOWN_SOURCE_INVENTORY, STALE_SOURCE_SNAPSHOT, NOT_ASSESSED.
 
 PolicyDecisionReceipt обязан включать NormativeTraceAssessment и sourceSnapshotDigest. Любое применимое mandatory requirement без точной трассы, владельца или допустимого owner-routed human-review obligation блокирует eligibility.
+
+
+### 4.20. SourceTextSegment
+
+SourceTextSegment — неизменяемая производная ссылка на точный диапазон исходного материала. Обязательны segmentId, sourceBindingId, sourceClauseId, locator kind, start/end coordinates, coordinateSystem, rawTextDigest, structuralKind, sourceOrder, extractionMethod, extractorVersion и completenessState. Для каждого сегмента сохраняется исходный текст или sourceTextRef; декодированный/OCR текст не подменяет исходные байты/изображение. PDF page/region, таблица/строка/ячейка, JSON pointer, XML path и AST node имеют разные типы locator. Segment может быть PARTIAL, UNSUPPORTED, UNCLASSIFIED, TRUNCATED или UNKNOWN; отсутствие сегмента не интерпретируется как отсутствие требования.
+
+### 4.21. NormativeStructureNode
+
+NormativeStructureNode представляет структурный элемент документа и его parent/child/order relations. Типы включают DOCUMENT, SECTION, CLAUSE, PARAGRAPH, LIST_ITEM, TABLE, TABLE_ROW, TABLE_CELL, NOTE, WARNING, EXAMPLE, DEFINITION, FORMULA, FIGURE, FOOTNOTE, ANNEX, CROSS_REFERENCE, CODE_BLOCK и UNCLASSIFIED_BLOCK. Для таблиц сохраняются row/column headers, merged-cell context, caption и footnote references. Структурный узел не определяет нормативную силу.
+
+### 4.22. RequirementParseAlternative
+
+RequirementParseAlternative хранит отдельную интерпретацию спорной конструкции: candidate ID, semantic expression, exact source segments, ambiguity state, rationale, assumptions и status. Несколько альтернатив сохраняются одновременно. Ни parser confidence, ни голосование моделей не выбирают авторитетную трактовку.
+
+### 4.23. AtomicRequirementUnit
+
+AtomicRequirementUnit — дочерняя единица проверки, сохраняющая parent requirement ID/version, unit ID/version, source spans, deontic modality, subject, predicate, target object, required result, applicability, scope, exceptions, logicalContextPath, quantifiers, numeric/temporal constraints, evidence/verification obligations, dependencies и decomposition rationale. ARU не является новым источником нормативной силы или отдельным requirement registry. Родительское обязательство считается покрытым только при закрытии всех обязательных дочерних ветвей согласно исходной логике.
+
+### 4.24. SemanticPreservationAssessment
+
+SemanticPreservationAssessment сравнивает оригинал и производную интерпретацию по dimensionResults. Каждое измерение содержит dimension, typed status, sourceSegmentIds, targetFieldPaths, rationale и при необходимости reviewerRef. Статусы: PRESERVED, PARTIALLY_PRESERVED, OMITTED, DISTORTED, INVENTED, UNRESOLVED, NOT_PRESENT, NOT_APPLICABLE_WITH_REASON. Outcome не может быть PASS при обязательном OMITTED/DISTORTED/INVENTED/UNRESOLVED. Coverage ratios диагностические и не заменяют dimension results.
+
+### 4.25. RequirementExtractionAssessment
+
+RequirementExtractionAssessment фиксирует frozen source snapshot, parserSemanticsVersion, source bindings, source segments, structure nodes, parse alternatives, requirement candidates, atomic units, preservation assessments, coverageVector, unresolvedGaps, completenessOutcome и время. Это immutable assessment внутри существующей AL-083 evidence lineage; он не создаёт второй Change Registry и не является командой консолидации в AL-074.
+
+
+### 4.26. SemanticRoleBinding
+
+SemanticRoleBinding связывает участника пропозиции с семантической ролью, entity reference и точными sourceSegmentIds. resolutionState различает EXPLICIT, COREFERENCE_RESOLVED, ELLIPTICAL_INFERENCE, AMBIGUOUS и UNRESOLVED; provenanceKind отделяет SOURCE_EXPLICIT от SOURCE_IMPLICIT, OWNER_INTERPRETATION, MODEL_INFERENCE и UNKNOWN. Восстановленная по контексту роль не маскируется под явно записанную.
+
+### 4.27. DiscourseRelation
+
+DiscourseRelation фиксирует причинные, целевые, условные, контрастные, уступительные, последовательные, временные, речевые, эпистемические, определительные, кореферентные и групповые связи. Она сохраняет source spans, target refs, speaker, epistemic status, provenance kind и resolution state. Цитируемое мнение, гипотеза, пример или вывод модели не превращается автоматически в утверждение автора или нормативное требование.
 
 ## 5. Канонизация, digest и подпись
 
@@ -510,6 +544,13 @@ JSON Schema проверяет форму и локальные ограниче
 - Every source binding resolves to exact repository identity, commit/tree, path, blob SHA and content digest; branch-only references are rejected.
 - Source status and authority class are independently evidenced. File existence does not imply normative activation.
 - Every source clause anchor resolves to the bound source snapshot and clause digest.
+- Every source block is represented by SourceTextSegment/NormativeStructureNode or an explicit unsupported/unclassified gap.
+- Every extracted segment preserves exact source locator, raw digest, extraction method/version and completeness state.
+- Every requirement candidate preserves modality, subject, predicate, target, condition, scope, logical operators, quantifiers, negation, numeric/temporal constraints, exceptions and context when present.
+- Entity/coreference roles, ellipsis, speaker attribution, epistemic status and inferred-versus-explicit provenance remain separately typed.
+- Every AtomicRequirementUnit retains parent identity, source spans, logical context and dependency edges; decomposition cannot weaken parent semantics.
+- Every requirement binding links a SemanticPreservationAssessment and RequirementExtractionAssessment.
+- Mandatory semantic omissions, distortions, invented obligations or unresolved critical dimensions prevent trace completeness.
 - Every normative requirement ID is unique within its source/version and retains its source anchor and original text digest.
 - Every mandatory PolicyRule names one or more exact normative requirement IDs and source binding IDs.
 - Every applicable mandatory requirement maps to a rule or an explicit owner-routed human-review obligation; unmapped mandatory requirements block eligibility.
@@ -683,6 +724,17 @@ Invalidation не удаляет исходное свидетельство. О
 - **INV-DATA-043:** machine-readable state не даёт полномочия на действие.
 - **INV-DATA-044:** no automatic self-approval or self-authorization.
 - **INV-DATA-045:** один общий ChangeRecord, одна Cognitive Identity, один change governance owner.
+- **INV-DATA-046:** source segments preserve exact immutable source locators and digests.
+- **INV-DATA-047:** every source block is classified or retained as an explicit gap.
+- **INV-DATA-048:** structural extraction does not establish normative force.
+- **INV-DATA-049:** original wording is never replaced by normalized interpretation.
+- **INV-DATA-050:** logical operators, quantifiers, negation, modality and exception scope are preserved.
+- **INV-DATA-051:** atomic units retain parent identity and dependency graph.
+- **INV-DATA-052:** semantic preservation is dimension-wise; scalar scores cannot override mandatory gaps.
+- **INV-DATA-053:** extraction assessment is immutable and bound to source/parser semantics versions.
+- **INV-DATA-054:** extraction alone cannot activate policy or consolidate knowledge.
+- **INV-DATA-055:** explicit, coreferential and inferred semantic roles are distinguishable.
+- **INV-DATA-056:** reported speech, examples, beliefs and model inferences cannot be silently promoted to source-asserted normative propositions.
 
 ## 12. Read-only projections
 
@@ -773,3 +825,12 @@ Invalidation не удаляет исходное свидетельство. О
 
 [AL083-SW-TRACE-001](00AR-04_AL-AR04-083_SW_NORMATIVE_SOURCE_AND_REQUIREMENT_TRACEABILITY.md) defines the source-to-clause-to-requirement-to-owner-to-rule-to-gate-to-evidence chain. It is a subordinate AL-083 profile, not a new owner or registry. The schema adds reusable definitions NormativeSourceBinding, NormativeRequirementBinding, RequirementTraceResult, TraceCoverageDimension and NormativeTraceAssessment; root record count remains 16.
 
+## 20. Normative requirement interpretation profile
+
+[AL083-SW-REQ-INTERPRETATION-001](00AR-04_AL-AR04-083_SW_REQUIREMENT_INTERPRETATION_AND_SEMANTIC_PRESERVATION.md) defines exact source segmentation, structural/context closure, normative candidate parsing, deontic/logical semantics, atomic decomposition, semantic-preservation assessment and omission detection. It is subordinate to AL083-SW-TRACE-001 and AL-083; it does not replace AL-624 safety ACO, AL-050 consolidation or AL-074 memory lifecycle.
+
+The schema adds six reusable nested definitions: SourceTextSegment, NormativeStructureNode, RequirementParseAlternative, AtomicRequirementUnit, SemanticPreservationAssessment and RequirementExtractionAssessment. The root record count remains 16; these definitions are not new root records or registries.
+
+## 21. Discourse semantics and semantic completeness
+
+The requirement interpretation profile additionally preserves semantic-role bindings, coreference, ellipsis, speaker attribution, epistemic status and causal/temporal discourse relations. It uses the D-643m semantic completeness research note as a design input for reversibility, canonical invariance and question-answer coverage; this research note does not become normative authority and does not replace deontic requirement review.

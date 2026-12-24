@@ -6,7 +6,7 @@
 **Date:** 2026-12-23  
 **Status:** VALIDATION_PLAN / NOT_EXECUTED  
 **Maturity:** L1 documentary plan  
-**Scenarios:** 53, POL-001…POL-053  
+**Scenarios:** 62, POL-001…POL-062  
 **Rule:** ITHINK_NO_SIMPLIFICATION = TRUE  
 **CI boundary:** no GitHub Actions/CI without separate explicit owner authorization.
 
