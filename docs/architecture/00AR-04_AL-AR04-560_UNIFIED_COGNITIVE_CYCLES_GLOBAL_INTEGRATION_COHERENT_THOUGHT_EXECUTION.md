@@ -139,3 +139,71 @@ COMPLETE — критерии подтверждены; PARTIAL — полезн
 
 ## 14. Ограничения
 L1 documentary only. Не утверждаются работающий runtime, сознание, субъективный опыт или фактическая автономность. Нет второй памяти, нового агента, автоматического самоизменения, внешних действий, SQL migrations или CI workflows. ITHINK_NO_SIMPLIFICATION = TRUE: сокращения сохраняют различия и регистрируют потери; гипотеза имеет критерий опровержения; решение отделено от разрешения; прогноз — от результата; обучение проходит канонический маршрут.
+
+
+## 15. Executable vertical slice — AL560.29 checkpoint continuity admission
+
+**Implementation status:** L2 candidate implementation present on branch `al560-cycle-checkpoint-continuity-2026-12-24`; not yet independently reviewed or locally executed. The architecture remains normative; code presence does not upgrade the experiment status.
+
+### 15.1 Ownership and integration boundary
+
+This vertical slice implements only the admission decision for restoring a previously captured checkpoint. It does not replace AL-558 Working State continuity, AL-272/273 transactional recovery, AL-548 authorization, or AL-560 orchestration. It does not create a new cognitive identity, goal owner, memory store, checkpoint persistence backend, execution scheduler, or action executor.
+
+The PHP implementation is located at `AGI_php/src/Brain/Brainstem/CycleCheckpointProtocol.php`; its standalone tests are at `AGI_php/tests/al560_cycle_checkpoint_protocol.php`. The C++ implementation and test executable are located at `cpp/experiments/al560_cycle_checkpoint/`.
+
+### 15.2 Admission algorithm
+
+Inputs are: checkpoint envelope; requested system identity; requested cycle identity; expected Working State version; current policy-version map; fresh-authorization assertion; and integrity-verification evidence bound to the exact checkpoint digest.
+
+The admission procedure performs the following ordered operations and stops at the first failed hard gate:
+
+1. Verify presence and non-emptiness of system identity, cycle ID, checkpoint ID, stage and lifecycle state.
+2. Verify positive integer state version and sequence; require policy-version map, list-shaped pending-operation references and non-empty provenance references.
+3. Verify SHA-256 digest syntax for payload and checkpoint digests; verify previous digest syntax when a predecessor is declared.
+4. Require an integrity verifier result and exact equality between the verifier's checkpoint digest and the envelope digest. A syntactically valid digest alone is not integrity evidence.
+5. Require exact Cognitive Identity equality; otherwise reject cross-identity restoration.
+6. Require exact cycle identity equality; otherwise reject cross-cycle restoration.
+7. Require exact Working State version equality; do not silently merge or overwrite a divergent current state.
+8. Permit only INTERRUPTED, SUSPENDED, WAITING_FOR_INPUT, BLOCKED or DEGRADED lifecycle states. RUNNING and terminal states are not resumable checkpoints.
+9. Require exact policy-version map equality. A changed policy version routes to policy revalidation; it does not silently inherit the old checkpoint's policy.
+10. If pending operation IDs exist, stop and require operation-by-operation reconciliation. Do not infer completion or replay safety from checkpoint presence.
+11. Require a fresh authorization context. A previous approval is not automatically reusable after interruption.
+12. Return ADMISSIBLE only after every gate passes. This permits a separate owner to consider restoring the Working State; it never replays pending operations and never performs or authorizes external effects.
+
+The first-failure status and reason code are retained. The algorithm does not collapse different failure classes into a generic false result.
+
+### 15.3 Deterministic payload canonicalization
+
+The PHP implementation recursively sorts associative-map keys, preserves list ordering, preserves scalar values and types, serializes with unescaped Unicode/slashes and JSON exception semantics, then computes SHA-256 over the canonical UTF-8 bytes. Encoding failure is a hard error. The canonicalization rule does not imply that the payload contains all state required for recovery; completeness remains an envelope/owner obligation.
+
+### 15.4 Cross-language contract
+
+C++ and PHP share the same admission statuses, ordered hard gates, reason-code semantics and no-side-effect guarantees. C++ accepts integrity verification as an explicit adapter result and compares the exact verified digest; it intentionally does not claim to implement SHA-256. Production integration must supply a trusted verifier that checks the exact canonical bytes and checkpoint envelope, with verifier identity and evidence recorded by the caller.
+
+### 15.5 Normative invariants
+
+- **AL560-CP-I01:** checkpoint identity, cycle, stage and lifecycle fields are non-empty.
+- **AL560-CP-I02:** state version and checkpoint sequence are positive and typed.
+- **AL560-CP-I03:** provenance references are non-empty; missing provenance is not inferred.
+- **AL560-CP-I04:** digest syntax is checked independently from digest verification.
+- **AL560-CP-I05:** exact verifier digest equality is mandatory.
+- **AL560-CP-I06:** Cognitive Identity cannot change during restoration.
+- **AL560-CP-I07:** cycle identity cannot change during restoration.
+- **AL560-CP-I08:** Working State version conflicts are rejected, never silently merged.
+- **AL560-CP-I09:** terminal checkpoints cannot be resumed.
+- **AL560-CP-I10:** policy drift requires explicit revalidation.
+- **AL560-CP-I11:** pending operations require separate reconciliation and are never replayed here.
+- **AL560-CP-I12:** authorization context must be refreshed after interruption.
+- **AL560-CP-I13:** admission never performs an external effect.
+- **AL560-CP-I14:** successful admission grants no action permission and does not prove semantic correctness.
+- **AL560-CP-I15:** failure status and first reason code remain observable.
+
+### 15.6 Failure and recovery semantics
+
+Malformed envelope or failed integrity evidence returns INVALID_CHECKPOINT. Identity, cycle and state-version conflicts return distinct rejection statuses. Policy drift returns POLICY_REVALIDATION_REQUIRED. Pending operations return PENDING_OPERATION_RECONCILIATION_REQUIRED. Stale authorization returns AUTHORIZATION_REFRESH_REQUIRED. A terminal lifecycle returns TERMINAL_CHECKPOINT. No rejection path mutates the checkpoint or Working State.
+
+The caller must route the result to the canonical owner: identity mismatch to identity governance; state conflict to Working State reconciliation; policy drift to policy validation; pending operations to operation reconciliation; stale authorization to AL-548; integrity failure to checkpoint-integrity review. The admission component must not invent a fallback owner or automatically retry.
+
+### 15.7 Validation status
+
+The prospective validation plan is [EXP-560](../experiments/560_AL560_CYCLE_CHECKPOINT_CONTINUITY_VALIDATION_PLAN.md). All scenarios remain NOT_STARTED until executed locally. GitHub Actions were not invoked. No database writes, persistent checkpoint storage, state restoration, procedure replay, credential refresh, external effects or architecture self-modification were performed.
