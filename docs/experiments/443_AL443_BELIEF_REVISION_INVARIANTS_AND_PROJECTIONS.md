@@ -88,7 +88,7 @@ PASS, FAIL, BLOCKED, INDETERMINATE, PARTIAL, NOT_APPLICABLE, NOT_STARTED. Planne
 
 ## Supplementary diagnostic localization and correction assurance
 
-The AL443-DLCA-001 profile adds **96 normative invariants** across eight groups and **18 read-only projections**. They are assessment-local compositions of canonical AL-435, AL-443, AL-640, AL-144, AL-130, AL-615, AL-600, AL631-CRCA and AL-641 records; no second diagnosis or correction store is created.
+The AL443-DLCA-001 profile adds **108 normative invariants** across nine groups and **18 read-only projections**. They are assessment-local compositions of canonical AL-435, AL-443, AL-640, AL-144, AL-130, AL-615, AL-600, AL631-CRCA and AL-641 records; no second diagnosis or correction store is created.
 
 - **IM443-DLCA-P11: DiagnosticTargetManifest.**
 - **IM443-DLCA-P12: ObservedSymptomAndExpectedInvariantMatrix.**
@@ -109,4 +109,4 @@ The AL443-DLCA-001 profile adds **96 normative invariants** across eight groups 
 - **IM443-DLCA-P27: UnresolvedEvidenceAndResourceBoundary.**
 - **IM443-DLCA-P28: DiagnosticLocalizationCorrectionAssuranceDossier.**
 
-The 96 invariants are specified in `docs/architecture/00AR-04_AL-AR04-443_DIAGNOSTIC_LOCALIZATION_AND_CORRECTION_ASSURANCE.md`; the 64 prospective scenarios DLCA-001…DLCA-064 are in `docs/experiments/443_AL443_DIAGNOSTIC_LOCALIZATION_VALIDATION_PLAN.md`, all NOT_STARTED.
+The 108 invariants are specified in `docs/architecture/00AR-04_AL-AR04-443_DIAGNOSTIC_LOCALIZATION_AND_CORRECTION_ASSURANCE.md`; the 64 prospective scenarios DLCA-001…DLCA-064 are in `docs/experiments/443_AL443_DIAGNOSTIC_LOCALIZATION_VALIDATION_PLAN.md`, all NOT_STARTED.
