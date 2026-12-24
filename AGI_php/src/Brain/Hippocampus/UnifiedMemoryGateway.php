@@ -246,13 +246,44 @@ final class UnifiedMemoryGateway
         return $journals;
     }
 
-    /** Pending-only projection; this method never replays or commits. @return list<array<string,mixed>> */
+    /** Pending-only projection; scans independently of committed-result count and never replays. @return list<array<string,mixed>> */
     public function listPreparedResultBatches(int $limit = 100): array
     {
-        return array_values(array_filter(
-            $this->listResultBatchJournals($limit),
-            static fn (array $journal): bool => $journal['journal_status'] === 'PREPARED'
-        ));
+        if ($this->memory === null) {
+            return [];
+        }
+        if ($limit < 1 || $limit > 500) {
+            throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_LIST_LIMIT_INVALID');
+        }
+        $versions = $this->memory->listRecordVersionsByType('cognitive_result_batch_journal', self::NAMESPACE, 10000);
+        $ids = array_values(array_unique(array_column($versions, 'record_id')));
+        $pending = [];
+        foreach ($ids as $id) {
+            $record = $this->memory->getRecord((string) $id);
+            if ($record === null || !is_array($record['content'] ?? null)
+                || ($record['content']['journal_status'] ?? null) !== 'PREPARED') {
+                continue;
+            }
+            $content = $record['content'];
+            if (($content['format'] ?? null) !== 'cognitive-result-batch-journal/1'
+                || !is_array($content['envelope'] ?? null)
+                || !hash_equals((string) ($content['envelope_sha256'] ?? ''), UnifiedCanonical::sha256($content['envelope']))) {
+                throw new InvalidArgumentException('COGNITIVE_RESULT_BATCH_JOURNAL_INTEGRITY_FAILURE');
+            }
+            $pending[] = [
+                'batch_id' => (string) $id,
+                'journal_status' => 'PREPARED',
+                'current_version' => (int) $record['current_version'],
+                'envelope_sha256' => (string) $content['envelope_sha256'],
+                'envelope' => $content['envelope'],
+                'attempt_failures' => $content['attempt_failures'] ?? [],
+                'receipt' => null,
+            ];
+            if (count($pending) >= $limit) {
+                break;
+            }
+        }
+        return $pending;
     }
 
     /** @param list<array<string,mixed>> $proposals @return array<string,mixed> */
