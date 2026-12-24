@@ -8,6 +8,7 @@
 - [`InternalResult.php`](InternalResult.php)
 - [`UnifiedCanonical.php`](UnifiedCanonical.php)
 - [`UnifiedMindRuntime.php`](UnifiedMindRuntime.php)
+- [`CycleResultAdmissionGate.php`](CycleResultAdmissionGate.php) — admission check for late procedure results against identity, cycle, goal and state version.
 - [`UnifiedWorkingState.php`](UnifiedWorkingState.php)
 
 Спецификация и индекс: [docs/brain/Brainstem/README.md](../../../../docs/brain/Brainstem/README.md).
