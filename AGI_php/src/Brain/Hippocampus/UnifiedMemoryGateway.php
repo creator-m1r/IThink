@@ -14,6 +14,8 @@ use IThink\AgiPhp\Brain\Brainstem\WorkingStateDependencyInventoryBuilder;
 use IThink\AgiPhp\Memory\MemoryRepository;
 use IThink\AgiPhp\Memory\DependencyInventoryProviderCoordinator;
 use IThink\AgiPhp\Memory\MemoryRepositoryDependencyInventoryProvider;
+use IThink\AgiPhp\Memory\KnowledgeDependencyRepository;
+use IThink\AgiPhp\Memory\KnowledgeDependencyRepositoryInventoryProvider;
 use IThink\AgiPhp\Memory\MemoryTransactionContext;
 use InvalidArgumentException;
 
@@ -31,7 +33,10 @@ final class UnifiedMemoryGateway
     public const NAMESPACE_DESCRIPTION = 'Single logical long-term memory of the unified cognitive system.';
     public const ACTOR = 'unified_runtime';
 
-    public function __construct(private readonly ?MemoryRepository $memory)
+    public function __construct(
+        private readonly ?MemoryRepository $memory,
+        private readonly ?KnowledgeDependencyRepository $knowledgeDependencies = null
+    )
     {
     }
 
@@ -555,6 +560,9 @@ final class UnifiedMemoryGateway
         $providers = [];
         if ($this->memory !== null) {
             $providers[] = new MemoryRepositoryDependencyInventoryProvider($this->memory);
+        }
+        if ($this->knowledgeDependencies !== null) {
+            $providers[] = new KnowledgeDependencyRepositoryInventoryProvider($this->knowledgeDependencies);
         }
         return (new DependencyInventoryProviderCoordinator($providers))->collect($sourceRevisionNo, $limit);
     }

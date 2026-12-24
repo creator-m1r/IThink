@@ -143,6 +143,117 @@ final class KnowledgeDependencyRepository
         return $analysis;
     }
 
+    /**
+     * Export explicit knowledge dependency edges as a read-only receipt.
+     * Endpoint content metadata is owned by other repositories and is not fabricated here.
+     *
+     * @return array<string,mixed>
+     */
+    public function exportDependencyInventoryReceipt(int $sourceRevisionNo, int $limit = 10000): array
+    {
+        if ($sourceRevisionNo < 1) {
+            throw new InvalidArgumentException('KNOWLEDGE_DEPENDENCY_EXPORT_SOURCE_REVISION_INVALID');
+        }
+        if ($limit < 1 || $limit > 10000) {
+            throw new InvalidArgumentException('KNOWLEDGE_DEPENDENCY_EXPORT_LIMIT_INVALID');
+        }
+        $ownsTransaction = !$this->pdo->inTransaction();
+        if ($ownsTransaction) {
+            $this->pdo->beginTransaction();
+        }
+        try {
+            $totalRows = (int) $this->pdo->query('SELECT COUNT(*) FROM memory_knowledge_dependencies')->fetchColumn();
+            $stmt = $this->pdo->prepare(
+                'SELECT dependency_id,source_kind,source_id,source_version,dependent_kind,dependent_id,dependent_version,relation_type,provenance_json,created_at,created_by
+                 FROM memory_knowledge_dependencies ORDER BY dependency_id ASC LIMIT :limit'
+            );
+            $stmt->bindValue(':limit', $limit + 1, PDO::PARAM_INT);
+            $stmt->execute();
+            $rows = $stmt->fetchAll();
+            $truncated = count($rows) > $limit;
+            if ($truncated) {
+                array_pop($rows);
+            }
+            $edges = [];
+            $unresolved = [];
+            $manifest = [];
+            foreach ($rows as $row) {
+                $provenance = json_decode((string) $row['provenance_json'], true, 512, JSON_THROW_ON_ERROR);
+                $sourceId = $this->dependencyEndpointId((string) $row['source_kind'], (string) $row['source_id'], $row['source_version']);
+                $dependentId = $this->dependencyEndpointId((string) $row['dependent_kind'], (string) $row['dependent_id'], $row['dependent_version']);
+                $evidenceRef = is_array($provenance) ? ($provenance['evidence_ref'] ?? $provenance['source_evidence_ref'] ?? null) : null;
+                $validEvidence = is_string($evidenceRef) && trim($evidenceRef) !== '';
+                if ($validEvidence) {
+                    $edges[] = [
+                        'source_id' => $sourceId,
+                        'dependent_id' => $dependentId,
+                        'relation' => (string) $row['relation_type'],
+                        'evidence_ref' => $evidenceRef,
+                    ];
+                } else {
+                    $unresolved[] = [
+                        'code' => 'KNOWLEDGE_DEPENDENCY_EVIDENCE_REFERENCE_MISSING',
+                        'dependency_id' => (string) $row['dependency_id'],
+                        'source_endpoint' => $sourceId,
+                        'dependent_endpoint' => $dependentId,
+                    ];
+                }
+                $manifest[] = [
+                    'dependency_id' => (string) $row['dependency_id'],
+                    'source_id' => $sourceId,
+                    'dependent_id' => $dependentId,
+                    'relation' => (string) $row['relation_type'],
+                    'provenance_sha256' => hash('sha256', (string) $row['provenance_json']),
+                    'created_at' => (string) $row['created_at'],
+                    'created_by' => (string) $row['created_by'],
+                    'evidence_ref_present' => $validEvidence,
+                ];
+            }
+            $enumerationComplete = !$truncated && count($rows) === $totalRows;
+            $digest = hash('sha256', HypothesisMemoryRepository::encode([
+                'domain' => 'knowledge_store',
+                'source_revision_no' => $sourceRevisionNo,
+                'total_dependency_count' => $totalRows,
+                'manifest' => $manifest,
+                'unresolved' => $unresolved,
+            ]));
+            $receipt = [
+                'domain' => 'knowledge_store',
+                'snapshot_id' => 'knowledge-dependencies-read:' . $digest,
+                'source_revision_no' => $sourceRevisionNo,
+                'coverage_complete' => false,
+                'enumeration_complete' => $enumerationComplete,
+                'evidence_ref' => 'knowledge-dependency-manifest-sha256:' . $digest,
+                'enumerated_node_count' => 0,
+                'enumerated_edge_count' => count($edges),
+                'enumerated_dependency_count' => count($rows),
+                'total_dependency_count' => $totalRows,
+                'nodes' => [],
+                'edges' => $edges,
+                'unresolved_records' => $unresolved,
+                'endpoint_metadata_status' => 'NOT_OWNED_BY_KNOWLEDGE_DEPENDENCY_REPOSITORY',
+                'snapshot_consistency' => 'single_sqlite_read_transaction',
+                'checkpoint_revision_binding' => 'coordinator_asserted_not_cross_store_atomic',
+                'receipt_sha256' => $digest,
+                'mutation_performed' => false,
+            ];
+            if ($ownsTransaction) {
+                $this->pdo->commit();
+            }
+            return $receipt;
+        } catch (\\Throwable $error) {
+            if ($ownsTransaction && $this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $error;
+        }
+    }
+
+    private function dependencyEndpointId(string $kind, string $id, mixed $version): string
+    {
+        return $kind . ':' . $id . ($version === null ? '' : '@' . (string) $version);
+    }
+
     public function getImpactReport(string $reportId): ?array
     {
         $stmt = $this->pdo->prepare('SELECT * FROM memory_knowledge_impact_reports WHERE impact_report_id=:id');
