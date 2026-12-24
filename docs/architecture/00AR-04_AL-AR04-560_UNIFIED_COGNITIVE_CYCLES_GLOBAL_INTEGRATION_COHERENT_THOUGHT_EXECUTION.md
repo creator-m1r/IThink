@@ -207,3 +207,57 @@ The caller must route the result to the canonical owner: identity mismatch to id
 ### 15.7 Validation status
 
 The prospective validation plan is [EXP-560](../experiments/560_AL560_CYCLE_CHECKPOINT_CONTINUITY_VALIDATION_PLAN.md). All scenarios remain NOT_STARTED until executed locally. GitHub Actions were not invoked. No database writes, persistent checkpoint storage, state restoration, procedure replay, credential refresh, external effects or architecture self-modification were performed.
+
+
+## 16. Executable vertical slice — AL560.30 bounded iteration admission
+
+**Implementation status:** candidate PHP/C++ implementations and tests added on the AL-560.29 work branch; independent review and local execution remain outstanding. This procedure extends AL-560's existing iteration decision owner; it does not introduce a new planner, metareasoner, value-of-information estimator, scheduler or goal owner.
+
+### 16.1 Canonical inputs and ownership
+
+The gate consumes: cycle identity and lifecycle state; current and maximum iteration numbers; completion status; unresolved-question and unmet-criterion indicators; newly observed event identity and last processed event identity; and a calibrated estimate containing expected information value, expected compute cost, remaining resource budget, common unit, calibration reference and estimation basis.
+
+AL-045 remains the canonical metareasoning strategy/compute allocation owner. AL-507 remains the cognitive forecast calibration owner. AL-559 remains the attention/resource coordination owner. AL-548 remains the goal, authority and action owner. AL-560 consumes their versioned outputs and decides only whether the cycle has sufficient grounds to request another iteration.
+
+### 16.2 Ordered decision procedure
+
+1. Validate non-empty cycle identity and lifecycle state; validate integer iteration bounds, requiring 1 ≤ iteration ≤ maximum_iterations.
+2. Reject malformed non-null event identities rather than treating whitespace or malformed values as new evidence.
+3. If the cycle is COMPLETE, FAILED or CANCELLED, return CYCLE_TERMINAL; do not reopen it.
+4. If a canonical owner has marked the cycle BLOCKED, preserve BLOCKED and route the cause to that owner.
+5. If completion criteria are explicitly satisfied, return CLOSE_COMPLETE before considering further computation.
+6. If lifecycle is WAITING_FOR_INPUT, return WAIT; do not spin while required external input is absent.
+7. If the current iteration has reached the hard maximum, return ITERATION_LIMIT_REACHED. Raising the bound requires a separate policy decision and is not performed here.
+8. Determine whether any unresolved question, unmet criterion or fresh event exists. An event whose ID equals the last processed event is not fresh and cannot alone justify another iteration.
+9. If no such obligation exists, return CLOSE_NO_VALUE without requiring an estimate.
+10. Require estimate status CALIBRATED. UNKNOWN, ESTIMATE, missing or otherwise uncalibrated values return NEEDS_ASSESSMENT.
+11. Require finite non-negative information value, compute cost and remaining resource budget; require non-empty calibration reference, common unit and estimation basis. Missing provenance or incompatible units must not be inferred.
+12. If compute cost exceeds remaining budget, return BLOCKED_RESOURCE.
+13. Continue only when expected information value is strictly greater than expected compute cost. Equality is insufficient and returns CLOSE_NO_VALUE.
+14. Return CONTINUE with next_iteration = current_iteration + 1. This is a recommendation to the executive owner, not a dispatch instruction.
+
+### 16.3 Output and side-effect boundary
+
+The result preserves a distinct status and first reason code. All statuses return `may_dispatch_work=false` and `may_perform_external_effects=false`. A CONTINUE result cannot create a child cycle, schedule a worker, change priorities, consume budget, modify goals, execute a procedure, request external information or authorize an action. A separate AL-559/AL-028 orchestration decision must perform any permitted dispatch using current contracts.
+
+### 16.4 Normative invariants
+
+- **AL560-IT-I01:** cycle identity and lifecycle state are explicit and non-empty.
+- **AL560-IT-I02:** iteration and maximum iteration bounds are positive integers; current iteration cannot exceed the maximum.
+- **AL560-IT-I03:** terminal cycles are never reopened by this gate.
+- **AL560-IT-I04:** canonical BLOCKED and WAITING_FOR_INPUT states are preserved.
+- **AL560-IT-I05:** satisfied completion criteria take precedence over another iteration.
+- **AL560-IT-I06:** duplicate event identity is not treated as fresh evidence.
+- **AL560-IT-I07:** absence of unresolved questions, unmet criteria and fresh events closes without further computation.
+- **AL560-IT-I08:** only CALIBRATED estimates can support CONTINUE.
+- **AL560-IT-I09:** value, cost and budget must be finite and non-negative.
+- **AL560-IT-I10:** estimate provenance and common unit are mandatory.
+- **AL560-IT-I11:** cost above remaining budget blocks continuation.
+- **AL560-IT-I12:** information value must be strictly greater than compute cost.
+- **AL560-IT-I13:** maximum iteration limit is a hard stop, not an advisory.
+- **AL560-IT-I14:** the gate never dispatches work or performs external effects.
+- **AL560-IT-I15:** every result preserves a machine-readable status and reason code.
+
+### 16.5 Validation status
+
+EXP-560 scenarios EXP560-021…EXP560-034 cover continuation, completion, wait, terminal states, hard limits, duplicate events, uncalibrated estimates, resource exhaustion, zero/negative net value, missing unit provenance, invalid iteration bounds and canonical blocks. They remain NOT_STARTED until locally executed. GitHub Actions were not invoked.

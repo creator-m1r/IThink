@@ -58,3 +58,23 @@ For each executed scenario record: scenario ID, source revision, language/runtim
 - No database transaction, append-only sequence enforcement, cross-process lock, crash-consistency guarantee, retention policy, or restore mutation is implemented.
 - A successful assessment means only that the supplied facts satisfy this admission contract. It does not establish semantic correctness of the restored state or authorize action.
 - Integration with AL-272/273 recovery, AL-558 state continuity, AL-548 authorization and AL-560 runtime remains a separately reviewed task.
+
+
+## 6. Additional AL560.30 iteration-admission scenarios
+
+| ID | Scenario | Expected result | Status |
+|---|---|---|---|
+| EXP560-021 | Open cognitive obligation and calibrated information value greater than cost | CONTINUE; next iteration increments once | NOT_STARTED |
+| EXP560-022 | Completion criteria satisfied | CLOSE_COMPLETE | NOT_STARTED |
+| EXP560-023 | Required external input missing | WAIT | NOT_STARTED |
+| EXP560-024 | Cycle already terminal | CYCLE_TERMINAL | NOT_STARTED |
+| EXP560-025 | Maximum iteration reached | ITERATION_LIMIT_REACHED | NOT_STARTED |
+| EXP560-026 | No unresolved question, unmet criterion or fresh event | CLOSE_NO_VALUE | NOT_STARTED |
+| EXP560-027 | Event ID equals last processed event ID | No new iteration on event alone | NOT_STARTED |
+| EXP560-028 | Value estimate is UNKNOWN or uncalibrated | NEEDS_ASSESSMENT | NOT_STARTED |
+| EXP560-029 | Expected compute cost exceeds remaining budget | BLOCKED_RESOURCE | NOT_STARTED |
+| EXP560-030 | Expected information value equals or falls below cost | CLOSE_NO_VALUE | NOT_STARTED |
+| EXP560-031 | Calibration reference, common unit or estimate basis missing | NEEDS_ASSESSMENT | NOT_STARTED |
+| EXP560-032 | Iteration exceeds maximum bound | INVALID_INPUT | NOT_STARTED |
+| EXP560-033 | Canonical owner has blocked the cycle | BLOCKED | NOT_STARTED |
+| EXP560-034 | Any result is inspected for dispatch or external side effects | Both permissions remain false | NOT_STARTED |
