@@ -74,8 +74,10 @@ $atomicReport = (new CrossDomainSnapshotProtocol($atomic))->capture('op-663-b', 
 al663Check($atomicReport['status'] === 'GLOBAL_ATOMIC_SNAPSHOT_VERIFIED', 'same explicit global token plus all verified fences is accepted');
 al663Check($atomicReport['global_snapshot_id'] === 'global-snapshot-1', 'global snapshot identifier is preserved');
 
-$mixed = al663Participants('GLOBAL_ATOMIC_SNAPSHOT', null, null, 'different-id');
-$mixed[5] = new AL663FakeSnapshotParticipant(DependencyInventoryProviderCoordinator::REQUIRED_DOMAINS[5], 'GLOBAL_ATOMIC_SNAPSHOT', 'different-id');
+$mixed = [];
+foreach (DependencyInventoryProviderCoordinator::REQUIRED_DOMAINS as $index => $domain) {
+    $mixed[] = new AL663FakeSnapshotParticipant($domain, 'GLOBAL_ATOMIC_SNAPSHOT', 'global-id-' . $index);
+}
 $mixedReport = (new CrossDomainSnapshotProtocol($mixed))->capture('op-663-c', 77);
 al663Check($mixedReport['global_atomic_snapshot_verified'] === false, 'different global snapshot identifiers are not merged');
 
