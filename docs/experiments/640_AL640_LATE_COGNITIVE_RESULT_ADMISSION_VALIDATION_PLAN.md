@@ -116,3 +116,16 @@ Each execution records:
 - All evidence is reproducible and tied to the exact source revision.
 
 All scenarios remain NOT_STARTED until executed. A passing isolated gate test does not establish end-to-end runtime conformance.
+
+
+## 6. Observed local gate-only validation (2026-12-24)
+
+<text>These results are deliberately narrower than end-to-end acceptance.</text>
+
+| Check | Environment and command | Result | Boundary |
+|---|---|---|---|
+| C++20 decision gate | GNU g++ 14.2.0; `g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror main.cpp` | PASS, 9 assertions | Standalone source; not full CMake tree or runtime integration. |
+| PHP syntax | PHP 8.4.24; `php -l CycleResultAdmissionGate.php` and `php -l al640_cycle_result_admission_gate.php` | PASS | Syntax only. |
+| PHP decision gate | PHP 8.4.24; isolated harness with compatible minimal InternalInvocation and UnifiedWorkingState fixtures | PASS, 11 assertions | Not the repository's real SQLite-backed runtime or complete test suite. |
+
+**Still NOT_STARTED:** `php AGI_php/tests/al640_cycle_result_admission_gate.php`, `php AGI_php/tests/unified_mind_runtime.php`, `php AGI_php/tests/run.php`, and the complete CMake/CTest project build. No GitHub Actions were run.
