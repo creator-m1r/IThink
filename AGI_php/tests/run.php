@@ -40,6 +40,7 @@ require_once __DIR__ . '/al661_recovery_evidence_gate.php';
 require_once __DIR__ . '/al662_dependency_inventory_temporal_consistency.php';
 require_once __DIR__ . '/al663_cross_domain_snapshot_protocol.php';
 require_once __DIR__ . '/al664_snapshot_change_journal.php';
+require_once __DIR__ . '/al665_snapshot_journal_anchor.php';
 require_once __DIR__ . '/al178_memory_consolidator.php';
 require_once __DIR__ . '/al179_concept_graph_builder.php';
 require_once __DIR__ . '/al180_analogy_evaluator.php';
