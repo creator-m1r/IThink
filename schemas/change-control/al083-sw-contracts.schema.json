@@ -1061,6 +1061,12 @@
               "items": {
                 "$ref": "#/$defs/CognitiveStateChangeImpactBinding"
               }
+            },
+            "contractCompositionImpactBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CompositionChangeImpactBinding"
+              }
             }
           }
         }
@@ -2011,6 +2017,12 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/CognitiveStateChangeAssessment"
+              }
+            },
+            "contractCompositionImpactAssessments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContractCompositionImpactAssessment"
               }
             }
           }
@@ -7881,6 +7893,301 @@
             "COGNITIVE_STATE_CHANGE_UNKNOWN",
             "COGNITIVE_STATE_CHANGE_STALE",
             "COGNITIVE_STATE_CHANGE_NOT_RUN"
+          ]
+        },
+        "supersedesAssessmentRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompositionChangeImpactBinding": {
+      "type": "object",
+      "required": [
+        "impactId",
+        "changePackageDigest",
+        "candidateRevision",
+        "triggerClasses",
+        "status"
+      ],
+      "properties": {
+        "impactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changePackageDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "baseRevision": {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        "candidateRevision": {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        "diffDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "triggerClasses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "DIRECT",
+              "TRANSITIVE",
+              "POTENTIAL",
+              "NON_IMPACT_WITH_RATIONALE",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "affectedCompositionCandidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompositionParticipantImpactBinding"
+          }
+        },
+        "nonImpactRationales": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dependencyInventoryRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "status": {
+          "enum": [
+            "DECLARED",
+            "PINNED",
+            "PARTIAL",
+            "STALE",
+            "BLOCKED"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompositionParticipantImpactBinding": {
+      "type": "object",
+      "required": [
+        "compositionCandidateRef",
+        "al630ProfileRef",
+        "participantOwnerId",
+        "participantContractRef",
+        "impactDisposition"
+      ],
+      "properties": {
+        "compositionCandidateRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "al630ProfileRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "al630ProfileRevision": {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        "compositionCandidateDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "participantManifestRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "participantOwnerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "participantContractRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "participantContractRevision": {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        "participantContractDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "interfaceRevision": {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        "changedArtifactRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "affectedObligationRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "affectedDerivationRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "consumerAdmissionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "impactDisposition": {
+          "enum": [
+            "DIRECT",
+            "TRANSITIVE",
+            "POTENTIAL",
+            "NON_IMPACT_WITH_RATIONALE",
+            "UNKNOWN"
+          ]
+        },
+        "recompositionDecisionRef": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ContractCompositionImpactAssessment": {
+      "type": "object",
+      "required": [
+        "assessmentId",
+        "impactBinding",
+        "candidateDigest",
+        "outcome",
+        "al630OwnerOutcomes",
+        "evaluatedAt"
+      ],
+      "properties": {
+        "assessmentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impactBinding": {
+          "$ref": "#/$defs/CompositionChangeImpactBinding"
+        },
+        "candidateDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "al630OwnerOutcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "compositionCandidateRef",
+              "nativeVerdict",
+              "impactDisposition"
+            ],
+            "properties": {
+              "compositionCandidateRef": {
+                "$ref": "#/$defs/EvidenceRef"
+              },
+              "nativeVerdict": {
+                "type": "string",
+                "minLength": 1
+              },
+              "impactDisposition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "compositionValidityRef": {
+                "$ref": "#/$defs/EvidenceRef"
+              },
+              "driftAssessmentRef": {
+                "$ref": "#/$defs/EvidenceRef"
+              },
+              "recompositionDecisionRef": {
+                "$ref": "#/$defs/EvidenceRef"
+              },
+              "consumerAdmissionRef": {
+                "$ref": "#/$defs/EvidenceRef"
+              },
+              "ownerDispositionRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/EvidenceRef"
+                }
+              },
+              "blockingFindings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "invalidatedObligationRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "reusedObligationRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "unknownDependencyRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "crossProfileAssessmentRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          }
+        },
+        "blockingFindings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outcome": {
+          "enum": [
+            "COMPOSITION_CHANGE_CLOSED",
+            "COMPOSITION_CHANGE_CLOSED_WITH_CONDITIONS",
+            "COMPOSITION_CHANGE_INCOMPLETE",
+            "COMPOSITION_CHANGE_IMPACT_UNRESOLVED",
+            "COMPOSITION_CHANGE_RECOMPOSITION_REQUIRED",
+            "COMPOSITION_CHANGE_INCOMPATIBLE",
+            "COMPOSITION_CHANGE_BLOCKED",
+            "COMPOSITION_CHANGE_UNKNOWN",
+            "COMPOSITION_CHANGE_STALE",
+            "COMPOSITION_CHANGE_NOT_RUN"
           ]
         },
         "supersedesAssessmentRef": {
