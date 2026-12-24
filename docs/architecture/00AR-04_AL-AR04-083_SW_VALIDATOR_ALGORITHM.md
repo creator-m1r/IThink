@@ -494,3 +494,21 @@ Treat SemanticReasoningAssessment only as a derived, version-bound evidence rece
 PROVED_IN_SCOPE is acceptable only if all mandatory obligations are DISCHARGED, every rule is valid in scope, no blocking contradiction or required unknown remains, and the complete derivation graph resolves. SUPPORTED_NOT_PROVED, PLAUSIBLE_HYPOTHESIS, PARTIALLY_RESOLVED, UNKNOWN, NOT_RUN, BLOCKED, STALE and REFUTED_IN_SCOPE must never be coerced into proof.
 
 Citations, model confidence, consensus, tests or failure to find a counterexample cannot independently discharge an obligation. Revoked or stale premise/rule/ontology/unit/role/owner receipts invalidate dependent conclusions. Report through existing AL083 assessment and ChangeRecord lineage; create no new authority or ledger.
+
+
+## 17. Reasoning evidence admission and owner handoff
+
+The validator consumes AL083-SW-REASONING-ADMISSION-001 as a package-scoped, read-only assessment. It resolves exact artifact IDs, versions and digests; native owner and artifact class; epistemic class; source snapshot and semantic/canonicalization references; scope intersection; exact claim revisions; owner-native handoff requests and disposition receipts; authority evidence; validity intervals; conditions; contradictions; unknown frontiers and staleness.
+
+The validator must verify that:
+- each artifact is routed to its canonical owner and not interpreted by an unauthorized AL083 shadow subsystem;
+- formal proof, source fidelity, argument, evidence appraisal, contradiction, belief revision, dependency impact, uncertainty, scientific applicability, safety closure, memory and candidate-promotion semantics remain with their designated owners;
+- every required owner receipt binds the exact artifact versions and scope reviewed;
+- silence, timeout, missing interface, partial response or inaccessible owner is not acceptance;
+- conditional acceptance retains all conditions; conflicting dispositions remain CONFLICT;
+- material source, rule, claim, owner-schema, authority or context drift invalidates dependent admission receipts;
+- safety-scoped claims have exact AL-624 owner-native closure evidence.
+
+COMPLETE_FOR_OWNER_HANDOFF means only that the required package-scoped handoffs are documented. It does not establish truth, approve the change, grant merge/release/migration/deployment permission, write memory, promote knowledge or authorize action. The result is linked to the existing ValidationAssessmentReceipt and AL-083 ChangeRecord; no new ledger or transition authority is created.
+
+The validator does not execute AL-186.54–.56 truth maintenance, AL-600 dependency coordination, AL-097 belief revision, AL-435 claim mutation or any receiving-owner workflow. Unresolved interfaces remain integration blockers. No runtime owner adapter is implemented.

@@ -843,3 +843,14 @@ The requirement interpretation profile additionally preserves semantic-role bind
 The schema adds six reusable nested definitions: SemanticRepresentation, SemanticNode, SemanticRelation, CanonicalizationAssessment, SemanticEquivalenceAssessment and SemanticReconstructionAssessment. Root record count remains 16. Existing RequirementParseAlternative, RequirementExtractionAssessment and NormativeRequirementBinding gain optional references to these nested assessments. The new references are not independent root records or registries.
 
 The profile distinguishes structural identity, formal equivalence, domain equivalence, pragmatic similarity, directional entailment, refinement, NOT_EQUIVALENT and UNKNOWN/UNRESOLVED. Canonical digest is an identifier for a frozen serialization profile, not proof of semantic correctness. RFC 8785 remains a candidate pending explicit AL-083 owner approval. No canonicalizer or equivalence runtime is claimed.
+
+
+## 23. Reasoning evidence admission and owner handoff
+
+[AL083-SW-REASONING-ADMISSION-001](00AR-04_AL-AR04-083_SW_REASONING_EVIDENCE_ADMISSION_AND_OWNER_HANDOFF.md) defines package-scoped admission of reasoning artifacts and routing to existing canonical owners. It does not create a proof engine, claim registry, truth-maintenance system, dependency graph, evidence store, contradiction ledger, World Model or memory.
+
+The schema adds four reusable nested definitions: ReasoningArtifactBinding, ReasoningHandoffRequest, OwnerDispositionReceipt and ReasoningAdmissionAssessment. Existing SoftwareChangePackage may reference handoff requests; existing ValidationAssessmentReceipt may carry read-only admission assessments. The root record count remains 16. These definitions do not create new root record kinds, independent registries or decision authorities.
+
+Native owners retain all domain semantics: AL-584/598/599 formal reasoning, source fidelity and formal evidence admission; AL-603/604 argument construction and interchange; AL-097/435 belief revision and epistemic claim identity/status; AL-186.54–.56 truth maintenance/dependency recalculation; AL-600 cross-owner impact coordination; AL-479/520 evidence appraisal; AL-521 contradictions; AL-067 semantic conflict; AL-624 safety closure; AL-588 candidate promotion; AL-113 the single World Model; AL-575/586 action authorization and execution governance.
+
+Admission completeness is not proof of truth, owner approval, merge eligibility or execution permission. Missing owner receipts remain UNKNOWN/BLOCKED. No owner decision is inferred or fabricated.
