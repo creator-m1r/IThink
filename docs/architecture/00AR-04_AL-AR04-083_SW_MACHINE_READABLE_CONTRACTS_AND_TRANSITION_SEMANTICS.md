@@ -854,3 +854,12 @@ The schema adds four reusable nested definitions: ReasoningArtifactBinding, Reas
 Native owners retain all domain semantics: AL-584/598/599 formal reasoning, source fidelity and formal evidence admission; AL-603/604 argument construction and interchange; AL-097/435 belief revision and epistemic claim identity/status; AL-186.54–.56 truth maintenance/dependency recalculation; AL-600 cross-owner impact coordination; AL-479/520 evidence appraisal; AL-521 contradictions; AL-067 semantic conflict; AL-624 safety closure; AL-588 candidate promotion; AL-113 the single World Model; AL-575/586 action authorization and execution governance.
 
 Admission completeness is not proof of truth, owner approval, merge eligibility or execution permission. Missing owner receipts remain UNKNOWN/BLOCKED. No owner decision is inferred or fabricated.
+
+
+## 24. Canonical owner interface compatibility
+
+[AL083-SW-OWNER-INTERFACE-COMPATIBILITY-001](00AR-04_AL-AR04-083_SW_OWNER_INTERFACE_COMPATIBILITY.md) defines directional, package-scoped compatibility assessment for interfaces consumed from or provided to canonical knowledge owners. It checks contract identity, schema dialect, surface inventory, field mapping, type/cardinality, epistemic and semantic meaning, provenance, scope, time, units, lifecycle, error/abstention, privacy/license, authority, evolution and transformation loss.
+
+The schema adds five reusable nested definitions: InterfaceContractBinding, InterfaceSurfaceBinding, FieldCompatibilityMapping, CompatibilityFinding and CompatibilityAssessment. Existing SoftwareChangePackage may carry pinned owner contract bindings and package-local assessments; existing ValidationAssessmentReceipt may carry the same read-only assessment. Root record count remains 16. No global contract registry, new owner, authority or root record is created.
+
+Compatibility is directional and bound to exact producer/consumer revisions, operations and scope. Structural schema validity is not semantic compatibility. Semantic equivalence, proof, provenance, safety closure, memory governance and authority remain with their canonical owners. AL083 cannot modify owner contracts, activate transformations, perform migrations or authorize transitions.
