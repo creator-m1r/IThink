@@ -110,4 +110,4 @@ $partialTimeAudit = DependencyInventoryConsistencyAuditor::audit($partialTimeCol
 $partialTime = DependencyInventoryTemporalConsistencyAuditor::audit($partialTimeCollection, $partialTimeAudit, 77);
 al662Check($partialTime['status'] === 'TEMPORAL_EVIDENCE_INPUT_INVALID', 'half-present interval is not accepted');
 
-echo "AL-662 dependency inventory temporal consistency: PASS (21 assertions)\n";
+echo "AL-662 dependency inventory temporal consistency: PASS (20 assertions)\n";
