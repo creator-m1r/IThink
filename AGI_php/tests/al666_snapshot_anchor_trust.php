@@ -113,4 +113,4 @@ $badKey = $signed;
 $badKey['signing_key_id'] = 'unregistered-key';
 al666Check(in_array('SIGNING_KEY_NOT_IN_TRUSTED_KEYRING', SnapshotJournalAnchorTrustVerifier::verify($badKey, $keyring, null)['findings'], true), 'key identifier rotation requires explicit enrollment');
 
-echo "AL-666 snapshot anchor trust: PASS (16 assertions)\n";
+echo "AL-666 snapshot anchor trust: PASS (18 assertions)\n";
