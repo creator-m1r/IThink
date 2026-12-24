@@ -26,7 +26,7 @@
 21. Provider does not mutate model or trace objects.
 22. Gateway injection remains optional and backward-compatible.
 23. Coordinator still reports missing external effect ledger.
-24. 28 standalone assertions authored.
+24. 29 standalone assertions authored.
 25. No GitHub Actions workflow invoked.
 
 Local commands (not executed):

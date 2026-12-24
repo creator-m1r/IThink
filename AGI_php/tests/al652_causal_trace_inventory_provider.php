@@ -87,4 +87,4 @@ $invalidTrace = false;
 try { new CausalTraceInventoryProvider(null, [new stdClass()]); } catch (InvalidArgumentException) { $invalidTrace = true; }
 al652Check($invalidTrace, 'non-recorder input rejected');
 
-echo "AL-652 Causal trace inventory provider: PASS (28 assertions)\n";
+echo "AL-652 Causal trace inventory provider: PASS (29 assertions)\n";

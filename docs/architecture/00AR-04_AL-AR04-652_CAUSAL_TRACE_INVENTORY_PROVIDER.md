@@ -51,7 +51,7 @@
 
 ## Validation
 
-The standalone test contains 28 assertions for source preservation, event attribution, evidence classes, identification assumptions, alternative graphs, execution ordering, branch decisions, completeness statuses, shared truncation, read-only behavior, type rejection and coordinator integration.
+The standalone test contains 29 assertions for source preservation, event attribution, evidence classes, identification assumptions, alternative graphs, execution ordering, branch decisions, completeness statuses, shared truncation, read-only behavior, type rejection and coordinator integration.
 
 Local commands (not executed):
 - php -l src/CausalWorldModel.php
