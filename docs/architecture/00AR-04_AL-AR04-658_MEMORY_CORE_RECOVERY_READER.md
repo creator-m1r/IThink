@@ -34,6 +34,6 @@ The five remaining domains—`procedure_registry`, `goal_registry`, `causal_trac
 
 ## Validation
 
-12 standalone assertions cover historical exact-version retrieval after a later version exists, storage-version/provenance-revision separation, distinct payloads, missing and malformed locators, descriptor mismatch, integration through AL-657, and no-authority invariants.
+11 standalone assertions cover historical exact-version retrieval after a later version exists, storage-version/provenance-revision separation, distinct payloads, missing and malformed locators, descriptor mismatch, integration through AL-657, and no-authority invariants.
 
 Authored; PHP lint and runtime execution have not been performed. GitHub Actions are intentionally not invoked.
