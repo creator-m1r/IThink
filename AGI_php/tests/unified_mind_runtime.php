@@ -260,6 +260,9 @@ unifiedCheck($byId['test.stale_context_result']['status'] === 'STALE_CONTEXT_REJ
 unifiedCheck($byId['test.stale_context_result']['memory_commit_status'] === 'NOT_ATTEMPTED', 'Quarantined proposals must not be committed.');
 unifiedCheck($byId['test.stale_context_result']['memory_imported_count'] === 0, 'Quarantined proposals must not enter shared memory.');
 unifiedCheck($byId['test.stale_context_result']['output'] === [], 'Quarantined raw output must not enter integrated output.');
+unifiedCheck($byId['test.stale_context_result']['quarantined_result']['output']['candidate'] === 'must-not-be-integrated', 'Complete raw output remains available only in quarantine.');
+unifiedCheck(count($byId['test.stale_context_result']['quarantined_result']['memory_proposals']) === 1, 'Uncommitted proposals remain available for owner reconciliation.');
+unifiedCheck(strlen($byId['test.stale_context_result']['quarantined_result_sha256']) === 64, 'Complete quarantined result has a deterministic digest.');
 unifiedCheck($byId['test.stale_context_result']['memory_proposals_count'] === 1, 'Quarantine report must preserve proposal count.');
 unifiedCheck($memory->getRecord('stale-result-candidate-0001') === null, 'Quarantined proposal must not exist in shared memory.');
 unifiedCheck(in_array('stale-procedure-result-1-9', array_column($cycleOne['open_questions'], 'id'), true), 'Stale result must create an owner-reconciliation question.');
