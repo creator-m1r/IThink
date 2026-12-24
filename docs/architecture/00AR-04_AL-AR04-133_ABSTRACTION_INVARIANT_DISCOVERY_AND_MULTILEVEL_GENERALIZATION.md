@@ -796,3 +796,8 @@ AL-AR04-133 добавляет к единому разуму IThink форма�
 Главное требование — **абстракция обязана сохранять объяснимую связь с конкретной реальностью, из которой она построена**. Чем больше деталей она отбрасывает и чем шире область обобщения, тем яснее должны быть указаны потери, условия, исключения и тесты. Компактная модель, красивое сходство или повторение на конечной выборке не дают права объявлять универсальный закон.
 
 Документ описывает проектные алгоритмы L1. Реализация, независимая проверка и интеграция остаются отдельными этапами.  
+
+
+## AL-151 interface — abstraction-derived operator semantics
+
+AL-133 remains the canonical owner of abstraction and invariant discovery, including AL-133-18 candidate reusable algorithmic abstractions. AL-151 consumes those exact candidates and assesses the additional semantic obligations required before an abstraction can define a reusable abstract operation: typed signature, concrete/abstract correspondence, abstract transformer soundness, explicit semantic laws and concrete realization refinement. AL-151 does not discover invariants, select abstraction granularity or promote the abstraction. A candidate lacking semantic and refinement evidence remains an abstraction candidate, not an executable primitive.
