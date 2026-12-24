@@ -288,3 +288,8 @@
 8. Treat forecasts, schedules, intentions and hypothetical branches as distinct from observations and canonical current facts.
 9. Respect owner authority: AL-443 revises beliefs; AL-521 handles contradiction episodes; AL-538 governs memory lifecycle; AL-600 coordinates cross-owner revision; AL-113 owns the World Model.
 10. All 32 scenarios EXP-636-001…032 remain NOT_STARTED until separately authorized, executed and reviewed under the canonical owner procedures.
+
+
+## Supplementary integration profile
+
+The 64 cross-owner temporal knowledge-use scenarios are maintained separately in [EXP-636-TUB](636_AL636_TEMPORAL_KNOWLEDGE_USE_BOUNDARY_VALIDATION_PLAN.md). They exercise the composition of historical world/system cutoffs with task-context availability, operation-level actual consumption, output support and decision consumption. They are additional to the 32 core EXP-636 scenarios and all remain NOT_STARTED.
