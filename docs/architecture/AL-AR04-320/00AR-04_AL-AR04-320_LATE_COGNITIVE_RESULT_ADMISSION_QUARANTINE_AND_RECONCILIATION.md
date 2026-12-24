@@ -27,7 +27,7 @@ The admission comparison uses immutable invocation tuple:
 `(runtime_id, cycle, state_version, procedure_id, procedure_version, goal_id)`
 
 against the current canonical state tuple:
-`(system_id, cycle, state_version)`
+`(system_id, cycle, goal_id, state_version)`
 
 Procedure identity and version are fixed by the registered procedure and immutable invocation. The gate compares runtime identity, cycle identity, goal identity and state version. The current goal identity is read from the canonical Working State goal record; missing or different goal identity is quarantined with GOAL_ID_MISMATCH. The invocation snapshot cannot be rewritten or supplied a fabricated newer version.
 
@@ -36,12 +36,13 @@ State version is monotonic within a cycle. Any canonical mutation, including a q
 ## 4. Ordered admission algorithm
 
 1. Receive immutable InternalInvocation, returned InternalResult and current UnifiedWorkingState.
-2. Read current system identity, cycle and state version without mutation.
+2. Read current system identity, cycle, canonical goal identity and state version without mutation.
 3. Compare invocation.runtime_id with current.system_id. On mismatch, return QUARANTINE / RUNTIME_IDENTITY_MISMATCH.
 4. Compare invocation.cycle with current.cycle. On mismatch, return QUARANTINE / CYCLE_VERSION_MISMATCH.
-5. Compare invocation.state_version with current.state_version. On any inequality, return QUARANTINE / WORKING_STATE_VERSION_MISMATCH.
-6. Only when all three comparisons match exactly, return ADMIT / INVOCATION_CONTEXT_CURRENT.
-7. The gate never changes state, commits memory, replays a side effect, retries a procedure, merges outputs or resolves conflicts.
+5. Compare invocation.goal_id with the canonical Working State goal_id. On missing or mismatch, return QUARANTINE / GOAL_ID_MISMATCH.
+6. Compare invocation.state_version with current.state_version. On any inequality, return QUARANTINE / WORKING_STATE_VERSION_MISMATCH.
+7. Only when all four comparisons match exactly, return ADMIT / INVOCATION_CONTEXT_CURRENT.
+8. The gate never changes state, commits memory, replays a side effect, retries a procedure, merges outputs or resolves conflicts.
 
 ## 5. Runtime integration and quarantine branch
 
@@ -66,6 +67,7 @@ A quarantined result may later be reconsidered only by the canonical owner under
 |---|---|---|
 | Runtime identity differs | QUARANTINE / RUNTIME_IDENTITY_MISMATCH | Preserve mismatch evidence; do not integrate. |
 | Cycle differs | QUARANTINE / CYCLE_VERSION_MISMATCH | Preserve old and current cycle; route to owner. |
+| Goal differs or is missing | QUARANTINE / GOAL_ID_MISMATCH | Preserve invocation goal and canonical goal; do not integrate. |
 | State version is older | QUARANTINE / WORKING_STATE_VERSION_MISMATCH | Preserve both versions and output digest; no merge. |
 | State version is in the future | QUARANTINE / WORKING_STATE_VERSION_MISMATCH | Treat as invalid context; no forward coercion. |
 | Current tuple matches exactly | ADMIT / INVOCATION_CONTEXT_CURRENT | Continue through existing result verification and memory candidate path. |
