@@ -1131,3 +1131,29 @@ These invariants inspect actual consumption and handoffs across canonical planni
 8. No cycle-level assurance projection may become a new canonical state store, event ledger, planner, goal manager, action controller, causal engine or learning system.
 9. AL-631 remains read-only and does not perform perception, goal generation, planning, decision-making, authorization, execution, state updates, experiments or learning promotion.
 10. All positive conclusions are bounded by available evidence, owner contracts, task/domain and the exact revisions inspected.
+
+
+## 22. Reasoning causal attribution closure projections
+
+The supplementary AL631-CRCA-001 profile defines 84 normative invariants across eight groups and 18 read-only projections. These projections are assessment-local compositions of AL-615, AL-144, AL-130, AL-636-TUB, AL-607, AL-613, AL-631 and AL-637 owner records; they do not create new canonical stores.
+
+- **PROJ-631-CRCA-001: CausalAttributionTargetManifest.**
+- **PROJ-631-CRCA-002: AtomicOutputClauseInventory.**
+- **PROJ-631-CRCA-003: OperationInputUseMatrix.**
+- **PROJ-631-CRCA-004: ClauseSpecificDynamicExecutionSlice.**
+- **PROJ-631-CRCA-005: TypedInputToTargetRelationMatrix.**
+- **PROJ-631-CRCA-006: CausalModelAndIdentificationBoundary.**
+- **PROJ-631-CRCA-007: CandidateNecessityAssessment.**
+- **PROJ-631-CRCA-008: ModelRelativeSufficientSetAssessment.**
+- **PROJ-631-CRCA-009: AlternativeRouteAndOverdeterminationMap.**
+- **PROJ-631-CRCA-010: CounterfactualVariantAdmissibility.**
+- **PROJ-631-CRCA-011: ClauseToInputCausalContributionMatrix.**
+- **PROJ-631-CRCA-012: DecisionBasisAndRetrospectiveRationaleCrosswalk.**
+- **PROJ-631-CRCA-013: CausalRobustnessAndSensitivityReport.**
+- **PROJ-631-CRCA-014: HistoricalCausalAttributionCutoffView.**
+- **PROJ-631-CRCA-015: TraceAndModelEvidenceCoverageVector.**
+- **PROJ-631-CRCA-016: ProducerVerifierIndependenceMap.**
+- **PROJ-631-CRCA-017: OwnerGapAndUnresolvedFrontier.**
+- **PROJ-631-CRCA-018: CausalReasoningAttributionClosure.**
+
+The 84 invariants are specified in `docs/architecture/00AR-04_AL-AR04-631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_CLOSURE.md`; the 72 prospective scenarios CRCA-001…CRCA-072 are in `docs/experiments/631_AL631_COGNITIVE_REASONING_CAUSAL_ATTRIBUTION_VALIDATION_PLAN.md`, all NOT_STARTED.
